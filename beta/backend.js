@@ -105,6 +105,42 @@ async function start() {
     if (!LIVE[k]) { LIVE[k] = true; const al = alive(k), gap = Date.now() - al; setAlive(k); const n = gap > 1800000 ? size : changed; rcount(n);
       if (n > 20 || k.startsWith('days')) rlog('연결 ' + k + ' ' + (al ? Math.round(gap / 60000) + '분 만' : '처음') + ' · ' + n + '건'); return; }
     rcount(changed); } catch (e) {} };
+
+  /* ---------- 읽기 보고(11/29): 씩씩·포켓 노트·어항 일지가 하루 읽기 한도(5만)를 누가 쓰는지 한 표로 보려는 것 ----------
+     위 계량기(hq-rhour)와 듣는 칸 크기를 data/users/{uid}/readstat/{기기}-habit 문서 하나에 덮어씀(30분에 한 번·화면 숨길 때·바뀐 때만).
+     포켓 노트·어항 일지도 같은 모양으로 적고(readMeter), '📋 진단 복사'가 `__rsLoad()`로 모아 표 글을 `__rsText`에 담음. 앱 동작은 안 바꿈. */
+  const rsDev = (() => { try { let d = localStorage.getItem('rs-dev'); if (!d) { d = Math.random().toString(36).slice(2, 7); localStorage.setItem('rs-dev', d); } return d; } catch (e) { return 'x'; } })();
+  const rsUa = (() => { const u = navigator.userAgent;
+    const os = /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Win' : /Mac/.test(u) ? 'Mac' : 'etc';
+    const br = /Whale/.test(u) ? 'Whale' : /Edg\//.test(u) ? 'Edge' : /Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'etc'; return os + '-' + br; })();
+  let rsLast = 0, rsSig = '';
+  const rsHours = () => { const out = {}; try { for (const [k, v] of Object.entries(window.__hqRlog().hour || {})) { const m = /^(\d+)\/(\d+) (\d+)시$/.exec(k); if (m) out[m[1].padStart(2, '0') + m[2].padStart(2, '0') + 'T' + m[3]] = v; } } catch (e) {} return out; };
+  function rsReport(hide) {
+    if (!uid) return; const now = Date.now(), H = rsHours(), sig = JSON.stringify(H);
+    if (rsLast && (sig === rsSig || now - rsLast < (hide ? 5 * 60000 : 30 * 60000))) return;
+    rsLast = now; rsSig = sig;
+    F.setDoc(F.doc(fs, `data/users/${uid}/readstat/${rsDev}-habit${BETA ? 'b' : ''}`), { app: 'habit', beta: !!BETA, dev: rsDev, ua: rsUa, hours: H, sizes: Object.assign({}, SIZE), at: now, atText: new Date().toLocaleString('ko-KR') }).catch(() => {});
+  }
+  setInterval(() => rsReport(false), 60000); setTimeout(() => rsReport(true), 90000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) rsReport(true); });
+  const RSN = { habit: '씩씩', pocket: '포켓노트', fish: '어항일지' };
+  window.__rsLoad = async () => {
+    try {
+      const snap = await F.getDocs(F.collection(fs, `data/users/${uid}/readstat`));
+      const rows = snap.docs.map(d => d.data()).filter(x => x && x.hours);
+      const nm = x => (RSN[x.app] || x.app) + (x.beta ? 'β' : '') + ' ' + x.ua + ' ' + x.dev;
+      const L = ['앱별 읽기 보고(같은 Firebase를 쓰는 모든 앱·기기 · 시간은 각 기기 시각 · 시간별 표는 최근 48시간)', `보고한 앱·기기 ${rows.length}개:`];
+      rows.sort((a, b) => nm(a).localeCompare(nm(b))).forEach(x => L.push('  ' + nm(x) + ' · 마지막 보고 ' + (x.atText || '?') + ' · 듣는 칸 크기 ' + JSON.stringify(x.sizes || {})));
+      const byH = {};
+      rows.forEach(x => { for (const [h, n] of Object.entries(x.hours)) (byH[h] = byH[h] || []).push([nm(x), n]); });
+      L.push('시간별 읽기(0인 시간은 생략 · 합계 = 아래 앱·기기 합):');
+      Object.keys(byH).sort().slice(-48).forEach(h => { const a = byH[h].sort((p, q) => q[1] - p[1]), t = a.reduce((s, p) => s + p[1], 0);
+        L.push(`  ${+h.slice(0, 2)}/${+h.slice(2, 4)} ${h.slice(5)}시 합계 ${t} = ` + a.map(p => p[0] + ' ' + p[1]).join(' + ')); });
+      L.push('※ Firebase 콘솔 그래프(시간당 읽기)에서 같은 시간 값을 빼 보세요. 차이가 크면 이 보고에 안 잡히는 읽기(아직 새 버전이 아닌 기기·콘솔 열람·다른 도구)가 있다는 뜻이에요.');
+      window.__rsText = L;
+    } catch (e) { window.__rsText = ['앱별 읽기 보고: 읽지 못함(' + ((e && e.code) || e) + ') — 한도가 찬 동안엔 읽기도 막혀요']; }
+    return window.__rsText;
+  };
   const qcount = (s, k) => { try { track(k, s, s.size, s.docChanges ? s.docChanges().length : s.size); } catch (e) {} };
   const wrap = s => ({ id: s.id, exists: s.exists(), data: () => { const d = s.data(); return d == null ? d : dec(d); }, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } });
   // 기기 사본에 바로 쓰고 서버 확인은 나중에. 오프라인에서도 앱이 기다리지 않게.

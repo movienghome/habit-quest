@@ -257,6 +257,8 @@ function reads141(){
   if(!r){r=document.createElement('div');r.id='reads141';r.className='reads141';box.after(r);
     r.innerHTML='<span class="rt141"></span><button type="button" class="chipbtn" id="diag141" aria-label="진단 내용 복사">📋 진단 복사</button>'}
   const n=typeof window.__hqReads==='function'?window.__hqReads():0,pct=Math.min(100,Math.round(n/500));
+  // 11/29: 앱별 읽기 보고를 미리 모아 둠(진단 복사는 사파리에서 await 뒤엔 복사가 막혀서 눌렀을 때 바로 쓸 글이 있어야 함) — 10분에 한 번, 이 화면을 그릴 때만
+  if(typeof window.__rsLoad==='function'&&Date.now()-(window.__rsAt||0)>600000){window.__rsAt=Date.now();window.__rsLoad().catch(()=>{})}
   const t=r.querySelector('.rt141');
   const sz=typeof window.__hqSizes==='function'?Object.values(window.__hqSizes()).reduce((x,y)=>x+(+y||0),0):0;
   t.innerHTML=`<span class="small" title="이 기기 추정치 · 5만은 모든 기기·같은 Firebase를 쓰는 앱이 함께 쓰는 한도(한국시간 오후 5시 리셋)">📖 오늘 읽은 문서(이 기기) <b class="num">${n.toLocaleString()}</b> / 50,000${sz?` · 다시 열 때마다 ≈${sz.toLocaleString()}`:''}</span><span class="rbar141" role="img" aria-label="무료 읽기 한도의 ${pct}%"><i style="width:${pct}%"></i></span>${n>=40000?'<span class="small rwarn141">⚠ 한도 가까움 — 이 기기에서 많이 읽었어요</span>':''}`;
@@ -276,12 +278,14 @@ function diagText141(){
   try{const R=typeof window.__hqRlog==='function'?window.__hqRlog():null;if(R){
     const H=Object.entries(R.hour||{}).slice(-30);L.push('시간별 읽기(이 기기): '+(H.map(([k,v])=>k+' '+v).join(' · ')||'없음'));
     L.push('연결 기록(최근):');(R.log||[]).slice(-40).forEach(x=>L.push('  '+x))}}catch(e){}
+  // 11/29: 앱별·시간별 읽기 보고(씩씩·포켓 노트·어항 일지 — 콘솔 그래프와 맞춰 어디서 새는지 보려는 것)
+  try{if(Array.isArray(window.__rsText)){L.push('');window.__rsText.forEach(x=>L.push(x))}else L.push('앱별 읽기 보고: 아직 모으지 못함(더보기 → 계정·백업 화면을 한 번 열고 몇 초 뒤 다시 복사)')}catch(e){}
   // v13.25: 점수 점검(HP·방치·누적 배수 — 규칙이 합리적인지 볼 재료)
   try{if(typeof window.scoreDiag146==='function'){L.push('');window.scoreDiag146().forEach(x=>L.push(x))}}catch(e){}
   return L.join('\n')}
 window.diagText141=diagText141;
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#diag141');if(!b)return;e.preventDefault();
-  const t=diagText141();
+  const t=diagText141();try{if(typeof window.__rsLoad==='function')window.__rsLoad().catch(()=>{})}catch(x){}
   (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 진단 내용을 복사했어요. 채팅에 붙여 넣어 주세요'),()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('📋 진단 내용을 복사했어요')}catch(x){toast('복사하지 못했어요')}ta.remove()})},true);
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{reads141()}catch(e){console.error(e)}return r}})(render);
 })();
