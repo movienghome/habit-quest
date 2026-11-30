@@ -107,7 +107,7 @@ async function start() {
     rcount(changed); } catch (e) {} };
 
   /* ---------- 읽기 보고(11/29): 씩씩·포켓 노트·어항 일지가 하루 읽기 한도(5만)를 누가 쓰는지 한 표로 보려는 것 ----------
-     위 계량기(hq-rhour)와 듣는 칸 크기를 data/users/{uid}/readstat/{기기}-habit 문서 하나에 덮어씀(30분에 한 번·화면 숨길 때·바뀐 때만).
+     위 계량기(hq-rhour)와 듣는 칸 크기를 data/users/{uid}/readstat/s/{기기}-habit 문서 하나에 덮어씀(30분에 한 번·화면 숨길 때·바뀐 때만).
      포켓 노트·어항 일지도 같은 모양으로 적고(readMeter), '📋 진단 복사'가 `__rsLoad()`로 모아 표 글을 `__rsText`에 담음. 앱 동작은 안 바꿈. */
   const rsDev = (() => { try { let d = localStorage.getItem('rs-dev'); if (!d) { d = Math.random().toString(36).slice(2, 7); localStorage.setItem('rs-dev', d); } return d; } catch (e) { return 'x'; } })();
   const rsUa = (() => { const u = navigator.userAgent;
@@ -119,14 +119,14 @@ async function start() {
     if (!uid) return; const now = Date.now(), H = rsHours(), sig = JSON.stringify(H);
     if (rsLast && (sig === rsSig || now - rsLast < (hide ? 5 * 60000 : 30 * 60000))) return;
     rsLast = now; rsSig = sig;
-    F.setDoc(F.doc(fs, `data/users/${uid}/readstat/${rsDev}-habit${BETA ? 'b' : ''}`), { app: 'habit', beta: !!BETA, dev: rsDev, ua: rsUa, hours: H, sizes: Object.assign({}, SIZE), at: now, atText: new Date().toLocaleString('ko-KR') }).catch(() => {});
+    F.setDoc(F.doc(fs, `data/users/${uid}/readstat/s/${rsDev}-habit${BETA ? 'b' : ''}`), { app: 'habit', beta: !!BETA, dev: rsDev, ua: rsUa, hours: H, sizes: Object.assign({}, SIZE), at: now, atText: new Date().toLocaleString('ko-KR') }).catch(() => {});
   }
   setInterval(() => rsReport(false), 60000); setTimeout(() => rsReport(true), 90000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) rsReport(true); });
   const RSN = { habit: '씩씩', pocket: '포켓노트', fish: '어항일지' };
   window.__rsLoad = async () => {
     try {
-      const snap = await F.getDocs(F.collection(fs, `data/users/${uid}/readstat`));
+      const snap = await F.getDocs(F.collection(fs, `data/users/${uid}/readstat/s`));
       const rows = snap.docs.map(d => d.data()).filter(x => x && x.hours);
       const nm = x => (RSN[x.app] || x.app) + (x.beta ? 'β' : '') + ' ' + x.ua + ' ' + x.dev;
       const L = ['앱별 읽기 보고(같은 Firebase를 쓰는 모든 앱·기기 · 시간은 각 기기 시각 · 시간별 표는 최근 48시간)', `보고한 앱·기기 ${rows.length}개:`];
