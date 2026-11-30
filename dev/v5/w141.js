@@ -262,6 +262,10 @@ function reads141(){
   const t=r.querySelector('.rt141');
   const sz=typeof window.__hqSizes==='function'?Object.values(window.__hqSizes()).reduce((x,y)=>x+(+y||0),0):0;
   t.innerHTML=`<span class="small" title="이 기기 추정치 · 5만은 모든 기기·같은 Firebase를 쓰는 앱이 함께 쓰는 한도(한국시간 오후 5시 리셋)">📖 오늘 읽은 문서(이 기기) <b class="num">${n.toLocaleString()}</b> / 50,000${sz?` · 다시 열 때마다 ≈${sz.toLocaleString()}`:''}</span><span class="rbar141" role="img" aria-label="무료 읽기 한도의 ${pct}%"><i style="width:${pct}%"></i></span>${n>=40000?'<span class="small rwarn141">⚠ 한도 가까움 — 이 기기에서 많이 읽었어요</span>':''}`;
+  // v13.39e: 오류 점검용 기록이 이 기기에서 켜져 있다는 걸 화면에서 바로 알아보게(진단 복사 글을 열어 보지 않아도 됨)
+  {let k=r.querySelector('.rchk141');if(!k){k=document.createElement('div');k.className='small rchk141';r.appendChild(k)}
+    let B=[];try{B=JSON.parse(localStorage.getItem('hq-rbig')||'[]')}catch(e){}
+    k.innerHTML=`🔎 <b>오류 점검용 v13.39e 켜짐</b> · 큰 읽기 사건 <b class="num">${B.length}</b>건${B.length?' · 마지막 '+String(B[B.length-1]).replace(/</g,'&lt;'):' · 아직 없음(새로고침해도 30분 안이면 안 생겨요)'}`}
   if(n>=40000&&!ui.rw141){ui.rw141=1;toast('📖 오늘 읽은 문서가 4만을 넘었어요(한도 5만). 앱을 자주 껐다 켜지 마세요')}}
 function diagText141(){
   const dg=typeof window.__hqDiag==='function'?window.__hqDiag():{};
