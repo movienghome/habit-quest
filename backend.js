@@ -94,17 +94,19 @@ async function start() {
   const markAll = t => { for (const k in LIVE) if (LIVE[k]) setAlive(k, t); };
   setInterval(() => { const now = Date.now(), gap = now - lastTick;
     // 기기가 잠들었다 깨어남(타이머가 멈춰 있었음): 그동안 연결도 끊겼으니 잠든 때를 마지막 연결로 적고, 30분 넘었으면 다시 읽기로 셈
-    if (gap > 120000) { rlog('잠들었다 깸 ' + Math.round(gap / 60000) + '분' + (gap > 1800000 && !netOff ? ' · 다시 읽기로 셈 ' + Object.keys(LIVE).filter(k => LIVE[k]).reduce((x, k) => x + (SIZE[k] || 0), 0) : '')); for (const k in LIVE) if (LIVE[k]) { setAlive(k, lastTick); if (gap > 1800000 && !netOff) rcount(SIZE[k] || 0); setAlive(k, now); } }
+    if (gap > 120000) { rlog('잠들었다 깸 ' + Math.round(gap / 60000) + '분' + (gap > 1800000 && !netOff ? ' · 다시 읽기로 셈 ' + Object.keys(LIVE).filter(k => LIVE[k]).reduce((x, k) => x + (SIZE[k] || 0), 0) : '')); for (const k in LIVE) if (LIVE[k]) { setAlive(k, lastTick); if (gap > 1800000 && !netOff) { rcount(SIZE[k] || 0); bigLog(k + ' (잠들었다 깸)', SIZE[k] || 0, gap); } setAlive(k, now); } }
     else if (!netOff && !document.hidden) markAll(now);
     lastTick = now; }, 30000);
   addEventListener('pagehide', () => markAll()); document.addEventListener('visibilitychange', () => { if (document.hidden) markAll(); });
   window.__hqSizes = () => Object.assign({}, SIZE);
+  // 11/30: 큰 읽기 사건(한 번에 50건 이상)을 따로 60개까지 남김 — 연결 기록(80줄)은 55분마다 도는 재연결 줄에 밀려 밤 사건이 지워질 수 있어서
+  const bigLog = (k, n, gapMs) => { try { if (!(n >= 50)) return; const L = JSON.parse(localStorage.getItem('hq-rbig') || '[]'); L.push(hh() + ' ' + (NS === 'habit' ? '' : 'β ') + k + ' ' + n + '건' + (gapMs != null ? ' · 끊겨 있던 ' + Math.round(gapMs / 60000) + '분' : '') + (document.hidden ? ' (숨김)' : '')); localStorage.setItem('hq-rbig', JSON.stringify(L.slice(-60))); } catch (e) {} };
   const track = (k, s, size, changed) => { try {
     if (s.metadata && s.metadata.fromCache) { if (LIVE[k]) { LIVE[k] = false; setAlive(k); if (k.startsWith('days')) rlog('연결 끊김'); } return; }
     SIZE[k] = size;
-    if (!LIVE[k]) { LIVE[k] = true; const al = alive(k), gap = Date.now() - al; setAlive(k); const n = gap > 1800000 ? size : changed; rcount(n);
+    if (!LIVE[k]) { LIVE[k] = true; const al = alive(k), gap = Date.now() - al; setAlive(k); const n = gap > 1800000 ? size : changed; rcount(n); bigLog(k, n, al ? gap : null);
       if (n > 20 || k.startsWith('days')) rlog('연결 ' + k + ' ' + (al ? Math.round(gap / 60000) + '분 만' : '처음') + ' · ' + n + '건'); return; }
-    rcount(changed); } catch (e) {} };
+    rcount(changed); bigLog(k, changed, null); } catch (e) {} };
 
   /* ---------- 읽기 보고(11/29): 씩씩·포켓 노트·어항 일지가 하루 읽기 한도(5만)를 누가 쓰는지 한 표로 보려는 것 ----------
      위 계량기(hq-rhour)와 듣는 칸 크기를 data/users/{uid}/readstat/s/{기기}-habit 문서 하나에 덮어씀(30분에 한 번·화면 숨길 때·바뀐 때만).
