@@ -6,7 +6,7 @@
   if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.39</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-11-30-v1339b';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-11-30-v1339c';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -19884,6 +19884,13 @@ function diagText141(){
   try{const R=typeof window.__hqRlog==='function'?window.__hqRlog():null;if(R){
     const H=Object.entries(R.hour||{}).slice(-30);L.push('시간별 읽기(이 기기): '+(H.map(([k,v])=>k+' '+v).join(' · ')||'없음'));
     L.push('연결 기록(최근):');(R.log||[]).slice(-40).forEach(x=>L.push('  '+x))}}catch(e){}
+  // 11/30: 이 기기 브라우저에 저장된 포켓 노트·어항 일지 읽기 기록 — 세 앱이 같은 주소(movienghome.github.io)라 서로 읽을 수 있음(Firestore를 안 거쳐서 한도가 차도 보임. 앱을 새 버전으로 연 뒤부터의 기록)
+  try{const N={pocket:'포켓노트',fish:'어항일지'};let any=false;L.push('');L.push('이 기기에 저장된 다른 앱 읽기 기록(시간은 이 기기 시각 · 0인 시간 생략):');
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^rs-(pocket|fish)(b?)-hour$/.exec(k);if(!m)continue;any=true;
+      const H=JSON.parse(localStorage.getItem(k)||'{}'),nm=N[m[1]]+(m[2]?'β':'');
+      L.push('  '+nm+': '+(Object.keys(H).sort().map(h=>`${+h.slice(0,2)}/${+h.slice(2,4)} ${h.slice(5)}시 ${H[h]}`).join(' · ')||'(아직 없음)'));
+      const z=localStorage.getItem('rs-'+m[1]+m[2]+'-sizes');if(z)L.push('    듣는 칸 크기 '+z)}
+    if(!any)L.push('  (없음 — 포켓 노트·어항 일지를 새 버전으로 이 기기에서 연 적이 없음)')}catch(e){}
   // 11/29: 앱별·시간별 읽기 보고(씩씩·포켓 노트·어항 일지 — 콘솔 그래프와 맞춰 어디서 새는지 보려는 것)
   try{if(Array.isArray(window.__rsText)){L.push('');window.__rsText.forEach(x=>L.push(x))}else L.push('앱별 읽기 보고: 아직 모으지 못함(더보기 → 계정·백업 화면을 한 번 열고 몇 초 뒤 다시 복사)')}catch(e){}
   // v13.25: 점수 점검(HP·방치·누적 배수 — 규칙이 합리적인지 볼 재료)

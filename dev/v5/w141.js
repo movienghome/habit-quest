@@ -278,6 +278,13 @@ function diagText141(){
   try{const R=typeof window.__hqRlog==='function'?window.__hqRlog():null;if(R){
     const H=Object.entries(R.hour||{}).slice(-30);L.push('시간별 읽기(이 기기): '+(H.map(([k,v])=>k+' '+v).join(' · ')||'없음'));
     L.push('연결 기록(최근):');(R.log||[]).slice(-40).forEach(x=>L.push('  '+x))}}catch(e){}
+  // 11/30: 이 기기 브라우저에 저장된 포켓 노트·어항 일지 읽기 기록 — 세 앱이 같은 주소(movienghome.github.io)라 서로 읽을 수 있음(Firestore를 안 거쳐서 한도가 차도 보임. 앱을 새 버전으로 연 뒤부터의 기록)
+  try{const N={pocket:'포켓노트',fish:'어항일지'};let any=false;L.push('');L.push('이 기기에 저장된 다른 앱 읽기 기록(시간은 이 기기 시각 · 0인 시간 생략):');
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^rs-(pocket|fish)(b?)-hour$/.exec(k);if(!m)continue;any=true;
+      const H=JSON.parse(localStorage.getItem(k)||'{}'),nm=N[m[1]]+(m[2]?'β':'');
+      L.push('  '+nm+': '+(Object.keys(H).sort().map(h=>`${+h.slice(0,2)}/${+h.slice(2,4)} ${h.slice(5)}시 ${H[h]}`).join(' · ')||'(아직 없음)'));
+      const z=localStorage.getItem('rs-'+m[1]+m[2]+'-sizes');if(z)L.push('    듣는 칸 크기 '+z)}
+    if(!any)L.push('  (없음 — 포켓 노트·어항 일지를 새 버전으로 이 기기에서 연 적이 없음)')}catch(e){}
   // 11/29: 앱별·시간별 읽기 보고(씩씩·포켓 노트·어항 일지 — 콘솔 그래프와 맞춰 어디서 새는지 보려는 것)
   try{if(Array.isArray(window.__rsText)){L.push('');window.__rsText.forEach(x=>L.push(x))}else L.push('앱별 읽기 보고: 아직 모으지 못함(더보기 → 계정·백업 화면을 한 번 열고 몇 초 뒤 다시 복사)')}catch(e){}
   // v13.25: 점수 점검(HP·방치·누적 배수 — 규칙이 합리적인지 볼 재료)
