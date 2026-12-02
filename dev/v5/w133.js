@@ -54,9 +54,9 @@ function recCal132(id,x,y,mk){const t=TASKS[id];if(!t)return;const key=key132(t)
     <div class="tiny muted rc132s">✓ = 한 날 · 안 한 날(테두리 칸)을 누르면 <b>그날 했어요</b>로 적어요(되돌리기 있음)</div></div>`;
   menu61(x,y,`📅 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)} · 언제 했나`,[{html,f:()=>{}},'-',{l:'✎ 할 일 열기',f:()=>openTaskSheet(id)}])}
 function didDay133(id,k){const t=TASKS[id];if(!t||!guard())return;if(k>dateKey()){toast('앞으로의 날은 적을 수 없어요');return}
-  const pt=RC132;closeMenu61();const day=dayOf(k),before=new Set((day.entries||[]).map(e=>e.id)),pl=t.last;
+  const pt=RC132;closeMenu61();const day=dayOf(k),before=new Set((day.entries||[]).map(e=>e.id)),pl=t.last,pd=t.due;
   try{withDay69(k,()=>completeTask(t,{direct:true}))}catch(e){console.error(e)}
-  try{if(pl&&pl>k)t.last=pl;else if(!pl||k>pl)t.last=k;saveTask(t)}catch(e){}
+  try{if(pl&&pl>k){t.last=pl;if(pd!==undefined&&t.rep&&t.rep.f&&t.status===0)t.due=pd}else if(!pl||k>pl)t.last=k;saveTask(t)}catch(e){}  // v13.52: 더 나중에 한 기록이 이미 있으면 그보다 앞 날을 적어도 다음 차례(due)를 뒤로 안 당김
   const e=((DAYS[k]||{}).entries||[]).find(x=>!before.has(x.id)&&x.tid===t.id);render();
   if(!e){toast(`📅 ${fmtD(k)}(${wdOf(k)}) 했어요로 적으려 했는데 새 기록이 안 생겼어요 — 이미 끝낸 할 일일 수 있어요`);return}
   toastAct(`📅 ${fmtD(k)}(${wdOf(k)}) '${t.title}' 했어요로 적었어요`,'되돌리기',()=>{removeEntry(k,e.id)},7000);
