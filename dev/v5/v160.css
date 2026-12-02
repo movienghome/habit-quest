@@ -1,0 +1,14 @@
+/* v13.44: 옵션 표 끌어서 순서 · 되돌리기 줄 · 기준형 카드 표시 */
+.vtable.dd160 .vrow{grid-template-columns:18px 30px minmax(0,1.5fr) repeat(3,minmax(0,.55fr)) minmax(54px,.8fr) 26px}
+@media (max-width:520px){.vtable.dd160 .vrow{grid-template-columns:18px 30px minmax(0,1.2fr) repeat(3,minmax(0,.6fr)) 52px 26px}}
+.vtable.dd160 .hand160{cursor:grab;touch-action:none;color:var(--muted);text-align:center;user-select:none;align-self:center}
+.ou160{margin:6px 0 0}
+/* 기준형 카드(옵션마다 좋음·나쁨이 섞임): 점선(나쁜)·실선(좋은) 어느 쪽도 아닌 이중 테두리 + 글자 `기준형` */
+.act.mix160 .chk{border-style:double;border-width:4px;border-color:var(--ink)}
+.act.mix160 .chk:hover{background:var(--line)}
+.act.mix160 .chk.on{border-style:double;background:var(--ink)}
+.act.mix160 .xp.mixt160{color:var(--ink);font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.78em;white-space:nowrap}
+.erow2 .mk.mix160m{border:1px solid var(--ink);border-radius:6px;padding:0 4px;font-weight:700;color:var(--ink)}
+.g96.mixc160{font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px}
+.g96.mixc160 .mixr160{font-weight:400}
+.dchip.mix160c{border-style:double;border-width:3px}

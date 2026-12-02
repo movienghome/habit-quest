@@ -102,13 +102,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const i=+b.dataset.tp149,o=(a.opts||[])[i];if(!o)return;
   const nx=CYC[(CYC.indexOf(VT[o.tp]?o.tp:undefined)+1)%CYC.length];if(nx)o.tp=nx;else delete o.tp;save('config');
   b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good';xpHead149(a,rw.closest('.vtable'))}
+  try{if(window.hdr160)window.hdr160()}catch(x){}
   toast(mixed(a)?`⇄ 기준형 카드 — ${a.opts.map(x=>VT[vt149(a,x)][0]+' '+x.name).join(' · ')}`:`옵션 판정: ${o.name} ${VT[vt149(a,o)][0]} ${VT[vt149(a,o)][1]}`)},true);
 function sc149row(i){const n=document.querySelector(`#sheetC [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 
 /* ---- 카드 목록: ⇄ ---- */
-metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{if(mixed(a))return `<span class="g96 tp149g" title="⇄ 기준형 카드 — 옵션마다 ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">⇄</span>`+h}catch(e){}
-  return h}})(metaChips);
+metaChips=(function(prev){return function(a){
+  try{if(mixed(a)){   // v13.44: 기준형 카드는 카드 기본 점수(나쁜 카드처럼 −로 보이던 것)를 빼고 글자 `⇄ 기준형` + 옵션 점수 범위
+    const args=[].slice.call(arguments);args[0]=Object.assign({},a,{xp:0,gold:0,cond:0});const h=prev.apply(this,args);
+    const mag=(o,f)=>Math.abs((o[f]!=null&&o[f]!=='')?+o[f]:(+a[f]||0)),mx=tp=>Math.max(0,...a.opts.filter(o=>vt149(a,o)===tp).map(o=>mag(o,'cond')));
+    const g=mx('good'),b=mx('bad'),rg=(g||b)?` <span class="mixr160">🔋${g?'+'+g:'0'} ~ ${b?'−'+b:'0'}</span>`:'';
+    return `<span class="g96 tp149g mixc160" title="기준형 카드 — 옵션마다 좋음·나쁨이 달라요: ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">⇄ 기준형${rg}</span>`+h}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(metaChips);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['⇄ 기준형 카드(옵션 판정)','편집 → 행동/습관 → 카드 이름 → 세부 옵션 → 옵션 줄 맨 앞 판정 단추','한 카드 안에서 옵션마다 ▲ 좋음 · ○ 중립(점수 0, 기록만) · ▼ 나쁨을 정해요(예: 연락/답장 — 빠른 답장 ▲ · 하루 안에 ○ · 회피 ▼). 누적 배수는 나쁨 기록만 세고, 방치 경보는 ▼만 적은 날을 안 한 날로 세되 그날 방치 감점은 빼요. 카드 ℹ 📊에 ▲○▼ 횟수.',()=>{location.hash='edit'},'기준형 카드 판정 좋음 중립 나쁨 옵션 통합 참으면 못 참으면']])}})(F67);

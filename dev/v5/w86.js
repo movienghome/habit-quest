@@ -16,7 +16,7 @@ tasksOn=(function(prev){return function(k){
   try{const ws=weekStart(k),td=midKey68();
     const base=a.filter(t=>!(wx91(t)&&t.sl91&&slotKeys91(t,ws).length));
     openTasks().forEach(t=>{if(!wx91(t)||!t.sl91||t.sl91[k]===undefined)return;
-      if(k<td||slotDoneOn91(t,k)||wkCnt91(t,ws)>=(+t.rep.n||3))return;
+      if(k<addDays(weekStart(td),-14)||slotDoneOn91(t,k)||wkCnt91(t,ws)>=(+t.rep.n||3))return;   // v13.44: 못 한 지난 날 자리도 남김(미루기·늦은 완료·옮기기로 정리) — 옮길 때 지우는 기준(지난주 −14일)까지만
       const c=Object.assign({},t,{due:k,time:t.sl91[k]||null});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];base.push(c)});   // v12.2: 날마다 다른 길이(t.sd119)
     return base}catch(e){console.error(e);return a}}})(tasksOn);
 

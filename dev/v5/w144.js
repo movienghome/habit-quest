@@ -33,7 +33,7 @@ const ghostOK=()=>true;   // 월 칸은 그린 뒤 ghost144가 뺌(할 일 화�
 tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);
   try{const td=midKey68(),ids=new Set(a.map(t=>t.id));
     // ② w86은 openTasks()(숨는 할 일 빠짐)만 봄 → 빠진 슬롯을 채움
-    if(k>=td)Object.values(TASKS).forEach(t=>{if(ids.has(t.id)||!slotOn144(t,k)||!calPass(t))return;
+    if(k>=addDays(weekStart(td),-14))Object.values(TASKS).forEach(t=>{if(ids.has(t.id)||!slotOn144(t,k)||!calPass(t))return;   // v13.44: 지난 날 자리도(w86과 같은 기준)
       const c=Object.assign({},t,{due:k,time:t.sl91[k]||null});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];a.push(c);ids.add(t.id)});
     // ① 칩을 숨겼으면 슬롯 사본도 뺌(w86 사본은 calPass를 안 탐)
     for(let i=a.length-1;i>=0;i--)if(isWk144(a[i])&&!calPass(a[i]))a.splice(i,1);

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.43</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.44</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1343a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1344a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3241,6 +3241,21 @@ details.wy146[open]>summary::before{content:'▾ '}
 :root[data-skin="dusk"][data-theme="dark"]{color-scheme:dark;--bg:#1f1418;--panel:#2c1d23;--panel2:#26191e;--ink:#f6e6dc;--muted:#c9aab0;--line:#47323a;--edge:#573c46;--track:#38252c;--accent:#f08aa8;--good:#f08aa8;--good-soft:#3a2029;--bad:#ffaa4d;--bad-soft:#3a2912;--gold:#f0cf5a;--gold-soft:#383014;--brave:#c9a8ff;--brave-soft:#2f2347;--stage:#3a2630;--glass:#4a343c;--dsk:#3a2230;}
 :root[data-skin="paper"] .panel{border:2px solid var(--pbd);box-shadow:3px 3px 0 var(--pbd);border-radius:8px}
 :root[data-skin="dusk"] body{background:linear-gradient(180deg,var(--dsk) 0,var(--bg) 340px) no-repeat var(--bg)}
+
+/* v13.44: 옵션 표 끌어서 순서 · 되돌리기 줄 · 기준형 카드 표시 */
+.vtable.dd160 .vrow{grid-template-columns:18px 30px minmax(0,1.5fr) repeat(3,minmax(0,.55fr)) minmax(54px,.8fr) 26px}
+@media (max-width:520px){.vtable.dd160 .vrow{grid-template-columns:18px 30px minmax(0,1.2fr) repeat(3,minmax(0,.6fr)) 52px 26px}}
+.vtable.dd160 .hand160{cursor:grab;touch-action:none;color:var(--muted);text-align:center;user-select:none;align-self:center}
+.ou160{margin:6px 0 0}
+/* 기준형 카드(옵션마다 좋음·나쁨이 섞임): 점선(나쁜)·실선(좋은) 어느 쪽도 아닌 이중 테두리 + 글자 `기준형` */
+.act.mix160 .chk{border-style:double;border-width:4px;border-color:var(--ink)}
+.act.mix160 .chk:hover{background:var(--line)}
+.act.mix160 .chk.on{border-style:double;background:var(--ink)}
+.act.mix160 .xp.mixt160{color:var(--ink);font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.78em;white-space:nowrap}
+.erow2 .mk.mix160m{border:1px solid var(--ink);border-radius:6px;padding:0 4px;font-weight:700;color:var(--ink)}
+.g96.mixc160{font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px}
+.g96.mixc160 .mixr160{font-weight:400}
+.dchip.mix160c{border-style:double;border-width:3px}
 </style>
 
 <header class="hud" id="hud">
@@ -13989,7 +14004,7 @@ tasksOn=(function(prev){return function(k){
   try{const ws=weekStart(k),td=midKey68();
     const base=a.filter(t=>!(wx91(t)&&t.sl91&&slotKeys91(t,ws).length));
     openTasks().forEach(t=>{if(!wx91(t)||!t.sl91||t.sl91[k]===undefined)return;
-      if(k<td||slotDoneOn91(t,k)||wkCnt91(t,ws)>=(+t.rep.n||3))return;
+      if(k<addDays(weekStart(td),-14)||slotDoneOn91(t,k)||wkCnt91(t,ws)>=(+t.rep.n||3))return;   // v13.44: 못 한 지난 날 자리도 남김(미루기·늦은 완료·옮기기로 정리) — 옮길 때 지우는 기준(지난주 −14일)까지만
       const c=Object.assign({},t,{due:k,time:t.sl91[k]||null});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];base.push(c)});   // v12.2: 날마다 다른 길이(t.sd119)
     return base}catch(e){console.error(e);return a}}})(tasksOn);
 
@@ -20132,7 +20147,7 @@ const ghostOK=()=>true;   // 월 칸은 그린 뒤 ghost144가 뺌(할 일 화�
 tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);
   try{const td=midKey68(),ids=new Set(a.map(t=>t.id));
     // ② w86은 openTasks()(숨는 할 일 빠짐)만 봄 → 빠진 슬롯을 채움
-    if(k>=td)Object.values(TASKS).forEach(t=>{if(ids.has(t.id)||!slotOn144(t,k)||!calPass(t))return;
+    if(k>=addDays(weekStart(td),-14))Object.values(TASKS).forEach(t=>{if(ids.has(t.id)||!slotOn144(t,k)||!calPass(t))return;   // v13.44: 지난 날 자리도(w86과 같은 기준)
       const c=Object.assign({},t,{due:k,time:t.sl91[k]||null});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];a.push(c);ids.add(t.id)});
     // ① 칩을 숨겼으면 슬롯 사본도 뺌(w86 사본은 calPass를 안 탐)
     for(let i=a.length-1;i>=0;i--)if(isWk144(a[i])&&!calPass(a[i]))a.splice(i,1);
@@ -20872,13 +20887,18 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const i=+b.dataset.tp149,o=(a.opts||[])[i];if(!o)return;
   const nx=CYC[(CYC.indexOf(VT[o.tp]?o.tp:undefined)+1)%CYC.length];if(nx)o.tp=nx;else delete o.tp;save('config');
   b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good';xpHead149(a,rw.closest('.vtable'))}
+  try{if(window.hdr160)window.hdr160()}catch(x){}
   toast(mixed(a)?`⇄ 기준형 카드 — ${a.opts.map(x=>VT[vt149(a,x)][0]+' '+x.name).join(' · ')}`:`옵션 판정: ${o.name} ${VT[vt149(a,o)][0]} ${VT[vt149(a,o)][1]}`)},true);
 function sc149row(i){const n=document.querySelector(`#sheetC [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 
 /* ---- 카드 목록: ⇄ ---- */
-metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{if(mixed(a))return `<span class="g96 tp149g" title="⇄ 기준형 카드 — 옵션마다 ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">⇄</span>`+h}catch(e){}
-  return h}})(metaChips);
+metaChips=(function(prev){return function(a){
+  try{if(mixed(a)){   // v13.44: 기준형 카드는 카드 기본 점수(나쁜 카드처럼 −로 보이던 것)를 빼고 글자 `⇄ 기준형` + 옵션 점수 범위
+    const args=[].slice.call(arguments);args[0]=Object.assign({},a,{xp:0,gold:0,cond:0});const h=prev.apply(this,args);
+    const mag=(o,f)=>Math.abs((o[f]!=null&&o[f]!=='')?+o[f]:(+a[f]||0)),mx=tp=>Math.max(0,...a.opts.filter(o=>vt149(a,o)===tp).map(o=>mag(o,'cond')));
+    const g=mx('good'),b=mx('bad'),rg=(g||b)?` <span class="mixr160">🔋${g?'+'+g:'0'} ~ ${b?'−'+b:'0'}</span>`:'';
+    return `<span class="g96 tp149g mixc160" title="기준형 카드 — 옵션마다 좋음·나쁨이 달라요: ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">⇄ 기준형${rg}</span>`+h}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(metaChips);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['⇄ 기준형 카드(옵션 판정)','편집 → 행동/습관 → 카드 이름 → 세부 옵션 → 옵션 줄 맨 앞 판정 단추','한 카드 안에서 옵션마다 ▲ 좋음 · ○ 중립(점수 0, 기록만) · ▼ 나쁨을 정해요(예: 연락/답장 — 빠른 답장 ▲ · 하루 안에 ○ · 회피 ▼). 누적 배수는 나쁨 기록만 세고, 방치 경보는 ▼만 적은 날을 안 한 날로 세되 그날 방치 감점은 빼요. 카드 ℹ 📊에 ▲○▼ 횟수.',()=>{location.hash='edit'},'기준형 카드 판정 좋음 중립 나쁨 옵션 통합 참으면 못 참으면']])}})(F67);
@@ -21862,6 +21882,68 @@ menu61=(function(prev){return function(x,y,title,items){
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['📅 식사·몸무게 날짜 고르기','홈 → 🍽 식사 · 몸무게 → 제목 줄 오른쪽 `📅 오늘` 칩 → 오늘·어제·그저께·날짜','고른 날의 식사 횟수·몸무게를 보고 적어요(홈 오늘 한 일 날짜도 같이 바뀌어 방금 기록이 보여요). 새로고침하면 오늘로 돌아와요. 📌 빠른 기록은 늘 오늘.'],
   ['📅 관리 지난 날 했어요','할 일 → 🧽 관리 → 관리 줄 ⋯ → `📅 지난 날 했어요…` → 어제·그저께·날짜','그날 한 기록으로 적고 다음 차례도 그날부터 세요(알림에서 되돌리기).']])}})(F67);
+})();
+
+/* ================= v13.44 (12/2 오후, 사용자 요청): 세부 옵션 끌어서 순서 · 옵션 삭제 되돌리기 · 기준형 카드 표시 =================
+   ① 옵션 표(카드 편집 → 세부 옵션) 줄 맨 앞 ⋮⋮ 손잡이를 끌어 순서 바꾸기 — 기존 끌기(`data-drag="row:id"`+`data-drop="reorder:opts160"`)에 얹고,
+      놓으면 `a.opts` 순서만 바꿈(옵션 id·기록 연결 그대로). 바꾸면 편집 창을 다시 그림(＋ 옵션·× 삭제와 같은 길).
+   ② × 삭제 → 알림 '되돌리기' + 옵션 표 아래 `↩ '이름' 되돌리기` 단추(폰은 알림이 창 뒤에 가려서). 원래 자리·값·id 그대로.
+   ③ 기준형 카드(`mixed149`: 옵션마다 ▲·▼가 섞임)는 카드 겉모양이 나쁜/좋은 카드처럼 보이던 것을 글자 `⇄ 기준형`으로 — 기록하기 줄(이중 테두리 □ + 점수 칸 자리에 `⇄ 기준형`),
+      편집 목록 마크(▲/▼ → ⇄), 편집 창 제목(▲/▼ → ⇄). 카드 목록 메타 칩은 w149 metaChips가 `⇄ 기준형 🔋+6 ~ −25`로. 색만으로 구분하지 않음(글자·테두리 모양). */
+(function(){
+const mixedA=a=>{try{return !!(a&&typeof window.mixed149==='function'&&window.mixed149(a))}catch(e){return false}};
+const cardOf=id=>(C.actions||[]).find(x=>x&&x.id===id);
+const curCard=()=>{const S=window.sheetCtx||(typeof sheetCtx!=='undefined'?sheetCtx:null);return S&&S.aedit?cardOf(S.aedit):null};
+
+/* ---- ③ 기준형 표시 ---- */
+function decoMix160(){
+  document.querySelectorAll('.act[data-info^="act:"]').forEach(el=>{const a=cardOf(el.dataset.info.slice(4)),m=mixedA(a);
+    el.classList.toggle('mix160',m);
+    if(m){const x=el.querySelector('.xp');if(x&&!x.classList.contains('mixt160')){x.classList.add('mixt160');x.textContent='⇄ 기준형';x.title='기준형 카드 — 옵션마다 좋음·나쁨이 달라요(눌러서 옵션 고르기)'}}});
+  document.querySelectorAll('.dchip [data-aedit]').forEach(bt=>{const ch=bt.closest('.dchip'),a=cardOf(bt.dataset.aedit),m=mixedA(a);ch.classList.toggle('mix160c',m);
+    if(m){const b=ch.querySelector('.bn > b');if(b&&b.textContent!=='⇄'){b.textContent='⇄';b.setAttribute('aria-label','기준형');b.title='기준형 카드'}}});
+  document.querySelectorAll('.erow2[data-rowid] .mk').forEach(mk=>{const a=cardOf(mk.closest('.erow2').dataset.rowid);
+    if(mixedA(a)){mk.className='mk mix160m';mk.textContent='⇄';mk.title='기준형 카드'}})}
+window.hdr160=function(){const a=curCard(),sel=document.querySelector('#sheetC [data-ae="type"]');if(!a||!sel)return;
+  const m=mixedA(a);let c=sel.parentElement.querySelector('.mixchip160');
+  if(m&&!c){sel.insertAdjacentHTML('afterend','<span class="g96 mixc160 mixchip160" title="옵션마다 좋음(▲)·나쁨(▼)이 달라요 — 종류 칸은 옵션에 판정이 없을 때의 기본값">⇄ 기준형 카드</span>')}
+  else if(!m&&c)c.remove();
+  sel.title=m?'기본값(옵션마다 판정이 따로 있어요)':''};
+render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoMix160()}catch(e){console.error(e)}return r}})(render);
+
+/* ---- ① 옵션 표 끌기 손잡이 ---- */
+function decoDD160(){const a=curCard();if(!a||!(a.opts||[]).length)return;const sc=document.getElementById('sheetC');if(!sc)return;
+  const tb=sc.querySelector('.vtable.cr150t')||sc.querySelector('.vtable.tp149t');if(!tb||tb.classList.contains('dd160'))return;
+  tb.classList.add('dd160');tb.dataset.drop='reorder:opts160';
+  [...tb.querySelectorAll(':scope > .vrow')].forEach(rw=>{
+    if(rw.classList.contains('head')){rw.insertAdjacentHTML('afterbegin','<span></span>');return}
+    const nm=rw.querySelector('[data-aeo][data-f="name"]');if(!nm)return;const o=a.opts[+nm.dataset.aeo];if(!o)return;
+    rw.dataset.rowid=o.id;
+    rw.insertAdjacentHTML('afterbegin',`<span class="hand160" data-drag="row:${esc(o.id)}" data-dragmode="now" title="끌어서 순서 바꾸기" aria-label="${esc(o.name)} 끌어서 순서 바꾸기">⋮⋮</span>`)})}
+dndEnd=(function(prev){return function(x,y){const d=DND&&DND.drop;
+  if(d&&d.type==='reorder'&&d.col==='opts160'){const id=DND.id;dndAbort();const a=curCard();if(!a||!a.opts)return;
+    const o=a.opts.find(z=>z.id===id);if(!o)return;const rest=a.opts.filter(z=>z!==o);let i=d.before?rest.findIndex(z=>z.id===d.before):rest.length;if(i<0)i=rest.length;
+    if(rest.indexOf(o)===-1&&a.opts.indexOf(o)===i)return;
+    rest.splice(i,0,o);a.opts=rest;save('config');openActionEditor(a.id);toast('옵션 순서를 바꿨어요');return}
+  return prev.apply(this,arguments)}})(dndEnd);
+
+/* ---- ② 삭제 되돌리기 ---- */
+window.OU160=null;
+function undo160(){const u=window.OU160;if(!u)return;window.OU160=null;const a=cardOf(u.aid);if(!a)return;a.opts=a.opts||[];
+  if(a.opts.some(x=>x.id===u.o.id))return;a.opts.splice(Math.min(u.i,a.opts.length),0,u.o);save('config');
+  const S=typeof sheetCtx!=='undefined'?sheetCtx:null;if(S&&S.aedit===a.id)openActionEditor(a.id);else render()}
+addEventListener('click',e=>{const t=e.target&&e.target.closest;if(!t)return;
+  const u=e.target.closest('[data-ou160]');if(u){e.preventDefault();e.stopPropagation();undo160();return}
+  const b=e.target.closest('[data-aeodel]');if(!b)return;const a=curCard();if(!a||!a.opts)return;const i=+b.dataset.aeodel,o=a.opts[i];if(!o)return;
+  e.preventDefault();e.stopPropagation();
+  const snap=JSON.parse(JSON.stringify(o));a.opts.splice(i,1);if(!a.opts.length)delete a.opts;save('config');window.OU160={aid:a.id,o:snap,i};
+  openActionEditor(a.id);toastAct(`옵션 '${snap.name}' 지웠어요`,'되돌리기',undo160,7000)},true);
+function decoOU160(){const a=curCard(),u=window.OU160;if(!u||!a||u.aid!==a.id)return;const sc=document.getElementById('sheetC');if(!sc||sc.querySelector('[data-ou160]'))return;
+  const add=sc.querySelector('[data-aeoadd]');if(add)add.insertAdjacentHTML('afterend',`<div class="ou160"><button type="button" class="chipbtn" data-ou160="1">↩ '${esc(u.o.name)}' 되돌리기</button></div>`)}
+
+openActionEditor=(function(prev){return function(id){
+  if(window.OU160&&window.OU160.aid&&id&&window.OU160.aid!==id)window.OU160=null;   // 다른 카드를 열면 되돌리기 접음
+  const r=prev.apply(this,arguments);try{decoDD160();decoOU160();window.hdr160()}catch(e){console.error(e)}return r}})(openActionEditor);
 })();
 
 route();boot();
