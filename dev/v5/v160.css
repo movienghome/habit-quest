@@ -12,3 +12,4 @@
 .g96.mixc160{font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px}
 .g96.mixc160 .mixr160{font-weight:400}
 .dchip.mix160c{border-style:double;border-width:3px}
+.blk.cd160{border-style:dashed;opacity:.8}.blk.cd160 .bt{text-decoration:line-through}

@@ -83,5 +83,21 @@ with sync_playwright() as pw:
     r2=J.loads(pg.evaluate("""(a)=>{const t=TASKS[a.id];const on=k=>(DAYS[k]&&DAYS[k].entries||[]).filter(e=>e.tid===a.id).length;return JSON.stringify({y:on(a.y),td:on(a.td),slot:tasksOn(a.y).some(x=>x.id===a.id),chip:doneTasks84(a.y).list.some(x=>x.t.id===a.id)})}""",r))
     ok(r2['y']==1 and r2['td']==0,'S5 지난 날 블록 ○ → 어제 기록 1건, 오늘 0건',r2)
     ok((not r2['slot']) and r2['chip'],'S5 어제 블록은 사라지고 끝낸 칩으로',r2)
+    # ---------- S6 ----------
+    r=J.loads(pg.evaluate("""()=>{const td=midKey68(),ws=weekStart(td),y=addDays(td,-1);
+      const a={id:'sn160',name:'시나리오 카드',type:'good',area:'make',cond:2,gold:0,xp:5};C.actions.push(a);save('config');
+      const t=newTask({title:'시나리오주'});t.rep={f:'x',n:5};t.min91=3;t.list='Latelier';t.dur=25;t.aid='sn160';t.sl91={[y]:'14:00',[td]:'15:00'};saveTask(t);
+      const D=k=>dayOf(k);const add=(k,n)=>{for(let i=0;i<n;i++){D(k).entries.push({id:'e'+k+i,kind:'act',aid:'sn160',name:'시나리오 카드',t:'14:0'+i,n:1,xp:5})}};
+      add(y,5);
+      const o={y,cnt1:wkCnt91(t,ws),slotY:tasksOn(y).some(x=>x.id===t.id),slotT:tasksOn(td).some(x=>x.id===t.id),chip:doneTasks84(y).list.some(x=>x.t.id===t.id)};
+      add(addDays(ws,0),1);add(addDays(ws,2),1);add(addDays(ws,3),1);add(addDays(ws,4),1);
+      o.cnt2=wkCnt91(t,ws);return JSON.stringify(o)}"""))
+    ok(r['cnt1']==1,'S6 하루에 5번 적어도 주 횟수는 1일',r)
+    ok(r['slotY'] and r['chip']==False,'S6 카드 기록만 있어도 어제 자리 블록은 남음(끝남 표시, 칩과 겹치지 않음)',r)
+    ok(r['cnt2']<=5 and r['cnt2']>=2,'S6 다른 날 카드 기록은 각각 하루로 셈',r)
+    dd=pg.evaluate("""()=>{const t=Object.values(TASKS).find(x=>x.title==='시나리오주'),y=addDays(midKey68(),-1);let p=document.getElementById('calPane');if(!p){p=document.createElement('div');p.id='calPane';document.body.appendChild(p)}
+      const h=document.createElement('div');h.dataset.drop='col:'+y;h.innerHTML=`<div class="blk" data-ctask="${t.id}"><span class="bt">${t.title}</span><button class="ck128" data-tdone="${t.id}">○</button></div>`;p.appendChild(h);render();
+      const b=h.querySelector('.blk');return JSON.stringify({c:b.className,ck:h.querySelector('.ck128').textContent,td:h.querySelector('[data-tdone]')?1:0})}""")
+    dd=J.loads(dd);ok('cd160' in dd['c'] and dd['ck']=='✓' and dd['td']==0,'S6 카드로 적은 날 블록: 끝남 모양(✓·○ 없음)',dd)
     b.close()
 print('FAILS',len(F),F)

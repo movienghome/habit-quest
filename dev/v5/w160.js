@@ -67,4 +67,32 @@ addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('.bl
   const c=b.closest('[data-drop]'),dv=c&&c.dataset.drop,k=dv&&dv.slice(dv.indexOf(':')+1);
   if(!k||!/^\d{4}-\d\d-\d\d$/.test(k)||k>=midKey68()||t.sl91[k]===undefined)return;
   e.preventDefault();e.stopImmediatePropagation();didDay133(t.id,k)}catch(x){console.error(x)}},true);
+
+/* ---- 주 N회 = '한 날'을 센다(하루에 몇 번 적어도 1) · 기록하기에서 카드로 적은 기록(tid 없음)도 그 날을 채움 (사용자 12/2: 25분씩 5번 = 시간 표시, 주 3~5일이 목표) ---- */
+const cardDay160=(t,k)=>{try{if(!t||!t.aid)return 0;const d=DAYS[k];if(!d)return 0;let n=0;
+  (d.entries||[]).forEach(e=>{if(!e||e.kind!=='act'||e.aid!==t.aid)return;
+    if(t.av151){const v=(typeof mgVid151==='function'?mgVid151(e):e.vid)||null;if(v&&v!==t.av151)return}n++});return n}catch(e){return 0}};
+dayCnt99=(function(prev){return function(t,k){const r=prev.apply(this,arguments);
+  try{if(r&&t&&typeof wx91==='function'&&wx91(t)){const m=r.n>0?1:(cardDay160(t,k)>0?1:0);if(m!==r.n)return Object.assign({},r,{n:m})}}catch(e){}return r}})(dayCnt99);
+wkCnt91=function(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const c=dayCnt99(t,addDays(ws,i));if(c&&(c.n||c.tr))n++}return n};
+slotDoneOn91=(function(prev){return function(t,k){return prev.apply(this,arguments)||cardDay160(t,k)>0}})(slotDoneOn91);
+doneTasks84=(function(prev){return function(k){const r=prev.apply(this,arguments);
+  try{const d=DAYS[k],aids=new Set((d&&d.entries||[]).filter(e=>e&&e.kind==='act'&&e.aid).map(e=>e.aid));if(!aids.size)return r;
+    const have=new Set(r.list.map(x=>x.t.id)),extra=[];
+    Object.values(TASKS).forEach(t=>{if(!t||have.has(t.id)||t.status!==0||!t.aid||!aids.has(t.aid)||typeof wx91!=='function'||!wx91(t)||t.cb76||t.ml80)return;
+      if(cardDay160(t,k)<1||(t.sl91&&t.sl91[k]!==undefined))return;const e=(d.entries||[]).find(x=>x&&x.kind==='act'&&x.aid===t.aid);extra.push({t,e:Object.assign({},e,{tid:t.id}),once:false})});
+    if(extra.length)return {list:r.list.concat(extra),raw:r.raw}}catch(e){console.error(e)}return r}})(doneTasks84);
+
+/* 카드로 적은 날의 자리 블록: 안 사라지고 '끝남' 모양(✓·취소선·점선)으로 남음 — 끌어 시각 바꾸기·길이 조절은 그대로 */
+tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);
+  try{const ids=new Set(a.map(x=>x.id));Object.values(TASKS).forEach(t=>{if(!t||ids.has(t.id)||t.status!==0||typeof wx91!=='function'||!wx91(t)||!t.sl91||t.sl91[k]===undefined)return;
+    if(k<addDays(weekStart(midKey68()),-14)||cardDay160(t,k)<1)return;
+    const c=Object.assign({},t,{due:k,time:t.sl91[k]||null,cd160:1});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];a.push(c)})}catch(e){console.error(e)}return a}})(tasksOn);
+function decoCD160(){try{document.querySelectorAll('#calPane .blk[data-ctask], #tt84slot .blk[data-ctask]').forEach(el=>{
+  const t=TASKS[el.dataset.ctask];if(!t||!t.sl91||el.closest('.mgrid'))return;const c=el.closest('[data-drop^="col:"]'),k=c&&c.dataset.drop.slice(4);
+  if(!k||t.sl91[k]===undefined||cardDay160(t,k)<1)return;
+  el.classList.add('cd160');el.title=(t.title||'')+' · 기록하기 카드로 적은 날(끝남) — 끌어서 시각, 손잡이로 길이를 바꿔요';
+  const b=el.querySelector('.ck128');if(b){b.textContent='✓';b.removeAttribute('data-tdone');b.classList.add('on129');b.setAttribute('aria-label',(t.title||'')+' 끝남')}})}catch(e){console.error(e)}}
+render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(render);
+renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(renderCal);
 })();
