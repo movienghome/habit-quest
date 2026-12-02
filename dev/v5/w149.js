@@ -107,12 +107,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function sc149row(i){const n=document.querySelector(`#sheetC [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 
 /* ---- 카드 목록: ⇄ ---- */
+// v13.49(12/2 사용자): 기준형 카드는 이름 앞 ⇄ · 겹 □로 이미 알아볼 수 있어서 `⇄ 기준형` 글자·테두리 칩을 없애고 점수 범위(🔋+12 ~ −20)만 남김
+window.mixRg149=function(a){try{const mag=(o,f)=>Math.abs((o[f]!=null&&o[f]!=='')?+o[f]:(+a[f]||0)),mx=tp=>Math.max(0,...a.opts.filter(o=>vt149(a,o)===tp).map(o=>mag(o,'cond')));
+  const g=mx('good'),b=mx('bad');return (g||b)?`🔋${g?'+'+g:'0'} ~ ${b?'−'+b:'0'}`:''}catch(e){return ''}};
 metaChips=(function(prev){return function(a){
-  try{if(mixed(a)){   // v13.44: 기준형 카드는 카드 기본 점수(나쁜 카드처럼 −로 보이던 것)를 빼고 글자 `⇄ 기준형` + 옵션 점수 범위
+  try{if(mixed(a)){   // 카드 기본 점수(나쁜 카드처럼 −로 보이던 것)는 빼고 옵션 점수 범위만
     const args=[].slice.call(arguments);args[0]=Object.assign({},a,{xp:0,gold:0,cond:0});const h=prev.apply(this,args);
-    const mag=(o,f)=>Math.abs((o[f]!=null&&o[f]!=='')?+o[f]:(+a[f]||0)),mx=tp=>Math.max(0,...a.opts.filter(o=>vt149(a,o)===tp).map(o=>mag(o,'cond')));
-    const g=mx('good'),b=mx('bad'),rg=(g||b)?` <span class="mixr160">🔋${g?'+'+g:'0'} ~ ${b?'−'+b:'0'}</span>`:'';
-    return `<span class="g96 tp149g mixc160" title="기준형 카드 — 옵션마다 좋음·나쁨이 달라요: ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">⇄ 기준형${rg}</span>`+h}}catch(e){console.error(e)}
+    const rg=window.mixRg149(a);
+    return (rg?`<span class="g96 tp149g mixg160" title="기준형 카드 — 옵션마다 좋음·나쁨이 달라요: ${esc(a.opts.map(o=>VT[vt149(a,o)][0]+' '+o.name).join(' · '))}">${rg}</span>`:'')+h}}catch(e){console.error(e)}
   return prev.apply(this,arguments)}})(metaChips);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([

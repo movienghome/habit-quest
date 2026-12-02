@@ -47,7 +47,7 @@ for W,H in((1400,900),(390,844)):
     ok(pg.evaluate("()=>mixed149(C.actions.find(a=>a.id==='t149'))"),'⇄ 기준형 카드')
     ov=pg.evaluate("()=>{const r=document.querySelector('#sheetC .vtable .vrow:not(.head)');return r.scrollWidth<=r.clientWidth+2}");ok(ov,'옵션 줄 가로 안 넘침')
     pg.click('#sheetC [data-aedone]');pg.wait_for_timeout(300)
-    mc=pg.evaluate("()=>metaChips(C.actions.find(a=>a.id==='t149'))");ok('⇄' in mc,'카드 목록 칩 ⇄')
+    mc=pg.evaluate("()=>metaChips(C.actions.find(a=>a.id==='t149'))");import re;vis=re.sub('<[^>]+>','',mc);ok('기준형' not in vis and '⇄' not in vis and '🔋+4 ~ −6' in vis,'카드 목록 칩에 기준형 글자 없음(v13.49 — ⇄·겹 □가 따로 있어서; 점수 범위만)',vis)
     # ---------- 점수 ----------
     E=J(pg,"""()=>{const a=C.actions.find(x=>x.id==='t149');return JSON.stringify(['o1','o2','o3'].map(v=>actEntry(a,{vid:v})).concat([actEntry(a,{})]))}""");print(E)
     ok(E[0]['type']=='good' and E[0]['xp']==8 and E[0]['cond']==4,'▲ = 좋은 점수',E[0])

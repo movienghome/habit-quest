@@ -15,7 +15,7 @@ function decoMix160(){
     el.classList.toggle('mix160',m);
     {const n=el.querySelector('.n'),f=n&&n.firstChild;   // 이름 앞 ▲/▼ (거르기 '모두'일 때 w5 템플릿이 찍음) → 섞인 카드는 ⇄
       if(f&&f.nodeType===3){if(m&&/^[▲▼] /.test(f.nodeValue))f.nodeValue='⇄ '+f.nodeValue.slice(2)}}
-    if(m){const x=el.querySelector('.xp');if(x&&!x.classList.contains('mixt160')){x.classList.add('mixt160');x.textContent='⇄ 기준형';x.title='기준형 카드 — 옵션마다 좋음·나쁨이 달라요(눌러서 옵션 고르기)'}}});
+    if(m){const x=el.querySelector('.xp');if(x&&!x.classList.contains('mixt160')){x.classList.add('mixt160');x.textContent=(window.mixRg149&&window.mixRg149(a))||'';x.title='기준형 카드 — 옵션마다 좋음·나쁨이 달라요(눌러서 옵션 고르기)'}}});
   document.querySelectorAll('.dchip [data-aedit]').forEach(bt=>{const ch=bt.closest('.dchip'),a=cardOf(bt.dataset.aedit),m=mixedA(a);ch.classList.toggle('mix160c',m);
     if(m){const b=ch.querySelector('.bn > b');if(b&&b.textContent!=='⇄'){b.textContent='⇄';b.setAttribute('aria-label','기준형');b.title='기준형 카드'}}});
   document.querySelectorAll('.erow2[data-rowid] .mk').forEach(mk=>{const a=cardOf(mk.closest('.erow2').dataset.rowid);
@@ -122,4 +122,9 @@ renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments)
 function bt160(){try{const day=curDay(),ul=document.getElementById('log');if(!ul||!day)return;
   (day.entries||[]).filter(e=>e&&e.sl141==='bt151').forEach(e=>{const li=ul.querySelector('li[data-entry="'+day.date+'|'+e.id+'"]');if(li&&li!==ul.lastElementChild)ul.appendChild(li)})}catch(e){console.error(e)}}
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{bt160()}catch(e){}return r}})(renderLog);
+
+/* ---- v13.49(12/2 사용자): 홈 오늘 한 일 날짜 칩(어제·그저께)이 안 보임 ----
+   원인: `homeLog98`은 홈이 아닐 땐 안 그리는데(w98 `curView()!=='home'`), `route()`는 render를 안 불러서 다른 탭에서 홈으로 오면 날짜 칩(`.dc142`, w142)이
+   그 뒤 첫 render가 올 때까지 없었음(옛 목록도 그대로). → 홈으로 들어오는 순간(hashchange)에 한 번 다시 그림. */
+addEventListener('hashchange',()=>setTimeout(()=>{try{if(curView()==='home')homeLog98()}catch(e){console.error(e)}},0));
 })();

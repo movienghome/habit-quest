@@ -7,10 +7,9 @@
 .act.mix160 .chk{border-style:double;border-width:4px;border-color:var(--ink)}
 .act.mix160 .chk:hover{background:var(--line)}
 .act.mix160 .chk.on{border-style:double;background:var(--ink)}
-.act.mix160 .xp.mixt160{color:var(--ink);font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px;font-size:.78em;white-space:nowrap}
+.act.mix160 .xp.mixt160{white-space:nowrap}
 .erow2 .mk.mix160m{border:1px solid var(--ink);border-radius:6px;padding:0 4px;font-weight:700;color:var(--ink)}
-.g96.mixc160{font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px}
-.g96.mixc160 .mixr160{font-weight:400}
+.g96.mixc160{font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:0 6px}   /* 편집 창 종류 칸 옆 `⇄ 기준형 카드`(hdr160)만 */
 .dchip.mix160c{border-style:double;border-width:3px}
 .blk.cd160{border-style:dashed;opacity:.8}.blk.cd160 .bt,.cd160 .tt,.cd160 .c76n,.cchip.cd160{text-decoration:line-through}.cdck160{cursor:default}
 .tchips .h160{display:none!important}.tchips .tf160{font-weight:700}

@@ -1248,7 +1248,7 @@ function suggestions(){
   neglectList(dateKey()).forEach(n=>{if(n.w.action==='@courage')add({key:'brave',ic:'⚡',label:'용기 하나',why:`${n.since}일째 용기 기록이 없어요 · ${C.areas.find(a=>a.id===n.t.area)?.name||''} −${n.pen} 중`,go:'brave'});else add({key:n.w.action,ic:'⚠',label:n.t.name,why:`${n.since}일째 안 했어요 · 하면 −${n.pen} 페널티가 바로 사라져요`,act:n.w.action})});
   const ws=weekState(dateKey());if(ws.goal&&ws.brave<ws.goal)add({key:'brave',ic:'⚡',label:'이번 주 용기',why:`${ws.brave}/${ws.goal} · 채우면 +${C.weekly.courageGold}G`,go:'brave'});
   C.dailies.forEach(q=>{if(!questDone(day,q)&&q.action&&!q.action.startsWith('@'))add({key:q.action,ic:'☐',label:q.name,why:`일퀘 · +${q.xp} XP`,act:q.action})});
-  const av=areaValues(day);const low=[...C.areas].sort((a,b)=>av[a.id]-av[b.id])[0];
+  const av=areaValues(day);const low=[...C.areas].filter(a=>typeof akOf101!=='function'||akOf101(a.id)==='c').sort((a,b)=>av[a.id]-av[b.id])[0];   /* v13.49: 컨디션(몸·마음) 영역만 — 작품·성장은 진척, 경제·생활은 따로라 '가장 낮은 작품(60)' 같은 숫자가 뜻이 없음 */
   if(low){const best=C.actions.filter(a=>a.type==='good'&&!a.once&&a.area===low.id&&!actionDoneOn(day,a.id)).sort((a,b)=>Math.abs(b.cond)-Math.abs(a.cond))[0];if(best)add({key:best.id,ic:'▲',label:best.name,why:`가장 낮은 ${low.name}(${av[low.id]})을 +${best.cond} 올려요`,act:best.id})}
   return out;
 }
@@ -1258,7 +1258,7 @@ function buildAlerts(){
   neglectList(t).forEach(n=>out.push(['warn','⚠',`'${n.t.name}'을(를) ${n.since}일째 안 했어요. ${C.areas.find(a=>a.id===n.t.area)?.name||''} −${n.pen} 중. 하면 바로 사라져요.`]));
   C.watches.forEach(w=>{const tg=watchTarget(w.action);if(!tg||!w.days)return;if(daysSince(w.action,t)===w.days)out.push(['info','⏳',`'${tg.name}': 오늘 안 하면 내일부터 페널티가 붙어요.`])});
   const recent=lastNDates(7).map(k=>DAYS[k]).filter(hasData),prev=lastNDates(14).slice(0,7).map(k=>DAYS[k]).filter(hasData);
-  if(recent.length>=3&&prev.length>=3)C.areas.forEach(a=>{const r=avg(recent.map(d=>areaValues(d)[a.id])),p=avg(prev.map(d=>areaValues(d)[a.id]));
+  if(recent.length>=3&&prev.length>=3)C.areas.filter(a=>typeof akOf101!=='function'||akOf101(a.id)==='c').forEach(a=>{const r=avg(recent.map(d=>areaValues(d)[a.id])),p=avg(prev.map(d=>areaValues(d)[a.id]));
     if(r-p<=-8)out.push(['warn','⚠',`${a.name} 컨디션이 지난주보다 ${Math.round(p-r)}점 내려갔어요.`]);else if(r-p>=8)out.push(['good','✦',`${a.name} 컨디션이 지난주보다 ${Math.round(r-p)}점 올랐어요.`])});
   const badCount={};lastNDates(7).forEach(k=>((DAYS[k]&&DAYS[k].entries)||[]).forEach(e=>{if(e.kind==='act'&&e.type==='bad')badCount[e.name]=(badCount[e.name]||0)+1}));
   Object.entries(badCount).forEach(([n,c])=>{if(c>=3)out.push(['warn','⚠',`이번 주 '${n}' ${c}번. 컨디션을 가장 많이 깎는 행동이에요.`])});
