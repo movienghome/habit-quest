@@ -103,16 +103,23 @@ renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);t
 if(typeof dp63==='function')dp63=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(dp63);
 
 /* ---- 할 일 맨 위 칩 줄이기(사용자 12/2): 오늘·내일·전체(+지금 고른 칩)만 한 줄에 두고 나머지는 `더 ▾`로 펼침 ---- */
-const KEEP160=new Set(['today','tomorrow','all']);
+const KEEP160=new Set(['today','tomorrow','all']);   // + 시간표 칩 · 고른 칩
 function decoTC160(){try{const box=document.getElementById('tChips');if(!box)return;
   const chips=[...box.children].filter(x=>x.classList.contains('chipbtn')&&!x.classList.contains('tf160')&&!x.classList.contains('ls70b')),open=!!(ui&&ui.tf160);
   const on=x=>x.getAttribute('aria-pressed')==='true'||x.classList.contains('on')||x.classList.contains('act');
-  let hid=0;chips.forEach(x=>{const keep=KEEP160.has(x.dataset.tsel)||on(x);x.classList.toggle('h160',!open&&!keep);if(!open&&!keep)hid++});
+  let hid=0;chips.forEach(x=>{const keep=KEEP160.has(x.dataset.tsel)||on(x)||/시간표/.test(x.textContent);x.classList.toggle('h160',!open&&!keep);if(!open&&!keep)hid++});
   box.classList.toggle('fold160',!open);
+  chips.forEach(x=>{const f=x.firstChild;if(f&&f.nodeType===3&&/^\p{Extended_Pictographic}/u.test(f.nodeValue)&&!x.querySelector('.em160')){   // 접힌 줄에선 앞 그림을 숨겨 한 줄에 들어가게
+    const m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(f.nodeValue);if(m){const sp=document.createElement('span');sp.className='em160';sp.textContent=m[1]+' ';f.nodeValue=f.nodeValue.slice(m[0].length);x.insertBefore(sp,f)}}});
   box.querySelectorAll('.ls70b,select').forEach(x=>x.classList.toggle('h160',!open));
   let t=box.querySelector('.tf160');if(!t){t=document.createElement('button');t.type='button';t.className='chipbtn tf160';t.dataset.tf160='1';box.appendChild(t)}
   t.textContent=open?'접기 ▴':'더 ▾';t.setAttribute('aria-expanded',open?'true':'false');t.title=open?'칩을 접어요':'다른 보기(캘린더·시간표·다음 7일·집중·마감·용기·루틴·목록 …)를 펼쳐요'}catch(e){console.error(e)}}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tf160]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ui.tf160=!ui.tf160;decoTC160()},true);
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(render);
 renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(renderTasks);
+
+/* ---- 🛏 잠든 시각(bt151)은 기록하기 탭 한 일 목록에서도 맨 아래(가장 이른 줄) ---- */
+function bt160(){try{const day=curDay(),ul=document.getElementById('log');if(!ul||!day)return;
+  (day.entries||[]).filter(e=>e&&e.sl141==='bt151').forEach(e=>{const li=ul.querySelector('li[data-entry="'+day.date+'|'+e.id+'"]');if(li&&li!==ul.lastElementChild)ul.appendChild(li)})}catch(e){console.error(e)}}
+renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{bt160()}catch(e){}return r}})(renderLog);
 })();

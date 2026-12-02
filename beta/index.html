@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.47</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.48</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1347a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1348a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3258,6 +3258,10 @@ details.wy146[open]>summary::before{content:'▾ '}
 .dchip.mix160c{border-style:double;border-width:3px}
 .blk.cd160{border-style:dashed;opacity:.8}.blk.cd160 .bt,.cd160 .tt,.cd160 .c76n,.cchip.cd160{text-decoration:line-through}.cdck160{cursor:default}
 .tchips .h160{display:none!important}.tchips .tf160{font-weight:700}
+.tchips.fold160{flex-wrap:nowrap!important;gap:5px!important;overflow:hidden}
+.tchips.fold160 .chipbtn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:6px 9px!important;font-size:13px;white-space:nowrap}
+.tchips.fold160 .chipbtn.tf160{flex:0 0 auto}
+.tchips.fold160 .em160{display:none}
 </style>
 
 <header class="hud" id="hud">
@@ -21991,18 +21995,25 @@ renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);t
 if(typeof dp63==='function')dp63=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(dp63);
 
 /* ---- 할 일 맨 위 칩 줄이기(사용자 12/2): 오늘·내일·전체(+지금 고른 칩)만 한 줄에 두고 나머지는 `더 ▾`로 펼침 ---- */
-const KEEP160=new Set(['today','tomorrow','all']);
+const KEEP160=new Set(['today','tomorrow','all']);   // + 시간표 칩 · 고른 칩
 function decoTC160(){try{const box=document.getElementById('tChips');if(!box)return;
   const chips=[...box.children].filter(x=>x.classList.contains('chipbtn')&&!x.classList.contains('tf160')&&!x.classList.contains('ls70b')),open=!!(ui&&ui.tf160);
   const on=x=>x.getAttribute('aria-pressed')==='true'||x.classList.contains('on')||x.classList.contains('act');
-  let hid=0;chips.forEach(x=>{const keep=KEEP160.has(x.dataset.tsel)||on(x);x.classList.toggle('h160',!open&&!keep);if(!open&&!keep)hid++});
+  let hid=0;chips.forEach(x=>{const keep=KEEP160.has(x.dataset.tsel)||on(x)||/시간표/.test(x.textContent);x.classList.toggle('h160',!open&&!keep);if(!open&&!keep)hid++});
   box.classList.toggle('fold160',!open);
+  chips.forEach(x=>{const f=x.firstChild;if(f&&f.nodeType===3&&/^\p{Extended_Pictographic}/u.test(f.nodeValue)&&!x.querySelector('.em160')){   // 접힌 줄에선 앞 그림을 숨겨 한 줄에 들어가게
+    const m=/^(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(f.nodeValue);if(m){const sp=document.createElement('span');sp.className='em160';sp.textContent=m[1]+' ';f.nodeValue=f.nodeValue.slice(m[0].length);x.insertBefore(sp,f)}}});
   box.querySelectorAll('.ls70b,select').forEach(x=>x.classList.toggle('h160',!open));
   let t=box.querySelector('.tf160');if(!t){t=document.createElement('button');t.type='button';t.className='chipbtn tf160';t.dataset.tf160='1';box.appendChild(t)}
   t.textContent=open?'접기 ▴':'더 ▾';t.setAttribute('aria-expanded',open?'true':'false');t.title=open?'칩을 접어요':'다른 보기(캘린더·시간표·다음 7일·집중·마감·용기·루틴·목록 …)를 펼쳐요'}catch(e){console.error(e)}}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tf160]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ui.tf160=!ui.tf160;decoTC160()},true);
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(render);
 renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(renderTasks);
+
+/* ---- 🛏 잠든 시각(bt151)은 기록하기 탭 한 일 목록에서도 맨 아래(가장 이른 줄) ---- */
+function bt160(){try{const day=curDay(),ul=document.getElementById('log');if(!ul||!day)return;
+  (day.entries||[]).filter(e=>e&&e.sl141==='bt151').forEach(e=>{const li=ul.querySelector('li[data-entry="'+day.date+'|'+e.id+'"]');if(li&&li!==ul.lastElementChild)ul.appendChild(li)})}catch(e){console.error(e)}}
+renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{bt160()}catch(e){}return r}})(renderLog);
 })();
 
 route();boot();

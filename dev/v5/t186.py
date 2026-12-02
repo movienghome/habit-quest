@@ -48,7 +48,9 @@ for W,H in((390,844),(1400,900)):
     # ---------- D ----------
     pg.evaluate("()=>{location.hash='#tasks';render()}");pg.wait_for_timeout(700)
     d=J.loads(pg.evaluate("""()=>{const box=document.getElementById('tChips');const vis=[...box.children].filter(x=>getComputedStyle(x).display!=='none');return JSON.stringify({vis:vis.length,all:box.children.length,tog:!!box.querySelector('.tf160')})}"""))
-    ok(d['tog'] and d['vis']<=5,'D 칩 접힘: 한 줄(≤5개)만 보임',d)
+    ok(d['tog'] and d['vis']<=5,'D 칩 접힘: 5개 이하만 보임',d)
+    d3=J.loads(pg.evaluate("""()=>{const bx=document.getElementById('tChips');const v=[...bx.children].filter(x=>getComputedStyle(x).display!=='none');return JSON.stringify({tops:[...new Set(v.map(x=>x.offsetTop))].length,sch:v.some(x=>/시간표/.test(x.textContent)),sw:bx.scrollWidth<=bx.clientWidth+1})}"""))
+    ok(d3['tops']==1 and (d3['sch'] or W>600) and d3['sw'],'D 시간표 칩 포함, 기본 칩이 한 줄을 안 넘음',d3)
     pg.evaluate("()=>document.querySelector('.tf160').click()");pg.wait_for_timeout(300)
     d2=J.loads(pg.evaluate("""()=>{const box=document.getElementById('tChips');const vis=[...box.children].filter(x=>getComputedStyle(x).display!=='none');return JSON.stringify({vis:vis.length})}"""))
     ok(d2['vis']>=d['all']-1,'D 더 ▾ → 모두 펼침',d2)
@@ -58,5 +60,11 @@ for W,H in((390,844),(1400,900)):
     pg.evaluate("()=>{const x=document.querySelector('[data-tsel=focus]');x&&x.click()}");pg.wait_for_timeout(500)
     sel=pg.evaluate("()=>{const x=document.querySelector('[data-tsel=focus]');return x?getComputedStyle(x).display:'none'}")
     ok(sel!='none','D 고른 칩(집중)은 접어도 보임',sel)
+    # E 기록하기 탭 목록: 잠든 시각은 맨 아래
+    pg.evaluate("()=>{location.hash='#log';render()}");pg.wait_for_timeout(500)
+    e=J.loads(pg.evaluate("""()=>{const day=curDay();const mk=(n,t,x)=>Object.assign({id:uid(),kind:'act',aid:'zz',type:'good',name:n,t,xp:1},x||{});
+      day.entries.unshift(mk('E저녁잠','23:30',{sl141:'bt151'}),mk('E아침','09:00'));save(day.date);render();renderLog();
+      const lis=[...document.querySelectorAll('#log li')].map(l=>l.textContent);return JSON.stringify({last:(lis[lis.length-1]||'').slice(0,14),n:lis.length})}"""))
+    ok('E저녁잠' in e['last'] or '저녁잠' in e['last'],'E 기록하기 탭 목록 맨 아래가 잠든 시각',e)
     b.close()
 print('FAILS',len(F),F)
