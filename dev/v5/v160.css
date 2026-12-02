@@ -17,3 +17,9 @@
 .tchips.fold160 .chipbtn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:6px 9px!important;font-size:13px;white-space:nowrap}
 .tchips.fold160 .chipbtn.tf160{flex:0 0 auto}
 .tchips.fold160 .em160{display:none}
+/* v13.49(12/2 사용자 캡처): 타일(.t96)에서 '요즘 이 시간 ×n'·'오늘 차례'(.why96)가 오른쪽 칸을 넓혀 이름이 26~40px로 눌리고(`운…`·`시…`) 점수 칩과 겹침
+   → 이 글자만 타일 맨 아래 새 줄(오른쪽 정렬)로. 글자가 없는 타일은 높이 그대로(암시 3번째 줄이 안 생김) */
+.t96 .act:has(.why96) .meta{display:contents}
+.t96 .act:has(.why96) .meta>.mg{grid-area:m;justify-self:end;align-self:end}
+.t96 .act:has(.why96):not(:has(.mxs)) .meta>.mg{grid-area:s;justify-self:start}
+.t96 .act .meta>.why96{grid-column:1/-1;grid-row:3;justify-self:end;align-self:end;line-height:1.2}
