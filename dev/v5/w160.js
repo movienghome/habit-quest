@@ -13,6 +13,8 @@ const curCard=()=>{const S=window.sheetCtx||(typeof sheetCtx!=='undefined'?sheet
 function decoMix160(){
   document.querySelectorAll('.act[data-info^="act:"]').forEach(el=>{const a=cardOf(el.dataset.info.slice(4)),m=mixedA(a);
     el.classList.toggle('mix160',m);
+    {const n=el.querySelector('.n'),f=n&&n.firstChild;   // 이름 앞 ▲/▼ (거르기 '모두'일 때 w5 템플릿이 찍음) → 섞인 카드는 ⇄
+      if(f&&f.nodeType===3){if(m&&/^[▲▼] /.test(f.nodeValue))f.nodeValue='⇄ '+f.nodeValue.slice(2)}}
     if(m){const x=el.querySelector('.xp');if(x&&!x.classList.contains('mixt160')){x.classList.add('mixt160');x.textContent='⇄ 기준형';x.title='기준형 카드 — 옵션마다 좋음·나쁨이 달라요(눌러서 옵션 고르기)'}}});
   document.querySelectorAll('.dchip [data-aedit]').forEach(bt=>{const ch=bt.closest('.dchip'),a=cardOf(bt.dataset.aedit),m=mixedA(a);ch.classList.toggle('mix160c',m);
     if(m){const b=ch.querySelector('.bn > b');if(b&&b.textContent!=='⇄'){b.textContent='⇄';b.setAttribute('aria-label','기준형');b.title='기준형 카드'}}});
@@ -58,4 +60,11 @@ function decoOU160(){const a=curCard(),u=window.OU160;if(!u||!a||u.aid!==a.id)re
 openActionEditor=(function(prev){return function(id){
   if(window.OU160&&window.OU160.aid&&id&&window.OU160.aid!==id)window.OU160=null;   // 다른 카드를 열면 되돌리기 접음
   const r=prev.apply(this,arguments);try{decoDD160();decoOU160();window.hdr160()}catch(e){console.error(e)}return r}})(openActionEditor);
+
+/* ---- 지난 날 시나리오(주 N회 자리) 블록의 ○ = 그 날 했어요(didDay133) — 예전엔 오늘로 기록돼서 그 날 블록이 그대로였음 ---- */
+addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('.blk [data-tdone],.cchip [data-tdone]');if(!b)return;
+  const t=TASKS[b.dataset.tdone];if(!t||t.status!==0||typeof wx91!=='function'||!wx91(t)||!t.sl91)return;
+  const c=b.closest('[data-drop]'),dv=c&&c.dataset.drop,k=dv&&dv.slice(dv.indexOf(':')+1);
+  if(!k||!/^\d{4}-\d\d-\d\d$/.test(k)||k>=midKey68()||t.sl91[k]===undefined)return;
+  e.preventDefault();e.stopImmediatePropagation();didDay133(t.id,k)}catch(x){console.error(x)}},true);
 })();
