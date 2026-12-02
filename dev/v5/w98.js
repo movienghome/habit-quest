@@ -134,7 +134,7 @@ function homeLog98(){
   const taps=(Array.isArray(day.ft98)?day.ft98:[]).filter(x=>x&&C.food.some(f=>f.id===x.f)),tapF=new Set(taps.map(x=>x.f)),items=[];
   (day.entries||[]).forEach((e,i)=>{
     if(e.kind==='quest'){const q=C.dailies.find(x=>x.id===e.qid);if(q&&String(q.action||'').startsWith('@food:')&&tapF.has(String(q.action).slice(6)))return}   // 식사 칸 일퀘 자동 줄은 횟수 줄로 대신 보임
-    items.push({t:e.t||'',o:i,tap:0,h:logRow(day.date,e)})});
+    items.push({t:e.sl141==='bt151'?'':(e.t||''),o:i,tap:0,h:logRow(day.date,e)})});   // v13.47: 🛏 잠든 시각(어젯밤 잠)은 몇 시든 그날 맨 처음(가장 이른 줄) — 여파는 일어난 오늘 받으니까 줄 자리도 오늘 맨 앞
   const cnt={},seen={};taps.forEach(x=>{cnt[x.f]=(cnt[x.f]||0)+1});
   taps.forEach((x,i)=>{const f=C.food.find(y=>y.id===x.f),ar=C.areas.find(a=>a.id===f.area),neg=f.points<0;seen[x.f]=(seen[x.f]||0)+1;
     const nth=f.kind==='check'||cnt[x.f]<2?'':` <span class="tiny muted">${seen[x.f]}번째</span>`;

@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     # ---------- S5 ----------
     r=J.loads(pg.evaluate("""()=>{const td=midKey68(),y=addDays(td,-1);
       const t=newTask({title:'시나리오○'});t.rep={f:'x',n:5};t.list='Latelier';t.dur=180;t.sl91={[y]:'14:00'};saveTask(t);
-      const host=document.createElement('div');host.id='s5h';host.dataset.drop='slot:'+y;host.innerHTML=`<div class="blk" data-ctask="${t.id}"><button type="button" data-tdone="${t.id}">○</button></div>`;document.body.appendChild(host);
+      const host=document.createElement('div');host.id='s5h';host.dataset.drop='col:'+y;host.innerHTML=`<div class="blk" data-ctask="${t.id}"><button type="button" data-tdone="${t.id}">○</button></div>`;document.body.appendChild(host);
       return JSON.stringify({id:t.id,y,td})}"""))
     pg.evaluate("()=>document.querySelector('#s5h [data-tdone]').click()");pg.wait_for_timeout(400)
     r2=J.loads(pg.evaluate("""(a)=>{const t=TASKS[a.id];const on=k=>(DAYS[k]&&DAYS[k].entries||[]).filter(e=>e.tid===a.id).length;return JSON.stringify({y:on(a.y),td:on(a.td),slot:tasksOn(a.y).some(x=>x.id===a.id),chip:doneTasks84(a.y).list.some(x=>x.t.id===a.id)})}""",r))

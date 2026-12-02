@@ -61,13 +61,15 @@ openActionEditor=(function(prev){return function(id){
   if(window.OU160&&window.OU160.aid&&id&&window.OU160.aid!==id)window.OU160=null;   // 다른 카드를 열면 되돌리기 접음
   const r=prev.apply(this,arguments);try{decoDD160();decoOU160();window.hdr160()}catch(e){console.error(e)}return r}})(openActionEditor);
 
-/* ---- 지난 날 시나리오(주 N회 자리) 블록의 ○ = 그 날 했어요(didDay133) — 예전엔 오늘로 기록돼서 그 날 블록이 그대로였음 ---- */
-addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('.blk [data-tdone],.cchip [data-tdone]');if(!b)return;
-  const t=TASKS[b.dataset.tdone];if(!t||t.status!==0||typeof wx91!=='function'||!wx91(t)||!t.sl91)return;
-  const c=b.closest('[data-drop]'),dv=c&&c.dataset.drop,k=dv&&dv.slice(dv.indexOf(':')+1);
-  if(!k||!/^\d{4}-\d\d-\d\d$/.test(k)||k>=midKey68()||t.sl91[k]===undefined)return;
+/* ---- 지난 날 칸의 ○ = 그 날 했어요(didDay133) — 시간표 블록·월 달력 날 목록·하루/주 보기·칩 모두 (예전엔 completeTask = 오늘로 기록돼 그 날은 그대로였음) ---- */
+const dayOfEl160=el=>{const c=el&&el.closest&&el.closest('[data-drop^="col:"],[data-drop^="allday:"],[data-drop^="day:"],[data-calday]');if(!c)return null;
+  const dv=c.dataset.drop,k=dv?dv.slice(dv.indexOf(':')+1):c.dataset.calday;return /^\d{4}-\d\d-\d\d$/.test(k||'')?k:null};
+const pastOK160=(t,k)=>{if(!t||t.status!==0||!k||k>=midKey68()||t.rid||t.cb76)return false;
+  if(typeof wx91==='function'&&wx91(t)&&t.sl91&&t.sl91[k]!==undefined)return true;      // 주 N회 정한 자리
+  return !!(t.rep&&t.rep.f&&t.rep.f!=='x'&&t.due===k)};                                   // 그 날이 차례인 반복
+addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('[data-tdone]');if(!b)return;
+  const t=TASKS[b.dataset.tdone],k=dayOfEl160(b);if(!pastOK160(t,k))return;
   e.preventDefault();e.stopImmediatePropagation();didDay133(t.id,k)}catch(x){console.error(x)}},true);
-
 /* ---- 주 N회 = '한 날'을 센다(하루에 몇 번 적어도 1) · 기록하기에서 카드로 적은 기록(tid 없음)도 그 날을 채움 (사용자 12/2: 25분씩 5번 = 시간 표시, 주 3~5일이 목표) ---- */
 const cardDay160=(t,k)=>{try{if(!t||!t.aid)return 0;const d=DAYS[k];if(!d)return 0;let n=0;
   (d.entries||[]).forEach(e=>{if(!e||e.kind!=='act'||e.aid!==t.aid)return;
@@ -88,11 +90,29 @@ tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);
   try{const ids=new Set(a.map(x=>x.id));Object.values(TASKS).forEach(t=>{if(!t||ids.has(t.id)||t.status!==0||typeof wx91!=='function'||!wx91(t)||!t.sl91||t.sl91[k]===undefined)return;
     if(k<addDays(weekStart(midKey68()),-14)||cardDay160(t,k)<1)return;
     const c=Object.assign({},t,{due:k,time:t.sl91[k]||null,cd160:1});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];a.push(c)})}catch(e){console.error(e)}return a}})(tasksOn);
-function decoCD160(){try{document.querySelectorAll('#calPane .blk[data-ctask], #tt84slot .blk[data-ctask]').forEach(el=>{
-  const t=TASKS[el.dataset.ctask];if(!t||!t.sl91||el.closest('.mgrid'))return;const c=el.closest('[data-drop^="col:"]'),k=c&&c.dataset.drop.slice(4);
-  if(!k||t.sl91[k]===undefined||cardDay160(t,k)<1)return;
-  el.classList.add('cd160');el.title=(t.title||'')+' · 기록하기 카드로 적은 날(끝남) — 끌어서 시각, 손잡이로 길이를 바꿔요';
-  const b=el.querySelector('.ck128');if(b){b.textContent='✓';b.removeAttribute('data-tdone');b.classList.add('on129');b.setAttribute('aria-label',(t.title||'')+' 끝남')}})}catch(e){console.error(e)}}
+function decoCD160(){try{document.querySelectorAll('#calMain [data-tdone], #calDay [data-tdone], #calPane [data-tdone], #tt84slot [data-tdone], #pl93 [data-tdone], .dp64 [data-tdone]').forEach(btn=>{
+  const t=TASKS[btn.dataset.tdone];if(!t||!t.sl91||btn.classList.contains('cdck160'))return;const k=dayOfEl160(btn);
+  if(!k||t.sl91[k]===undefined||cardDay160(t,k)<1||slotDoneEntries160(t,k))return;
+  const el=btn.closest('.blk,.trow,.d64,.cchip,[data-ctask]')||btn.parentElement,blk=el.classList.contains('blk');
+  el.classList.add('cd160');if(!blk)el.classList.add('done');
+  el.title=(t.title||'')+' · 기록하기 카드로 적은 날(끝남)'+(blk?' — 끌어서 시각, 손잡이로 길이를 바꿔요':'');
+  const s=document.createElement('span');s.className=btn.className+' on129 cdck160';s.textContent='✓';s.setAttribute('aria-label',(t.title||'')+' 끝남');btn.replaceWith(s)})}catch(e){console.error(e)}}
+const slotDoneEntries160=(t,k)=>{try{return ((DAYS[k]||{}).entries||[]).some(e=>e&&e.tid===t.id)}catch(e){return false}};
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(render);
 renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(renderCal);
+if(typeof dp63==='function')dp63=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCD160()}catch(e){}return r}})(dp63);
+
+/* ---- 할 일 맨 위 칩 줄이기(사용자 12/2): 오늘·내일·전체(+지금 고른 칩)만 한 줄에 두고 나머지는 `더 ▾`로 펼침 ---- */
+const KEEP160=new Set(['today','tomorrow','all']);
+function decoTC160(){try{const box=document.getElementById('tChips');if(!box)return;
+  const chips=[...box.children].filter(x=>x.classList.contains('chipbtn')&&!x.classList.contains('tf160')&&!x.classList.contains('ls70b')),open=!!(ui&&ui.tf160);
+  const on=x=>x.getAttribute('aria-pressed')==='true'||x.classList.contains('on')||x.classList.contains('act');
+  let hid=0;chips.forEach(x=>{const keep=KEEP160.has(x.dataset.tsel)||on(x);x.classList.toggle('h160',!open&&!keep);if(!open&&!keep)hid++});
+  box.classList.toggle('fold160',!open);
+  box.querySelectorAll('.ls70b,select').forEach(x=>x.classList.toggle('h160',!open));
+  let t=box.querySelector('.tf160');if(!t){t=document.createElement('button');t.type='button';t.className='chipbtn tf160';t.dataset.tf160='1';box.appendChild(t)}
+  t.textContent=open?'접기 ▴':'더 ▾';t.setAttribute('aria-expanded',open?'true':'false');t.title=open?'칩을 접어요':'다른 보기(캘린더·시간표·다음 7일·집중·마감·용기·루틴·목록 …)를 펼쳐요'}catch(e){console.error(e)}}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tf160]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ui.tf160=!ui.tf160;decoTC160()},true);
+render=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(render);
+renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoTC160()}catch(e){}return r}})(renderTasks);
 })();
