@@ -215,7 +215,7 @@ function foodHtml141(day){
     return `<div class="frow" data-rowid="${f.id}">${fh}<div class="counter"><div><b>${esc(f.name)}</b> ${eff}<div class="dots ${neg?'neg':''}">${dots}</div></div><div class="stepper"><button data-food="${f.id}" data-d="-1" aria-label="${esc(f.name)} 줄이기">−</button><span class="v num">${v}</span><button data-food="${f.id}" data-d="1" aria-label="${esc(f.name)} 늘리기">+</button></div></div></div>`}).join('')||'<div class="empty">식사 항목이 없어요.</div>'}
 function fill141(){
   const box=$('meal141');if(!box)return;
-  const day=today(),pins=(Array.isArray(C.pin133)?C.pin133:[]).map(id=>C.actions.find(a=>a.id===id&&!a.doneAt)).filter(Boolean);
+  const mo=window.md159off?window.md159off():0,day=mo?dayOf(dateKey(-mo)):today(),pins=(Array.isArray(C.pin133)?C.pin133:[]).map(id=>C.actions.find(a=>a.id===id&&!a.doneAt)).filter(Boolean);
   const wOn=C.weight&&C.weight.on!==false;
   if(!(document.activeElement&&document.activeElement.id==='w141i'))
     box.innerHTML=`<div class="food" data-drop="reorder:food">${foodHtml141(day)}</div>`
@@ -234,12 +234,12 @@ dndEnd=(function(prev){return function(x,y){
   return prev.apply(this,arguments)}})(dndEnd);
 addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='w141f')return;e.preventDefault();e.stopPropagation();
   const i=$('w141i'),v=parseFloat(i.value);if(!(v>=30&&v<=250)){toast('몸무게를 kg로 적어주세요');return}
-  ui.off=0;$('wInput').value=v;const w=$('wForm');if(w.requestSubmit)w.requestSubmit();else w.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))},true);
+  ui.off=window.md159off?window.md159off():0;$('wInput').value=v;const w=$('wForm');try{if(w.requestSubmit)w.requestSubmit();else w.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}finally{ui.off=0}},true);   // v13.42: 홈 식사·몸무게는 고른 날(md159)로 기록
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{fill141()}catch(e){console.error(e)}return r}})(renderHome);
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('#pin141 [data-p141]');
-  if(!b){if(T.closest('#meal141 [data-food],#meal141 [data-foodcheck]'))ui.off=0;return}
+  if(!b){if(T.closest('#meal141 [data-food],#meal141 [data-foodcheck]')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}return}
   e.preventDefault();e.stopPropagation();if(!ready)return;ui.off=0;const a=C.actions.find(x=>x.id===b.dataset.p141);if(a)doAction(a)},true);
-addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#meal141'))ui.off=0},true);
+addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#meal141')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}},true);
 // 처음 한 번: '오늘' 칸 바로 밑에 식사·몸무게, 그 밑에 자주 쓰는 것
 render=(function(prev){return function(){
   try{migSleepGood141()}catch(e){console.error(e)}
