@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.42</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.43</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1342a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1343a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -19749,6 +19749,8 @@ skipToday61=(function(prev){return function(t){
 function hh141(s){const m=/^(\d{1,2}):(\d{2})$/.exec(String(s||''));return m?(+m[1])+(+m[2])/60:null}
 function lateOpt141(card,b){   // v13.31: ▲ 23시 전(e0)·자정 전(e1) — 옵션이 있을 때만 · 자정 넘으면 ▼ s0~s4
   const h=hh141(b);if(h==null||!card||!Array.isArray(card.opts)||!card.opts.length)return null;
+  // v13.43: 옵션 표에 ⏰ 시각(부터~까지)을 정한 줄이 있으면 '잠든 시각'으로 먼저 맞춰 봄(자정 넘으면 24+ — 새벽 0~9시는 +24, 끝 시각은 미포함). 못 찾으면 아래 옛 규칙
+  const hx=h<9?h+24:h,ex=card.opts.find(o=>o&&o.id&&o.from!=null&&o.to!=null&&o.from!==''&&o.to!==''&&hx>=+o.from&&hx<+o.to);if(ex)return ex.id;
   const has=id=>card.opts.some(o=>o.id===id)?id:null;
   if(h>=23)return has('e1');if(h>=18)return has('e0');if(h>=9)return null;   // 낮잠·아침 잠은 안 셈
   const i=h<1?0:h<2?1:h<3?2:h<4?3:4;
@@ -19831,7 +19833,7 @@ function sleepSync141(k){
   }catch(e){console.error(e)}}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   if(T.closest('[data-sl102ok],[data-sl102del]')&&typeof SL102!=='undefined'&&SL102.k){const k=SL102.k;setTimeout(()=>sleepSync141(k),90)}},true);
-window.sleepSync141=sleepSync141;
+window.sleepSync141=sleepSync141;window.lateOpt141=lateOpt141;   // v13.43: 시험용으로 밖에 내놓음
 
 /* ---------- ⑥ 홈 🍽 식사 · 자주 쓰는 것 ---------- */
 HOME_BLOCKS.meal141='🍽 식사 · 몸무게';HOME_BLOCKS.pin141='📌 빠른 기록';
@@ -20852,18 +20854,24 @@ const CYC=[undefined,'good','mid','bad'];
 function tpBtn(a,o,i){const tp=VT[o.tp]?o.tp:null,d=a.type==='bad'?'bad':'good';
   const lb=tp?VT[tp][0]:VT[d][0],tip=tp?`판정: ${VT[tp][1]} — 누르면 바꿔요`:`판정: 카드 기본(${VT[d][1]}) — 누르면 ▲ 좋음·○ 중립·▼ 나쁨`;
   return `<button type="button" class="tp149b${tp?' on':''}" data-tp149="${i}" title="${esc(tip)}" aria-label="${esc(tip)}">${lb}</button>`}
+/* v13.43: 옵션 표 XP 칸 머리글 — 카드 종류가 아니라 '▲ 좋음 줄이 있나'로(옛 v5f는 나쁜 카드면 `—`을 찍어 ▲ 줄에 숫자가 있어도 마이너스로 보였음) */
+function xpHead149(a,tb){const hd=tb&&tb.querySelector(':scope > .vrow.head');if(!hd)return;
+  const sp=[...hd.children].find(s=>{const t=s.textContent.trim();return t==='—'||t==='XP'});if(!sp)return;
+  const any=(a.opts||[]).some(o=>vt149(a,o)==='good');sp.textContent=any?'XP':'—';
+  sp.title=any?'XP는 ▲ 좋음 줄에만 있어요(○·▼ 줄은 XP 없음)':'나쁜 줄은 XP가 없어요'}
 function decoEd(){const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const sc=$('sheetC');if(!sc)return;
   const rows=[...sc.querySelectorAll('.vtable .vrow')];if(!rows.length)return;const tb=rows[0].closest('.vtable');if(!tb||tb.classList.contains('tp149t'))return;
   tb.classList.add('tp149t');
   rows.forEach(rw=>{if(rw.classList.contains('head')){rw.insertAdjacentHTML('afterbegin','<span title="옵션 판정">판정</span>');return}
     const nm=rw.querySelector('[data-aeo][data-f="name"]');if(!nm)return;const i=+nm.dataset.aeo,o=(a.opts||[])[i];if(!o)return;
-    nm.insertAdjacentHTML('beforebegin',tpBtn(a,o,i));const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=!(a.type==='good'||o.tp==='good')});
+    nm.insertAdjacentHTML('beforebegin',tpBtn(a,o,i));const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good'});
+  xpHead149(a,tb);
   const hp=tb.previousElementSibling;if(hp&&hp.classList.contains('help')&&!hp.querySelector('.h149'))hp.insertAdjacentHTML('beforeend',' <span class="h149">맨 앞 <b>판정</b>(▲ 좋음·○ 중립·▼ 나쁨)을 누르면 옵션마다 따로 정해요 — 섞이면 ⇄ 기준형 카드(예: 빠른 답장 ▲ · 회피 ▼).</span>')}
 openActionEditor=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoEd()}catch(e){console.error(e)}return r}})(openActionEditor);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tp149]');if(!b)return;e.preventDefault();e.stopPropagation();
   const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const i=+b.dataset.tp149,o=(a.opts||[])[i];if(!o)return;
   const nx=CYC[(CYC.indexOf(VT[o.tp]?o.tp:undefined)+1)%CYC.length];if(nx)o.tp=nx;else delete o.tp;save('config');
-  b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=!(a.type==='good'||o.tp==='good')}
+  b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good';xpHead149(a,rw.closest('.vtable'))}
   toast(mixed(a)?`⇄ 기준형 카드 — ${a.opts.map(x=>VT[vt149(a,x)][0]+' '+x.name).join(' · ')}`:`옵션 판정: ${o.name} ${VT[vt149(a,o)][0]} ${VT[vt149(a,o)][1]}`)},true);
 function sc149row(i){const n=document.querySelector(`#sheetC [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 
@@ -20959,11 +20967,12 @@ function decoCr(){const a=curA();if(!a)return;const sc=$('sheetC');if(!sc)return
   const tb=sc.querySelector('.vtable.tp149t')||(sc.querySelector('.vtable .vrow [data-aeo]')||{closest:()=>null}).closest('.vtable');if(!tb||tb.classList.contains('cr150t'))return;
   tb.classList.add('cr150t');
   [...tb.querySelectorAll(':scope > .vrow')].forEach(rw=>{const x=rw.querySelector(':scope > [data-aeodel]')||rw.lastElementChild;
-    if(rw.classList.contains('head')){x&&x.insertAdjacentHTML('beforebegin','<span title="자동으로 고르는 기준(⏰ 시각·🔢 횟수)">기준</span>');return}
+    if(rw.classList.contains('head')){x&&x.insertAdjacentHTML('beforebegin','<span title="자동으로 고르는 기준(⏰ 시각·🔢 횟수·📏 양) — 비어 있으면 직접 고름">기준</span>');return}
     const nm=rw.querySelector('[data-aeo][data-f="name"]');if(!nm)return;const i=+nm.dataset.aeo,o=(a.opts||[])[i];if(!o||!x)return;x.insertAdjacentHTML('beforebegin',crBtn(o,i))});
   const hp=tb.previousElementSibling;if(hp&&hp.classList.contains('help')&&!hp.querySelector('.h150')){
     hp.innerHTML=hp.innerHTML.replace(/시간대\(시\)를 적으면[^.]*\.\)?\s*/,'');
-    hp.insertAdjacentHTML('beforeend',' <span class="h150"><b>기준</b>을 누르면 ⏰ 시각(예: 23시 이후) 또는 🔢 횟수(예: 이번 주 2번 넘으면)로 자동으로 골라요.</span>')}}
+    hp.insertAdjacentHTML('beforeend',' <span class="h150"><b>기준</b>은 옵션을 자동으로 골라 주는 조건이에요 — ⏰ 시각(예: 23시 이후) · 🔢 횟수(예: 이번 주 2번 넘으면) · 📏 양(예: 30분 이상). 글자가 <b>기준</b>뿐이면 조건 없음(기록할 때 직접 고름)이에요.</span>');
+    if(a.bt151)hp.insertAdjacentHTML('beforeend',' <span class="h150">🌙 이 카드는 🛏 어젯밤 창에 적은 <b>잠든 시각</b>으로 골라요 — ⏰를 정한 줄이 먼저(자정 넘으면 24+, 새벽 1시 = 25), 안 정한 기본 줄은 원래 시각대(23시 전=18~23시 · 자정 전=23~24시 · 자정~1시 … 4시 넘어=4~9시). 새로 넣은 줄은 ⏰를 정해야 골라져요.</span>')}}
 openActionEditor=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCr()}catch(e){console.error(e)}return r}})(openActionEditor);
 function rowOf(i){const n=document.querySelector(`#sheetC .cr150t [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 function redraw(i,keepOpen){const a=curA(),o=a&&(a.opts||[])[i];if(!o)return;const rw=rowOf(i);if(!rw)return;

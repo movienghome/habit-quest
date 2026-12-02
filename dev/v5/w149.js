@@ -84,18 +84,24 @@ const CYC=[undefined,'good','mid','bad'];
 function tpBtn(a,o,i){const tp=VT[o.tp]?o.tp:null,d=a.type==='bad'?'bad':'good';
   const lb=tp?VT[tp][0]:VT[d][0],tip=tp?`판정: ${VT[tp][1]} — 누르면 바꿔요`:`판정: 카드 기본(${VT[d][1]}) — 누르면 ▲ 좋음·○ 중립·▼ 나쁨`;
   return `<button type="button" class="tp149b${tp?' on':''}" data-tp149="${i}" title="${esc(tip)}" aria-label="${esc(tip)}">${lb}</button>`}
+/* v13.43: 옵션 표 XP 칸 머리글 — 카드 종류가 아니라 '▲ 좋음 줄이 있나'로(옛 v5f는 나쁜 카드면 `—`을 찍어 ▲ 줄에 숫자가 있어도 마이너스로 보였음) */
+function xpHead149(a,tb){const hd=tb&&tb.querySelector(':scope > .vrow.head');if(!hd)return;
+  const sp=[...hd.children].find(s=>{const t=s.textContent.trim();return t==='—'||t==='XP'});if(!sp)return;
+  const any=(a.opts||[]).some(o=>vt149(a,o)==='good');sp.textContent=any?'XP':'—';
+  sp.title=any?'XP는 ▲ 좋음 줄에만 있어요(○·▼ 줄은 XP 없음)':'나쁜 줄은 XP가 없어요'}
 function decoEd(){const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const sc=$('sheetC');if(!sc)return;
   const rows=[...sc.querySelectorAll('.vtable .vrow')];if(!rows.length)return;const tb=rows[0].closest('.vtable');if(!tb||tb.classList.contains('tp149t'))return;
   tb.classList.add('tp149t');
   rows.forEach(rw=>{if(rw.classList.contains('head')){rw.insertAdjacentHTML('afterbegin','<span title="옵션 판정">판정</span>');return}
     const nm=rw.querySelector('[data-aeo][data-f="name"]');if(!nm)return;const i=+nm.dataset.aeo,o=(a.opts||[])[i];if(!o)return;
-    nm.insertAdjacentHTML('beforebegin',tpBtn(a,o,i));const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=!(a.type==='good'||o.tp==='good')});
+    nm.insertAdjacentHTML('beforebegin',tpBtn(a,o,i));const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good'});
+  xpHead149(a,tb);
   const hp=tb.previousElementSibling;if(hp&&hp.classList.contains('help')&&!hp.querySelector('.h149'))hp.insertAdjacentHTML('beforeend',' <span class="h149">맨 앞 <b>판정</b>(▲ 좋음·○ 중립·▼ 나쁨)을 누르면 옵션마다 따로 정해요 — 섞이면 ⇄ 기준형 카드(예: 빠른 답장 ▲ · 회피 ▼).</span>')}
 openActionEditor=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoEd()}catch(e){console.error(e)}return r}})(openActionEditor);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tp149]');if(!b)return;e.preventDefault();e.stopPropagation();
   const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);if(!a)return;const i=+b.dataset.tp149,o=(a.opts||[])[i];if(!o)return;
   const nx=CYC[(CYC.indexOf(VT[o.tp]?o.tp:undefined)+1)%CYC.length];if(nx)o.tp=nx;else delete o.tp;save('config');
-  b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=!(a.type==='good'||o.tp==='good')}
+  b.outerHTML=tpBtn(a,o,i);const rw=sc149row(i);if(rw){const xp=rw.querySelector('[data-aeo][data-f="xp"]');if(xp)xp.disabled=vt149(a,o)!=='good';xpHead149(a,rw.closest('.vtable'))}
   toast(mixed(a)?`⇄ 기준형 카드 — ${a.opts.map(x=>VT[vt149(a,x)][0]+' '+x.name).join(' · ')}`:`옵션 판정: ${o.name} ${VT[vt149(a,o)][0]} ${VT[vt149(a,o)][1]}`)},true);
 function sc149row(i){const n=document.querySelector(`#sheetC [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 

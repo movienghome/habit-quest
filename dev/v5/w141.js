@@ -120,6 +120,8 @@ skipToday61=(function(prev){return function(t){
 function hh141(s){const m=/^(\d{1,2}):(\d{2})$/.exec(String(s||''));return m?(+m[1])+(+m[2])/60:null}
 function lateOpt141(card,b){   // v13.31: ▲ 23시 전(e0)·자정 전(e1) — 옵션이 있을 때만 · 자정 넘으면 ▼ s0~s4
   const h=hh141(b);if(h==null||!card||!Array.isArray(card.opts)||!card.opts.length)return null;
+  // v13.43: 옵션 표에 ⏰ 시각(부터~까지)을 정한 줄이 있으면 '잠든 시각'으로 먼저 맞춰 봄(자정 넘으면 24+ — 새벽 0~9시는 +24, 끝 시각은 미포함). 못 찾으면 아래 옛 규칙
+  const hx=h<9?h+24:h,ex=card.opts.find(o=>o&&o.id&&o.from!=null&&o.to!=null&&o.from!==''&&o.to!==''&&hx>=+o.from&&hx<+o.to);if(ex)return ex.id;
   const has=id=>card.opts.some(o=>o.id===id)?id:null;
   if(h>=23)return has('e1');if(h>=18)return has('e0');if(h>=9)return null;   // 낮잠·아침 잠은 안 셈
   const i=h<1?0:h<2?1:h<3?2:h<4?3:4;
@@ -202,7 +204,7 @@ function sleepSync141(k){
   }catch(e){console.error(e)}}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   if(T.closest('[data-sl102ok],[data-sl102del]')&&typeof SL102!=='undefined'&&SL102.k){const k=SL102.k;setTimeout(()=>sleepSync141(k),90)}},true);
-window.sleepSync141=sleepSync141;
+window.sleepSync141=sleepSync141;window.lateOpt141=lateOpt141;   // v13.43: 시험용으로 밖에 내놓음
 
 /* ---------- ⑥ 홈 🍽 식사 · 자주 쓰는 것 ---------- */
 HOME_BLOCKS.meal141='🍽 식사 · 몸무게';HOME_BLOCKS.pin141='📌 빠른 기록';

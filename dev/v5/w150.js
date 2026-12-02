@@ -81,11 +81,12 @@ function decoCr(){const a=curA();if(!a)return;const sc=$('sheetC');if(!sc)return
   const tb=sc.querySelector('.vtable.tp149t')||(sc.querySelector('.vtable .vrow [data-aeo]')||{closest:()=>null}).closest('.vtable');if(!tb||tb.classList.contains('cr150t'))return;
   tb.classList.add('cr150t');
   [...tb.querySelectorAll(':scope > .vrow')].forEach(rw=>{const x=rw.querySelector(':scope > [data-aeodel]')||rw.lastElementChild;
-    if(rw.classList.contains('head')){x&&x.insertAdjacentHTML('beforebegin','<span title="자동으로 고르는 기준(⏰ 시각·🔢 횟수)">기준</span>');return}
+    if(rw.classList.contains('head')){x&&x.insertAdjacentHTML('beforebegin','<span title="자동으로 고르는 기준(⏰ 시각·🔢 횟수·📏 양) — 비어 있으면 직접 고름">기준</span>');return}
     const nm=rw.querySelector('[data-aeo][data-f="name"]');if(!nm)return;const i=+nm.dataset.aeo,o=(a.opts||[])[i];if(!o||!x)return;x.insertAdjacentHTML('beforebegin',crBtn(o,i))});
   const hp=tb.previousElementSibling;if(hp&&hp.classList.contains('help')&&!hp.querySelector('.h150')){
     hp.innerHTML=hp.innerHTML.replace(/시간대\(시\)를 적으면[^.]*\.\)?\s*/,'');
-    hp.insertAdjacentHTML('beforeend',' <span class="h150"><b>기준</b>을 누르면 ⏰ 시각(예: 23시 이후) 또는 🔢 횟수(예: 이번 주 2번 넘으면)로 자동으로 골라요.</span>')}}
+    hp.insertAdjacentHTML('beforeend',' <span class="h150"><b>기준</b>은 옵션을 자동으로 골라 주는 조건이에요 — ⏰ 시각(예: 23시 이후) · 🔢 횟수(예: 이번 주 2번 넘으면) · 📏 양(예: 30분 이상). 글자가 <b>기준</b>뿐이면 조건 없음(기록할 때 직접 고름)이에요.</span>');
+    if(a.bt151)hp.insertAdjacentHTML('beforeend',' <span class="h150">🌙 이 카드는 🛏 어젯밤 창에 적은 <b>잠든 시각</b>으로 골라요 — ⏰를 정한 줄이 먼저(자정 넘으면 24+, 새벽 1시 = 25), 안 정한 기본 줄은 원래 시각대(23시 전=18~23시 · 자정 전=23~24시 · 자정~1시 … 4시 넘어=4~9시). 새로 넣은 줄은 ⏰를 정해야 골라져요.</span>')}}
 openActionEditor=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoCr()}catch(e){console.error(e)}return r}})(openActionEditor);
 function rowOf(i){const n=document.querySelector(`#sheetC .cr150t [data-aeo="${i}"][data-f="name"]`);return n&&n.closest('.vrow')}
 function redraw(i,keepOpen){const a=curA(),o=a&&(a.opts||[])[i];if(!o)return;const rw=rowOf(i);if(!rw)return;
