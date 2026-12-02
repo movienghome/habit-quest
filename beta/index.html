@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.50</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.51</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1350a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-02-v1351a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -11036,20 +11036,27 @@ function deq69(a,b){
 function idArr69(a){if(!Array.isArray(a))return false;const s=new Set();for(const x of a){if(!isObj69(x)||typeof x.id!=='string'||!x.id||s.has(x.id))return false;s.add(x.id)}return true}
 function prim69(a){return Array.isArray(a)&&a.every(x=>x==null||typeof x!=='object')}
 // 3방향 합치기: b=마지막으로 본 서버 것, l=내 것, s=지금 서버 것. add=맨 위 숫자는 더하기(진행: XP·골드)
-function merge3(b,l,s,add){
-  if(deq69(l,b))return clone(s);if(deq69(s,b)||(!add&&deq69(l,s)))return clone(l);  // 더하기(진행)는 둘이 같아도 따로 더함
+// v13.51: 하루 문서의 id 없는 객체 배열(식사 시각 `ft98`)은 개수 합치기 — 두 기기가 각자 더한 것이 둘 다 남고, 지운 것은 지워짐. 새 id 없는 객체 배열은 여기에 넣기.
+const OBJSET69={ft98:1};
+function okey69(x){return JSON.stringify(x,(k,v)=>isObj69(v)?Object.keys(v).sort().reduce((o,kk)=>(o[kk]=v[kk],o),{}):v)}
+function plainArr69(a){return Array.isArray(a)&&a.every(isObj69)}
+// v13.51: 하루 문서 `food`(채소·단백질 등 횟수)는 숫자를 더하기로 합침(서버 + 내가 바꾼 만큼) — 예전엔 둘 다 +1이면 서버값과 내값이 같아 한 번이 사라졌음. 체크형(0/1)은 더하지 않음.
+function addFood69(id){try{const f=(typeof C!=='undefined'&&C.food||[]).find(x=>x&&x.id===id);return !f||f.kind!=='check'}catch(e){return true}}
+function merge3(b,l,s,add,key){
+  if(deq69(l,b))return clone(s);if(deq69(s,b)||(!add&&key!=='food'&&!(isObj69(l)&&isObj69(l.food))&&deq69(l,s)))return clone(l);  // 더하기(진행·food 횟수)는 둘이 같아도 따로 더함
   if(isObj69(l)&&isObj69(s)){const bb=isObj69(b)?b:{},o={};const ks=new Set([...Object.keys(s),...Object.keys(l)]);
     ks.forEach(k=>{const hb=bb[k]!==undefined,hl=l[k]!==undefined,hs=s[k]!==undefined;
-      if(hl&&hs)o[k]=merge3(bb[k],l[k],s[k],add&&typeof l[k]==='number');
+      if(hl&&hs){const fd=key==='food'&&typeof l[k]==='number'&&typeof s[k]==='number'&&addFood69(k);o[k]=merge3(bb[k],l[k],s[k],(add&&typeof l[k]==='number')||fd,k);if(fd&&typeof o[k]==='number')o[k]=Math.max(0,o[k])}
       else if(hl){if(!hb||!deq69(l[k],bb[k]))o[k]=clone(l[k])}          // 서버에서 지웠고 나는 안 바꿈 → 지움
       else if(hs){if(!hb||!deq69(s[k],bb[k]))o[k]=clone(s[k])}});       // 내가 지웠고 서버는 안 바꿈 → 지움
     return o}
   if(Array.isArray(l)&&Array.isArray(s)){const ba=Array.isArray(b)?b:[];
     if(idArr69(l)&&idArr69(s)&&(!ba.length||idArr69(ba)))return mergeIds69(ba,l,s);
-    if(prim69(l)&&prim69(s)&&prim69(ba)){ // 개수 합치기(구슬처럼): 서버 + (내 것 − 기준)
-      const cnt=a=>{const m=new Map();a.forEach(x=>{const k=JSON.stringify(x);m.set(k,(m.get(k)||0)+1)});return m};
+    const pm=prim69(l)&&prim69(s)&&prim69(ba),om=!pm&&OBJSET69[key]&&plainArr69(l)&&plainArr69(s)&&plainArr69(ba),kf=pm?JSON.stringify:okey69;
+    if(pm||om){ // 개수 합치기(구슬처럼): 서버 + (내 것 − 기준)
+      const cnt=a=>{const m=new Map();a.forEach(x=>{const k=kf(x);m.set(k,(m.get(k)||0)+1)});return m};
       const cb=cnt(ba),cl=cnt(l),cs=cnt(s),want=new Map();new Set([...cl.keys(),...cs.keys()]).forEach(k=>want.set(k,Math.max(0,(cs.get(k)||0)+(cl.get(k)||0)-(cb.get(k)||0))));
-      const out=[];const take=a=>a.forEach(x=>{const k=JSON.stringify(x);if((want.get(k)||0)>0){out.push(x);want.set(k,want.get(k)-1)}});take(s);take(l);return out}
+      const out=[];const take=a=>a.forEach(x=>{const k=kf(x);if((want.get(k)||0)>0){out.push(x);want.set(k,want.get(k)-1)}});take(s);take(l);return out}
     return clone(l)}
   if(add&&typeof l==='number'&&typeof s==='number'&&(b==null||typeof b==='number'))return s+(l-(b||0));
   return clone(l)}
