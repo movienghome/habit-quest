@@ -208,8 +208,9 @@ window.sleepSync141=sleepSync141;window.lateOpt141=lateOpt141;   // v13.43: 시�
 
 /* ---------- ⑥ 홈 🍽 식사 · 자주 쓰는 것 ---------- */
 HOME_BLOCKS.meal141='🍽 식사 · 몸무게';HOME_BLOCKS.pin141='📌 빠른 기록';
-function foodHtml141(day){
-  return (C.food||[]).map(f=>{const v=+((day.food||{})[f.id]||0),ar=C.areas.find(a=>a.id===f.area),neg=f.points<0;
+function foodHtml141(day){return window.mealHtml171?window.mealHtml171(day,foodRows141):foodRows141(day)}   // v13.58: w171이 세부 3줄을 접힌 한 줄로 묶음
+function foodRows141(day,L){
+  return (L||C.food||[]).map(f=>{const v=+((day.food||{})[f.id]||0),ar=C.areas.find(a=>a.id===f.area),neg=f.points<0;
     const eff=`<span class="tiny muted">${esc(ar?ar.name:'')} ${neg?'−':'+'}${Math.abs(f.points)}${f.kind==='counter'?' / 회':''}${!neg&&f.kind==='counter'&&f.max?` (최대 ${f.max}회)`:''}</span>`;
     const fh=`<span class="hand fh" data-drag="row:${f.id}" data-dragmode="now" aria-label="끌어서 순서 바꾸기">⋮⋮</span>`;
     if(f.kind==='check')return `<div class="frow" data-rowid="${f.id}">${fh}<label class="togglebox"><input type="checkbox" data-foodcheck="${f.id}" ${v?'checked':''}> <span><b>${esc(f.name)}</b><br>${eff}</span></label></div>`;

@@ -1,0 +1,5 @@
+.ml171{margin:2px 0}
+.ml171>summary{cursor:pointer;font-size:12.5px;padding:6px 2px;list-style:none;display:flex;gap:6px;align-items:center}
+.ml171>summary::before{content:'▸';font-size:11px}
+.ml171[open]>summary::before{content:'▾'}
+.ml171>summary::-webkit-details-marker{display:none}
