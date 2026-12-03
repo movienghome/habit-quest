@@ -158,12 +158,15 @@ function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id)
     ${D.multi?`<label class="d128c"><input type="checkbox" data-d128s="${id}"${sel?' checked':''} aria-label="${esc(t.title)} 고르기"></label>`:''}
     <div class="d128t" data-ctask="${id}" role="button" tabindex="0" title="눌러서 열기 · 꾹 눌러 시간표로 끌기"><b>${esc(t.title)}</b><small class="muted">${esc(sub)}</small></div>
     <div class="d128b">${on?`<button type="button" class="chipbtn on" data-pl126="${id}" aria-label="${esc(t.title)} 놓은 자리 바꾸기" title="놓은 자리 바꾸기·빼기">📅 ${esc(plTxt(t))}</button><button type="button" class="chipbtn" data-d127u="${id}" aria-label="${esc(t.title)} 놓은 자리 빼기" title="놓은 자리 빼기 (원래 차례로)">✕</button>`:`<button type="button" class="chipbtn" data-d128q="${id}|0" aria-label="${esc(t.title)} 오늘로 놓기">오늘</button><button type="button" class="chipbtn" data-d128q="${id}|1" aria-label="${esc(t.title)} 내일로 놓기">내일</button><button type="button" class="chipbtn" data-pl126="${id}" aria-label="${esc(t.title)} 날짜·시각 정해 놓기" title="날짜·시각 정해 시간표에 놓기 (이 차례만)">📅</button>`}<button type="button" class="ib" data-c76m="${id}" aria-label="${esc(t.title)} 더 보기" title="건너뛰기 · 다른 날짜로 · 열기 · 주기 · 관리에서 빼기">⋯</button></div></div>`}
-function listH(){const c=C128(),L=listOf(),k=kK();let pl=null;
-  const grp=c.s==='due'&&c.f==='all'&&!D.q.trim(),nd=L.filter(t=>t.due&&t.due<=k).length,iN=grp?L.findIndex(t=>!(t.due&&t.due<=k)):-1;
+function listH(){const c=C128(),L0=listOf(),k=kK(),td0=tdK();let pl=null;
+  // v13.60: 정렬 '차례순'(전체·차례 거르기)에선 시간표에 놓은 관리를 맨 위 한 묶음으로(그날 놓은 것 먼저) — 사용자 12/3 '놓은 것을 구분해서'
+  const grpP=c.s==='due'&&(c.f==='all'||c.f==='due')&&!D.q.trim(),PL=grpP?L0.filter(plOn126).sort((a,b)=>((a.cs126.d===k?0:1)-(b.cs126.d===k?0:1))||String(a.cs126.d).localeCompare(String(b.cs126.d))||String(a.cs126.m||'').localeCompare(String(b.cs126.m||''))):[],RE=grpP?L0.filter(t=>!plOn126(t)):L0,L=PL.concat(RE),np=PL.length;
+  const grp=c.s==='due'&&c.f==='all'&&!D.q.trim()||(grpP&&np>0),nd=RE.filter(t=>t.due&&t.due<=k).length,iN=grp?RE.findIndex(t=>!(t.due&&t.due<=k)):-1;
   const fold=!D.q.trim()&&!D.multi&&window.isFold132,BX=window.BX143||(window.BX143=new Set()),seenB={};
   const rows=L.map((t,i)=>{let g='';
-    if(grp&&i===0&&nd)g=`<div class="tgh66 g130"><span>🧽 차례 ${nd}개</span></div>`;
-    if(grp&&i===iN)g=`<div class="tgh66 g130"><span>다음 차례 ${L.length-nd}개 <small class="muted">· 미리 해도 돼요</small></span></div>`;
+    if(grpP&&np&&i===0){const mk=PL.filter(x=>x.cs126.d===k).length,lb=k===td0?'오늘':dayName68(k);g=`<div class="tgh66 g130 pl173"><span>📅 ${esc(lb)} 하기로 놓은 ${mk}개${np>mk?` <small class="muted">· 다른 날 놓은 ${np-mk}개</small>`:''}</span></div>`}
+    if(grp&&i===np&&nd)g=`<div class="tgh66 g130"><span>🧽 차례 ${nd}개</span></div>`;
+    if(grp&&iN>=0&&i===np+iN)g=`<div class="tgh66 g130"><span>다음 차례 ${RE.length-nd}개 <small class="muted">· 미리 해도 돼요</small></span></div>`;
     const P=fold&&t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])?TASKS[t.parent]:null;
     if(P){   // v13.17: 묶음(욕실 청소·집 청소)은 머리 한 줄 — 눌러야 하위가 펴짐. 첫 하위 자리에 한 번만
       if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
