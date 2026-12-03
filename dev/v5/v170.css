@@ -1,0 +1,3 @@
+/* v13.58 메모 서식 상자: 평소엔 접힘, 글을 고르면 그 위에 떠요 */
+#sheetC .tb167{position:fixed;z-index:80;display:none;margin:0;padding:4px;gap:4px;flex-wrap:nowrap;background:var(--panel);border:1px solid var(--ink);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#sheetC .tb167.on170{display:flex}

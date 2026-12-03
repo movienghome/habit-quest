@@ -38,7 +38,7 @@ addEventListener('click',e=>{const b=e.target.closest('.h72');if(!b)return;e.pre
 // 할 일 상세: 캘린더에 안 보이면 왜 그런지 + 바로 보이게
 drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const sc=$('sheetC'),t=TASKS[(sheetCtx||{}).task];if(!sc||!t||!$('tsTitle')||sc.querySelector('.cf72'))return r;
-  if(t.due&&t.status===0&&calBases72().some(c=>!passWith72(c,t))){const ch=sc.querySelector('.tchips');if(ch)ch.insertAdjacentHTML('afterend',`<div class="cf72 small">🙈 캘린더 '보이기·숨기기' 설정 때문에 안 보여요 <button type="button" class="chipbtn" data-cf72="${t.id}">보이게 하기</button></div>`)}
+  if(t.due&&t.status===0&&calBases72().some(c=>!passWith72(c,t))){const ch=sc.querySelector('.tchips');if(ch)ch.insertAdjacentHTML('afterend',`<div class="cf72 small">🙈 달력 설정에 가려짐 <button type="button" class="chipbtn" data-cf72="${t.id}">보이게</button></div>`)}
   }catch(e){console.error(e)}return r}})(drawTaskSheet);
 addEventListener('click',e=>{const b=e.target.closest('[data-cf72]');if(!b)return;e.preventDefault();e.stopPropagation();const t=TASKS[b.dataset.cf72];if(!t)return;calUnhide72(t);b.closest('.cf72').remove();ui.calKeepScroll=true;render();toast('캘린더 보이기·숨기기 설정을 고쳐서 이제 보여요')},true);
 

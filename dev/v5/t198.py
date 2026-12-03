@@ -42,7 +42,10 @@ with sync_playwright() as pw:
         # 서식 단추: 글 선택 후 B
         pg.evaluate("TASKS[__tid].note='가나다\\n라마'");pg.evaluate("drawTaskSheet()");pg.wait_for_timeout(300)
         pg.click('#lv168 .l168:nth-child(1) .c168');pg.wait_for_timeout(200)
-        pg.keyboard.press('Home');pg.keyboard.press('Shift+End');pg.click('[data-f167="=="]');pg.wait_for_timeout(250)
+        ok(not pg.evaluate("document.querySelector('.tb167').offsetHeight"),'글을 안 골랐으면 서식 상자는 접힘(공간 안 차지)')
+        pg.keyboard.press('Home');pg.keyboard.press('Shift+End');pg.wait_for_timeout(250)
+        ok(pg.evaluate("document.querySelector('.tb167').offsetHeight>0 && document.querySelector('.tb167').getBoundingClientRect().top>=0"),'글을 고르면 서식 상자가 그 위에 뜸')
+        pg.click('[data-f167="=="]');pg.wait_for_timeout(250)
         ok(note(pg).split('\n')[0]=='==가나다==','H 단추가 선택한 글을 ==로 감쌈',note(pg))
         pg.click('[data-f167="=="]');pg.wait_for_timeout(250)
         ok(note(pg).split('\n')[0]=='가나다','한 번 더 누르면 풀림',note(pg))
@@ -72,9 +75,9 @@ with sync_playwright() as pw:
         pg.dblclick('.gp168');pg.wait_for_timeout(300)
         ok(pg.evaluate("TASKS[__tid].nh168===undefined"),'두 번 누르면 자동 높이로(저장 지움)')
         # 원문 단추
-        pg.click('[data-raw168]');pg.wait_for_timeout(300)
+        pg.keyboard.press('Control+/');pg.wait_for_timeout(300)
         ok(pg.evaluate("!document.getElementById('tsNote').classList.contains('hid78')"),'원문 단추: 옛 글 칸으로')
-        pg.click('[data-raw168]');pg.wait_for_timeout(300)
+        pg.keyboard.press('Control+/');pg.wait_for_timeout(300)
         ok(pg.evaluate("!!document.getElementById('lv168')&&!document.getElementById('lv168').closest('.hid78')"),'다시 누르면 라이브')
         ok(not errs,'오류 없음',errs[:3]);b.close()
 print('FAILS',len(F),F)
