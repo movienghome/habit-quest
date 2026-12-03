@@ -226,7 +226,7 @@ function fill141(){
   const pb=$('pin141');
   if(pb){const chips=pins.map(a=>{const n=(day.entries||[]).filter(e=>e.kind==='act'&&e.aid===a.id).length;
       return `<span class="pq141" data-rowid="${esc(a.id)}"><span class="hand fh" data-drag="row:${esc(a.id)}" data-dragmode="now" aria-label="${esc(a.name)} 끌어서 순서 바꾸기">⋮⋮</span><button type="button" class="chipbtn p141${n?' on':''}" data-p141="${esc(a.id)}" aria-label="${esc(a.name)} 했어요 기록${n?' · 오늘 '+n+'번':''}">${n?'✓':'○'} ${esc(a.name)}${n>1?' ×'+n:''}</button></span>`}).join('');
-    pb.innerHTML=chips?`<div class="m141p" data-drop="reorder:pin141">${chips}</div>`:'<div class="tiny muted">기록하기 → 행동/습관에서 행동 이름을 눌러 📌 고정하면 여기서 바로 기록해요.</div>'}}
+    pb.innerHTML=chips?`<div class="m141p" data-drop="reorder:pin141">${chips}${window.pinTog171?window.pinTog171():''}</div>`:'<div class="tiny muted">기록하기 → 행동/습관에서 행동 이름을 눌러 📌 고정하면 여기서 바로 기록해요.</div>'}}
 // 빠른 기록(📌) 순서: 끌어서 바꾸기 — C.pin133(카드 id 목록)을 그대로 다시 배열
 dndEnd=(function(prev){return function(x,y){
   const d=DND&&DND.drop;
@@ -241,7 +241,7 @@ addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='w141f')return;e.pr
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{fill141()}catch(e){console.error(e)}return r}})(renderHome);
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('#pin141 [data-p141]');
   if(!b){if(T.closest('#meal141 [data-food],#meal141 [data-foodcheck]')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}return}
-  e.preventDefault();e.stopPropagation();if(!ready)return;ui.off=0;const a=C.actions.find(x=>x.id===b.dataset.p141);if(a)doAction(a)},true);
+  e.preventDefault();e.stopPropagation();if(!ready)return;ui.off=0;const a=C.actions.find(x=>x.id===b.dataset.p141);if(a){if(window.pinEdit171&&window.pinEdit171(a))return;doAction(a)}},true);
 addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#meal141')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}},true);
 // 처음 한 번: '오늘' 칸 바로 밑에 식사·몸무게, 그 밑에 자주 쓰는 것
 render=(function(prev){return function(){

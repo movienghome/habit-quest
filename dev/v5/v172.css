@@ -1,0 +1,5 @@
+.pt171{min-width:34px;padding:4px 10px;font-size:14px;line-height:1}
+.pt171[aria-pressed="true"]{background:var(--panel);color:var(--ink);border:2px solid var(--ink);font-weight:700;font-size:12.5px}
+.pe171 .p141{border-style:dashed;border-width:2px}
+.pe171 .p141::before{content:'✎ '}
+.p141{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

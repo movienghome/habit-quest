@@ -6,7 +6,7 @@
   if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.58</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1357a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1358a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3444,6 +3444,11 @@ mark.hl167{background:#ffe27a;color:#222;border-bottom:2px solid #b8860b;padding
 .ml171>summary::before{content:'▸';font-size:11px}
 .ml171[open]>summary::before{content:'▾'}
 .ml171>summary::-webkit-details-marker{display:none}
+.pt171{min-width:34px;padding:4px 10px;font-size:14px;line-height:1}
+.pt171[aria-pressed="true"]{background:var(--panel);color:var(--ink);border:2px solid var(--ink);font-weight:700;font-size:12.5px}
+.pe171 .p141{border-style:dashed;border-width:2px}
+.pe171 .p141::before{content:'✎ '}
+.p141{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 
 <header class="hud" id="hud">
@@ -20063,7 +20068,7 @@ function fill141(){
   const pb=$('pin141');
   if(pb){const chips=pins.map(a=>{const n=(day.entries||[]).filter(e=>e.kind==='act'&&e.aid===a.id).length;
       return `<span class="pq141" data-rowid="${esc(a.id)}"><span class="hand fh" data-drag="row:${esc(a.id)}" data-dragmode="now" aria-label="${esc(a.name)} 끌어서 순서 바꾸기">⋮⋮</span><button type="button" class="chipbtn p141${n?' on':''}" data-p141="${esc(a.id)}" aria-label="${esc(a.name)} 했어요 기록${n?' · 오늘 '+n+'번':''}">${n?'✓':'○'} ${esc(a.name)}${n>1?' ×'+n:''}</button></span>`}).join('');
-    pb.innerHTML=chips?`<div class="m141p" data-drop="reorder:pin141">${chips}</div>`:'<div class="tiny muted">기록하기 → 행동/습관에서 행동 이름을 눌러 📌 고정하면 여기서 바로 기록해요.</div>'}}
+    pb.innerHTML=chips?`<div class="m141p" data-drop="reorder:pin141">${chips}${window.pinTog171?window.pinTog171():''}</div>`:'<div class="tiny muted">기록하기 → 행동/습관에서 행동 이름을 눌러 📌 고정하면 여기서 바로 기록해요.</div>'}}
 // 빠른 기록(📌) 순서: 끌어서 바꾸기 — C.pin133(카드 id 목록)을 그대로 다시 배열
 dndEnd=(function(prev){return function(x,y){
   const d=DND&&DND.drop;
@@ -20078,7 +20083,7 @@ addEventListener('submit',e=>{const f=e.target;if(!f||f.id!=='w141f')return;e.pr
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{fill141()}catch(e){console.error(e)}return r}})(renderHome);
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('#pin141 [data-p141]');
   if(!b){if(T.closest('#meal141 [data-food],#meal141 [data-foodcheck]')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}return}
-  e.preventDefault();e.stopPropagation();if(!ready)return;ui.off=0;const a=C.actions.find(x=>x.id===b.dataset.p141);if(a)doAction(a)},true);
+  e.preventDefault();e.stopPropagation();if(!ready)return;ui.off=0;const a=C.actions.find(x=>x.id===b.dataset.p141);if(a){if(window.pinEdit171&&window.pinEdit171(a))return;doAction(a)}},true);
 addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#meal141')){ui.off=window.md159off?window.md159off():0;setTimeout(()=>{ui.off=0},0)}},true);
 // 처음 한 번: '오늘' 칸 바로 밑에 식사·몸무게, 그 밑에 자주 쓰는 것
 render=(function(prev){return function(){
@@ -23026,6 +23031,22 @@ window.mealHtml171=function(day,rows){seed();const a=rows(day,C.food.filter(f=>!
   const b=rows(day,T),n=ids.map(id=>+((day.food||{})[id]||0)),tot=n.reduce((x,y)=>x+y,0);
   return a+`<details class="ml171"${OPEN?' open':''}><summary>🍽 식사 세부 <small class="muted">적당·많이·배달/술${tot?' · 오늘 '+n.map((v,i)=>v?['🍚','🍛','🛵'][i]+v:'').filter(Boolean).join(' '):''}</small></summary>${b}</details>`};
 document.addEventListener('toggle',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ml171'))OPEN=e.target.open},true);
+})();
+
+/* ---- v13.58 (w172.js): 📌 빠른 기록 카드 편집 (사용자 12/3 "누르면 지금처럼 기록 · 길게 누르거나 ⋯로 편집") ----
+   누르기=기록(그대로) · 길게 누르기(0.48초, 폰·마우스 모두)/우클릭=그 카드 편집 창(openActionEditor) · 줄 끝 ⋯ = 편집 모드(카드를 누르면 편집이 열림, ✎ 끝으로 나옴 — 세션 동안만). */
+(function(){
+let PE=0,T=0,X=0,Y=0,FIRED=0;
+const chip=e=>e.target&&e.target.closest&&e.target.closest('#pin141 [data-p141]');
+window.pinTog171=()=>`<button type="button" class="chipbtn pt171" data-pt171="1" aria-pressed="${PE?'true':'false'}" aria-label="${PE?'편집 모드 끝내기':'카드 편집 모드'}" title="${PE?'눌러서 끝내기':'카드 편집 (카드를 길게 눌러도 돼요)'}">${PE?'✎ 끝':'⋯'}</button>`;
+window.pinEdit171=a=>{if(FIRED){FIRED=0;return true}if(PE){openActionEditor(a.id);return true}return false};
+function open(b){FIRED=1;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}openActionEditor(b.dataset.p141)}
+addEventListener('pointerdown',e=>{const b=chip(e);if(!b||e.button>0)return;FIRED=0;clearTimeout(T);X=e.clientX;Y=e.clientY;T=setTimeout(()=>{T=0;open(b)},480)},true);
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{clearTimeout(T);T=0},true));
+addEventListener('pointermove',e=>{if(T&&(Math.abs(e.clientX-X)>8||Math.abs(e.clientY-Y)>8)){clearTimeout(T);T=0}},true);
+addEventListener('contextmenu',e=>{const b=chip(e);if(!b)return;e.preventDefault();clearTimeout(T);T=0;open(b)},true);
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-pt171]');if(!b)return;e.preventDefault();e.stopPropagation();PE=PE?0:1;render();if(PE)toast('카드를 누르면 편집이 열려요')},true);
+renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{const p=$('pin141');if(p)p.classList.toggle('pe171',!!PE)}catch(e){}return r}})(renderHome);
 })();
 
 route();boot();
