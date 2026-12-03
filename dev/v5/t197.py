@@ -7,6 +7,7 @@ def ok(c,m,x=None):print(('PASS ' if c else 'FAIL ')+m+((' · '+str(x)) if x is 
 with sync_playwright() as pw:
     for w in (1400,390):
         b,pg=run(pw,w,900);closepops(pg)
+        pg.evaluate("window.lv168&&(window.lv168.raw=true)")   # v13.58: 이 시험은 원문 글 칸 기준
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.evaluate("(()=>{const t=newTask({title:'서식 시험'});saveTask(t);window.__tid=t.id;openTaskSheet(t.id)})()");pg.wait_for_timeout(600)
         has=pg.evaluate("!!document.getElementById('tsNote')")

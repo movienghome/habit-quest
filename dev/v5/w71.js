@@ -419,7 +419,7 @@ suggestions=(function(prev){return function(){const out=prev.apply(this,argument
 
 /* ---- 16) 폰: 키보드가 올라와 높이만 바뀔 땐 화면 배치를 다시 하지 않기 (입력하다 튕기던 것) ---- */
 var VW71=innerWidth;
-function kbOnly71(){const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);const same=innerWidth===VW71;VW71=innerWidth;return typing&&same}
+function kbOnly71(){const ae=document.activeElement,typing=ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable);const same=innerWidth===VW71;VW71=innerWidth;return typing&&same}
 applyLog59=(function(prev){return function(){if(kbOnly71())return;return prev.apply(this,arguments)}})(applyLog59);
 
 /* ---- 17) 기능 지도 ---- */
