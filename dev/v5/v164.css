@@ -1,0 +1,5 @@
+/* v13.56 경보판 줄을 눌러 설명 보기 */
+.alerts li.x164{cursor:pointer}
+.alerts li.x164:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.alerts li .i164{margin-left:2px}
+.l100 .r100[data-d164]{cursor:pointer}

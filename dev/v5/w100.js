@@ -14,14 +14,14 @@ function proof100(){
   const tot=ks.length,wk=ks.filter(k=>k>=ws&&k<=we).length;
   const avg=tot?Math.round(ks.reduce((s,k)=>s+(+B[k].n||1),0)/tot*10)/10:0;
   const lastK=tot?ks[tot-1]:'',last=lastK?B[lastK]:null;
-  const rec=ks.slice(-5).reverse().map(k=>{const b=B[k];return `<li class="r100"><span class="num">${esc(fmtD(k))}</span><span>${+b.n>1?b.n+'일 만에':'하루 쉬고'} 돌아옴</span><span class="tiny muted">${FROM100[b.from]||''}</span></li>`}).join('');
+  const rec=ks.slice(-5).reverse().map(k=>{const b=B[k];return `<li class="r100" data-d164="${esc(k)}" role="button" tabindex="0" title="눌러서 언제 넘어졌고 어떻게 일어섰는지 보기"><span class="num">${esc(fmtD(k))}</span><span>${+b.n>1?b.n+'일 쉬고':'하루 쉬고'} 돌아옴 ›</span><span class="tiny muted">${FROM100[b.from]||''}</span></li>`}).join('');
   const cmpc=(l,v,sub)=>`<div><span class="tiny muted">${l}</span><b class="num">${v}</b><span class="tiny muted">${sub}</span></div>`;
   const rt=`<div class="cmp59">${cmpc('🌱 돌아온 횟수',tot+'번',`이 주 ${wk}번`)}${cmpc('⏳ 평균',tot?avg+'일':'-',tot?'쉬고 돌아오기까지':'아직 없어요')}${cmpc('🕘 마지막',last?esc(fmtD(lastK)):'-',last?(+last.n>1?last.n+'일 만에':'하루 쉬고'):'')}</div>
     ${rec?`<ul class="l100">${rec}</ul>`:'<p class="small muted" style="margin:6px 0 0">쉬거나 힘든 날 다음 날 첫 걸음을 떼면 여기에 쌓여요. 못 한 날이 있어도 다시 오는 게 기록이 돼요.</p>'}`;
   const ev=ev100(ws),all=brvAll100(),shown=ev.slice(0,12);
   const bl=ev.length?`<ul class="l100">${shown.map(([k,e])=>`<li class="r100"><span class="num">${esc(wdOf(k))} ${esc(fmtD(k))}</span><span>⚔ ${esc(e.name||'용기')}${e.bv82?' <span class="tiny muted" title="끝낸 뒤에 용기로 표시했어요">🕘 나중에 붙임</span>':''}</span><span class="tiny num">${(+e.xp)?'✨'+(+e.xp):''}</span></li>`).join('')}${ev.length>12?`<li class="tiny muted">…외 ${ev.length-12}번</li>`:''}</ul>`
     :'<p class="small muted" style="margin:6px 0 0">이 주에는 용기 기록이 아직 없어요. 할 일 상세의 ⚔️ 칩이나 끝낸 뒤 알림의 ⚔️로 붙일 수 있어요.</p>';
-  return `<div class="panel pf100"><div class="ptitle"><h2>🌱 다시 일어난 증거</h2><span class="tiny muted">쌓이기만 하고 줄지 않아요</span></div>${rt}
+  return `<div class="panel pf100"><div class="ptitle"><h2>🌱 다시 일어난 증거</h2><span class="row" style="gap:6px"><span class="tiny muted">쌓이기만 하고 줄지 않아요</span><button type="button" class="qbtn" data-h164="proof" aria-label="설명">?</button></span></div>${rt}
     <h3 class="h100">⚔ ${off?off===1?'지난주':off+'주 전':'이번 주'} 용기 낸 일 · ${ev.length}번 <span class="tiny muted">(지금까지 ${all}번)</span></h3>${bl}</div>`;
 }
 reviewHTML59=(function(prev){return function(){const h=prev.apply(this,arguments);

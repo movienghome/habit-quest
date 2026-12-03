@@ -302,16 +302,14 @@
     try{if(!dragK93())return;const sc=document.querySelector('#sheetC .tt93s');if(!sc)return;const r=sc.getBoundingClientRect(),y=DND.lastY,x=DND.lastX;
       if(x>=r.left&&x<=r.right){if(y>r.top&&y<r.top+40)sc.scrollTop-=12;else if(y<r.bottom&&y>r.bottom-40)sc.scrollTop+=12}}catch(e){}}})(dndAutoScroll);
 
-  /* ---- 홈 오늘 칸 한 줄 (밤 시각 이후 · 내일 짜기를 안 끝냈을 때만 · 오늘 밤은 × 로 닫기) ---- */
+  /* ---- 홈 오늘 칸 한 줄 (v13.56: 시간·끝냄·닫기와 상관없이 언제나 보임 — 사용자 12/3 "내일 짜기 칩도 시간 상관없이 언제나") ---- */
   function line93(){
     document.querySelectorAll('.n93').forEach(x=>x.remove());
     if(typeof ready!=='undefined'&&!ready)return;
-    const n=new Date();if(n.getHours()*60+n.getMinutes()<hm80(at93()))return;
-    if(ui.n93x===midKey68())return;
-    const k=KEY();if(done93()[k])return;
+    const k=KEY();
     const p=document.querySelector('.htoday');if(!p)return;
-    const c=tasksOn(k).filter(t=>t.status===0&&!t.cb76&&!t.ml80).length;
-    p.insertAdjacentHTML('beforeend',`<div class="n93"><button type="button" class="chipbtn" data-w93open="1">🌙 내일 짜기</button><span class="tiny muted"> 내일 할 일 ${c}개</span><button type="button" class="ib" data-w93x="1" aria-label="오늘 밤은 닫기" title="오늘 밤은 닫기">×</button></div>`);
+    const c=tasksOn(k).filter(t=>t.status===0&&!t.cb76&&!t.ml80).length,dn=!!done93()[k];
+    p.insertAdjacentHTML('beforeend',`<div class="n93"><button type="button" class="chipbtn" data-w93open="1">🌙 내일 짜기</button><span class="tiny muted"> ${dn?'✓ 짜 둠 · ':''}내일 할 일 ${c}개</span></div>`);
   }
   render=(function(prev){return function(){const r=prev.apply(this,arguments);try{line93()}catch(e){console.error(e)}return r}})(render);
   setInterval(()=>{try{if(!document.hidden)line93()}catch(e){}},60000);
@@ -325,7 +323,7 @@
   renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);try{const b=$('calPlanBtn');if(b){b.title='내일 짜기 (시간표 짜기)';b.setAttribute('aria-label','내일 짜기')}}catch(e){console.error(e)}return r}})(renderCal);
 
   F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
-    ['🌙 내일 짜기','홈 오늘 칸(밤) · 캘린더 줄 🌙 (폰은 ⋯ 설정)','전날 밤 한 화면에서 내일 시간표를 짜요: 📌 정해진 일정(시각 먼저) → 🔁 주 N회 → 🗓 종일 칸 일 → 🧽 관리. 모든 단계에 내일 시간표가 같이 보여요 — 일을 누르고 시간표 빈 곳을 눌러 놓고, 놓인 일(이미 정해진 일정도)을 눌러 옮기고, 길이는 ±15분. 마지막 줄에 놓은 시간/하루 예산. "내일 짜기 끝"을 누르면 그날 밤엔 다시 안 떠요. 뜨는 시각과 단계 순서는 ⚙ 설정에서 바꿔요.',()=>{open93()},'내일 짜기 시간표 전날 밤 정해진 일정 주 N회 종일 칸 관리 하루 예산']])}})(F67);
+    ['🌙 내일 짜기','홈 오늘 칸(늘 보임) · 캘린더 줄 🌙 (폰은 ⋯ 설정)','전날 밤 한 화면에서 내일 시간표를 짜요: 📌 정해진 일정(시각 먼저) → 🔁 주 N회 → 🗓 종일 칸 일 → 🧽 관리. 모든 단계에 내일 시간표가 같이 보여요 — 일을 누르고 시간표 빈 곳을 눌러 놓고, 놓인 일(이미 정해진 일정도)을 눌러 옮기고, 길이는 ±15분. 마지막 줄에 놓은 시간/하루 예산. "내일 짜기 끝"을 누르면 그날 밤엔 다시 안 떠요. 뜨는 시각과 단계 순서는 ⚙ 설정에서 바꿔요.',()=>{open93()},'내일 짜기 시간표 전날 밤 정해진 일정 주 N회 종일 칸 관리 하루 예산']])}})(F67);
   /* ---- v10.6: 뒤로 가기 — 상세·끼니 창에서 '← 뒤로'(위) / 닫은 뒤 '← 내일 짜기로 돌아가기'(알약)로 내일 짜기 복귀 ---- */
   cur61=(function(prev){return function(){try{if(typeof sheetOpen61==='function'&&sheetOpen61()&&sheetCtx&&sheetCtx.w93&&W)return{k:'w93',id:'w93',n:'🌙 내일 짜기'}}catch(e){}return prev.apply(this,arguments)}})(cur61);
   goBack61=(function(prev){return function(){const top=NAV61[NAV61.length-1];

@@ -1261,7 +1261,7 @@ function buildAlerts(){
   if(recent.length>=3&&prev.length>=3)C.areas.filter(a=>typeof akOf101!=='function'||akOf101(a.id)==='c').forEach(a=>{const r=avg(recent.map(d=>areaValues(d)[a.id])),p=avg(prev.map(d=>areaValues(d)[a.id]));
     if(r-p<=-8)out.push(['warn','⚠',`${a.name} 컨디션이 지난주보다 ${Math.round(p-r)}점 내려갔어요.`]);else if(r-p>=8)out.push(['good','✦',`${a.name} 컨디션이 지난주보다 ${Math.round(r-p)}점 올랐어요.`])});
   const badCount={};lastNDates(7).forEach(k=>((DAYS[k]&&DAYS[k].entries)||[]).forEach(e=>{if(e.kind==='act'&&e.type==='bad')badCount[e.name]=(badCount[e.name]||0)+1}));
-  Object.entries(badCount).forEach(([n,c])=>{if(c>=3)out.push(['warn','⚠',`이번 주 '${n}' ${c}번. 컨디션을 가장 많이 깎는 행동이에요.`])});
+  Object.entries(badCount).forEach(([n,c])=>{if(c>=3)out.push(['warn','⚠',`최근 7일 '${n}' ${c}번. 같은 나쁜 행동이 3번 넘게 반복돼 점수가 더 깎여요.`])});
   const cs=cleanStreak();if(cs.past>=2)out.push(['good','✨',`나쁜 행동 없는 날 ${cs.past}일째${cs.today?' (오늘도 지금까지 깨끗해요)':''}. ${cs.past+1>=7?'':'7일이면 업적이에요.'}`]);
   C.jars.forEach(j=>{let c=0;lastNDates(7).forEach(k=>((DAYS[k]&&DAYS[k].entries)||[]).forEach(e=>{if(e.jar===j.id)c+=SZW[typeOf(j,e.mt).size]||1}));
     const L=jarLayout(j),left=L.cap-L.acc;if(c>=2&&left>0){const dd=Math.ceil(left/(c/7));if(dd<=7)out.push(['good','🔮',`이 속도면 ${dd<=1?'내일':dd+'일 뒤'} '${j.name}' 병이 가득 차요.`])}});
