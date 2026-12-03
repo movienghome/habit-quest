@@ -63,4 +63,18 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['🧺 관리 상태 막대(생활)','홈 전투 카드 영역 막대 줄 → 🧺 생활 막대 누르기','관리 영역(생활)은 HP에 안 들어가고, 제때 하고 있는 관리 할 일 비율로 막대가 오르내려요. 누르면 밀린 관리 목록과 🧽 관리 창 열기.',()=>{location.hash='#home'}]])}})(F67);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c148]');if(!b)return;e.preventDefault();
   try{closeInfo()}catch(_){}setTimeout(()=>careSheet76(),0)});
+/* v13.55: 생활이 '🧺 관리 상태'에서 다시 컨디션·진척으로 되돌아가 있으면(다른 기기의 옛 설정이 서버를 덮어쓰는 등) 홈을 그리기 전에 'k'로 되돌림.
+   한 번짜리 이주(f5mig148)는 플래그가 이미 켜져 있으면 다시 안 돌아서, 값만 옛것으로 바뀐 경우를 못 고쳤음(사용자 12/3: '자꾸 이전으로 돌아가').
+   사용자가 영역 종류 칩(data-ak101)으로 직접 고른 값은 C.akU148에 기억 — 지금 값이 그 직접 고른 값이면 그대로 둠(되돌리기 길 유지). */
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ak101]');if(!b||!C)return;   // window 캡처 — w101의 document 캡처 처리보다 먼저
+  try{const p=String(b.dataset.ak101).split(':');if(p[0]&&p[1])C.akU148=Object.assign({},C.akU148||{},{[p[0]]:p[1]})}catch(_){}},true);
+function heal148(){if(!C||!ready72()||!C.f5mig148||!C.ak101)return false;
+  const a=(C.areas||[]).find(x=>x.id==='life'||x.name==='생활');if(!a)return false;
+  const cur=C.ak101[a.id];if(cur==='k')return false;
+  const u=C.akU148&&C.akU148[a.id];if(u&&u!=='k'&&u===cur)return false;   // 사용자가 지금 값을 직접 골랐음
+  C.ak101=Object.assign({},C.ak101,{[a.id]:'k'});
+  C.heal148={at:gk76(),n:((C.heal148&&C.heal148.n)||0)+1,was:String(cur==null?'':cur)};
+  save('config');return true}
+render=(function(prev){return function(){let h=false;try{h=heal148()}catch(e){console.error(e)}const r=prev.apply(this,arguments);
+  try{if(h)setTimeout(()=>toast('생활을 🧺 관리 상태 막대로 되돌렸어요 (설정이 옛 값으로 바뀌어 있었어요)'),600)}catch(e){console.error(e)}return r}})(render);
 })();
