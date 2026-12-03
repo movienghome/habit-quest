@@ -84,6 +84,12 @@ function wrap(mk,ph){const k=mk.length;let s=range();if(!s){const n=ED.L.length-
   if(s.a.i===s.b.i)struct(L,A,r1,r2);else struct(L,A,r2)}
 const wrap0=wrap167;
 wrap167=function(mk,ph){if(ED.raw||!root())return wrap0.apply(this,arguments);wrap(mk,ph)};
+/* ☐ 체크박스로 (w167 chk167을 라이브 칸용으로 다시 대입) — 고른 줄 전부, 안 골랐으면 커서 줄. 끝이 다음 줄 맨 앞이면 그 줄은 뺌. */
+function box(){let s=range();if(!s){const n=ED.L.length-1;activate(n,ED.L[n].length);s=range()}if(!s)return;
+  const i0=s.a.i;let i1=s.b.i;if(!s.col&&i1>i0&&s.b.r===0)i1--;
+  const L=ED.L.slice(),seg=chkLines167(L.slice(i0,i1+1));L.splice(i0,i1-i0+1,...seg);struct(L,i1,L[i1].length)}
+const chk0=chk167;
+chk167=function(){if(ED.raw||!root())return chk0.apply(this,arguments);box()};
 /* ---- 짜기 ---- */
 function sizeApply(t){const R=root(),ta=$('tsNote');const h=t&&t.nh168>=40?t.nh168:0;
   if(R){R.style.height=h?h+'px':'';R.style.maxHeight=h?'none':''}

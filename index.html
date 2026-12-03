@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.58</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.59</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1358a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1359a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3449,6 +3449,12 @@ mark.hl167{background:#ffe27a;color:#222;border-bottom:2px solid #b8860b;padding
 .pe171 .p141{border-style:dashed;border-width:2px}
 .pe171 .p141::before{content:'✎ '}
 .p141{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* v13.59 시간표 끝낸 관리 묶음 칩(w173) */
+.cchip.done.d84.b173{cursor:pointer;font-weight:700}
+.cchip.done.d84.b173:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.b173l{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.b173r{width:100%;text-align:left;min-height:38px;padding:6px 10px;border:1px dashed var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
 </style>
 
 <header class="hud" id="hud">
@@ -22667,19 +22673,29 @@ function wrap167(mk,ph){const ta=$('tsNote'),t=TASKS[(sheetCtx||{}).task];if(!ta
   if(v.slice(s-L,s)===mk&&v.slice(e,e+L)===mk&&s!==e){ta.value=v.slice(0,s-L)+v.slice(s,e)+v.slice(e+L);ta.setSelectionRange(s-L,e-L)}   // 이미 감쌌으면 풀기
   else{ta.value=v.slice(0,s)+mk+sel+mk+v.slice(e);ta.setSelectionRange(s+L,s+L+sel.length)}
   ta.focus();try{tsCommit(false)}catch(x){console.error(x)}}
+/* ☐ 체크박스로: 고른 줄(안 골랐으면 커서 줄) 앞에 `- [ ] `. 점 목록 줄은 `[ ]`만 더함. 고른 줄이 전부 체크박스면 풀어서 글로(토글). 빈 줄은 건너뜀. */
+function chkLines167(L){const CB=/^(\s*)[-+*]\s+\[[ xX]\]\s?/,T=L.map((x,i)=>x.trim()?i:-1).filter(i=>i>=0),tg=T.length?T:[0];
+  const all=tg.every(i=>CB.test(L[i]));
+  return L.map((x,i)=>{if(tg.indexOf(i)<0)return x;if(all)return x.replace(CB,'$1');if(CB.test(x))return x;const m=/^(\s*)(?:[-+*]\s+)?(.*)$/.exec(x);return m[1]+'- [ ] '+m[2]})}
+function chk167(){const ta=$('tsNote'),t=TASKS[(sheetCtx||{}).task];if(!ta||!t)return;
+  if(ta.hidden||ta.style.display==='none'){try{o78(t).nedit=1;note79($('sheetC'),t)}catch(e){}}
+  const v=ta.value,s=ta.selectionStart,e0=ta.selectionEnd,e=(e0>s&&v[e0-1]==='\n')?e0-1:e0,a=v.lastIndexOf('\n',s-1)+1;let b=v.indexOf('\n',e);if(b<0)b=v.length;
+  const out=chkLines167(v.slice(a,b).split('\n')).join('\n');
+  ta.value=v.slice(0,a)+out+v.slice(b);ta.setSelectionRange(a,a+out.length);ta.focus();try{tsCommit(false)}catch(x){console.error(x)}}
 function shrink167(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
   im.onload=()=>{try{const m=Math.max(im.width,im.height),k=m>800?800/m:1,c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
     const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
     let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>135000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}   // base64 약 135KB = 100KB쯤
     res(d)}catch(e){rej(e)}};im.onerror=()=>rej(new Error('img'));im.src=u})}
 function bar167(sc,t){const ta=$('tsNote');if(!ta)return;
-  if(!sc.querySelector('.tb167')){ta.insertAdjacentHTML('beforebegin',`<div class="tb167" role="toolbar" aria-label="메모 서식"><button type="button" data-f167="**" title="굵게 (Ctrl+B)" aria-label="굵게"><b>B</b></button><button type="button" data-f167="*" title="기울임 (Ctrl+I)" aria-label="기울임"><i>I</i></button><button type="button" data-f167="==" title="하이라이트 (Ctrl+Shift+H)" aria-label="하이라이트"><mark class="hl167">H</mark></button><button type="button" data-f167="~~" title="취소선" aria-label="취소선"><s>S</s></button><button type="button" data-img167="1" title="이미지 붙이기 (최대 3장)" aria-label="이미지 붙이기">🖼</button><input type="file" accept="image/*" hidden id="f167"></div>`)}
+  if(!sc.querySelector('.tb167')){ta.insertAdjacentHTML('beforebegin',`<div class="tb167" role="toolbar" aria-label="메모 서식"><button type="button" data-f167="**" title="굵게 (Ctrl+B)" aria-label="굵게"><b>B</b></button><button type="button" data-f167="*" title="기울임 (Ctrl+I)" aria-label="기울임"><i>I</i></button><button type="button" data-f167="==" title="하이라이트 (Ctrl+Shift+H)" aria-label="하이라이트"><mark class="hl167">H</mark></button><button type="button" data-f167="~~" title="취소선" aria-label="취소선"><s>S</s></button><button type="button" data-chk167="1" title="체크박스로 (고른 줄 앞에 - [ ] · 다시 누르면 풀기)" aria-label="체크박스로">☐</button><button type="button" data-img167="1" title="이미지 붙이기 (최대 3장)" aria-label="이미지 붙이기">🖼</button><input type="file" accept="image/*" hidden id="f167"></div>`)}
   let g=sc.querySelector('.im167');if(!g){const a=sc.querySelector('.nv79')||ta;a.insertAdjacentHTML('afterend','<div class="im167"></div>');g=sc.querySelector('.im167')}
   const a=t.imgs167||[];g.hidden=!a.length;g.innerHTML=a.map((d,i)=>`<span class="i167"><img src="${d}" alt="메모 이미지 ${i+1}" data-z167="${i}"><button type="button" data-x167="${i}" aria-label="이미지 지우기">✕</button></span>`).join('')}
 drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{const sc=$('sheetC'),t=TASKS[(sheetCtx||{}).task];if(sc&&t&&$('tsTitle'))bar167(sc,t)}catch(e){console.error(e)}return r}})(drawTaskSheet);
 addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.tb167 button'))e.preventDefault()},true);
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-f167]'))){e.preventDefault();e.stopPropagation();wrap167(b.dataset.f167,'글');return}
+  if(T.closest('[data-chk167]')){e.preventDefault();e.stopPropagation();chk167();return}
   if(T.closest('[data-img167]')){e.preventDefault();e.stopPropagation();const t=TASKS[(sheetCtx||{}).task];if(!t)return;if((t.imgs167||[]).length>=3){toast('이미지는 할 일마다 3장까지예요');return}const f=$('f167');if(f){f.value='';f.click()}return}
   if((b=T.closest('[data-x167]'))){e.preventDefault();e.stopPropagation();const t=TASKS[(sheetCtx||{}).task];if(!t)return;(t.imgs167=t.imgs167||[]).splice(+b.dataset.x167,1);if(!t.imgs167.length)delete t.imgs167;saveTask(t);bar167($('sheetC'),t);return}
   if((b=T.closest('[data-z167]'))){e.preventDefault();e.stopPropagation();b.closest('.i167').classList.toggle('big')}},true);
@@ -22774,6 +22790,12 @@ function wrap(mk,ph){const k=mk.length;let s=range();if(!s){const n=ED.L.length-
   if(s.a.i===s.b.i)struct(L,A,r1,r2);else struct(L,A,r2)}
 const wrap0=wrap167;
 wrap167=function(mk,ph){if(ED.raw||!root())return wrap0.apply(this,arguments);wrap(mk,ph)};
+/* ☐ 체크박스로 (w167 chk167을 라이브 칸용으로 다시 대입) — 고른 줄 전부, 안 골랐으면 커서 줄. 끝이 다음 줄 맨 앞이면 그 줄은 뺌. */
+function box(){let s=range();if(!s){const n=ED.L.length-1;activate(n,ED.L[n].length);s=range()}if(!s)return;
+  const i0=s.a.i;let i1=s.b.i;if(!s.col&&i1>i0&&s.b.r===0)i1--;
+  const L=ED.L.slice(),seg=chkLines167(L.slice(i0,i1+1));L.splice(i0,i1-i0+1,...seg);struct(L,i1,L[i1].length)}
+const chk0=chk167;
+chk167=function(){if(ED.raw||!root())return chk0.apply(this,arguments);box()};
 /* ---- 짜기 ---- */
 function sizeApply(t){const R=root(),ta=$('tsNote');const h=t&&t.nh168>=40?t.nh168:0;
   if(R){R.style.height=h?h+'px':'';R.style.maxHeight=h?'none':''}
@@ -23047,6 +23069,46 @@ addEventListener('pointermove',e=>{if(T&&(Math.abs(e.clientX-X)>8||Math.abs(e.cl
 addEventListener('contextmenu',e=>{const b=chip(e);if(!b)return;e.preventDefault();clearTimeout(T);T=0;open(b)},true);
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-pt171]');if(!b)return;e.preventDefault();e.stopPropagation();PE=PE?0:1;render();if(PE)toast('카드를 누르면 편집이 열려요')},true);
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{const p=$('pin141');if(p)p.classList.toggle('pe171',!!PE)}catch(e){}return r}})(renderHome);
+})();
+
+/* ---- v13.59 (w173.js): 관리↔위생 기본 목록 · 시간표 끝낸 관리 묶음 칩 (사용자 12/3 요청) ----
+   ① 🧽 관리 화면에서 할 일을 적으면 기본 목록이 Personal(`defList71`)이 아니라 이름에 '위생'(또는 hygiene)이 든 목록.
+      거꾸로 위생 목록에 적는 할 일(사이드바에서 위생 목록을 골라 적거나 `^위생`)은 기본이 관리(`%`를 붙여 `parseQuick`→`careOn77` 길을 그대로 탐).
+      `^목록`·`~목록`을 직접 적었거나 `#태그`가 목록에 묶여 있으면 그 목록이 이김. 위생 목록이 없으면 아무것도 안 바꿈.
+   ② 캘린더 시간표(주·3일·1일) 종일 칸의 '끝낸 관리'(✓ 취소선 칩) 둘 이상은 한 칩 `✓ 🧽 관리 n개 함`으로 묶음 — 누르면 무엇을 했는지 목록 창.
+      시각이 있는 끝낸 관리 블록(시간표 격자)·관리 아닌 끝낸 칩(↻ 일퀘 등)·월 보기는 그대로. 한 개뿐이면 이름이 보이게 그대로 둠. */
+(function(){
+const hyg=()=>{try{return (C.lists||[]).find(l=>/위생|hygiene/i.test(l.name||''))||null}catch(e){return null}};
+const careView=()=>{try{const ae=document.activeElement;return curView()==='tasks'&&(C.ui.tasks||{}).sel==='care'&&!!ae&&ae.id==='tAdd'}catch(e){return false}};
+addTaskFrom=(function(prev){return function(raw,o){
+  try{const h=hyg();
+    if(h&&typeof raw==='string'){o=Object.assign({},o);
+      const pq=parseQuick(raw),ex=/(^|\s)[\^~]\S/.test(raw);
+      if(careView()&&!ex&&!o.list&&!tagList71(pq.tags))o.list=h.id;          // 관리 화면 → 위생 목록
+      const rl=ex?pq.list:(pq.list||o.list||tagList71(pq.tags)||defList71());
+      if(rl===h.id&&pq.care77==null&&!/(^|\s)%/.test(raw))raw=String(raw)+' %'}   // 위생 목록 → 관리
+  }catch(e){console.error(e)}
+  return prev.call(this,raw,o)}})(addTaskFrom);
+
+/* ---------- ② 끝낸 관리 묶음 ---------- */
+const idOf=x=>String(x.dataset.drag||'').replace(/^done105:/,'');
+function bundle(){const pane=$('calPane');if(!pane||!calShown())return;
+  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);
+    c.querySelectorAll('.b173').forEach(x=>x.remove());
+    const ch=[...c.querySelectorAll('.dd84')].filter(x=>{const t=TASKS[idOf(x)];return t&&t.care76&&!t.cb76});
+    if(ch.length<2)return;
+    const ids=ch.map(idOf);ch.forEach(x=>x.remove());
+    c.insertAdjacentHTML('beforeend',`<div class="cchip done d84 b173" role="button" tabindex="0" data-b173="${esc(k)}" data-ids173="${ids.join(',')}" title="끝낸 관리 ${ids.length}개 — 눌러서 보기">✓ 🧽 관리 ${ids.length}개 함</div>`)})}
+allday84=(function(prev){return function(){const r=prev.apply(this,arguments);try{bundle()}catch(e){console.error(e)}return r}})(allday84);
+function show(k,ids){const rows=ids.map(id=>TASKS[id]).filter(Boolean);if(!rows.length)return;
+  sheetCtx={b173:k};
+  openSheet(`<div class="sh"><h3>✓ 끝낸 관리 · ${esc(fmtD(k))}(${wdOf(k)}) ${rows.length}개</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+    <ul class="b173l">${rows.map(t=>`<li><button type="button" class="b173r" data-o173="${t.id}"><s>✓ ${esc(t.title)}</s></button></li>`).join('')}</ul>
+    <p class="small muted" style="margin:8px 0 0">이름을 누르면 그 할 일 상세가 열려요.</p>`)}
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
+  if((b=T.closest('[data-b173]'))){e.preventDefault();e.stopPropagation();show(b.dataset.b173,String(b.dataset.ids173||'').split(',').filter(Boolean));return}
+  if((b=T.closest('[data-o173]'))){e.preventDefault();e.stopPropagation();const id=b.dataset.o173;if(TASKS[id])openTaskSheet(id)}},true);
+addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-b173]');if(!b)return;e.preventDefault();b.click()},true);
 })();
 
 route();boot();

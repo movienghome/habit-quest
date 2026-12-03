@@ -1,0 +1,5 @@
+/* v13.59 시간표 끝낸 관리 묶음 칩(w173) */
+.cchip.done.d84.b173{cursor:pointer;font-weight:700}
+.cchip.done.d84.b173:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.b173l{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.b173r{width:100%;text-align:left;min-height:38px;padding:6px 10px;border:1px dashed var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
