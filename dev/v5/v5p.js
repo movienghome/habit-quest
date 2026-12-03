@@ -42,7 +42,7 @@ function applyLog59(){
   const top=v.querySelector(':scope>.panel .spread');
   if(top&&!$('lay59Btn')){const b=document.createElement('button');b.id='lay59Btn';b.className='btn ghost sm';b.type='button';top.appendChild(b)}
   const lb=$('lay59Btn');if(lb)lb.textContent=ed?'✓ 배치 끝':'▦ 화면 배치';
-  let hl=$('lay59Help');if(ed&&!hl&&top){hl=document.createElement('p');hl.id='lay59Help';hl.className='help';hl.style.margin='6px 0 0';hl.textContent='칸마다 위·아래로 순서를, ⇢⇠로 왼쪽·오른쪽 칸(넓은 화면)을, 👁로 숨기기를 정해요. 폰에서는 왼쪽 칸 다음에 오른쪽 칸이 이어져요. ▾를 누르면 그 칸을 접어요.';top.parentElement.appendChild(hl)}
+  let hl=$('lay59Help');if(ed&&!hl&&top){hl=document.createElement('p');hl.id='lay59Help';hl.className='help';hl.style.margin='6px 0 0';hl.textContent='칸마다 위·아래로 순서를, ⇢⇠로 왼쪽·오른쪽 칸(넓은 화면)을, 👁로 숨기기를 정해요. 폰(1단)과 넓은 화면(2단)의 배치는 따로 저장돼요. ▾를 누르면 그 칸을 접어요.';top.parentElement.appendChild(hl)}
   else if(!ed&&hl)hl.remove();
   // 몸 기록 바로 가기 (식사·몸무게 칸)
   if(P.food){const pt=P.food.querySelector(':scope>.ptitle');if(pt&&!pt.querySelector('.body59')){const a=document.createElement('a');a.className='small body59';a.href='#body';a.style.color='var(--accent)';a.style.marginLeft='8px';a.textContent='📈 몸 기록';const ed2=pt.querySelector('a');if(ed2)ed2.after(a);else pt.appendChild(a)}}
