@@ -7,3 +7,7 @@ s=s[:i]+'\n'+rd('w190.js')+s[i:]
 rep('</style>\n\n<header','\n'+rd('v191.css')+'</style>\n\n<header')
 i=s.rindex('\nroute();boot();\n')
 s=s[:i]+'\n'+rd('w191.js')+s[i:]
+# 3단계: w192 📈 추세 통계·조언·몸무게 목표 그 자리 (v192.css)
+rep('</style>\n\n<header','\n'+rd('v192.css')+'</style>\n\n<header')
+i=s.rindex('\nroute();boot();\n')
+s=s[:i]+'\n'+rd('w192.js')+s[i:]
