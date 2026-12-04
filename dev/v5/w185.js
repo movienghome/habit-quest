@@ -52,7 +52,7 @@ window.juice185=juice185;
 commit=(function(prev){return function(){
   let ids=null;try{ids=new Set(curDay().entries.map(x=>x.id))}catch(e){}
   const r=prev.apply(this,arguments);
-  try{if(ids){const ne=curDay().entries.filter(x=>!ids.has(x.id)&&!['chest','boss','wbrave','badge','buy','quest'].includes(x.kind));if(ne.length)setTimeout(()=>juice185(ne),30)}}catch(e){console.error(e)}
+  try{if(ids){const ne=curDay().entries.filter(x=>!ids.has(x.id)&&!['chest','boss','wbrave','badge','buy','quest'].includes(x.kind));if(ne.length)setTimeout(()=>window.juice185(ne),30)}}catch(e){console.error(e)}
   return r}})(commit);
 
 /* ---------- ② 기록 고치기 ↔ 카드 편집 탭 ---------- */

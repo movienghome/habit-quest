@@ -10,6 +10,7 @@ with sync_playwright() as pw:
         b,pg=run(pw,w,900);closepops(pg)
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.evaluate("(()=>{for(const k of ['home','home1']){const H=C.ui[k];if(Array.isArray(H)){for(const id of ['pin141'])if(!H.some(x=>x[0]===id))H.unshift([id,1])}}const a=C.actions.find(x=>x.type==='good'&&!x.doneAt&&!x.opts&&!x.dopa&&!x.unit152&&!x.sl152&&!x.once);C.pin133=[a.id];window.__aid=a.id;save('config');render()})()")
+        pg.evaluate("C.ui.fx186='small'")  # v13.71(w187): 가운데 전투 장면이 길게 누르기 자리를 덮지 않게
         pg.evaluate("location.hash='home'");pg.wait_for_timeout(700)
         sel='#pin141 [data-p141]'
         ok(pg.evaluate("!!document.querySelector('%s')"%sel),f'[{w}] 📌 카드가 보임')

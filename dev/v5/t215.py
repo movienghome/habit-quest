@@ -8,6 +8,7 @@ def ok(c,m,x=None):print(('PASS ' if c else 'FAIL ')+m+((' · '+str(x)) if x is 
 with sync_playwright() as pw:
   for W,H,tag in((390,844,'폰'),(1400,900,'PC')):
     b,pg=run(pw,W,H);closepops(pg);errs.clear()
+    pg.evaluate("()=>{C.ui.fx186='small'}")  # v13.71(w187)부터 기본은 전투 장면 — 이 시험은 '작게'(날아가기)
     pg.evaluate("""()=>{C.actions.push({id:'t215g',name:'시험 좋음',type:'good',area:'body',cond:5,xp:12,gold:4,marble:''},{id:'t215b',name:'시험 나쁨',type:'bad',area:'body',cond:-3,xp:0,gold:0,marble:''});save('config');location.hash='home';render()}""");pg.wait_for_timeout(600)
     # ① 손맛
     pg.evaluate("""()=>{window.__fl=[];new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains('fl185'))__fl.push(n.textContent)}))).observe(document.body,{subtree:true,childList:true})}""")
@@ -27,7 +28,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(900)
     pg.evaluate("()=>{C.ui.fx=false;doAction(C.actions.find(a=>a.id==='t215g'),{direct:true})}");pg.wait_for_timeout(250)
     ok(pg.evaluate("()=>document.querySelectorAll('#fx185 .fl185').length")==0,tag+' ① 전투 연출 끄면 안 날아감')
-    pg.evaluate("()=>{C.ui.fx=true}");pg.wait_for_timeout(1200);closepops(pg)
+    pg.evaluate("()=>{C.ui.fx=true;C.ui.fx186='small'}");pg.wait_for_timeout(1200);closepops(pg)
     # ② 탭
     pg.evaluate("()=>{const d=today(),e=[...d.entries].reverse().find(x=>x.aid==='t215g');openDoneSheet({edit:{date:d.date,id:e.id}})}");pg.wait_for_timeout(500)
     ok(pg.evaluate("()=>!!document.querySelector('#sheetC .rt185 [data-rt185=rec][aria-selected=true]')"),tag+' ② 기록 고치기 창 맨 위 탭(이번 기록 선택)')
