@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.62</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.63</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1361a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1363a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3466,6 +3466,26 @@ mark.hl167{background:#ffe27a;color:#222;border-bottom:2px solid #b8860b;padding
 .g174l li{font-size:12px}
 .k148 .track{position:relative}
 .k148 .n174{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;line-height:1.2;padding:0 4px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);pointer-events:none}
+
+/* v13.63 (w178): 월 달력 날짜 목록을 칸 옆 작은 카드로 — 달력 줄이 밀리지 않음 */
+body.calfill63 .mgrid .dp63.dp178{position:absolute;z-index:30;display:block;width:300px;max-width:calc(100% - 12px);background:transparent;border:0;padding:0;overflow:visible;min-height:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64c{max-height:min(340px,58vh);box-shadow:0 6px 22px rgba(0,0,0,.2)}
+body.calfill63 .mgrid .dp63.dp178 .dp64h{padding:8px 6px 6px 12px;flex-wrap:nowrap;min-width:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64h .tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dp178f{display:flex;gap:8px;padding:6px 10px 10px;border-top:1px solid var(--line)}
+.dp178f .ib{flex:1;justify-content:center;text-align:center}
+body.calfill63 .mgrid .dp63.dp178 .dp64l{padding:2px 6px 6px}
+body.calfill63 .mc.open63::after{display:none}
+@media (max-width:759px){body.calfill63 .mgrid .dp63.dp178{position:fixed;left:8px;right:8px;width:auto;max-width:none;top:auto;z-index:60}}
+
+/* v13.63 (w179): 할 일 추가 창 칩 줄 */
+#c132p{align-items:center}
+.ch179{font:inherit;font-size:12.5px;padding:2px 9px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.ch179.on{font-weight:600;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.ch179:hover{background:color-mix(in srgb,var(--ink) 6%,var(--panel))}
+#dd179 button{font:inherit;font-size:13.5px;text-align:left;padding:7px 10px;border:0;background:none;color:var(--ink);border-radius:8px;cursor:pointer}
+#dd179 button:hover{background:color-mix(in srgb,var(--ink) 8%,var(--panel))}
+#dd179 button.on{font-weight:600}
 </style>
 
 <header class="hud" id="hud">
@@ -5384,7 +5404,7 @@ function badDay(k){const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.kind==
 function badMult(a,date,exceptId){
   const P0=C.penalty||{};let same=0;
   for(let i=0;i<7;i++){const d=DAYS[addDays(date,-i)];if(!d)continue;(d.entries||[]).forEach(e=>{if(e.kind==='act'&&e.aid===a.id&&e.id!==exceptId)same++})}
-  let chain=0;for(let i=1;i<=14;i++){if(badDay(addDays(date,-i)))chain++;else break}
+  let chain=0;for(let i=1;i<=14;i++){const kk=addDays(date,-i);if(badDay(kk))chain++;else if(skip176(kk))continue;else break}
   const mult=Math.min(+P0.max||3,1+(+P0.same||0)*same+(+P0.chain||0)*chain);
   return{mult,same,chain};
 }
@@ -5549,13 +5569,13 @@ function syncChain(day){
   if(day.date!==dateKey())return;
   const y=addDays(day.date,-1);if(!DAYS[y]||!isClean(DAYS[y])||!badDay(addDays(y,-1)))return;
   if((day.entries||[]).some(e=>e.kind==='chain'))return;
-  let L=0;for(let i=1;i<=14;i++){if(badDay(addDays(y,-i)))L++;else break}
+  let L=0;for(let i=1;i<=14;i++){const kk=addDays(y,-i);if(badDay(kk))L++;else if(skip176(kk))continue;else break}
   const k=Math.min(L,7),ch=C.chain||{xp:15,gold:10};
   const wj=C.jars.find(j=>j.id==='win');
   applyEntry(day,{kind:'chain',type:'good',name:`흐름 끊기: 나쁜 날 ${L}일 연쇄를 어제 끊었어요`,xp:(+ch.xp||0)*k,gold:(+ch.gold||0)*k,...(wj?{jar:'win',mt:wj.types[0].id}:{})});
   later(()=>toast(`⛓ 어제 나쁜 흐름을 끊었어요 · +${(+ch.xp||0)*k} XP`));void 0&&later(()=>popup('흐름을 끊었어요','⛓️‍💥',`나쁜 날 ${L}일 연쇄를 어제 끊었어요<br><b>+${(+ch.xp||0)*k} XP · ${gtx((+ch.gold||0)*k)}</b>${wj?'<br><span class="muted">이겨냈다 병에 구슬 하나</span>':''}`,'연쇄 끊기'));
 }
-function badChainNow(){let L=0;for(let i=0;i<=14;i++){if(badDay(addDays(dateKey(),-i)))L++;else if(i>0)break;else continue}return L}
+function badChainNow(){let L=0;for(let i=0;i<=14;i++){const kk=addDays(dateKey(),-i);if(badDay(kk))L++;else if(skip176(kk))continue;else if(i>0)break;else continue}return L}
 /* ================= v5: 할 일 완료 · 화면 ================= */
 function completeTask(t,ctx={}){
   if(!guard())return;
@@ -8063,7 +8083,7 @@ function calAddDay(k){
   sheetCtx={cal58:{k}};
   openSheet(`<div class="sh"><h3>📅 ${esc(fmtD(k))} (${wdOf(k)}) · 할 일 추가</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <form class="tadd" data-x58caladd="1"><div class="in"><input id="cal58Add" maxlength="160" placeholder="할 일 (3시, #태그, ~목록, !! 도 돼요)" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">추가</button></div></form>
-    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button><span class="tiny muted">날짜를 두 번 눌러도 하루 보기로 가요.</span></div>`);
+    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button></div>`);
   setTimeout(()=>$('cal58Add')&&$('cal58Add').focus(),60);
 }
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.x58caladd)return;e.preventDefault();e.stopPropagation();
@@ -9732,16 +9752,17 @@ function dp63(){
 renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,arguments);try{if(calShown()&&(C.ui.cal||{}).mode==='month')dp63();else if($('calDay'))$('calDay').hidden=false;
   if(document.body.classList.contains('calfill63')&&!document.body.classList.contains('cal62')){const m=monthKey(ui.calAnchor),[y,mo]=m.split('-').map(Number);$('calTitle').textContent=(y===+dateKey().slice(0,4)?'':y+'년 ')+mo+'월'}
   cal63add();requestAnimationFrame(cal62fit)}catch(e){console.error(e)}return x}})(renderCal);
-// 날짜 한 번 = 그 아래 목록 펼치기/접기 · 빨리 두 번 = 하루 보기 (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
+// 날짜 한 번 = 칸 옆 목록 카드(w178) 열기/닫기 · 빨리 두 번 = 할 일 추가 창(v13.63, 옛: 하루 보기) (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
 var MC63=null;
 addEventListener('click',e=>{
   const c=e.target.closest('#calMain .mc[data-calday]');if(!c)return;const more=e.target.closest('.more');if(!more&&e.target.closest('[data-ctask],button,a,input'))return;
+  if(window.LPF178&&Date.now()-window.LPF178<700){e.preventDefault();e.stopImmediatePropagation();return}   // v13.63: 길게 눌러 할 일 추가를 연 뒤 따라오는 click은 무시
   e.preventDefault();e.stopImmediatePropagation();const k=c.dataset.calday,now=Date.now();
   if(more){MC63=null;ui.calSel=k;ui.cal63=true;ui.calKeepScroll=true;renderCal();return}
-  if(MC63&&MC63.k===k&&now-MC63.t<320){MC63=null;ui.cal63=false;calGoDay(k);return}
+  if(MC63&&MC63.k===k&&now-MC63.t<450){MC63=null;ui.cal63=false;ui.calSel=k;ui.calKeepScroll=true;renderCal();lastPt={x:e.clientX,y:e.clientY};calAddDay(k);return}   // v13.63: 두 번 = 그 날짜로 할 일 추가 창(하루 보기는 카드의 '하루 보기' 단추)
   MC63={k,t:now};
   if(ui.cal63&&ui.calSel===k)ui.cal63=false;else{ui.calSel=k;ui.cal63=true}
-  ui.calKeepScroll=true;renderCal();
+  ui.calKeepScroll=true;renderCal();MC63={k,t:Date.now()};   // v13.63: 다시 그리는 시간이 두 번 누르기 간격에 안 들어가게
   if(ui.cal63)requestAnimationFrame(()=>{const b=document.querySelector('#calMain .dp63');if(b&&!document.body.classList.contains('calfill63'))b.scrollIntoView({block:'nearest'})})},true);
 addEventListener('click',e=>{const b=e.target.closest('[data-dp63x]');if(!b)return;e.preventDefault();e.stopPropagation();ui.cal63=false;renderCal()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.cal63&&curView()==='cal'&&$('sheet').hidden){ui.cal63=false;renderCal()}});
@@ -15639,8 +15660,8 @@ try{dopaMig=(function(prev){return function(){const r=prev.apply(this,arguments)
 /* ---- 2) D8 경보판 '나쁜 날 n일째' ---- */
 function chainInfo98(){
   const t=dateKey(),P0=C.penalty||{},ch=C.chain||{xp:15,gold:10},L=badChainNow(),days=[];
-  for(let i=0;i<=14;i++){const k=addDays(t,-i);if(badDay(k))days.push(k);else if(i>0)break}
-  let before=0;for(let i=1;i<=14;i++){if(badDay(addDays(t,-i)))before++;else break}
+  for(let i=0;i<=14;i++){const k=addDays(t,-i);if(badDay(k))days.push(k);else if(skip176(k))continue;else if(i>0)break}
+  let before=0;for(let i=1;i<=14;i++){const kk=addDays(t,-i);if(badDay(kk))before++;else if(skip176(kk))continue;else break}
   const k=Math.min(L,7);
   return {t,L,days,todayBad:badDay(t),before,P0,ch,k,xp:(+ch.xp||0)*k,gold:(+ch.gold||0)*k,mult0:Math.min(+P0.max||3,1+(+P0.chain||0)*before)}}
 // 추천이 모자랄 때(오늘 이미 다 했거나 없을 때) 빨리 끝나는 좋은 카드로 채움 — 창에서 바로 고르게
@@ -15660,7 +15681,7 @@ function chainSheet98(){
   sheetCtx={c98:1};
   openSheet(`<div class="sh"><h3>⛓ 나쁜 날 ${I.L}일째</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="c76g">왜 나쁜 날인가요?</div>
-    <p class="small muted" style="margin:0">나쁜 행동(▼) 기록이 하나라도 있으면 그날은 나쁜 날이에요. 이어진 날들:</p>${why}
+    <p class="small muted" style="margin:0">${typeof bdOn176==='function'&&bdOn176(I.t)?`그날 컨디션이 오히려 줄었거나(순변화 마이너스) 나쁜 행동(▼) 합이 −${bdThr176()}점 이상이면 나쁜 날이에요. 사소한 ▼ 하나만 있는 날은 '흠 있는 날' — 연쇄를 끊지도 늘리지도 않아요.`:'나쁜 행동(▼) 기록이 하나라도 있으면 그날은 나쁜 날이에요.'} 이어진 날들:</p>${why}
     <div class="c76g">붙는 페널티</div>
     <p class="small" style="margin:0">지금 나쁜 행동을 또 기록하면 점수가 <b>×${I.mult0}</b>로 깎여요.<br><span class="muted">나쁜 날 이어진 하루마다 +${+I.P0.chain||0} · 같은 행동을 7일 안에 또 하면 한 번마다 +${+I.P0.same||0} · 최대 ×${+I.P0.max||3}</span></p>
     <div class="c76g">끊으면 받는 보상</div>
@@ -20722,7 +20743,7 @@ function sum146(D){const t=D.downs.slice(0,2);
 /* HP 설명 창: 옛 글 줄줄이를 '들어가요/안 들어가요/계산' 세 줄로 */
 function how146(){let p={};try{p=hpParts101(curDay())}catch(e){}
   const cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
-  return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
+  return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0&&!(window.hpa175&&hpa175.on(curDay()))?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
     +(ps?`<div><b>⏸ 안 들어가요</b><span>${ps} — 진척·경제는 따로 쌓여요${p.out?` (오늘 ${sg(p.out)})`:''}</span></div>`:'')
     +`<div><b>🧮 계산</b><span>${window.hpa175&&window.hpa175.on(curDay())?'몸·마음 막대의 평균이에요(영역 변화는 그 영역 막대에 그대로, HP엔 영역 수로 나눠 반영) · 0~100':'시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요'}</span></div></div>`}
 
@@ -23261,14 +23282,14 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 /* ================= v13.62 (w175): HP = 몸·마음 막대의 평균 (사용자 12/4 '몸 86·마음 90인데 HP 100은 이상해') =================
    지금까지: HP = 시작값 + 몸 변화 + 마음 변화(합) → 둘 다 오르면 어느 막대보다 높고 100에서 잘렸음.
    새 규칙(`C.f6from175`=처음 켜진 게임 날부터, 지난 날 HP는 옛 규칙 그대로): HP = 🔋 컨디션 영역(몸·마음) 막대 값의 평균 — 막대는 이미 시작값·몸 최대·이월·식사·방치를 다 담고 있음.
-   · ⚔ 용기 기록·카드별 'HP에 넣기'(hk101='c')처럼 컨디션 영역 밖에 적혀도 HP에 늘 들어가던 기록의 컨디션은 영역 수로 나눠 더함.
+   · 카드별 'HP에 넣기'(hk101='c')처럼 컨디션 영역 밖에 적혀도 HP에 들어가던 기록의 컨디션은 영역 수로 나눠 더함. ⚔ 용기 기록은 v13.63(w176)부터 이 통로에서 뺌 — 용기 점수는 그 카드 영역(보통 마음) 막대로만 HP에 들어감.
    · 되돌리기: `C.f6off175=1`(켠 알림의 '되돌리기'). 설명 창 계산식은 w146 `body146`·`how146`이 `D.avg`/`hpa175.on`을 보고 바꿔 그림.
    · 같이: 카드 편집 창에서 컨디션 영역이 아닌 카드(생활·작품 등, 용기·HP에 넣기 제외)는 🔋 입력칸을 가림(값은 그대로 저장). */
 (function(){
 const on175=day=>{try{return !!(day&&C&&C.f6from175&&C.f6off175!==1&&String(day.date||'')>=C.f6from175&&on101()&&new101(day))}catch(_){return false}};
 function cs175(){return C.areas.filter(a=>akOf101(a.id)==='c')}
 function parts175(day){const cs=cs175(),av=areaValues(day)||{};let ex=0;
-  (day.entries||[]).forEach(e=>{if(e&&e.cond&&e.area&&C.areas.some(a=>a.id===e.area)&&akOf101(e.area)!=='c'&&inHP101(e))ex+=e.cond});
+  (day.entries||[]).forEach(e=>{if(e&&e.cond&&e.area&&C.areas.some(a=>a.id===e.area)&&akOf101(e.area)!=='c'&&inHP101(e)&&!brv101(e))ex+=e.cond});
   const n=cs.length||1,bars=cs.map(a=>({id:a.id,n:a.name,v:av[a.id]==null?0:av[a.id]}));
   const sum=bars.reduce((t,b)=>t+b.v,0);
   return {n,bars,ex,exAvg:Math.round(ex/n),hp:clamp(Math.round((sum+ex)/n),0,100)}}
@@ -23295,6 +23316,174 @@ openActionEditor=(function(prev){return function(){const r=prev.apply(this,argum
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('select[data-ae="area"],select[data-ae="hk101"]'))try{deco175()}catch(_){}},true);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['❤️ HP = 몸·마음 평균','홈 전투 카드 HP 숫자 누르기 → 맨 위 계산식','HP는 몸·마음 막대 값의 평균이에요(12/4부터 — 지난 날 HP는 옛 규칙). 막대보다 높게 나오지 않고, 한 영역이 바닥이어도 다른 영역이 반을 받쳐요.',()=>{location.hash='home'}]])}})(F67);
+})();
+
+/* ================= v13.63 (w176): 나쁜 날 판정 '가 + 나' · 용기 점수는 영역 막대로만 HP에 (사용자 12/4) =================
+   ① 나쁜 날(badDay): 그날 ▼ 기록이 있고 (가) 컨디션 순변화(HP에 드는 기록의 cond 합)가 마이너스이거나 (나) ▼ 합이 −`C.bd176thr`(기본 10) 이하일 때.
+      ▼가 있지만 둘 다 아니면 '흠 있는 날'(`skip176`) — 나쁜 날도 깨끗한 날도 아니라 연쇄를 끊지도 늘리지도 않음(v5b·w98 연쇄 loop가 건너뜀).
+      컨디션 점수를 모르는 ▼(cond 0 · HP에 안 드는 카드)가 있으면 옛 규칙대로 나쁜 날. `C.bd176from`(처음 켜진 날)부터, 앞선 날은 옛 규칙. 되돌리기 `C.bd176off=1`.
+   ② ⚔ 용기 기록은 영역과 관계없이 HP에 넣던 통로를 새 HP 규칙(w175 `on175`)에서 뺌(w175 `parts175`). 용기 점수는 그 카드 영역 막대로만. HP 설정 창에 '안 들어가는 용기 카드' 목록. */
+function bdOn176(k){return !!(C&&C.bd176from&&C.bd176off!==1&&String(k||'')>=C.bd176from)}
+function bdThr176(){return Math.max(1,Math.round(+(C&&C.bd176thr)||10))}
+function skip176(k){try{if(!bdOn176(k))return false;const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e&&e.kind==='act'&&e.type==='bad')&&!badDay(k))}catch(_){return false}}
+(function(){
+badDay=(function(prev){return function(k){const r=prev.apply(this,arguments);
+  try{if(!r||!bdOn176(k))return r;
+    const d=DAYS[k];let net=0,down=0,blind=false;
+    (d.entries||[]).forEach(e=>{if(!e)return;const c=+e.cond||0,bad=e.kind==='act'&&e.type==='bad';
+      if(bad&&(!c||!inHP101(e)))blind=true;
+      if(c&&inHP101(e)){net+=c;if(bad)down+=c}});
+    return blind||net<0||-down>=bdThr176()}catch(e){console.error(e);return r}}})(badDay);
+render=(function(prev){return function(){
+  try{if(C&&typeof ready72==='function'&&ready72()&&on101()&&!C.bd176from){C.bd176from=gk76();save('config');
+    let n=0;const show=()=>{try{const t=$('toast');if(t&&t.classList.contains('on')&&++n<8){setTimeout(show,2500);return}   // 다른 알림이 떠 있으면 끝난 뒤에
+      toastAct('⚠ 나쁜 날은 이제 그날 컨디션이 줄었거나 ▼ 합이 −'+bdThr176()+'점 이상일 때만이에요(오늘부터). 사소한 ▼ 하나는 연쇄를 안 올려요.','되돌리기',()=>{C.bd176off=1;save('config');render()},9000)}catch(_){}};
+    setTimeout(show,5200)}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(render);
+akPanel101=(function(prev){return function(){
+  let on=false;try{on=!!(window.hpa175&&hpa175.on(curDay()))}catch(_){}
+  if(!on)return prev.apply(this,arguments);
+  const keep=C.bv101;let h;C.bv101=0;try{h=prev.apply(this,arguments)}finally{C.bv101=keep}
+  const out=C.actions.filter(x=>x.brave&&+x.cond&&akOf101(x.area)!=='c'&&hkOf101(x)!=='c');
+  const note=`<span class="tiny muted">⚔ 용기 점수는 그 카드 영역(보통 🔋 마음) 막대로만 HP에 들어가요${out.length?` · 지금 HP에 안 들어가는 용기 카드 ${out.length}개: ${out.slice(0,6).map(x=>esc(x.name)).join(', ')}${out.length>6?' …':''} — 위 영역 목록에서 눌러 🔋로 바꾸면 들어가요`:''}</span>
+      <label>⚠ 나쁜 날 ▼ 기준 −<input type="number" min="1" max="60" data-f176="thr" value="${bdThr176()}">점</label>`;
+  return h.replace(/<button[^>]*data-bv101[\s\S]*?<\/button>/,note)}})(akPanel101);
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.f176!=='thr')return;e.stopPropagation();
+  const v=Math.round(+t.value);if(!isFinite(v)||v<1)return;C.bd176thr=Math.min(60,v);save('config');render();toast('나쁜 날 ▼ 기준을 −'+C.bd176thr+'점으로 바꿨어요')},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['⚠ 나쁜 날 판정','편집 → 영역 → 🔋 HP에 넣을 영역 → ⚠ 나쁜 날 ▼ 기준','그날 컨디션이 줄었거나 ▼ 합이 기준 이상일 때만 나쁜 날이에요. 사소한 ▼ 하나만 있는 날은 연쇄를 끊지도 늘리지도 않아요.',()=>{location.hash='edit'}]])}})(F67);
+})();
+
+/* ================= v13.63 (w177): 컨디션 영역 상세 창 정리 + 영역별 경보 문구 (사용자 12/4 '오늘 왜 점수가 이런지 깔끔하게 · 마음은 괜찮지만 몸은 안 좋아요') =================
+   · `infoFor('area:id')`(컨디션 영역)의 최종 결과를 다시 짜서 맨 위에 '몸 86 · ⚠ 주의가 필요해요', 그 아래 한 줄 흐름(아침 → 행동 → 식사 → 방치 → 오늘),
+     '올리는 것·내리는 것'은 영역 카드 이름 나열 대신 **오늘 실제 기록**을 점수와 함께(큰 순 3개 + `그 외 n개`로 접음), 요즘 지표·영역 레벨·편집 단추는 접힌 '더 보기'로.
+   · 숫자는 새로 계산하지 않고 이전 창(base44 `case 'area'` 외 감쌈들)이 그린 `.brk` 값을 읽어 씀 → 점수 규칙이 바뀌어도 어긋나지 않음. 행동 합과 안 맞는 차이는 '기타'로 채움.
+   · `infoFor('hp')` 맨 위에 영역별 경보 줄(몸 주의 · 마음 좋음) — 색만으로 구분하지 않게 아이콘·글자. 기준: 70 이상 좋아요 · 40 이상 보통 · 그 아래 주의 */
+(function(){
+const lvl177=v=>v>=70?['✓','좋아요']:v>=40?['–','보통이에요']:['⚠','주의가 필요해요'];
+const sg177=n=>(n>=0?'+':'−')+Math.abs(n);
+function grp177(items){const top=items.slice(0,3),rest=items.slice(3);
+  const li=x=>`<li style="display:flex;justify-content:space-between;gap:8px;padding:2px 0"><span>${esc(x.n)}${x.c>1?' <span class="tiny muted">×'+x.c+'</span>':''}</span><b class="num">${sg177(x.v)}</b></li>`;
+  return `<ul style="list-style:none;margin:2px 0 0;padding:0">${top.map(li).join('')}</ul>${rest.length?`<details style="margin-top:2px"><summary class="tiny muted" style="cursor:pointer">그 외 ${rest.length}개 ${sg177(rest.reduce((t,x)=>t+x.v,0))}</summary><ul style="list-style:none;margin:2px 0 0;padding:0">${rest.map(li).join('')}</ul></details>`:''}`}
+function rebuild177(r,id){
+  const day=today(),ar=C.areas.find(x=>x.id===id);if(!ar||typeof r.b!=='string')return r;
+  const tp=document.createElement('template');tp.innerHTML=r.b;const q=s=>tp.content.querySelector(s);
+  const brk=q('.brk');if(!brk)return r;
+  const sp=[...brk.children].map(x=>x.textContent.replace(/\s+/g,' ').trim()),rows=[];
+  for(let i=0;i+1<sp.length;i+=2)rows.push([sp[i],sp[i+1]]);
+  const num=s=>{const m=String(s).replace('−','-').match(/-?\d+/);return m?+m[0]:0};
+  const today177=rows.length?num(rows[rows.length-1][1]):(areaValues(day)||{})[id]||0;
+  const L=lvl177(today177);
+  const base=rows.find(x=>/시작점/.test(x[0])),acts=rows.find(x=>/행동/.test(x[0])),meal=rows.find(x=>/^식사/.test(x[0]));
+  const neg=rows.filter(x=>/^방치/.test(x[0]));
+  // 오늘 실제 기록(영역 몫)
+  const D=typeof spDay103==='function'?spDay103(day):day,m=new Map();let sum=0;
+  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const k=(e.name||'기록')+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:e.name||'기록',v:0,c:0};o.v+=+e.cond;o.c+=(+e.n||1);m.set(k,o);sum+=+e.cond});
+  const actsV=acts?num(acts[1]):sum,diff=actsV-sum,items=[...m.values()];
+  if(diff)items.push({n:'기타',v:diff,c:1});
+  if(meal&&num(meal[1]))items.push({n:'식사',v:num(meal[1]),c:1});
+  neg.forEach(x=>items.push({n:x[0].replace(/^방치:\s*/,'방치 · '),v:num(x[1]),c:1}));
+  const ups=items.filter(x=>x.v>0).sort((a,b)=>b.v-a.v),dns=items.filter(x=>x.v<0).sort((a,b)=>a.v-b.v);
+  const chip=(l,v,sign)=>`<span style="white-space:nowrap">${l} <b class="num">${sign?sg177(v):v}</b></span>`;
+  const flow=[base?chip('아침',num(base[1])):'',acts?chip('행동·용기',actsV,1):'',meal&&num(meal[1])?chip('식사',num(meal[1]),1):'',neg.length?chip('방치',neg.reduce((t,x)=>t+num(x[1]),0),1):''].filter(Boolean).join(' <span class="muted">→</span> ');
+  const cp=q('.cp103'),tr=q('.tr67'),btn=q('.row');
+  const more=(tr?tr.outerHTML:'')+(btn?btn.outerHTML:'');
+  r.b=`<div class="ar177">
+    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:26px;font-weight:700" class="num">${today177}</span><b>${L[0]} ${esc(ar.name)} ${L[1]}</b></div>
+    <div class="small" style="margin:4px 0 6px;display:flex;gap:4px 6px;flex-wrap:wrap">${flow}<span class="muted">→</span> <b>오늘 <span class="num">${today177}</span></b></div>
+    ${cp?cp.outerHTML:''}
+    ${ups.length?`<div class="small" style="margin-top:6px"><b>▲ 올린 것</b>${grp177(ups)}</div>`:''}
+    ${dns.length?`<div class="small" style="margin-top:6px"><b>▼ 내린 것</b>${grp177(dns)}</div>`:''}
+    ${!ups.length&&!dns.length?`<p class="small muted" style="margin:6px 0 0">오늘은 이 영역에 기록이 아직 없어요.</p>`:''}
+    <p class="tiny muted" style="margin:6px 0 0">다른 영역과 서로 메꿔지지 않아요.</p>
+    ${more?`<details style="margin-top:6px"><summary class="tiny muted" style="cursor:pointer">더 보기 — 요즘 지표 · 영역 레벨 · 편집</summary>${more}</details>`:''}
+  </div>`;
+  return r}
+infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
+  try{if(r&&typeof k==='string'){
+    if(k.startsWith('area:')){const id=k.slice(5);if(akOf101(id)==='c')return rebuild177(r,id)}
+    if(k==='hp'&&typeof r.b==='string'){const day=today(),av=areaValues(day)||{},cs=C.areas.filter(a=>akOf101(a.id)==='c');
+      if(cs.length>1)r.b=`<div class="al177 small" style="display:flex;gap:4px 12px;flex-wrap:wrap;margin:0 0 6px">${cs.map(a=>{const l=lvl177(av[a.id]||0);return `<span><b>${l[0]} ${esc(a.name)}</b> <span class="num">${av[a.id]||0}</span> · ${l[1]}</span>`}).join('')}</div>`+r.b}}}catch(e){console.error(e)}
+  return r}})(infoFor);
+})();
+
+/* ================= v13.63 (w178): 월 달력 — 날짜 한 번 = 칸 옆 작은 카드 · 두 번(폰은 길게 누르기) = 그 날짜 할 일 추가 창 (사용자 12/4) =================
+   · 옛: 날짜를 누르면 그 줄 아래에 가로 전체 패널이 끼어들어(`dp63`→`.dp64` 격자 줄) 달력이 밀리고 일 하나여도 가로로 길어졌음.
+     새: `dp63` 감쌈이 `.dp64`를 `.dp178`(절대 위치 · 폭 300px)로 바꿔 칸 옆에 띄움 → `cal62fit`이 `.dp64`를 못 찾아 줄 높이가 안 늘어남. 폰(760px 미만)은 아래 고정 시트.
+   · 두 번 누르기: v5t.js 클릭 처리가 `calAddDay(k)`를 엶. 폰 길게 누르기(0.5초, 칩·단추 아닌 빈 곳만): 아래 pointer 처리가 `calAddDay`, 뒤따르는 click은 `window.LPF178`로 v5t가 무시.
+   · 카드 밖을 누르면 닫힘(바깥 클릭 처리). */
+(function(){
+function pos178(){const g=document.querySelector('#calMain .mgrid'),b=g&&g.querySelector('.dp178'),c=g&&g.querySelector('.mc.open63');if(!b||!c)return;
+  if(innerWidth<760){const nav=document.querySelector('.bnav'),nh=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;b.style.left=b.style.top='';b.style.bottom=(nh+8)+'px';return}
+  const gr=g.getBoundingClientRect(),cr=c.getBoundingClientRect(),bw=Math.min(300,Math.round(gr.width-12));b.style.width=bw+'px';b.style.bottom='';
+  const bh=b.offsetHeight;let left=cr.left-gr.left+cr.width/2-bw/2;left=Math.max(6,Math.min(gr.width-bw-6,left));
+  let top=cr.bottom-gr.top+4;if(top+bh>gr.height-4)top=cr.top-gr.top-bh-4;if(top<4)top=Math.max(4,gr.height-bh-4);
+  b.style.left=Math.round(left)+'px';b.style.top=Math.round(top)+'px'}
+window.pos178=pos178;
+function conv178(){const g=document.querySelector('#calMain .mgrid'),b=g&&g.querySelector('.dp63.dp64');if(!b)return;
+  b.classList.remove('dp64');b.classList.add('dp178');b.style.gridColumn='auto';b.removeAttribute('data-w');
+  const c=b.querySelector('.dp64c');if(c&&!c.querySelector('.dp178f')){const f=document.createElement('div');f.className='dp178f';[...c.querySelectorAll('.dp64h [data-add83],.dp64h [data-x58day]')].forEach(x=>f.appendChild(x));if(f.children.length)c.appendChild(f)}   // 추가·하루 보기는 아래 줄로(제목 줄이 안 꺾이게)
+  requestAnimationFrame(()=>requestAnimationFrame(pos178))}
+dp63=(function(prev){return function(){const x=prev.apply(this,arguments);try{conv178()}catch(e){console.error(e)}return x}})(dp63);
+addEventListener('resize',()=>{try{pos178()}catch(_){}});
+addEventListener('click',e=>{try{if(!ui.cal63||curView()!=='cal')return;const t=e.target;
+  if(t.closest&&t.closest('.dp178,#calMain .mc,#sheet,.sheet,.menu61,#snack,#pk61,#m61,[data-sheet]'))return;ui.cal63=false;renderCal()}catch(_){}},true);
+// 폰: 날짜 칸 빈 곳 길게 누르기 = 그 날짜 할 일 추가
+let LP=null;
+addEventListener('pointerdown',e=>{try{if(e.pointerType!=='touch'||curView()!=='cal')return;const c=e.target.closest&&e.target.closest('#calMain .mc[data-calday]');if(!c)return;
+  if(e.target.closest('[data-ctask],.cchip,button,a,input,.more,.dp178'))return;
+  const k=c.dataset.calday,x=e.clientX,y=e.clientY;if(LP)clearTimeout(LP.t);
+  LP={x,y,t:setTimeout(()=>{LP=null;window.LPF178=Date.now();ui.cal63=false;ui.calSel=k;ui.calKeepScroll=true;renderCal();lastPt={x,y};calAddDay(k)},500)}}catch(_){}},true);
+addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>6){clearTimeout(LP.t);LP=null}},true);
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{if(LP){clearTimeout(LP.t);LP=null}},true));
+addEventListener('contextmenu',e=>{if(LP||(window.LPF178&&Date.now()-window.LPF178<1200))e.preventDefault()},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🗓 날짜 칸 두 번 누르기','캘린더 → 월 보기 → 날짜 칸을 두 번(폰은 빈 곳 길게) 누르기','그 날짜로 할 일 추가 창이 열려요. 한 번 누르면 칸 옆에 그날 목록 카드가 떠요(하루 보기 단추도 거기에).',()=>{location.hash='cal'}]])}})(F67);
+})();
+
+/* ================= v13.63 (w179): 할 일 추가 창(캘린더 날짜 팝업 calAddDay · 빈 시간 팝업 calAddSheet)에 목록·관리·중요도·영역 칩 + 드롭다운 (사용자 12/4 '입력보다 클릭이 빠를 때가 많아 · 공간 많이 쓰지 말고') =================
+   · 입력줄 아래 미리보기 줄(`#c132p`)이 그대로 칩 줄이 됨(줄을 새로 안 늘림): [날짜·시각·태그 같은 읽기 미리보기] + 누르면 드롭다운이 열리는 칩 4개(📂 목록 · 🧽 관리 · ❗ 중요도 · 🧭 영역).
+   · 기호(`^목록` `%관리` `!` `@영역`)는 그대로 입력해도 됨 — 칩이 입력줄의 기호를 읽어 값을 보여주고, 드롭다운에서 고르면 입력줄의 그 기호만 바꿔 넣음(하나의 진실 = 입력줄 글자).
+   · 목록은 많이 쓴 순. 칩은 값이 있으면 `✓`처럼 글자로도 표시(색만으로 구분 안 함). */
+(function(){
+const TOK={list:/(^|\s)[\^~][^\s]+/g,prio:/(^|\s)(!(높음|중간|낮음|1|2|3)|!{1,3})(?=\s|$)/g,care:/(^|\s)%\d{0,3}(?=\s|$)/g,area:/(^|\s)@[^\s]+/g};
+const nz=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const inp=()=>{const x=calCtx132();return x?$(x.id):null};
+function setTok(kind,tok){const i=inp();if(!i)return;let v=i.value.replace(TOK[kind],' ').replace(/\s+/g,' ').trim();if(tok)v=(v?v+' ':'')+tok;i.value=v?v+' ':'';i.focus();i.dispatchEvent(new Event('input',{bubbles:true}))}
+function chip(kind,txt,on){return `<button type="button" class="ch179${on?' on':''}" data-ch179="${kind}" aria-haspopup="menu">${txt} ▾</button>`}
+function html179(){const x=calCtx132(),i=x&&$(x.id);if(!i)return '';const v=i.value.trim();let p=null;try{p=v?calP132(v,x):null}catch(e){}
+  let pre='';try{if(p)pre=String(parseChips(p)).replace(/<span\b[^>]*>([^<]*)<\/span>/g,(m,tx)=>/^\s*(📂|🧭|🧽|!)/.test(tx)?'':m)}catch(e){}
+  const L=p&&p.list?C.lists.find(l=>l.id===p.list):null,A=p&&p.area?C.areas.find(a=>a.id===p.area):null,P=p&&p.prio;
+  const care=p&&p.care77,cl=care?(typeof care==='number'?care+'일마다':'관리'):'';
+  return pre+chip('list','📂 '+(L?esc(L.name):'목록'),!!L)+chip('care','🧽 '+(care?'✓ '+cl:'관리'),!!care)+chip('prio','❗ '+(P?(P>=5?'!!! 높음':P>=3?'!! 중간':'! 낮음'):'중요도'),!!P)+chip('area','🧭 '+(A?esc(A.name):'영역'),!!A)}
+function refresh179(){const o=$('c132p');if(!o||!calCtx132())return;o.innerHTML=html179()}
+addEventListener('input',e=>{const x=calCtx132();if(!x||!e.target||e.target.id!==x.id)return;refresh179()},true);
+calAddDay=(function(prev){return function(){const r=prev.apply(this,arguments);try{refresh179()}catch(e){console.error(e)}return r}})(calAddDay);
+calAddSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{refresh179()}catch(e){console.error(e)}return r}})(calAddSheet);
+{const prev=calAdd132;calAdd132=function(){const r=prev.apply(this,arguments);setTimeout(()=>{try{refresh179()}catch(e){}},0);return r}}
+/* ---- 드롭다운 ---- */
+function close179(){const d=$('dd179');if(d)d.remove()}
+function open179(kind,btn){close179();const x=calCtx132(),i=x&&$(x.id);if(!i)return;const v=i.value.trim();let p=null;try{p=v?calP132(v,x):null}catch(e){}
+  let items=[];
+  if(kind==='list'){const cnt={};Object.values(TASKS).forEach(t=>{const k=t.list||'inbox';cnt[k]=(cnt[k]||0)+1});
+    const ls=[...C.lists].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
+    items=[{l:'기본 목록으로',tok:''},...ls.map(l=>({l:l.name+(l.folder?' · '+l.folder:''),tok:'^'+(nz(l.name)||l.name),on:p&&p.list===l.id}))]}
+  if(kind==='care')items=[{l:'관리 아님',tok:'',on:!(p&&p.care77)},{l:'관리 (주기는 알아서)',tok:'%',on:!!(p&&p.care77===true)},...[7,14,30].map(n=>({l:n+'일마다',tok:'%'+n,on:p&&p.care77===n}))];
+  if(kind==='prio')items=[{l:'중요도 없음',tok:'',on:!(p&&p.prio)},{l:'!!! 높음',tok:'!!!',on:p&&p.prio>=5},{l:'!! 중간',tok:'!!',on:p&&p.prio===3},{l:'! 낮음',tok:'!',on:p&&p.prio===1}];
+  if(kind==='area')items=[{l:'영역 자동',tok:'',on:!(p&&p.area)},...C.areas.map(a=>({l:a.name,tok:'@'+a.name.replace(/\s+/g,''),on:p&&p.area===a.id}))];
+  const d=document.createElement('div');d.id='dd179';d.setAttribute('role','menu');
+  d.innerHTML=items.map((it,k)=>`<button type="button" role="menuitem" data-dd179="${k}"${it.on?' class="on"':''}>${it.on?'✓ ':''}${esc(it.l)}</button>`).join('');
+  const r=btn.getBoundingClientRect();d.style.cssText=`position:fixed;z-index:400;left:${Math.round(Math.max(8,Math.min(r.left,innerWidth-208)))}px;top:${Math.round(r.bottom+4)}px;min-width:170px;max-width:200px;max-height:min(300px,50vh);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:4px;display:flex;flex-direction:column`;
+  document.body.appendChild(d);
+  if(r.bottom+4+d.offsetHeight>innerHeight-8)d.style.top=Math.max(8,Math.round(r.top-4-d.offsetHeight))+'px';
+  d._items=items;d._kind=kind}
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ch179]');
+  if(b){e.preventDefault();e.stopImmediatePropagation();const d=$('dd179');if(d&&d._kind===b.dataset.ch179){close179();return}open179(b.dataset.ch179,b);return}
+  const it=e.target.closest&&e.target.closest('[data-dd179]');
+  if(it){e.preventDefault();e.stopImmediatePropagation();const d=$('dd179'),o=d&&d._items[+it.dataset.dd179];if(o){const k=d._kind;close179();setTok(k,o.tok)}return}
+  if($('dd179'))close179()},true);
+closeSheet=(function(prev){return function(){if($('dd179')){close179();return}return prev.apply(this,arguments)}})(closeSheet);   // 드롭다운이 열린 채 Esc면 드롭다운만 닫음
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dd179')){e.preventDefault();e.stopImmediatePropagation();close179()}},true);
 })();
 
 route();boot();

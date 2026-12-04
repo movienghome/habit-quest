@@ -1,0 +1,8 @@
+/* v13.63 (w179): 할 일 추가 창 칩 줄 */
+#c132p{align-items:center}
+.ch179{font:inherit;font-size:12.5px;padding:2px 9px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.ch179.on{font-weight:600;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.ch179:hover{background:color-mix(in srgb,var(--ink) 6%,var(--panel))}
+#dd179 button{font:inherit;font-size:13.5px;text-align:left;padding:7px 10px;border:0;background:none;color:var(--ink);border-radius:8px;cursor:pointer}
+#dd179 button:hover{background:color-mix(in srgb,var(--ink) 8%,var(--panel))}
+#dd179 button.on{font-weight:600}
