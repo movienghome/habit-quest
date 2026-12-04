@@ -3,7 +3,7 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.68</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.69</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
 <style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1368a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
@@ -3542,6 +3542,17 @@ button.c184{cursor:pointer;font-family:inherit}
 .sm184{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
 #homeGrid .hblock.collapsed .ptitle{cursor:pointer}
 #homeGrid .hblock.collapsed .ptitle>h2{flex:0 0 auto}
+
+/* v13.69 w185 식사 블록 간소화·추가 */
+.m185n{font-size:.9em}
+.m80r .m80d .m185a{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;font-weight:400}
+.m185a button{font-size:11px;line-height:1.3;padding:1px 4px;border:1px dashed var(--line);border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.m185f{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.m185f button{font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.m185f button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.m185t{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px}
+.m185t button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);cursor:pointer}
+.m185t button.on{border-color:var(--ink);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
 </style>
 
 <header class="hud" id="hud">
@@ -13776,15 +13787,19 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 var AUTO80=0;
 /* v11.0(N18): 아침(b)·간식(s) 칸 추가 — 둘은 기본 꺼짐(c.b.on·c.s.on), 점심(l)·저녁(d)은 늘 켜짐. 블록 id `ml80_날짜_b|l|s|d`, 이모지 🥐·🍱·🍪 */
 var SL80=[['b','아침'],['l','점심'],['s','간식'],['d','저녁']];
-var SN80={b:'아침',l:'점심',s:'간식',d:'저녁'},SI80={b:'🥐',l:'🍱',s:'🍪',d:'🍱'},DF80={b:['08:00',20],l:['12:30',40],s:['16:00',15],d:['18:30',50]};
+var SN80={b:'아침',l:'점심',s:'간식',d:'저녁'},SI80={b:'🥚',l:'🥗',s:'🧃',d:'🍛'},DF80={b:['08:00',20],l:['12:30',40],s:['16:00',15],d:['18:30',50]};
 function ml80cfg(){let m=C.meal80;if(!m||typeof m!=='object'||Array.isArray(m))m=C.meal80={};
   ['b','l','s','d'].forEach(s=>{if(!m[s]||typeof m[s]!=='object')m[s]={t:DF80[s][0],m:DF80[s][1]};
     if(!/^\d{1,2}:\d{2}$/.test(m[s].t||''))m[s].t=DF80[s][0];if(!(+m[s].m>0))m[s].m=DF80[s][1];
     if(s==='b'||s==='s')m[s].on=+m[s].on?1:0});
   if(!m.menu||typeof m.menu!=='object'||Array.isArray(m.menu))m.menu={};
+  if(!m.dy||typeof m.dy!=='object'||Array.isArray(m.dy))m.dy={};
   if(!Array.isArray(m.no))m.no=[];
   return m}
-function slOn80(s,c){c=c||ml80cfg();return s==='l'||s==='d'||!!(c[s]&&+c[s].on)}
+/* v13.69(w185): 아침·간식은 '모든 날' 켜기(c[s].on) 말고도 그날만 켜기(c.dy[날짜][s]=1)·그날 메뉴를 적었으면 켜짐. 그날만 끄기는 c.dy[날짜][s]=0 */
+function slOn80(s,c,k){c=c||ml80cfg();if(s==='l'||s==='d')return true;
+  if(k){const d=(c.dy||{})[k];if(d&&d[s]!=null)return !!+d[s];if(((c.menu||{})[k]||{})[s])return true}
+  return !!(c[s]&&+c[s].on)}
 function id80(k,s){return 'ml80_'+k+'_'+s}
 function menuOf80(k,s){return ((ml80cfg().menu[k]||{})[s])||''}
 function title80(s,k){const m=menuOf80(k,s);return (SI80[s]||'🍱')+' '+(SN80[s]||'식사')+(m?' · '+m:'')}
@@ -13799,12 +13814,12 @@ function mealEnsure80(){if(!C.meal80||typeof ready==='undefined'||!ready||!ready
   try{
     Object.values(TASKS).forEach(t=>{if(!t.ml80)return;
       // 끔 · 지난 날에 안 한 것 · 사흘 지난 것은 치움
-      if(!c.on||(t.status===0&&t.due&&t.due<td)||(t.due&&t.due<old)||(t.status===0&&t.ms80&&!slOn80(t.ms80,c))){deleteTask(t.id);ch=true;return}   // 끈 끼니(아침·간식)의 안 한 블록도 치움
+      if(!c.on||(t.status===0&&t.due&&t.due<td)||(t.due&&t.due<old)||(t.status===0&&t.ms80&&!slOn80(t.ms80,c,t.md80||t.due))){deleteTask(t.id);ch=true;return}   // 끈 끼니(아침·간식)의 안 한 블록도 치움
       if(t.status===0&&t.ms80&&t.md80){const want=title80(t.ms80,t.md80);if(t.title!==want){t.title=want;saveTask(t);ch=true}}
     });
     if(!c.on)return ch;
     const n=new Date(),nm=n.getHours()*60+n.getMinutes();
-    for(let i=0;i<7;i++){const k=addDays(td,i);SL80.forEach(([s])=>{if(!slOn80(s,c))return;const id=id80(k,s);if(TASKS[id]||c.no.includes(id))return;
+    for(let i=0;i<7;i++){const k=addDays(td,i);SL80.forEach(([s])=>{if(!slOn80(s,c,k))return;const id=id80(k,s);if(TASKS[id]||c.no.includes(id))return;
       const st=hm80(c[s].t);if(i===0&&st!=null&&st+(+c[s].m||40)<=nm)return;   // 오늘 그 끼니 시간이 이미 지났으면 안 만듦
       const t=newTask({title:title80(s,k),due:k,time:c[s].t,dur:+c[s].m||40});t.id=id;t.ml80=1;t.ms80=s;t.md80=k;t.mt80=c[s].t;t.dupok65=1;saveTask(t);ch=true})}
     if(c.no.some(x=>String(x).split('_')[1]<old)){c.no=c.no.filter(x=>String(x).split('_')[1]>=old);save('config')}
@@ -13836,17 +13851,17 @@ function mealItem80(t){const s=t.ms80||'l',k=t.md80||t.due;sheetCtx={m80i:t.id};
 
 /* ---- 주간 식단표 창 ---- */
 function mealSheet80(k0,op){const c=ml80cfg();if(c.on==null){c.on=1;save('config')}
-  const td=midKey68(),ws=weekStart(k0||td),days=[...Array(7)].map((_,i)=>addDays(ws,i)),sl=SL80.filter(([s])=>slOn80(s,c));sheetCtx={m80:ws};
-  const thisWk=weekStart(td)===ws,rows=days.map(k=>`<div class="m80r${sl.length>2?' nx':''}${k<td?' past':''}${k===td?' today':''}"><b class="m80d">${dayName68(k)}${k===td?'<small> 오늘</small>':''}</b>${sl.map(([s,n])=>`<input type="text" data-m80="${k}|${s}" value="${esc(menuOf80(k,s))}" maxlength="60" placeholder="${SI80[s]} ${n}" aria-label="${dayName68(k)} ${n} 메뉴" autocomplete="off" enterkeyhint="next">`).join('')}</div>`).join('');
+  const td=midKey68(),ws=weekStart(k0||td),days=[...Array(7)].map((_,i)=>addDays(ws,i)),slD=k=>SL80.filter(([s])=>slOn80(s,c,k));sheetCtx={m80:ws};
+  const thisWk=weekStart(td)===ws,rows=days.map(k=>{const sl=slD(k),add=k<td?[]:SL80.filter(([s])=>!sl.some(x=>x[0]===s));return `<div class="m80r${sl.length>2?' nx':''}${k<td?' past':''}${k===td?' today':''}"><b class="m80d">${dayName68(k)}${k===td?'<small> 오늘</small>':''}${add.length?`<span class="m185a">${add.map(([s,n])=>`<button type="button" data-m185on="${k}|${s}" title="${dayName68(k)}만 ${n} 넣기" aria-label="${dayName68(k)}만 ${n} 넣기">＋${SI80[s]}</button>`).join('')}</span>`:''}</b>${sl.map(([s,n])=>`<input type="text" data-m80="${k}|${s}" value="${esc(menuOf80(k,s))}" maxlength="60" placeholder="${SI80[s]} ${n}" aria-label="${dayName68(k)} ${n} 메뉴" autocomplete="off" enterkeyhint="next" list="m185dl">`).join('')}</div>`}).join('');
   openSheet(`<div class="sh"><h3>🍱 식단표</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="row m80n"><button type="button" class="btn ghost sm" data-m80w="-7" aria-label="지난 주">‹</button><span class="m80wk">${dayName68(ws)} ~ ${dayName68(days[6])}${thisWk?' · 이번 주':''}</span><button type="button" class="btn ghost sm" data-m80w="7" aria-label="다음 주">›</button></div>
-    <div class="m80g">${rows}</div>
+    <div class="m80g">${rows}</div>${typeof dl185==='function'?dl185():''}
     <div class="row m80b"><button type="button" class="btn ghost sm" data-m80copy="1" title="지난주 같은 요일 메뉴를 빈 칸에 채워요">지난주 메뉴 가져오기</button><button type="button" class="btn ghost sm" data-m80clr="1">이 주 비우기</button></div>
     <details class="m80s"${c.on&&!op?'':' open'}><summary>⚙ 켜고 끄기 · 시간 · 길이</summary>
       <label class="row small"><input type="checkbox" data-m80c="on" ${c.on?'checked':''} style="width:auto"> 시간표에 식사 블록 자동으로 만들기 <span class="muted">(오늘부터 7일치)</span></label>
       ${SL80.map(([s,n])=>{const opt=s==='b'||s==='s',on=slOn80(s,c);return `<div class="row small m80t">${opt?`<label class="m80o"><input type="checkbox" data-m80c="${s}:on" ${on?'checked':''} style="width:auto"> ${SI80[s]} ${n} 넣기</label>`:`${SI80[s]} ${n}`}${on?` <input type="time" data-m80c="${s}t" value="${esc(c[s].t.padStart(5,'0'))}"> <input type="number" data-m80c="${s}m" min="10" max="240" step="5" value="${+c[s].m}"> 분`:''}</div>`}).join('')}
     </details>
-    <p class="help" style="margin:6px 0 0">칸에 메뉴를 적으면 시간표 블록 이름에 붙어요(🥐 아침 · 🍱 점심·저녁 · 🍪 간식 — 아침·간식은 위 ⚙에서 켜요). 블록은 캘린더에서 끌어 옮기거나 눌러서 고치고, 지우면 그 끼니는 다시 안 만들어요. 점수 없음 · 하루 예산에서 빠져요.</p>`)}
+    <p class="help" style="margin:6px 0 0">칸에 메뉴를 적으면 시간표 블록 이름에 붙어요(🥐 아침 · 🍱 점심·저녁 · 🍪 간식 — 아침·간식은 위 ⚙에서 모든 날 켜거나, 날짜 밑 ＋🥐·＋🍪로 그날만 켜요). 블록은 캘린더에서 끌어 옮기거나 눌러서 고치고, 지우면 그 끼니는 다시 안 만들어요. 점수 없음 · 하루 예산에서 빠져요.</p>`)}
 
 /* ---- 입력·단추 (캡처 단계에서 가로채 시트가 다시 그려지지 않게) ---- */
 addEventListener('change',e=>{const T=e.target;if(!T||!T.matches)return;
@@ -13874,7 +13889,7 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-m80open]'))){e.preventDefault();e.stopPropagation();closeSheet();mealSheet80(b.dataset.m80open||undefined);return}
   if((b=T.closest('[data-m80w]'))){e.preventDefault();e.stopPropagation();const ws=(sheetCtx||{}).m80;if(ws)mealSheet80(addDays(ws,+b.dataset.m80w));return}
   if((b=T.closest('[data-m80copy]'))){e.preventDefault();e.stopPropagation();const ws=(sheetCtx||{}).m80;if(!ws)return;let n=0;
-    for(let i=0;i<7;i++){const k=addDays(ws,i),p=addDays(k,-7);SL80.forEach(([s])=>{if(slOn80(s)&&!menuOf80(k,s)&&menuOf80(p,s)){setMenu80(k,s,menuOf80(p,s));n++}})}
+    for(let i=0;i<7;i++){const k=addDays(ws,i),p=addDays(k,-7);SL80.forEach(([s])=>{if(slOn80(s,null,k)&&!menuOf80(k,s)&&menuOf80(p,s)){setMenu80(k,s,menuOf80(p,s));n++}})}
     mealEnsure80();mealSheet80(ws);render();toast(n?`🍱 지난주 메뉴 ${n}칸을 가져왔어요`:'가져올 메뉴가 없어요 (지난주가 비었거나 이미 다 찼어요)');return}
   if((b=T.closest('[data-m80clr]'))){e.preventDefault();e.stopPropagation();const ws=(sheetCtx||{}).m80;if(!ws)return;
     if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 비워요';setTimeout(()=>{try{delete b.dataset.arm;b.textContent='이 주 비우기'}catch(e){}},3500);return}
@@ -23909,6 +23924,98 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const t=T.closest('#homeGrid .hblock.collapsed .ptitle');
   if(t&&!T.closest('button,a,input,select,summary,[data-md159]')){const cb=t.querySelector('.colbtn[data-collapse]');if(cb&&FOLD184.includes(cb.dataset.collapse)){e.preventDefault();cb.click()}}
 },true);
+})();
+
+/* ================= v13.69 (w185): 식사 블록 간소화 · 빈 시간에서 식사 추가 · 아침·간식 그날만 켜기 · 자주 먹는 메뉴 (사용자 12/4) =================
+   ① 시간표 식사 블록 글자 = 이모지만(🥚 아침 · 🥗 점심 · 🧃 간식 · 🍛 저녁, 앞 목록 이모지도 숨김) + 메뉴를 적었으면 📝 하나. 마우스를 올리면 '점심 · 메뉴', 누르면 원래 끼니 창(메뉴 보기·고치기).
+      → 저장된 제목(t.title)은 그대로 두고 그려진 `.blk .bt` 글자만 바꿈(다른 화면 글자는 안 바뀜).
+   ② 캘린더 빈 시간 팝업(calAddSheet) 칩 줄 끝 `🍽 식사` → 바로 메뉴 창(시각이 가장 가까운 끼니가 골라져 있고, 창 위 끼니 줄에서 바꿈)(자주 먹는 메뉴 칩) → 추가. 그날 그 끼니가 있으면 이 시간으로 옮김.
+   ③ 아침·간식 그날만 켜기 = `C.meal80.dy[날짜][b|s]=1`(w80 `slOn80(s,c,날짜)` — 그날 메뉴를 적어도 켜짐). 식단표 날짜 밑 `＋🥐 ＋🍪`.
+   ④ 자주 먹는 메뉴 = 식단표에 적은 모든 메뉴를 `/ , ·`로 나눠 센 순(같으면 최근). 끼니 창·식사 추가 창에 칩, 식단표 칸엔 목록(datalist). */
+(function(){
+const SPL=/\s*[\/,·]\s*/;
+function favs(n){const c=ml80cfg(),cnt={},last={};
+  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim()).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
+  return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(last[b]>last[a]?1:last[b]<last[a]?-1:0)).slice(0,n||12)}
+window.favs185=favs;
+window.dl185=function(){return `<datalist id="m185dl">${favs(40).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`};
+const parts=v=>String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean);
+function chips(cur){const have=parts(cur),f=favs(10);if(!f.length)return '';
+  return `<div class="m185f" aria-label="자주 먹는 메뉴">${f.map(x=>{const on=have.includes(x);return `<button type="button" class="${on?'on':''}" data-m185f="${esc(x)}" aria-pressed="${on}">${on?'✓ ':''}${esc(x)}</button>`}).join('')}</div>`}
+function toggle(v,x){const a=parts(v),i=a.indexOf(x);if(i>=0)a.splice(i,1);else a.push(x);return a.join(' / ')}
+function paint(box,v){if(!box)return;const have=parts(v);box.querySelectorAll('[data-m185f]').forEach(b=>{const on=have.includes(b.dataset.m185f);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'')+b.dataset.m185f})}
+
+/* ---- ① 블록 글자: 이모지만 + 📝 ---- */
+const RX=/^(✓\s*)?(🥐|🍱|🍪|🥚|🥗|🧃|🍛)\s(아침|점심|간식|저녁)(?:\s·\s(.*))?$/u,NS={아침:'b',점심:'l',간식:'s',저녁:'d'};
+function deco(){document.querySelectorAll('.blk .bt:not([data-m185])').forEach(bt=>{const m=RX.exec((bt.textContent||'').trim());if(!m)return;
+  const blk=bt.closest('.blk'),id=blk&&blk.dataset.ctask,t=id&&TASKS[id];
+  if(id&&!(t&&t.ml80))return;   // 식사 블록이 아닌 할 일 이름이 우연히 같으면 그대로
+  bt.dataset.m185=1;bt.textContent=(m[1]||'')+(SI80[NS[m[3]]]||m[2]);
+  const ck=blk&&blk.querySelector(':scope>.ck58');if(ck)ck.style.display='none';   // 목록 이모지(⚙ 등)는 식사 블록에선 생략(사용자 12/4)
+  if(m[4]){bt.insertAdjacentHTML('beforeend','<span class="m185n" aria-label="메뉴 있음"> 📝</span>')}
+  if(blk)blk.title=m[3]+(m[4]?' · '+m[4]:' (메뉴 없음)')+' — 눌러서 보기'})}
+window.deco185=deco;
+{const p=renderCal;renderCal=function(){const r=p.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}}
+{const p=render;render=function(){const r=p.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}}
+
+/* ---- ④ 끼니 창(블록 누르기)에 자주 먹는 메뉴 칩 ---- */
+{const p=mealItem80;mealItem80=function(t){const r=p.apply(this,arguments);try{const i=$('m80mi'),l=i&&i.closest('label');if(l&&!document.querySelector('#sheetC .m185f'))l.insertAdjacentHTML('afterend',chips(i.value))}catch(e){console.error(e)}return r}}
+
+/* ---- ② 빈 시간 팝업: 🍽 식사 칩 ---- */
+function ctx(){const c=sheetCtx||{};return c.cal57||null}
+function canMeal(x){return !!(x&&C.meal80&&+C.meal80.on&&x.k>=midKey68())}
+function addChip(){const x=ctx(),o=$('c132p');if(!o||!canMeal(x)||o.querySelector('[data-ch185]'))return;
+  o.insertAdjacentHTML('beforeend','<button type="button" class="ch179" data-ch185="1" title="식사 블록 넣기 — 메뉴 적는 칸으로">🍽 식사</button>')}
+calAddSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{addChip()}catch(e){console.error(e)}return r}})(calAddSheet);
+addEventListener('input',e=>{const x=ctx();if(!x||!e.target||e.target.id!=='cal57Add')return;setTimeout(addChip,0)},true);
+{const p=calAdd132;calAdd132=function(){const r=p.apply(this,arguments);setTimeout(()=>{try{addChip()}catch(e){}},5);return r}}
+function near(m){const c=ml80cfg();let best='l',bd=1e9;SL80.forEach(([s])=>{const t=hm80(c[s].t);if(t==null)return;const d=Math.min(Math.abs(t-m),1440-Math.abs(t-m));if(d<bd){bd=d;best=s}});return best}
+function go(x,s,v){const c=ml80cfg(),slot=+((C.ui.cal||{}).slot)||30,dg=x.dur!==slot;sheet185(x.k,x.m,dg?x.dur:(+c[s].m||30),s,v,dg)}
+/* 식사 추가 창 */
+function sheet185(k,m,dur,s,v,dg){const c=ml80cfg(),t=TASKS[id80(k,s)];
+  if(v==null)v=menuOf80(k,s);
+  sheetCtx={m185:{k,m,dur,s,dg:!!dg}};
+  const tabs=SL80.map(([z,n])=>`<button type="button" class="${z===s?'on':''}" data-m185s="${z}" aria-pressed="${z===s}">${SI80[z]} ${n}</button>`).join(''),
+    has=t&&t.status===0&&t.due===k,note=has?`그날 ${SN80[s]}이 ${t.time||''}에 있어요 → 이 시간으로 옮겨요`:t&&t.status===2?`그날 ${SN80[s]}은 먹음으로 적혀 있어요 → 다시 넣어요`:!slOn80(s,c,k)?`${SN80[s]}은 평소 꺼져 있어요 → 이날만 넣어요`:'';
+  openSheet(`<div class="sh"><h3>${SI80[s]} ${SN80[s]} · ${esc(fmtD(k))} · ${hm(m)}–${hm(m+dur)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+    <div class="m185t" role="group" aria-label="끼니">${tabs}</div>${note?`<p class="small muted" style="margin:4px 0 6px">${esc(note)}</p>`:''}
+    <form class="tadd" data-m185add="1"><div class="in"><input id="m185in" maxlength="60" value="${esc(v)}" placeholder="메뉴 (비워도 돼요) · 아래에서 골라도 돼요" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">${t&&t.status===0&&t.due===k?'옮기기':'추가'}</button></div></form>
+    ${chips(v)}
+    <div class="row small" style="gap:6px">걸리는 시간 ${[15,30,40,60].map(n=>`<button type="button" class="chipbtn" data-m185d="${n}" aria-pressed="${dur===n}">${durTxt(n)}</button>`).join('')}<button type="button" class="chipbtn" data-m185back="1" style="margin-left:auto">‹ 할 일로</button></div>`);
+  setTimeout(()=>{const i=$('m185in');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}
+window.sheet185=sheet185;
+function doAdd(){const x=(sheetCtx||{}).m185;if(!x)return;const c=ml80cfg(),id=id80(x.k,x.s),i=$('m185in'),v=i?i.value:'';
+  if(x.s==='b'||x.s==='s'){c.dy[x.k]=c.dy[x.k]||{};c.dy[x.k][x.s]=1}
+  c.no=c.no.filter(z=>z!==id);
+  setMenu80(x.k,x.s,v);   // save('config') 포함
+  let t=TASKS[id],mv=!!(t&&t.status===0);AUTO80=1;
+  try{if(t){t.time=hm(x.m);t.dur=x.dur;t.due=x.k;if(t.status!==0){t.status=0;delete t.doneAt}t.title=title80(x.s,x.k);saveTask(t)}
+    else{t=newTask({title:title80(x.s,x.k),due:x.k,time:hm(x.m),dur:x.dur});t.id=id;t.ml80=1;t.ms80=x.s;t.md80=x.k;t.mt80=c[x.s].t;t.dupok65=1;saveTask(t)}}
+  finally{AUTO80=0}
+  closeSheet();try{mealEnsure80()}catch(e){}render();
+  toast(`${SI80[x.s]} ${SN80[x.s]} · ${dueLabel(x.k)} ${hm(x.m)} ${mv?'으로 옮겼어요':'추가'}`)}
+window.doAdd185=doAdd;
+
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
+  if((b=T.closest('[data-ch185]'))){e.preventDefault();e.stopImmediatePropagation();const x=ctx();if(!x)return;const s=near(x.m),i=$('cal57Add');go(x,s,i&&i.value.trim()?i.value.trim():null);return}
+  if((b=T.closest('[data-m185s]'))){e.preventDefault();e.stopPropagation();const x=(sheetCtx||{}).m185;if(!x)return;const i=$('m185in'),v=i?i.value:'';const c=ml80cfg(),s=b.dataset.m185s,slot=+((C.ui.cal||{}).slot)||30;
+    sheet185(x.k,x.m,x.dg?x.dur:(+c[s].m||30),s,v&&v!==menuOf80(x.k,x.s)?v:null,x.dg);return}
+  if((b=T.closest('[data-m185f]'))){e.preventDefault();e.stopPropagation();const f=b.dataset.m185f;
+    const ai=$('m185in');if(ai&&(sheetCtx||{}).m185){ai.value=toggle(ai.value,f);paint(b.closest('.m185f'),ai.value);return}
+    const mi=$('m80mi');if(mi){mi.value=toggle(mi.value,f);paint(b.closest('.m185f'),mi.value);mi.dispatchEvent(new Event('change',{bubbles:true}));return}
+    return}
+  if((b=T.closest('[data-m185d]'))){e.preventDefault();e.stopPropagation();const x=(sheetCtx||{}).m185;if(!x)return;const i=$('m185in');sheet185(x.k,x.m,+b.dataset.m185d,x.s,i?i.value:'',1);return}
+  if((b=T.closest('[data-m185back]'))){e.preventDefault();e.stopPropagation();const x=(sheetCtx||{}).m185;if(!x)return;calAddSheet(x.k,x.m,x.dur);return}
+  if((b=T.closest('[data-m185on]'))){e.preventDefault();e.stopPropagation();const [k,s]=b.dataset.m185on.split('|'),c=ml80cfg();
+    c.dy[k]=c.dy[k]||{};c.dy[k][s]=1;c.no=c.no.filter(z=>z!==id80(k,s));save('config');mealEnsure80();render();mealSheet80((sheetCtx||{}).m80);
+    setTimeout(()=>{const i=document.querySelector(`#sheetC [data-m80="${k}|${s}"]`);if(i)i.focus()},80);
+    toast(`${SI80[s]} ${dayName68(k)}만 ${SN80[s]}을 넣었어요`);return}
+},true);
+addEventListener('submit',e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.m185add)return;e.preventDefault();e.stopPropagation();doAdd()},true);
+
+/* 그날만 켠 표시는 사흘 지나면 치움(설정 문서가 자라지 않게) */
+{const p=mealEnsure80;mealEnsure80=function(){try{const c=C.meal80;if(c&&!c.mig185&&typeof ready!=='undefined'&&ready&&ready72()){ml80cfg();c.b.on=0;c.s.on=0;c.mig185=1;save('config')}}catch(e){console.error(e)}
+  const r=p.apply(this,arguments);try{const c=C.meal80;if(c&&c.dy){const old=addDays(midKey68(),-3);let ch=0;Object.keys(c.dy).forEach(k=>{if(k<old){delete c.dy[k];ch=1}});if(ch)save('config')}}catch(e){}return r}}
 })();
 
 route();boot();
