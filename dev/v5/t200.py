@@ -12,14 +12,9 @@ with sync_playwright() as pw:
         pg.evaluate("go&&go('home')") if pg.evaluate("typeof go==='function'") else None
         pg.evaluate("(()=>{for(const k of ['home','home1']){const H=C.ui[k];if(Array.isArray(H)&&!H.some(x=>x[0]==='meal141'))H.unshift(['meal141',1])}save('config');render()})()");pg.evaluate("location.hash='home'");pg.wait_for_timeout(700)
         ok(pg.evaluate("C.food.filter(f=>/^ml171/.test(f.id)).length")==3,f'[{w}] 세부 카드 3개가 한 번 생김')
-        ok(pg.evaluate("!!document.querySelector('#meal141 details.ml171')"),f'[{w}] 홈에 접힌 세부 한 줄')
-        ok(pg.evaluate("document.querySelector('#meal141 details.ml171').open===false"),f'[{w}] 처음엔 접힘')
-        ok(pg.evaluate("document.querySelectorAll('#meal141 .food>.frow').length")==3,f'[{w}] 기존 3칸은 그대로 밖에 보임')
-        pg.click('#meal141 details.ml171>summary');pg.wait_for_timeout(200)
-        pg.click('#meal141 [data-food="ml171c"][data-d="1"]');pg.wait_for_timeout(300)
-        ok(pg.evaluate("(today().food||{}).ml171c")==1,f'[{w}] 🛵 배달·술 +1 기록')
-        ok(pg.evaluate("document.querySelector('#meal141 details.ml171').open===true"),f'[{w}] 누른 뒤에도 펼침 유지')
-        ok('🛵1' in pg.evaluate("document.querySelector('#meal141 details.ml171>summary').innerText"),f'[{w}] 요약에 오늘 개수')
+        # v13.73(w190)부터 홈·기록하기 식사 칸은 끼니 칩 — 옛 세부 줄(details.ml171)은 안 그림. 세부 카드 3개(점수표)는 끼니 태그 짝으로 계속 씀
+        ok(pg.evaluate("!document.querySelector('#meal141 details.ml171')&&!!document.querySelector('#meal141 .c190')"),f'[{w}] 홈 식사 칸 = 끼니 칩(옛 세부 줄 없음)')
+        ok(pg.evaluate("(()=>{const m=map190();return m.norm.id==='ml171a'&&m.over.id==='ml171b'&&m.alc.id==='ml171c'})()"),f'[{w}] 보통·과식·술 = 세부 카드 짝')
         pg.evaluate("C.food=C.food.filter(f=>f.id!=='ml171a');save('config');render()");pg.wait_for_timeout(600)
         ok(pg.evaluate("C.food.filter(f=>/^ml171/.test(f.id)).length")==2,f'[{w}] 지운 카드는 다시 안 생김',pg.evaluate("C.food.filter(f=>/^ml171/.test(f.id)).length"))
         ok(not errs,f'[{w}] 오류 없음',errs);b.close()
