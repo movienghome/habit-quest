@@ -1,0 +1,10 @@
+/* v13.68 w184 식사 블록 간소화·추가 */
+.m184n{font-size:.9em}
+.m80r .m80d .m184a{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;font-weight:400}
+.m184a button{font-size:11px;line-height:1.3;padding:1px 4px;border:1px dashed var(--line);border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.m184f{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.m184f button{font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.m184f button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#dd184 button{text-align:left;padding:7px 10px;border:0;background:none;border-radius:8px;color:var(--ink);cursor:pointer;font-size:14px}
+#dd184 button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#dd184 small{font-size:11.5px}
