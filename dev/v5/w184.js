@@ -92,4 +92,6 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const t=T.closest('#homeGrid .hblock.collapsed .ptitle');
   if(t&&!T.closest('button,a,input,select,summary,[data-md159]')){const cb=t.querySelector('.colbtn[data-collapse]');if(cb&&FOLD184.includes(cb.dataset.collapse)){e.preventDefault();cb.click()}}
 },true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🏠 홈 정리','홈 → 전투 제목 옆 `⚡ 용기`·`✓ 경보 없음` · 지금 어때? 탭 · 📌 빠른 기록 `✎ 직접 적기`','용기 띠·빈 경보판은 칩으로, 지금 어때?/하면 좋은 것은 탭으로, 빠른 기록 입력 줄은 📌 칸 안으로. 접힌 칸은 제목 옆 요약 · 제목 줄을 누르면 펼침.']])}})(F67);
 })();

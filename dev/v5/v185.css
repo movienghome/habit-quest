@@ -1,0 +1,18 @@
+/* v13.69 (w185) 기록 손맛 · 기록 고치기 탭 */
+#fx185{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.fl185{position:fixed;white-space:nowrap;font-weight:800;font-size:16px;padding:3px 10px;border-radius:99px;background:var(--panel);border:2px solid var(--good);color:var(--good);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 22%,transparent);will-change:transform,opacity}
+.fl185.g185{border-color:var(--gold);color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
+.fl185.big185{font-size:20px;padding:4px 13px}
+.fl185 .cb185{font-style:normal;font-size:11px;margin-left:6px;padding:1px 6px;border-radius:99px;background:var(--ink);color:var(--panel);vertical-align:middle}
+.st185{position:fixed;font-size:15px;color:var(--gold);text-shadow:0 0 4px var(--panel);will-change:transform,opacity}
+.hit185{animation:hit185 .8s ease-out}
+@keyframes hit185{0%{filter:none;transform:none}25%{filter:brightness(1.35) drop-shadow(0 0 6px var(--good));transform:scale(1.06)}100%{filter:none;transform:none}}
+.pill.hit185{animation:hitp185 .8s ease-out}
+@keyframes hitp185{0%{transform:none}30%{transform:scale(1.25)}100%{transform:none}}
+.shk185{animation:shk185 .5s ease-in-out}
+@keyframes shk185{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.hit185,.pill.hit185{animation:none;outline:2px solid var(--good);outline-offset:1px}.shk185{animation:none;outline:2px solid var(--bad);outline-offset:1px}}
+.rt185{display:flex;gap:6px;margin:0 0 10px}
+.rt185 button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.rt185 button[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.cg185{margin:6px 0;padding:6px 10px;border-radius:8px;border:1px dashed var(--line);font-size:12.5px;color:var(--ink)}
