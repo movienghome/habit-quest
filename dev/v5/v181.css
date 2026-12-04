@@ -1,0 +1,9 @@
+/* v13.65: ① 홈 HP 옆 좋은/나쁜 날 칩 ③ 설명 글 ⓘ 접기 — 색이 아니라 모양·글자로 구분, 파란색 없음 */
+.dc181{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:16px;padding:0 4px;margin-left:4px;border:1px solid var(--line);border-radius:8px;font-size:10px;line-height:1;font-weight:700;color:var(--ink);background:transparent;cursor:pointer;vertical-align:middle;user-select:none}
+.dc181.flaw{border-style:dotted;color:var(--muted)}
+.dc181.bad{border-style:dashed;border-width:1.5px}
+.dc181:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.ib181{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;vertical-align:middle}
+.ib181[hidden]{display:none}
+.ib181[aria-expanded="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.panel:not(.ib181on) .ib181h{display:none}
