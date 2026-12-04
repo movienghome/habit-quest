@@ -1,0 +1,5 @@
+/* v13.67 (w183): 보조 영역 덤 칩 */
+.r95 .ad183{display:contents}
+.r95 .ad183c{display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 10px}
+.r95 .ad183c select{border:0;background:transparent;color:inherit;font:inherit;padding:0 2px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.r95 .ad183c button{border:0;background:none;color:var(--muted);font:inherit;padding:0 4px;cursor:pointer}

@@ -29,7 +29,7 @@ applyEntry=(function(prev){return function(day,e){
         const ne=actEntry(a,{q152:tot,date:day.date,exceptId:olds[0].id});
         if(ne){MERGING=true;try{olds.forEach(x=>unapplyEntry(day,x))}finally{MERGING=false}
           const pv=[];olds.forEach(x=>{if(x.prev182)pv.push(...x.prev182);else{const c=clone(x);delete c.prev182;pv.push(c)}});
-          Object.keys(e).forEach(k=>{if(k!=='t')delete e[k]});Object.assign(e,ne,{sum182:pv.length+1,prev182:pv});
+          Object.keys(e).forEach(k=>{if(k!=='t'&&k!=='ar2s')delete e[k]});Object.assign(e,ne,{sum182:pv.length+1,prev182:pv});
           const u=(a.unit152||'').trim(),nm=(String(ne.name||'').split(' · ')[1])||'';
           setTimeout(()=>{try{toast(`📏 오늘 ${a.name} 합계 ${tot}${u} (${pv.length+1}번)${nm?' → '+nm:''}`)}catch(_){}},400)}}}}}catch(x){console.error(x)}
   return prev.apply(this,arguments)}})(applyEntry);
