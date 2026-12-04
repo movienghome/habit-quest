@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.61</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.62</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1360a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1361a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -20663,7 +20663,7 @@ function data146(day){
     v:(adl[a.id]||0)-(S&&a.id===b?cut:0)}));
   const downs=L.filter(x=>x.v<0).sort((a,b)=>a.v-b.v);
   downs.forEach(x=>{if(x.e&&day.date)x.s=streak146(day.date,x.n)});
-  return{start,now,S,cut,downs,ar,flow:day.date?flow146(day.date,now):null,up:day.date&&day.date===gk76()?up153(day,S,av,b):null,
+  return{start,now,S,cut,downs,ar,avg:(window.hpa175&&window.hpa175.on(day))?window.hpa175.parts(day):null,flow:day.date?flow146(day.date,now):null,up:day.date&&day.date===gk76()?up153(day,S,av,b):null,
     ups:L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
 /* v13.33 X2-③ 올리려면: 오늘 아직 안 한 좋은 카드(HP에 들어가는 영역) 중 컨디션 효과 큰 순 3개.
    몸 막대가 몸 최대에 닿았으면 몸 카드는 '🔒 상한'(뒤로). ⏱ 5분 = 카드 시간 5분 이하이거나 '바로 되는 것'. 누르면 기록 창. 읽기만(점수 규칙 그대로). */
@@ -20703,10 +20703,14 @@ function body146(D,pop){
   if(clampV)chips.push(`<span class="op146">＋</span><span class="q146 fx146">${raw<0?'0 아래는 없음':'100 넘는 건 잘림'} <b class="num">${sg(clampV)}</b></span>`);
   if(restV)chips.push(`<span class="op146">＋</span><span class="q146 fx146">반올림·기타 <b class="num">${sg(restV)}</b></span>`);
   chips.push(`<span class="op146">＝</span><span class="q146 hp146">HP <b class="num">${D.now}</b></span>`);
+  const A=D.avg;
+  const eqA=A?'<span class="op146">(</span>'+A.bars.map((b,i)=>(i?'<span class="op146">＋</span>':'')+`<span class="q146">${esc(b.n)} <b class="num">${b.v}</b></span>`).join('')
+    +(A.ex?`<span class="op146">＋</span><span class="q146">⚔ 용기 등 <b class="num">${sg(A.ex)}</b></span>`:'')
+    +`<span class="op146">)</span><span class="op146">÷</span><span class="q146">${A.n}</span><span class="op146">＝</span><span class="q146 hp146">HP <b class="num">${D.now}</b></span>`:'';
   const bars=D.ar.filter(a=>a.bar!=null).map(a=>`${esc(a.n)} <b class="num">${a.bar}</b>`).join(' · ');
   const S=D.S,cap=S&&(S.cap<100||D.cut)?`<div class="cap146">🔒 몸 최대 <b class="num">${S.cap}</b>${S.why&&S.why.length?' ('+S.why.map(w=>esc(w[1])+' −'+Math.abs(w[2])).join(' · ')+')':''}${D.cut?` · 최대에 걸려 덜 오른 몸 변화 −${D.cut}`:''}</div>`:'';
-  return `<div class="wb146"><div class="eq146">${chips.join('')}</div>`
-    +(bars?`<div class="tiny muted">영역 막대 ${bars} — HP는 막대 평균이 아니라 영역별 변화를 <b>모두 더한</b> 값이에요</div>`:'')
+  return `<div class="wb146"><div class="eq146">${A?eqA:chips.join('')}</div>`
+    +(A?`<div class="tiny muted">HP는 몸·마음 막대의 <b>평균</b>이에요 — 아래 점수는 그 영역 막대에 그대로 들어가고 HP에는 ÷${A.n}로 반영돼요</div>`:bars?`<div class="tiny muted">영역 막대 ${bars} — HP는 막대 평균이 아니라 영역별 변화를 <b>모두 더한</b> 값이에요</div>`:'')
     +(dn.length?`<div class="sh146"><b>▼ 깎인 것 ${dn.length}건</b><b class="num">${sg(dS)}</b></div>${top.map(row).join('')}`
       +(rest.length?`<details class="wm146"${WY.more?' open':''}><summary>그 밖에 ${rest.length}건 ${sg(rs)}</summary>${rest.map(row).join('')}</details>`:'')
       :'<div class="sh146 muted"><b>▼ 깎인 기록 없음</b></div>')
@@ -20720,7 +20724,7 @@ function how146(){let p={};try{p=hpParts101(curDay())}catch(e){}
   const cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
   return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
     +(ps?`<div><b>⏸ 안 들어가요</b><span>${ps} — 진척·경제는 따로 쌓여요${p.out?` (오늘 ${sg(p.out)})`:''}</span></div>`:'')
-    +`<div><b>🧮 계산</b><span>시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요</span></div></div>`}
+    +`<div><b>🧮 계산</b><span>${window.hpa175&&window.hpa175.on(curDay())?'몸·마음 막대의 평균이에요(영역 변화는 그 영역 막대에 그대로, HP엔 영역 수로 나눠 반영) · 0~100':'시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요'}</span></div></div>`}
 
 /* A: 홈 오늘 한 일 카드 */
 function home146(){
@@ -23252,6 +23256,45 @@ function mig174(){
 render=(function(prev){return function(){let ch=false;try{ch=mig174()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['🧽 오늘 한 일 묶음(집 청소 · 관리 n개)','홈 → 오늘 한 일(또는 기록하기 탭 오늘 한 일) → `🧽 집 청소 · 관리 7개` 줄 누르기','같은 카드로 이어진 관리를 하루에 둘 이상 끝내면 한 줄로 묶어 보여 주고, 눌러서 어떤 관리를 했는지 펼쳐 봐요. 점수는 그대로. 설거지처럼 카드로만 하는 생활 카드도 `설거지 · 3번`으로 묶여요. 홈 생활 막대 안 ✓n은 오늘 끝낸 관리 수.',()=>{location.hash='home'}]])}})(F67);
+})();
+
+/* ================= v13.62 (w175): HP = 몸·마음 막대의 평균 (사용자 12/4 '몸 86·마음 90인데 HP 100은 이상해') =================
+   지금까지: HP = 시작값 + 몸 변화 + 마음 변화(합) → 둘 다 오르면 어느 막대보다 높고 100에서 잘렸음.
+   새 규칙(`C.f6from175`=처음 켜진 게임 날부터, 지난 날 HP는 옛 규칙 그대로): HP = 🔋 컨디션 영역(몸·마음) 막대 값의 평균 — 막대는 이미 시작값·몸 최대·이월·식사·방치를 다 담고 있음.
+   · ⚔ 용기 기록·카드별 'HP에 넣기'(hk101='c')처럼 컨디션 영역 밖에 적혀도 HP에 늘 들어가던 기록의 컨디션은 영역 수로 나눠 더함.
+   · 되돌리기: `C.f6off175=1`(켠 알림의 '되돌리기'). 설명 창 계산식은 w146 `body146`·`how146`이 `D.avg`/`hpa175.on`을 보고 바꿔 그림.
+   · 같이: 카드 편집 창에서 컨디션 영역이 아닌 카드(생활·작품 등, 용기·HP에 넣기 제외)는 🔋 입력칸을 가림(값은 그대로 저장). */
+(function(){
+const on175=day=>{try{return !!(day&&C&&C.f6from175&&C.f6off175!==1&&String(day.date||'')>=C.f6from175&&on101()&&new101(day))}catch(_){return false}};
+function cs175(){return C.areas.filter(a=>akOf101(a.id)==='c')}
+function parts175(day){const cs=cs175(),av=areaValues(day)||{};let ex=0;
+  (day.entries||[]).forEach(e=>{if(e&&e.cond&&e.area&&C.areas.some(a=>a.id===e.area)&&akOf101(e.area)!=='c'&&inHP101(e))ex+=e.cond});
+  const n=cs.length||1,bars=cs.map(a=>({id:a.id,n:a.name,v:av[a.id]==null?0:av[a.id]}));
+  const sum=bars.reduce((t,b)=>t+b.v,0);
+  return {n,bars,ex,exAvg:Math.round(ex/n),hp:clamp(Math.round((sum+ex)/n),0,100)}}
+window.hpa175={on:on175,parts:parts175};
+overallOf=(function(prev){return function(day){const base=prev.apply(this,arguments);
+  try{if(on175(day)&&cs175().length)return parts175(day).hp}catch(e){console.error(e)}
+  return base}})(overallOf);
+render=(function(prev){return function(){
+  try{if(C&&typeof ready72==='function'&&ready72()&&on101()&&!C.f6from175){C.f6from175=gk76();save('config');
+    setTimeout(()=>{try{toastAct('❤️ HP가 이제 몸·마음 막대의 평균이에요(오늘부터 — 지난 날 HP는 그대로). 막대보다 높게 나오지 않아요.','되돌리기',()=>{C.f6off175=1;save('config');render()},9000)}catch(_){}},2400)}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(render);
+/* ---- 카드 편집: 컨디션 영역이 아닌 카드는 🔋 칸 가림 ---- */
+function deco175(){
+  const sc=$('sheetC');if(!sc)return;const lab=[...sc.querySelectorAll('input[data-ae="cond"]')].map(i=>i.closest('label'))[0];if(!lab)return;
+  const sel=sc.querySelector('select[data-ae="area"]'),hk=sc.querySelector('select[data-ae="hk101"]');
+  const S=sheetCtx,a=S&&S.aedit&&C.actions.find(x=>x.id===S.aedit);
+  const area=sel?sel.value:(a&&a.area),inHP=(area&&akOf101(area)==='c')||(hk&&hk.value==='c')||(a&&a.brave);
+  lab.style.display=inHP?'':'none';
+  sc.querySelectorAll('.vtable [data-aeo][data-f="cond"]').forEach(i=>{i.style.opacity=inHP?'':'.3';i.title=inHP?'':'이 영역은 HP에 안 들어가서 컨디션 점수를 쓰지 않아요'});
+  let note=sc.querySelector('.n175');
+  if(!inHP){if(!note){note=document.createElement('p');note.className='tiny muted n175';note.textContent='🔋 컨디션 점수는 HP(몸·마음)에 들어가는 카드에만 써요 — 이 카드는 XP·골드만 들어가요.';lab.parentElement.insertBefore(note,lab)}}
+  else if(note)note.remove()}
+openActionEditor=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco175()}catch(e){console.error(e)}return r}})(openActionEditor);
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('select[data-ae="area"],select[data-ae="hk101"]'))try{deco175()}catch(_){}},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['❤️ HP = 몸·마음 평균','홈 전투 카드 HP 숫자 누르기 → 맨 위 계산식','HP는 몸·마음 막대 값의 평균이에요(12/4부터 — 지난 날 HP는 옛 규칙). 막대보다 높게 나오지 않고, 한 영역이 바닥이어도 다른 영역이 반을 받쳐요.',()=>{location.hash='home'}]])}})(F67);
 })();
 
 route();boot();

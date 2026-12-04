@@ -50,7 +50,7 @@ function data146(day){
     v:(adl[a.id]||0)-(S&&a.id===b?cut:0)}));
   const downs=L.filter(x=>x.v<0).sort((a,b)=>a.v-b.v);
   downs.forEach(x=>{if(x.e&&day.date)x.s=streak146(day.date,x.n)});
-  return{start,now,S,cut,downs,ar,flow:day.date?flow146(day.date,now):null,up:day.date&&day.date===gk76()?up153(day,S,av,b):null,
+  return{start,now,S,cut,downs,ar,avg:(window.hpa175&&window.hpa175.on(day))?window.hpa175.parts(day):null,flow:day.date?flow146(day.date,now):null,up:day.date&&day.date===gk76()?up153(day,S,av,b):null,
     ups:L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v)}}
 /* v13.33 X2-③ 올리려면: 오늘 아직 안 한 좋은 카드(HP에 들어가는 영역) 중 컨디션 효과 큰 순 3개.
    몸 막대가 몸 최대에 닿았으면 몸 카드는 '🔒 상한'(뒤로). ⏱ 5분 = 카드 시간 5분 이하이거나 '바로 되는 것'. 누르면 기록 창. 읽기만(점수 규칙 그대로). */
@@ -90,10 +90,14 @@ function body146(D,pop){
   if(clampV)chips.push(`<span class="op146">＋</span><span class="q146 fx146">${raw<0?'0 아래는 없음':'100 넘는 건 잘림'} <b class="num">${sg(clampV)}</b></span>`);
   if(restV)chips.push(`<span class="op146">＋</span><span class="q146 fx146">반올림·기타 <b class="num">${sg(restV)}</b></span>`);
   chips.push(`<span class="op146">＝</span><span class="q146 hp146">HP <b class="num">${D.now}</b></span>`);
+  const A=D.avg;
+  const eqA=A?'<span class="op146">(</span>'+A.bars.map((b,i)=>(i?'<span class="op146">＋</span>':'')+`<span class="q146">${esc(b.n)} <b class="num">${b.v}</b></span>`).join('')
+    +(A.ex?`<span class="op146">＋</span><span class="q146">⚔ 용기 등 <b class="num">${sg(A.ex)}</b></span>`:'')
+    +`<span class="op146">)</span><span class="op146">÷</span><span class="q146">${A.n}</span><span class="op146">＝</span><span class="q146 hp146">HP <b class="num">${D.now}</b></span>`:'';
   const bars=D.ar.filter(a=>a.bar!=null).map(a=>`${esc(a.n)} <b class="num">${a.bar}</b>`).join(' · ');
   const S=D.S,cap=S&&(S.cap<100||D.cut)?`<div class="cap146">🔒 몸 최대 <b class="num">${S.cap}</b>${S.why&&S.why.length?' ('+S.why.map(w=>esc(w[1])+' −'+Math.abs(w[2])).join(' · ')+')':''}${D.cut?` · 최대에 걸려 덜 오른 몸 변화 −${D.cut}`:''}</div>`:'';
-  return `<div class="wb146"><div class="eq146">${chips.join('')}</div>`
-    +(bars?`<div class="tiny muted">영역 막대 ${bars} — HP는 막대 평균이 아니라 영역별 변화를 <b>모두 더한</b> 값이에요</div>`:'')
+  return `<div class="wb146"><div class="eq146">${A?eqA:chips.join('')}</div>`
+    +(A?`<div class="tiny muted">HP는 몸·마음 막대의 <b>평균</b>이에요 — 아래 점수는 그 영역 막대에 그대로 들어가고 HP에는 ÷${A.n}로 반영돼요</div>`:bars?`<div class="tiny muted">영역 막대 ${bars} — HP는 막대 평균이 아니라 영역별 변화를 <b>모두 더한</b> 값이에요</div>`:'')
     +(dn.length?`<div class="sh146"><b>▼ 깎인 것 ${dn.length}건</b><b class="num">${sg(dS)}</b></div>${top.map(row).join('')}`
       +(rest.length?`<details class="wm146"${WY.more?' open':''}><summary>그 밖에 ${rest.length}건 ${sg(rs)}</summary>${rest.map(row).join('')}</details>`:'')
       :'<div class="sh146 muted"><b>▼ 깎인 기록 없음</b></div>')
@@ -107,7 +111,7 @@ function how146(){let p={};try{p=hpParts101(curDay())}catch(e){}
   const cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
   return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
     +(ps?`<div><b>⏸ 안 들어가요</b><span>${ps} — 진척·경제는 따로 쌓여요${p.out?` (오늘 ${sg(p.out)})`:''}</span></div>`:'')
-    +`<div><b>🧮 계산</b><span>시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요</span></div></div>`}
+    +`<div><b>🧮 계산</b><span>${window.hpa175&&window.hpa175.on(curDay())?'몸·마음 막대의 평균이에요(영역 변화는 그 영역 막대에 그대로, HP엔 영역 수로 나눠 반영) · 0~100':'시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요'}</span></div></div>`}
 
 /* A: 홈 오늘 한 일 카드 */
 function home146(){

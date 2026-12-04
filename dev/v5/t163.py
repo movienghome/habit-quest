@@ -16,6 +16,7 @@ SEED="""(()=>{const d=today(),dk=d.date;C.f1from101=addDays(dk,-10);C.f2from102=
 with sync_playwright() as pw:
     for W,H in ((1400,900),(390,844)):
         b,pg=run(pw,W=W,H=H);tag=f'[{W}] '
+        pg.evaluate("()=>{C.f6off175=1;save('config')}")   # v13.62: 이 시험은 옛 '합' 계산식 — 새 평균 규칙은 t205
         info=pg.evaluate("()=>"+SEED);pg.wait_for_timeout(600);print(tag,info)
         C_=lambda sel:pg.locator(sel).count()
         pg.click('details.wy146>summary');pg.wait_for_timeout(300)
