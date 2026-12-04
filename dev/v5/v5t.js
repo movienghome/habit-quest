@@ -89,16 +89,17 @@ function dp63(){
 renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,arguments);try{if(calShown()&&(C.ui.cal||{}).mode==='month')dp63();else if($('calDay'))$('calDay').hidden=false;
   if(document.body.classList.contains('calfill63')&&!document.body.classList.contains('cal62')){const m=monthKey(ui.calAnchor),[y,mo]=m.split('-').map(Number);$('calTitle').textContent=(y===+dateKey().slice(0,4)?'':y+'년 ')+mo+'월'}
   cal63add();requestAnimationFrame(cal62fit)}catch(e){console.error(e)}return x}})(renderCal);
-// 날짜 한 번 = 그 아래 목록 펼치기/접기 · 빨리 두 번 = 하루 보기 (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
+// 날짜 한 번 = 칸 옆 목록 카드(w178) 열기/닫기 · 빨리 두 번 = 할 일 추가 창(v13.63, 옛: 하루 보기) (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
 var MC63=null;
 addEventListener('click',e=>{
   const c=e.target.closest('#calMain .mc[data-calday]');if(!c)return;const more=e.target.closest('.more');if(!more&&e.target.closest('[data-ctask],button,a,input'))return;
+  if(window.LPF178&&Date.now()-window.LPF178<700){e.preventDefault();e.stopImmediatePropagation();return}   // v13.63: 길게 눌러 할 일 추가를 연 뒤 따라오는 click은 무시
   e.preventDefault();e.stopImmediatePropagation();const k=c.dataset.calday,now=Date.now();
   if(more){MC63=null;ui.calSel=k;ui.cal63=true;ui.calKeepScroll=true;renderCal();return}
-  if(MC63&&MC63.k===k&&now-MC63.t<320){MC63=null;ui.cal63=false;calGoDay(k);return}
+  if(MC63&&MC63.k===k&&now-MC63.t<450){MC63=null;ui.cal63=false;ui.calSel=k;ui.calKeepScroll=true;renderCal();lastPt={x:e.clientX,y:e.clientY};calAddDay(k);return}   // v13.63: 두 번 = 그 날짜로 할 일 추가 창(하루 보기는 카드의 '하루 보기' 단추)
   MC63={k,t:now};
   if(ui.cal63&&ui.calSel===k)ui.cal63=false;else{ui.calSel=k;ui.cal63=true}
-  ui.calKeepScroll=true;renderCal();
+  ui.calKeepScroll=true;renderCal();MC63={k,t:Date.now()};   // v13.63: 다시 그리는 시간이 두 번 누르기 간격에 안 들어가게
   if(ui.cal63)requestAnimationFrame(()=>{const b=document.querySelector('#calMain .dp63');if(b&&!document.body.classList.contains('calfill63'))b.scrollIntoView({block:'nearest'})})},true);
 addEventListener('click',e=>{const b=e.target.closest('[data-dp63x]');if(!b)return;e.preventDefault();e.stopPropagation();ui.cal63=false;renderCal()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.cal63&&curView()==='cal'&&$('sheet').hidden){ui.cal63=false;renderCal()}});

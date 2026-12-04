@@ -16,7 +16,9 @@ badDay=(function(prev){return function(k){const r=prev.apply(this,arguments);
     return blind||net<0||-down>=bdThr176()}catch(e){console.error(e);return r}}})(badDay);
 render=(function(prev){return function(){
   try{if(C&&typeof ready72==='function'&&ready72()&&on101()&&!C.bd176from){C.bd176from=gk76();save('config');
-    setTimeout(()=>{try{toastAct('⚠ 나쁜 날은 이제 그날 컨디션이 줄었거나 ▼ 합이 −'+bdThr176()+'점 이상일 때만이에요(오늘부터). 사소한 ▼ 하나는 연쇄를 안 올려요.','되돌리기',()=>{C.bd176off=1;save('config');render()},9000)}catch(_){}},5200)}}catch(e){console.error(e)}
+    let n=0;const show=()=>{try{const t=$('toast');if(t&&t.classList.contains('on')&&++n<8){setTimeout(show,2500);return}   // 다른 알림이 떠 있으면 끝난 뒤에
+      toastAct('⚠ 나쁜 날은 이제 그날 컨디션이 줄었거나 ▼ 합이 −'+bdThr176()+'점 이상일 때만이에요(오늘부터). 사소한 ▼ 하나는 연쇄를 안 올려요.','되돌리기',()=>{C.bd176off=1;save('config');render()},9000)}catch(_){}};
+    setTimeout(show,5200)}}catch(e){console.error(e)}
   return prev.apply(this,arguments)}})(render);
 akPanel101=(function(prev){return function(){
   let on=false;try{on=!!(window.hpa175&&hpa175.on(curDay()))}catch(_){}

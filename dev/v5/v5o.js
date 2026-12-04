@@ -124,7 +124,7 @@ function calAddDay(k){
   sheetCtx={cal58:{k}};
   openSheet(`<div class="sh"><h3>📅 ${esc(fmtD(k))} (${wdOf(k)}) · 할 일 추가</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <form class="tadd" data-x58caladd="1"><div class="in"><input id="cal58Add" maxlength="160" placeholder="할 일 (3시, #태그, ~목록, !! 도 돼요)" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">추가</button></div></form>
-    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button><span class="tiny muted">날짜를 두 번 눌러도 하루 보기로 가요.</span></div>`);
+    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button></div>`);
   setTimeout(()=>$('cal58Add')&&$('cal58Add').focus(),60);
 }
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.x58caladd)return;e.preventDefault();e.stopPropagation();

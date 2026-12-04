@@ -1,0 +1,10 @@
+/* v13.63 (w178): 월 달력 날짜 목록을 칸 옆 작은 카드로 — 달력 줄이 밀리지 않음 */
+body.calfill63 .mgrid .dp63.dp178{position:absolute;z-index:30;display:block;width:300px;max-width:calc(100% - 12px);background:transparent;border:0;padding:0;overflow:visible;min-height:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64c{max-height:min(340px,58vh);box-shadow:0 6px 22px rgba(0,0,0,.2)}
+body.calfill63 .mgrid .dp63.dp178 .dp64h{padding:8px 6px 6px 12px;flex-wrap:nowrap;min-width:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64h .tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dp178f{display:flex;gap:8px;padding:6px 10px 10px;border-top:1px solid var(--line)}
+.dp178f .ib{flex:1;justify-content:center;text-align:center}
+body.calfill63 .mgrid .dp63.dp178 .dp64l{padding:2px 6px 6px}
+body.calfill63 .mc.open63::after{display:none}
+@media (max-width:759px){body.calfill63 .mgrid .dp63.dp178{position:fixed;left:8px;right:8px;width:auto;max-width:none;top:auto;z-index:60}}

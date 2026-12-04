@@ -3466,6 +3466,17 @@ mark.hl167{background:#ffe27a;color:#222;border-bottom:2px solid #b8860b;padding
 .g174l li{font-size:12px}
 .k148 .track{position:relative}
 .k148 .n174{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;line-height:1.2;padding:0 4px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);pointer-events:none}
+
+/* v13.63 (w178): 월 달력 날짜 목록을 칸 옆 작은 카드로 — 달력 줄이 밀리지 않음 */
+body.calfill63 .mgrid .dp63.dp178{position:absolute;z-index:30;display:block;width:300px;max-width:calc(100% - 12px);background:transparent;border:0;padding:0;overflow:visible;min-height:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64c{max-height:min(340px,58vh);box-shadow:0 6px 22px rgba(0,0,0,.2)}
+body.calfill63 .mgrid .dp63.dp178 .dp64h{padding:8px 6px 6px 12px;flex-wrap:nowrap;min-width:0}
+body.calfill63 .mgrid .dp63.dp178 .dp64h .tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dp178f{display:flex;gap:8px;padding:6px 10px 10px;border-top:1px solid var(--line)}
+.dp178f .ib{flex:1;justify-content:center;text-align:center}
+body.calfill63 .mgrid .dp63.dp178 .dp64l{padding:2px 6px 6px}
+body.calfill63 .mc.open63::after{display:none}
+@media (max-width:759px){body.calfill63 .mgrid .dp63.dp178{position:fixed;left:8px;right:8px;width:auto;max-width:none;top:auto;z-index:60}}
 </style>
 
 <header class="hud" id="hud">
@@ -8063,7 +8074,7 @@ function calAddDay(k){
   sheetCtx={cal58:{k}};
   openSheet(`<div class="sh"><h3>📅 ${esc(fmtD(k))} (${wdOf(k)}) · 할 일 추가</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <form class="tadd" data-x58caladd="1"><div class="in"><input id="cal58Add" maxlength="160" placeholder="할 일 (3시, #태그, ~목록, !! 도 돼요)" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">추가</button></div></form>
-    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button><span class="tiny muted">날짜를 두 번 눌러도 하루 보기로 가요.</span></div>`);
+    <div class="row small" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-x58day="${k}">이 날 하루 보기 →</button></div>`);
   setTimeout(()=>$('cal58Add')&&$('cal58Add').focus(),60);
 }
 document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||!f.dataset.x58caladd)return;e.preventDefault();e.stopPropagation();
@@ -9732,16 +9743,17 @@ function dp63(){
 renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,arguments);try{if(calShown()&&(C.ui.cal||{}).mode==='month')dp63();else if($('calDay'))$('calDay').hidden=false;
   if(document.body.classList.contains('calfill63')&&!document.body.classList.contains('cal62')){const m=monthKey(ui.calAnchor),[y,mo]=m.split('-').map(Number);$('calTitle').textContent=(y===+dateKey().slice(0,4)?'':y+'년 ')+mo+'월'}
   cal63add();requestAnimationFrame(cal62fit)}catch(e){console.error(e)}return x}})(renderCal);
-// 날짜 한 번 = 그 아래 목록 펼치기/접기 · 빨리 두 번 = 하루 보기 (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
+// 날짜 한 번 = 칸 옆 목록 카드(w178) 열기/닫기 · 빨리 두 번 = 할 일 추가 창(v13.63, 옛: 하루 보기) (할 일 추가는 목록 안 입력칸과 ＋ 버튼)
 var MC63=null;
 addEventListener('click',e=>{
   const c=e.target.closest('#calMain .mc[data-calday]');if(!c)return;const more=e.target.closest('.more');if(!more&&e.target.closest('[data-ctask],button,a,input'))return;
+  if(window.LPF178&&Date.now()-window.LPF178<700){e.preventDefault();e.stopImmediatePropagation();return}   // v13.63: 길게 눌러 할 일 추가를 연 뒤 따라오는 click은 무시
   e.preventDefault();e.stopImmediatePropagation();const k=c.dataset.calday,now=Date.now();
   if(more){MC63=null;ui.calSel=k;ui.cal63=true;ui.calKeepScroll=true;renderCal();return}
-  if(MC63&&MC63.k===k&&now-MC63.t<320){MC63=null;ui.cal63=false;calGoDay(k);return}
+  if(MC63&&MC63.k===k&&now-MC63.t<450){MC63=null;ui.cal63=false;ui.calSel=k;ui.calKeepScroll=true;renderCal();lastPt={x:e.clientX,y:e.clientY};calAddDay(k);return}   // v13.63: 두 번 = 그 날짜로 할 일 추가 창(하루 보기는 카드의 '하루 보기' 단추)
   MC63={k,t:now};
   if(ui.cal63&&ui.calSel===k)ui.cal63=false;else{ui.calSel=k;ui.cal63=true}
-  ui.calKeepScroll=true;renderCal();
+  ui.calKeepScroll=true;renderCal();MC63={k,t:Date.now()};   // v13.63: 다시 그리는 시간이 두 번 누르기 간격에 안 들어가게
   if(ui.cal63)requestAnimationFrame(()=>{const b=document.querySelector('#calMain .dp63');if(b&&!document.body.classList.contains('calfill63'))b.scrollIntoView({block:'nearest'})})},true);
 addEventListener('click',e=>{const b=e.target.closest('[data-dp63x]');if(!b)return;e.preventDefault();e.stopPropagation();ui.cal63=false;renderCal()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.cal63&&curView()==='cal'&&$('sheet').hidden){ui.cal63=false;renderCal()}});
@@ -23315,7 +23327,9 @@ badDay=(function(prev){return function(k){const r=prev.apply(this,arguments);
     return blind||net<0||-down>=bdThr176()}catch(e){console.error(e);return r}}})(badDay);
 render=(function(prev){return function(){
   try{if(C&&typeof ready72==='function'&&ready72()&&on101()&&!C.bd176from){C.bd176from=gk76();save('config');
-    setTimeout(()=>{try{toastAct('⚠ 나쁜 날은 이제 그날 컨디션이 줄었거나 ▼ 합이 −'+bdThr176()+'점 이상일 때만이에요(오늘부터). 사소한 ▼ 하나는 연쇄를 안 올려요.','되돌리기',()=>{C.bd176off=1;save('config');render()},9000)}catch(_){}},5200)}}catch(e){console.error(e)}
+    let n=0;const show=()=>{try{const t=$('toast');if(t&&t.classList.contains('on')&&++n<8){setTimeout(show,2500);return}   // 다른 알림이 떠 있으면 끝난 뒤에
+      toastAct('⚠ 나쁜 날은 이제 그날 컨디션이 줄었거나 ▼ 합이 −'+bdThr176()+'점 이상일 때만이에요(오늘부터). 사소한 ▼ 하나는 연쇄를 안 올려요.','되돌리기',()=>{C.bd176off=1;save('config');render()},9000)}catch(_){}};
+    setTimeout(show,5200)}}catch(e){console.error(e)}
   return prev.apply(this,arguments)}})(render);
 akPanel101=(function(prev){return function(){
   let on=false;try{on=!!(window.hpa175&&hpa175.on(curDay()))}catch(_){}
@@ -23382,6 +23396,40 @@ infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
     if(k==='hp'&&typeof r.b==='string'){const day=today(),av=areaValues(day)||{},cs=C.areas.filter(a=>akOf101(a.id)==='c');
       if(cs.length>1)r.b=`<div class="al177 small" style="display:flex;gap:4px 12px;flex-wrap:wrap;margin:0 0 6px">${cs.map(a=>{const l=lvl177(av[a.id]||0);return `<span><b>${l[0]} ${esc(a.name)}</b> <span class="num">${av[a.id]||0}</span> · ${l[1]}</span>`}).join('')}</div>`+r.b}}}catch(e){console.error(e)}
   return r}})(infoFor);
+})();
+
+/* ================= v13.63 (w178): 월 달력 — 날짜 한 번 = 칸 옆 작은 카드 · 두 번(폰은 길게 누르기) = 그 날짜 할 일 추가 창 (사용자 12/4) =================
+   · 옛: 날짜를 누르면 그 줄 아래에 가로 전체 패널이 끼어들어(`dp63`→`.dp64` 격자 줄) 달력이 밀리고 일 하나여도 가로로 길어졌음.
+     새: `dp63` 감쌈이 `.dp64`를 `.dp178`(절대 위치 · 폭 300px)로 바꿔 칸 옆에 띄움 → `cal62fit`이 `.dp64`를 못 찾아 줄 높이가 안 늘어남. 폰(760px 미만)은 아래 고정 시트.
+   · 두 번 누르기: v5t.js 클릭 처리가 `calAddDay(k)`를 엶. 폰 길게 누르기(0.5초, 칩·단추 아닌 빈 곳만): 아래 pointer 처리가 `calAddDay`, 뒤따르는 click은 `window.LPF178`로 v5t가 무시.
+   · 카드 밖을 누르면 닫힘(바깥 클릭 처리). */
+(function(){
+function pos178(){const g=document.querySelector('#calMain .mgrid'),b=g&&g.querySelector('.dp178'),c=g&&g.querySelector('.mc.open63');if(!b||!c)return;
+  if(innerWidth<760){const nav=document.querySelector('.bnav'),nh=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;b.style.left=b.style.top='';b.style.bottom=(nh+8)+'px';return}
+  const gr=g.getBoundingClientRect(),cr=c.getBoundingClientRect(),bw=Math.min(300,Math.round(gr.width-12));b.style.width=bw+'px';b.style.bottom='';
+  const bh=b.offsetHeight;let left=cr.left-gr.left+cr.width/2-bw/2;left=Math.max(6,Math.min(gr.width-bw-6,left));
+  let top=cr.bottom-gr.top+4;if(top+bh>gr.height-4)top=cr.top-gr.top-bh-4;if(top<4)top=Math.max(4,gr.height-bh-4);
+  b.style.left=Math.round(left)+'px';b.style.top=Math.round(top)+'px'}
+window.pos178=pos178;
+function conv178(){const g=document.querySelector('#calMain .mgrid'),b=g&&g.querySelector('.dp63.dp64');if(!b)return;
+  b.classList.remove('dp64');b.classList.add('dp178');b.style.gridColumn='auto';b.removeAttribute('data-w');
+  const c=b.querySelector('.dp64c');if(c&&!c.querySelector('.dp178f')){const f=document.createElement('div');f.className='dp178f';[...c.querySelectorAll('.dp64h [data-add83],.dp64h [data-x58day]')].forEach(x=>f.appendChild(x));if(f.children.length)c.appendChild(f)}   // 추가·하루 보기는 아래 줄로(제목 줄이 안 꺾이게)
+  requestAnimationFrame(()=>requestAnimationFrame(pos178))}
+dp63=(function(prev){return function(){const x=prev.apply(this,arguments);try{conv178()}catch(e){console.error(e)}return x}})(dp63);
+addEventListener('resize',()=>{try{pos178()}catch(_){}});
+addEventListener('click',e=>{try{if(!ui.cal63||curView()!=='cal')return;const t=e.target;
+  if(t.closest&&t.closest('.dp178,#calMain .mc,#sheet,.sheet,.menu61,#snack,#pk61,#m61,[data-sheet]'))return;ui.cal63=false;renderCal()}catch(_){}},true);
+// 폰: 날짜 칸 빈 곳 길게 누르기 = 그 날짜 할 일 추가
+let LP=null;
+addEventListener('pointerdown',e=>{try{if(e.pointerType!=='touch'||curView()!=='cal')return;const c=e.target.closest&&e.target.closest('#calMain .mc[data-calday]');if(!c)return;
+  if(e.target.closest('[data-ctask],.cchip,button,a,input,.more,.dp178'))return;
+  const k=c.dataset.calday,x=e.clientX,y=e.clientY;if(LP)clearTimeout(LP.t);
+  LP={x,y,t:setTimeout(()=>{LP=null;window.LPF178=Date.now();ui.cal63=false;ui.calSel=k;ui.calKeepScroll=true;renderCal();lastPt={x,y};calAddDay(k)},500)}}catch(_){}},true);
+addEventListener('pointermove',e=>{if(LP&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>6){clearTimeout(LP.t);LP=null}},true);
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{if(LP){clearTimeout(LP.t);LP=null}},true));
+addEventListener('contextmenu',e=>{if(LP||(window.LPF178&&Date.now()-window.LPF178<1200))e.preventDefault()},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🗓 날짜 칸 두 번 누르기','캘린더 → 월 보기 → 날짜 칸을 두 번(폰은 빈 곳 길게) 누르기','그 날짜로 할 일 추가 창이 열려요. 한 번 누르면 칸 옆에 그날 목록 카드가 떠요(하루 보기 단추도 거기에).',()=>{location.hash='cal'}]])}})(F67);
 })();
 
 route();boot();
