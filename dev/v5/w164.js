@@ -115,6 +115,13 @@ document.addEventListener('click',e=>{
   const h=e.target.closest&&e.target.closest('[data-h164]');
   if(h){e.preventDefault();e.stopPropagation();openHelp();return}
 },true);
+/* v13.61: 설명 창 안 '할 일 열기'·할 일 이름 단추가 먹통이던 것 — v5g의 data-ctask 처리는 `!b.matches('button')`라 <button data-ctask>를 건너뜀(칩·줄은 button이 아니라 열렸음).
+   이 창(sheetCtx.x164) 안의 data-ctask 단추는 여기서 직접: 창을 닫고 그 할 일 상세를 엶. */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#sheet [data-ctask]');if(!b||!sheetCtx||!sheetCtx.x164)return;
+  const id=b.dataset.ctask;e.preventDefault();e.stopPropagation();
+  if(!TASKS[id]){try{toast('이 할 일을 찾을 수 없어요(이미 끝냈거나 지웠을 수 있어요)')}catch(_){}return}
+  closeSheet();setTimeout(()=>openTaskSheet(id),0)},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const li=e.target&&e.target.closest&&e.target.closest('#alerts li.x164,[data-d164]');if(!li||e.target!==li)return;e.preventDefault();li.click()},true);
 
 /* ---------- ② 돌아보기 '🌱 다시 일어난 증거' ---------- */

@@ -1,0 +1,10 @@
+/* v13.61 (w174) 오늘 한 일 묶음 줄 · 생활 막대 ✓n */
+.log li.g174w{display:block;padding:0}
+.g174h{display:grid;grid-template-columns:40px 20px 1fr auto 26px;gap:6px;align-items:center;width:100%;background:none;border:0;padding:5px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.g174h:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.g174h .g174s{white-space:nowrap}
+.g174l{list-style:none;margin:0 0 4px 18px;padding:0 0 0 8px;border-left:2px dotted var(--line)}
+.g174l[hidden]{display:none}
+.g174l li{font-size:12px}
+.k148 .track{position:relative}
+.k148 .n174{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;line-height:1.2;padding:0 4px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);pointer-events:none}

@@ -3,7 +3,7 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.60</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.61</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
 <style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-03-v1360a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
@@ -3455,6 +3455,17 @@ mark.hl167{background:#ffe27a;color:#222;border-bottom:2px solid #b8860b;padding
 .cchip.done.d84.b173:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .b173l{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .b173r{width:100%;text-align:left;min-height:38px;padding:6px 10px;border:1px dashed var(--line,#8886);border-radius:10px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+
+/* v13.61 (w174) 오늘 한 일 묶음 줄 · 생활 막대 ✓n */
+.log li.g174w{display:block;padding:0}
+.g174h{display:grid;grid-template-columns:40px 20px 1fr auto 26px;gap:6px;align-items:center;width:100%;background:none;border:0;padding:5px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.g174h:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.g174h .g174s{white-space:nowrap}
+.g174l{list-style:none;margin:0 0 4px 18px;padding:0 0 0 8px;border-left:2px dotted var(--line)}
+.g174l[hidden]{display:none}
+.g174l li{font-size:12px}
+.k148 .track{position:relative}
+.k148 .n174{position:absolute;right:2px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;line-height:1.2;padding:0 4px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);pointer-events:none}
 </style>
 
 <header class="hud" id="hud">
@@ -22509,6 +22520,13 @@ document.addEventListener('click',e=>{
   const h=e.target.closest&&e.target.closest('[data-h164]');
   if(h){e.preventDefault();e.stopPropagation();openHelp();return}
 },true);
+/* v13.61: 설명 창 안 '할 일 열기'·할 일 이름 단추가 먹통이던 것 — v5g의 data-ctask 처리는 `!b.matches('button')`라 <button data-ctask>를 건너뜀(칩·줄은 button이 아니라 열렸음).
+   이 창(sheetCtx.x164) 안의 data-ctask 단추는 여기서 직접: 창을 닫고 그 할 일 상세를 엶. */
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#sheet [data-ctask]');if(!b||!sheetCtx||!sheetCtx.x164)return;
+  const id=b.dataset.ctask;e.preventDefault();e.stopPropagation();
+  if(!TASKS[id]){try{toast('이 할 일을 찾을 수 없어요(이미 끝냈거나 지웠을 수 있어요)')}catch(_){}return}
+  closeSheet();setTimeout(()=>openTaskSheet(id),0)},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const li=e.target&&e.target.closest&&e.target.closest('#alerts li.x164,[data-d164]');if(!li||e.target!==li)return;e.preventDefault();li.click()},true);
 
 /* ---------- ② 돌아보기 '🌱 다시 일어난 증거' ---------- */
@@ -23124,6 +23142,116 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-b173p]'))){e.preventDefault();e.stopPropagation();careSheet76(b.dataset.b173p);return}
   if((b=T.closest('[data-o173]'))){e.preventDefault();e.stopPropagation();const id=b.dataset.o173;if(TASKS[id])openTaskSheet(id)}},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-b173],[data-b173p]');if(!b)return;e.preventDefault();b.click()},true);
+})();
+
+/* ================= v13.61 (w174): 생활 카드 ↔ 관리 묶기 (사용자 12/4) =================
+   · 같은 카드(예: 집 청소)로 이어진 관리를 하루에 여러 개 끝내면 '오늘 한 일'(홈·기록하기)에 한 줄 `🧽 집 청소 · 관리 7개 ▸`로 묶고,
+     눌러서 어떤 관리를 했는지 펼쳐 봄. 점수는 안 바꿈(각 기록이 그대로 — 묶음 줄은 합계만 보여 줌). 같은 생활 카드를 하루 두 번 이상(설거지 등) 적으면 `설거지 · 3번`.
+   · 관리의 카드 = 그 할 일의 `t.aid` › 묶음 머리(폴더)의 `t.aid`(위로 올라감). 그래서 머리 '욕실 청소'를 집 청소 카드에 이으면 안의 관리도 집 청소로 묶임.
+   · 생활(🧺 관리 영역) 카드의 🔋 컨디션 글자는 숨김(HP에 안 들어가니까 — 기록·카드 데이터는 그대로). 용기 카드·카드별 'HP에 넣기'(hk101='c')는 그대로 보임.
+   · 홈 생활 막대 안에 오늘 끝낸 관리 수 `✓n`.
+   · 한 번짜리 `C.mig174`: 이름에 욕실/화장실+청소가 든 관리 묶음 머리가 카드에 안 이어져 있으면 '집 청소' 카드에 이음(기록 `C.mig174r`, 알림에 되돌리기). */
+(function(){
+const CAP=()=>typeof LOGCAP98==='number'?LOGCAP98:8;
+function cardOk(id){return id&&Array.isArray(C.actions)&&C.actions.some(a=>a.id===id&&!a.doneAt)}
+function effCard174(t){let x=t,g=0;while(x&&g++<5){if(x.aid&&cardOk(x.aid))return x.aid;x=x.parent&&TASKS[x.parent]}return null}
+window.effCard174=effCard174;
+const careT=e=>{const t=e&&e.tid&&TASKS[e.tid];return t&&(typeof isCare76==='function'&&isCare76(t))?t:null};
+const kOf=a=>{try{return akOf101(a.area)}catch(_){return ''}};
+// 기록 한 줄의 묶음 열쇠: {id, care}  (care=관리에서 온 기록)
+function keyOf174(e){
+  if(!e||e.kind==='quest'||e.kind==='jar'||e.kind==='buy')return null;
+  const t=careT(e);
+  if(t){const id=effCard174(t);return id?{id,care:1}:null}
+  if(e.kind==='act'&&e.aid){const a=C.actions.find(x=>x.id===e.aid);if(a&&!a.brave&&kOf(a)==='k')return {id:a.id,care:0}}
+  return null}
+window.keyOf174=keyOf174;
+
+/* ---------- 줄 표시: 열쇠 붙이기 + 생활 컨디션 글자 숨기기 ---------- */
+logRow=(function(prev){return function(date,e){let h=prev.apply(this,arguments);
+  try{
+    if(e&&e.cond&&e.area&&C.areas.some(a=>a.id===e.area)&&!e.brave&&e.kind!=='courage'&&akOf101(e.area)==='k'&&!inHP101(e)){
+      const ar=C.areas.find(a=>a.id===e.area),c=(ar?ar.name:'')+' '+(e.cond>0?'+':'−')+Math.abs(e.cond);
+      if(h.indexOf(c)>=0)h=h.replace(c+' ','').replace(c,'')}
+    const k=keyOf174(e);
+    if(k&&typeof h==='string'&&/^<li/.test(h))h=h.replace(/^<li/,`<li data-g174="${esc(k.id)}" data-c174="${k.care}" data-x174="${+e.xp||0}" data-o174="${+e.gold||0}"`)}
+  catch(err){console.error(err)}
+  return h}})(logRow);
+
+/* ---------- 묶기 (DOM) ---------- */
+const OPEN=new Set();
+function cardName(id){const a=C.actions.find(x=>x.id===id);return a?a.name:''}
+function group174(ul,showAll){
+  if(!ul)return;
+  [...ul.querySelectorAll(':scope > li.more98')].forEach(x=>x.remove());
+  const by={};[...ul.children].forEach(li=>{const k=li.dataset&&li.dataset.g174;if(k)(by[k]=by[k]||[]).push(li)});
+  Object.keys(by).forEach(k=>{const L=by[k];if(L.length<2||!cardName(k))return;
+    let care=0,card=0,xp=0,gold=0;
+    L.forEach(li=>{if(li.dataset.c174==='1')care++;else card++;xp+=+li.dataset.x174||0;gold+=+li.dataset.o174||0});
+    const parts=[];if(care)parts.push(`관리 ${care}개`);if(card)parts.push(care?`카드 ${card}번`:`${card}번`);
+    const first=L[0],tm=(first.querySelector('.num')||{}).textContent||'';
+    const key=(ul.id||'u')+'|'+k,open=OPEN.has(key);
+    const w=document.createElement('li');w.className='g174w';w.dataset.g174w=key;
+    const fx=[xp?'XP +'+xp:'',gold?(gold>0?'+':'−')+Math.abs(gold)+'G':''].filter(Boolean).join(' ');
+    w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 어떤 것을 했는지 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">${care?'🧽':'▲'}</span><span><b>${esc(cardName(k))}</b> · ${esc(parts.join(' · '))} <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${esc(fx)}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
+    first.before(w);const inner=w.querySelector('.g174l');L.forEach(li=>inner.appendChild(li))});
+  const top=[...ul.children].filter(li=>!li.classList.contains('more98'));
+  if(top.length>CAP()){
+    if(!showAll)top.slice(CAP()).forEach(li=>{li.hidden=true});
+    ul.insertAdjacentHTML('beforeend',`<li class="more98"><button type="button" data-c98more="1">${showAll?'접기':'＋ '+(top.length-CAP())+'개 더 보기'}</button></li>`)}}
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g174t]');if(!b)return;
+  e.preventDefault();e.stopPropagation();const key=b.dataset.g174t,w=b.parentElement,l=w&&w.querySelector('.g174l');if(!l)return;
+  const o=l.hidden;l.hidden=!o;if(o)OPEN.add(key);else OPEN.delete(key);b.setAttribute('aria-expanded',String(o));
+  const s=b.querySelector('.g174s');if(s)s.textContent=o?'▾ 접기':'▸ 펼치기'},true);
+
+// 홈: 8개 자르기 전에 묶고 나서 자름(원래는 줄 수로 먼저 잘라서 묶음 개수가 모자랐음)
+homeLog98=(function(prev){return function(){
+  const ul=$('homeLog');if(!ul||curView()!=='home')return prev.apply(this,arguments);
+  const want=typeof LOGALL98!=='undefined'?LOGALL98:false;let r;
+  try{LOGALL98=true}catch(_){}
+  try{r=prev.apply(this,arguments)}finally{try{LOGALL98=want}catch(_){}}
+  try{group174(ul,want)}catch(e){console.error(e)}
+  return r}})(homeLog98);
+// 기록하기 탭 오늘 한 일
+if(typeof renderLog==='function')renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{group174($('log'),true)}catch(e){console.error(e)}return r}})(renderLog);
+
+/* ---------- 카드 타일·목록: 생활 카드는 🔋 글자 숨김 ---------- */
+metaChips=(function(prev){return function(a){let h=prev.apply(this,arguments);
+  try{if(typeof h==='string'&&a&&a.area&&!a.brave&&kOf(a)==='k'&&hkOf101(a)!=='c')h=h.replace(/<span class="[^"]*">🔋[^<]*<\/span>\s?/g,'')}catch(e){console.error(e)}
+  return h}})(metaChips);
+
+/* ---------- 홈 생활 막대: 오늘 끝낸 관리 수 ---------- */
+function todayCare(){let n=0;try{const d=DAYS[gk76()];((d&&d.entries)||[]).forEach(e=>{if(careT(e))n++})}catch(_){}return n}
+renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);
+  try{const el=$('areaBars');if(el){const n=todayCare();
+    el.querySelectorAll('.k148 .track').forEach(tr=>{let b=tr.querySelector('.n174');
+      if(!n){if(b)b.remove();return}
+      if(!b){b=document.createElement('i');b.className='n174';tr.appendChild(b)}
+      b.textContent='✓'+n;b.title='오늘 끝낸 관리 '+n+'개';b.setAttribute('aria-label','오늘 끝낸 관리 '+n+'개')})}}catch(e){console.error(e)}
+  return r}})(renderHome);
+infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
+  try{if(r&&k&&String(k).startsWith('area:')&&akOf101(String(k).slice(5))==='k'&&typeof r.b==='string'&&r.b.indexOf('cs148')>=0){const n=todayCare();
+    r.b=r.b.replace('<p class="num">',`<p class="num">오늘 끝낸 관리 <b>${n}개</b></p><p class="num">`)}}catch(e){console.error(e)}
+  return r}})(infoFor);
+
+/* ---------- 한 번짜리: 욕실 청소 묶음 머리를 집 청소 카드에 잇기 ---------- */
+function mig174(){
+  if(!C||C.mig174||typeof ready72!=='function'||!ready72()||!tasksReady||(typeof tOK64==='function'&&!tOK64()))return false;
+  C.mig174=1;
+  const cards=(C.actions||[]).filter(a=>a&&!a.doneAt&&String(a.name||'').replace(/\s+/g,'')==='집청소');
+  const F=folds132();
+  const heads=Object.values(TASKS).filter(t=>t&&t.status===0&&isCare76(t)&&F.has(t.id)&&!t.aid&&/(욕실|화장실)/.test(t.title||'')&&/청소/.test(t.title||''));
+  C.mig174r={at:gk76(),cards:cards.length,heads:heads.length};
+  if(cards.length===1&&heads.length>=1){
+    const done=heads.map(t=>{t.aid=cards[0].id;saveTask(t);return t});
+    C.mig174r.n=done.length;C.mig174r.ids=done.map(t=>t.id);
+    save('config');
+    setTimeout(()=>toastAct(`🧽 '${done.map(t=>t.title).join("·")}' 묶음을 '집 청소' 카드에 이었어요 — 안의 관리를 끝내면 오늘 한 일에 집 청소 · 관리 n개로 묶여요`,'되돌리기',()=>{done.forEach(t=>{delete t.aid;saveTask(t)});C.mig174r.undone=1;save('config');render()},9000),2400);
+    return true}
+  save('config');return false}
+render=(function(prev){return function(){let ch=false;try{ch=mig174()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🧽 오늘 한 일 묶음(집 청소 · 관리 n개)','홈 → 오늘 한 일(또는 기록하기 탭 오늘 한 일) → `🧽 집 청소 · 관리 7개` 줄 누르기','같은 카드로 이어진 관리를 하루에 둘 이상 끝내면 한 줄로 묶어 보여 주고, 눌러서 어떤 관리를 했는지 펼쳐 봐요. 점수는 그대로. 설거지처럼 카드로만 하는 생활 카드도 `설거지 · 3번`으로 묶여요. 홈 생활 막대 안 ✓n은 오늘 끝낸 관리 수.',()=>{location.hash='home'}]])}})(F67);
 })();
 
 route();boot();
