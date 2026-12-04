@@ -13,7 +13,11 @@ const an=id=>{const a=C.areas.find(x=>x.id===id);return a?a.name:String(id||'')}
 /* HP에 들어간 기록을 이름별로 합침(그날 `d`는 spDay103 거친 것). adl=영역별 변화 합을 모을 곳 */
 function grp146(d,adl){const ids=new Set(C.areas.map(a=>a.id)),g={};
   (d.entries||[]).forEach(e=>{if(!e||!e.cond||!ids.has(e.area)||!inHP101(e))return;
-    const k=String(e.name||'기록'),o=g[k]||(g[k]={n:k,v:0,c:0,e:1,a:e.area,m:0});o.v+=e.cond;o.c++;if(+e.mult>o.m)o.m=+e.mult;
+    const k=String(e.name||'기록'),o=g[k]||(g[k]={n:k,v:0,c:0,e:1,a:e.area,m:0,dt:d.date,ids:[]});o.v+=e.cond;
+    /* v13.64: 보조 영역 몫(`sp103===2`)은 같은 기록의 조각 — 번 수(×n)에 더하지 않고 '몫'으로 따로 보임(예전엔 한 번 한 운동이 `×2`로 보였음) */
+    if(e.sp103===2){o.as=o.as||[o.a];if(o.as.indexOf(e.area)<0)o.as.push(e.area);o.sc=(o.sc||0)+e.cond;o.sa=e.area;if(!o.c)o.c=1}else o.c++;
+    const rid=String(e.id||'').replace(/~2$/,'');if(rid&&o.ids.indexOf(rid)<0)o.ids.push(rid);
+    if(+e.mult>o.m)o.m=+e.mult;
     if(adl)adl[e.area]=(adl[e.area]||0)+e.cond});
   return g}
 /* 같은 이름 감점이 며칠째 이어졌나(그날 포함, 앞날은 새 규칙·기록 있는 날만, 최대 30일) */
@@ -69,7 +73,7 @@ function upH153(U){if(!U||!U.L.length)return '';const L=(WY.q5?U.L.filter(x=>x.q
     +(L.length?L.map(x=>`<button type="button" class="r146 up153" data-up153="${esc(x.a.id)}" aria-label="${esc(x.a.name)} 기록하기"><span class="n146">○ ${esc(x.a.name)}${+x.a.dur?` <span class="mu146">${+x.a.dur}분</span>`:''}${x.cap?' <span class="mu146">🔒 몸 최대라 덜 올라요</span>':''}</span><span class="ar146">${esc(an(x.a.area))}</span><b class="v146 num">${x.cap?'🔒':'+'+x.v}</b></button>`).join('')
       :'<div class="tiny muted">5분 안에 되는 카드가 없어요 — 카드 편집에서 시간(분)을 적어 두면 여기 떠요</div>')+'</div>'}
 const aTag=x=>{const t=x.as?x.as.map(an).join('·'):(x.a?an(x.a):'');return t?`<span class="ar146">${esc(t)}</span>`:'<span></span>'};
-const row=x=>`<div class="r146"><span class="n146">${esc(x.n)}${x.c>1&&!x.nl?` <span class="mu146">×${x.c}</span>`:''}${x.m>1?` <span class="mu146">누적 ×${+(+x.m).toFixed(2)}</span>`:''}${x.s>1?` <span class="st146">(${x.s}일째)</span>`:''}</span>${aTag(x)}<b class="v146 num">${sg(x.v)}</b></div>`
+const row=x=>`<div class="r146"><span class="n146">${esc(x.n)}${x.c>1&&!x.nl?` <span class="mu146">×${x.c}</span>`:''}${x.m>1?` <span class="mu146">누적 ×${+(+x.m).toFixed(2)}</span>`:''}${x.s>1?` <span class="st146">(${x.s}일째)</span>`:''}${x.sc?` <span class="mu146">(${esc(an(x.sa))} 몫 ${sg(x.sc)})</span>`:''}${x.ids&&x.ids.length&&x.dt&&!x.nl?`<button type="button" class="un180" data-un180="${esc(x.dt)}|${esc(x.ids[x.ids.length-1])}" title="${x.ids.length>1?'가장 최근 1번을 ':''}안 한 걸로 되돌리기" aria-label="${esc(x.n)} 안 한 걸로 되돌리기">↩ 안 함</button>`:''}</span>${aTag(x)}<b class="v146 num">${sg(x.v)}</b></div>`
   +(x.nl?x.nl.map(w=>`<div class="r146 sub146"><span class="n146">└ ${esc(w.n)} · ${w.since}일째 안 함 <span class="mu146">(기준 ${w.days}일)</span></span><span class="ar146">${esc(an(w.a))}</span><b class="v146 num">${sg(-w.pen)}</b></div>`).join(''):'');
 function flowH146(F,pop){if(!F)return '';
   const cols=F.pts.map((p,i)=>{const last=i===6,wd=esc(wdOf(p.k));
