@@ -1,0 +1,37 @@
+/* v13.72 (w190) 몸 기록 1단계 — 끼니 칩·잠 줄·몸무게 줄 */
+.c190{display:grid;gap:0;margin-top:4px}
+.ln190{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 2px;border-top:1px solid var(--line);flex-wrap:wrap}
+.c190>.ln190:first-child,.c190>.gc190+.ln190{border-top:0}
+.ln190 .k{font-weight:700;min-width:52px;white-space:nowrap}
+.ln190 .mu,.ed190 .mu{color:var(--muted);font-size:11.5px}
+.sl190{cursor:pointer}
+.sl190 .mu:last-child{margin-left:auto}
+.ml190{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.m190{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1.3}
+.m190.add{border-style:dashed;color:var(--muted)}
+.m190.rec{background:var(--panel2);font-weight:700}
+.m190.rec.bad{border-color:var(--bad)}
+.m190.rec small{font-size:10px;color:var(--bad)}
+.m190.open{border:2px solid var(--ink);color:var(--ink)}
+.ed190{margin:0 0 8px;padding:9px;border:1.5px solid var(--ink);border-radius:12px;display:grid;gap:7px}
+.ed190 .h{display:flex;align-items:center;gap:6px;font-size:13px}
+.ed190 .h input{width:96px;font-size:12px;padding:2px 4px}
+.ed190 .h .mu{margin-left:auto}
+.ed190 .t{display:flex;flex-wrap:wrap;gap:5px}
+.ed190 .t button{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ed190 .t button small{color:var(--muted);font-size:10.5px;margin-left:3px}
+.ed190 .t button.on{border:2px solid var(--ink);font-weight:800}
+.ed190 .t button.on.bad{border-color:var(--bad)}
+.ed190 .t button.on::before{content:'✓ '}
+.ed190 .f{display:flex;gap:6px;align-items:center}
+.ed190 .f .s{font-size:11.5px;color:var(--muted);margin-right:auto}
+.ed190 .f button{padding:5px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12.5px;cursor:pointer}
+.ed190 .f button.ok{background:var(--ink);color:var(--bg);border:0;font-weight:800}
+.wt190{margin:0}
+.wt190 .r{display:flex;gap:4px;align-items:center}
+.wt190 input.n{width:62px;font-family:var(--mono,inherit);font-size:15px;font-weight:800;text-align:center;padding:2px 2px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}
+.wt190 button.pm{width:28px;height:26px;border-radius:8px;border:1px solid var(--line);background:transparent;font-size:13px;color:var(--ink);cursor:pointer;padding:0}
+.wt190 button.go{height:26px;padding:0 10px;border-radius:8px;background:var(--ink);color:var(--bg);border:0;font-weight:700;font-size:12px;cursor:pointer}
+.fb190{font-size:11.5px;color:var(--muted);padding:0 2px 6px 60px;margin-top:-4px;line-height:1.5}
+.fb190 b{color:var(--ink)}
+#homeLog .ml190l .mk.bad{color:var(--bad)}

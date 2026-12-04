@@ -5,7 +5,7 @@ URL=os.environ.get('HQURL','http://localhost:8765/beta/index.html')
 MOCK=open('/home/claude/habit-quest/dev/v5/mockdb.js').read()
 errs=[]
 def run(pw,W=1400,H=900,seed=None,store=None,pre=''):
-    b=pw.chromium.launch()
+    b=pw.chromium.launch(**({'executable_path':os.environ['HQCHROME']} if os.environ.get('HQCHROME') else {}))   # 브라우저를 못 받는 세션은 HQCHROME=/usr/bin/google-chrome
     ctx=b.new_context(viewport={'width':W,'height':H})
     init=MOCK+"\n"
     if store: init+="window.__seedAll="+json.dumps(store)+";for(const k in window.__seedAll)window.__store.set(k,window.__seedAll[k]);\n"
