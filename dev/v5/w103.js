@@ -160,7 +160,7 @@ drawDoneSheet=(function(prev){return function(){const x=prev.apply(this,argument
     if(c2){const an=id=>(C.areas.find(z=>z.id===id)||{}).name||'';p.insertAdjacentHTML('beforeend',`<span class="tiny muted sp103">→ ${esc(an(S.area||pv.area))} ${pv.cond-c2>0?'+':''}${pv.cond-c2} · ${esc(an(ar2Of103(a)))} ${c2>0?'+':''}${c2}</span>`)}}}catch(e){console.error(e)}
   return x}})(drawDoneSheet);
 metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{const s=ar2Of103(a);if(s&&+a.cond){const n=(C.areas.find(z=>z.id===s)||{}).name||'';return h+`<span class="g96 ar103g" title="컨디션을 ${esc(n)}에도 ${r2Of103(a)}% 나눠 줘요">＋${esc(n)}</span>`}}catch(e){}
+  try{const s=ar2Of103(a);if(s&&(+a.cond||(a.opts||[]).some(o=>o&&+o.cond))){const n=(C.areas.find(z=>z.id===s)||{}).name||'';return h+`<span class="g96 ar103g" title="컨디션을 ${esc(n)}에도 ${r2Of103(a)}% 나눠 줘요">＋${esc(n)}</span>`}}catch(e){}
   return h}})(metaChips);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.69</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.70</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1369a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1370a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3561,6 +3561,21 @@ button.c184{cursor:pointer;font-family:inherit}
 .rt185 button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
 .rt185 button[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .cg185{margin:6px 0;padding:6px 10px;border-radius:8px;border:1px dashed var(--line);font-size:12.5px;color:var(--ink)}
+
+/* v13.70 (w186): 기록하기 카드 타일 — 같은 높이 · 줄 고정(이름 / 영역 / 점수) · 주 영역 진한 칩, 보조 영역은 옆에 작고 옅은 글자 */
+:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-auto-rows:1fr}
+:is(#actGroups,#braveActs).t96 .act{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto;grid-template-areas:"c n p" "a a a" "s s s";gap:3px 6px;align-content:stretch;padding:7px 8px 6px}
+:is(#actGroups,#braveActs).t96 .act .chk,:is(#actGroups,#braveActs).t96 .act .pinb{align-self:center}
+:is(#actGroups,#braveActs).t96 .act .n{align-self:center}
+:is(#actGroups,#braveActs).t96 .act .mxs{grid-area:s;align-self:end;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+:is(#actGroups,#braveActs).t96 .act .mxs>*{min-width:0;overflow:hidden;text-overflow:ellipsis}
+:is(#actGroups,#braveActs).t96 .act .ar186{grid-area:a;justify-self:start;max-width:100%;display:flex;align-items:baseline;gap:5px;min-width:0;overflow:hidden;white-space:nowrap}
+:is(#actGroups,#braveActs).t96 .act .ar186>.ar180{font-size:11.5px;line-height:18px;font-weight:700;color:var(--ink);border:0;border-radius:6px;padding:0 7px;margin:0;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+:is(#actGroups,#braveActs).t96 .act .ar186>.ar103g{border:0;padding:0;font-size:10.5px;color:var(--muted);opacity:.85}
+:is(#actGroups,#braveActs).t96 .act:has(.mxs)>.xp{display:none}
+:is(#actGroups,#braveActs).t96 .act .meta,:is(#actGroups,#braveActs).t96 .act:has(.why96) .meta{display:flex;grid-area:a;align-self:center;justify-self:end;gap:4px}
+:is(#actGroups,#braveActs).t96 .act .meta>.why96{grid-area:auto;grid-column:auto;grid-row:auto;font-size:10px;line-height:15px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px;white-space:nowrap}
+:is(#actGroups,#braveActs).t96 .act:not(:has(.mxs)) .meta{grid-area:s;justify-self:start;align-self:end}
 </style>
 
 <header class="hud" id="hud">
@@ -16473,7 +16488,7 @@ drawDoneSheet=(function(prev){return function(){const x=prev.apply(this,argument
     if(c2){const an=id=>(C.areas.find(z=>z.id===id)||{}).name||'';p.insertAdjacentHTML('beforeend',`<span class="tiny muted sp103">→ ${esc(an(S.area||pv.area))} ${pv.cond-c2>0?'+':''}${pv.cond-c2} · ${esc(an(ar2Of103(a)))} ${c2>0?'+':''}${c2}</span>`)}}}catch(e){console.error(e)}
   return x}})(drawDoneSheet);
 metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{const s=ar2Of103(a);if(s&&+a.cond){const n=(C.areas.find(z=>z.id===s)||{}).name||'';return h+`<span class="g96 ar103g" title="컨디션을 ${esc(n)}에도 ${r2Of103(a)}% 나눠 줘요">＋${esc(n)}</span>`}}catch(e){}
+  try{const s=ar2Of103(a);if(s&&(+a.cond||(a.opts||[]).some(o=>o&&+o.cond))){const n=(C.areas.find(z=>z.id===s)||{}).name||'';return h+`<span class="g96 ar103g" title="컨디션을 ${esc(n)}에도 ${r2Of103(a)}% 나눠 줘요">＋${esc(n)}</span>`}}catch(e){}
   return h}})(metaChips);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
@@ -23796,7 +23811,7 @@ spDay103=(function(prev){return function(day){const r=prev.apply(this,arguments)
 
 /* ---- 카드 글자 ---- */
 metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{const L=list(a);if(L.length&&+a.cond)return h+L.map(x=>`<span class="g96 ar103g" title="컨디션의 ${x.p}%를 ${esc(an(x.a))}에도 더 줘요">＋${esc(an(x.a))}</span>`).join('')}catch(e){}
+  try{const L=list(a);if(L.length&&(+a.cond||(a.opts||[]).some(o=>o&&+o.cond)))return h+L.map(x=>`<span class="g96 ar103g" title="컨디션의 ${x.p}%를 ${esc(an(x.a))}에도 더 줘요">＋${esc(an(x.a))}</span>`).join('')}catch(e){}
   return h}})(metaChips);
 
 /* ---- 기록 창 미리보기 ---- */
@@ -24021,6 +24036,80 @@ closeSheet=(function(prev){return function(){const r=prev.apply(this,arguments);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['✨ 기록 손맛','아무 화면에서 기록 → 머리줄 XP·💰','기록하면 +XP·+💰가 머리줄 막대로 날아가요. 2분 안에 이어서 하면 콤보(표시만), 큰 기록은 별이 튀어요. 끄기: 테마·메뉴 설정 → 전투 연출'],
   ['🃏 기록 고치며 카드도 고치기','기록 뒤 알림 `구슬·편집`(또는 오늘 한 일 줄) → 창 맨 위 `🃏 카드 전체`','이번 기록만 고칠지, 카드 전체(앞으로 모든 기록)를 고칠지 탭으로 오가요. 카드 점수를 바꾸고 이번 기록에서 저장하면 이 기록도 새 점수로.']])}})(F67);
+})();
+
+/* ================= v13.70 (w186): 기록하기 카드 타일 정리 + 카드 영역·점수 한 번 고치기(사용자 12/4) =================
+   ① 타일(.t96 .act): 영역 줄 `.ar186` = 주 영역 칩(.ar180, w180) + 보조 영역 글자(.ar103g, w103·w183). 모양은 v186.css(같은 높이·이름/영역/점수 줄 고정).
+      `.why96`(w96 '요즘 이 시간 ×n'·'오늘 차례')은 짧게(⏰×n·📅 차례), 원래 글자는 title로.
+   ② 한 번짜리 C.mig186(사용자 12/4 '모두 덤 방식이 낫다 · 나머지 방향 다 좋아'): 옛 ⇆ 나눔(a.ar2·a.r2) → 덤(a.ar2s, 몫 그대로·주 영역 100%) ·
+      이름으로 고른 카드에 보조 영역 덤과 🔋를 맞춤 · 폭식/야식 참음 + 야식 나쁜 카드 합치기(doMerge151). 지난 기록은 안 바꿈(e.ar2·e.ar2s가 찍혀 있음).
+      결과는 C.mig186.d, 되돌리기는 C.mig186.u(바꾸기 전 카드 값) — 알림 '되돌리기'. */
+(function(){
+const live=a=>a&&!a.doneAt&&!a.mg;
+const nmx=s=>String(s||'').replace(/\s+/g,'');
+const A=()=>Array.isArray(C.actions)?C.actions:[];
+const aid=nm=>((C.areas||[]).find(x=>x.name===nm)||{}).id||'';
+const isM=id=>typeof akOf101==='function'&&akOf101(id)==='m';
+
+/* ---------- ① 타일 ---------- */
+function short(t){t=String(t||'');let m=t.match(/요즘 이 시간(?:\s*×\s*(\d+))?/);if(m)return '⏰'+(m[1]?'×'+m[1]:'');if(/오늘 차례/.test(t))return '📅 차례';return t}
+function deco(){const G=document.getElementById('actGroups'),B=document.getElementById('braveActs');
+  [G,B].forEach(R=>{if(!R||!R.classList.contains('t96'))return;
+    R.querySelectorAll('.act').forEach(r=>{const ab=r.querySelector('.ab');if(!ab)return;
+      const a1=r.querySelector('.ar180:not(.ar186 .ar180)'),gs=[...r.querySelectorAll('.ar103g:not(.ar186 .ar103g)')];if(!a1&&!gs.length)return;
+      let w=r.querySelector('.ar186');if(!w){w=document.createElement('span');w.className='ar186';ab.appendChild(w)}
+      if(a1)w.insertBefore(a1,w.firstChild);gs.forEach(g=>{g.textContent=g.textContent.replace('＋','+');w.appendChild(g)})});
+    R.querySelectorAll('.act .why96:not([data-w186])').forEach(y=>{const f=y.textContent;y.dataset.w186='1';y.title=f;y.textContent=short(f)})})}
+window.deco186=deco;
+renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}})(renderLog);
+let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{deco()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- ② 한 번짜리 카드 고치기 ---------- */
+function setAr(a,id,p,D){if(!a||!id||id===a.area||isM(id))return;const L=Array.isArray(a.ar2s)?a.ar2s.filter(Boolean):[];const x=L.find(z=>z.a===id);
+  if(x){if(x.p===p)return;x.p=p}else L.push({a:id,p});a.ar2s=L;D.push(a.name+' +'+((C.areas.find(z=>z.id===id)||{}).name||id)+' '+p+'%')}
+function minCond(a,n,D){if(a.opts&&a.opts.length){let ch=0;a.opts.forEach(o=>{if(o&&o.tp!=='bad'&&o.tp!=='mid'&&a.type!=='bad'&&Math.abs(+((o.cond!=null&&o.cond!=='')?o.cond:a.cond)||0)<n){o.cond=n;ch=1}});
+    if(a.type==='good'&&Math.abs(+a.cond||0)<n){a.cond=n;ch=1}if(ch)D.push(a.name+' 🔋+'+n);return}
+  if(a.type==='good'&&Math.abs(+a.cond||0)<n){a.cond=n;D.push(a.name+' 🔋+'+n)}}
+function find(re,f){return A().filter(a=>live(a)&&re.test(nmx(a.name))&&(!f||f(a)))}
+function mig(){if(!C||C.mig186||typeof ready72!=='function'||!ready72()||!Array.isArray(C.actions))return 0;
+  const U={};A().forEach(a=>{if(a&&a.id)U[a.id]=JSON.stringify(a)});
+  C.mig186={at:gk76(),d:[]};const D=C.mig186.d,mind=aid('마음')||'mind',body=aid('몸')||'body';
+  try{   // 폭식/야식: 참음 카드 + 나쁜 야식 카드 → 한 카드(▲ 참음 ▼ 먹음)
+    const g=find(/(폭식|야식).*참/,a=>a.type==='good')[0],bs=find(/야식|폭식/,a=>a.type==='bad'&&!a.mg151),mg=window.doMerge151;
+    if(g&&bs.length&&mg){const T=mg(g.id,bs.map(x=>x.id),'폭식/야식',g.area,'mg186ys');if(T){D.push('합침 '+g.name+' + '+bs.map(x=>x.name).join(' + ')+' → '+T.name);
+      (T.opts||[]).forEach(o=>{if(o.tp==='good'&&Math.abs(+o.cond||0)<5)o.cond=5});setAr(T,mind,30,D)}}
+    else if(g){minCond(g,5,D);setAr(g,mind,30,D)}}catch(e){console.error(e)}
+  try{   // 옛 나눔 → 덤(몫 그대로, 주 영역은 100%)
+    A().forEach(a=>{if(!live(a)||!a.ar2)return;const s=typeof ar2Of103==='function'?ar2Of103(a):a.ar2,p=typeof r2Of103==='function'?r2Of103(a):(+a.r2||50);
+      if(s&&!isM(s)){setAr(a,s,p,D);delete a.ar2;delete a.r2}})}catch(e){console.error(e)}
+  try{
+    A().filter(a=>live(a)&&(a.sl152||/^수면시간$/.test(nmx(a.name)))).forEach(a=>setAr(a,mind,50,D));
+    A().filter(a=>live(a)&&(a.bt151||/^취침시각$/.test(nmx(a.name)))).forEach(a=>setAr(a,mind,50,D));
+    find(/^(술|과음|음주)$/).forEach(a=>setAr(a,mind,50,D));
+    find(/^충동구매$/).forEach(a=>{setAr(a,mind,30,D);
+      let ch=0;(a.opts||[]).forEach(o=>{if(o&&(o.tp==='bad'||(!o.tp&&a.type==='bad'))&&!Math.abs(+((o.gold!=null&&o.gold!=='')?o.gold:a.gold)||0)){o.gold=20;ch=1}});if(!(a.opts||[]).length&&a.type==='bad'&&!(+a.gold)){a.gold=-20;ch=1}
+      if(ch)D.push(a.name+' ▼ 💰−20')});
+    find(/^무지출데이$/).forEach(a=>{minCond(a,2,D);setAr(a,mind,30,D)});
+    find(/^절약했다$/).forEach(a=>{minCond(a,2,D);setAr(a,mind,30,D)});
+    find(/피드/,a=>/쇼츠/.test(a.name)).forEach(a=>setAr(a,body,20,D));
+    find(/걱정|뉴스/,a=>a.type==='bad').forEach(a=>setAr(a,body,20,D));
+    find(/^30분이상걷기$/).forEach(a=>setAr(a,mind,30,D));
+    find(/^산책$/).forEach(a=>setAr(a,body,30,D));
+    find(/^집청소$/).forEach(a=>setAr(a,mind,20,D));
+    find(/시나리오/,a=>a.type==='good').forEach(a=>setAr(a,mind,30,D))}catch(e){console.error(e)}
+  C.mig186.u=Object.keys(U).filter(id=>{const a=A().find(x=>x.id===id);return a&&JSON.stringify(a)!==U[id]}).map(id=>U[id]);
+  save('config');
+  if(D.length)setTimeout(()=>{try{toastAct(`🃏 카드 영역·점수 ${D.length}건 고침(12/4 답대로) — 편집 → 행동/습관에서 보기`,'되돌리기',undo)}catch(_){toast(`🃏 카드 영역·점수 ${D.length}건 고침`)}},1800);
+  return D.length}
+function undo(){const m=C.mig186;if(!m||!Array.isArray(m.u))return;
+  try{const T=A().find(a=>a&&a.id==='mg186ys'&&a.mg151);if(T&&window.unmerge151)window.unmerge151(T.id,true)}catch(e){console.error(e)}
+  m.u.forEach(s=>{try{const o=JSON.parse(s),i=A().findIndex(a=>a&&a.id===o.id);if(i>=0)C.actions[i]=o}catch(e){}});
+  m.u=[];m.undone=gk76();save('config');render();toast('🃏 카드 고친 것을 되돌렸어요')}
+window.mig186=mig;window.undo186=undo;
+render=(function(prev){return function(){try{if(typeof tOK64!=='function'||tOK64())mig()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
+
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🃏 카드 타일 영역 줄','기록하기 → 📌 자주 쓰는 카드(칸 보기)','칸마다 이름 · 영역 · 점수 줄이 같은 자리에 있어요. 진한 칩이 주 영역, 옆의 작은 `+마음`은 덤을 받는 보조 영역이에요. `⏰×3`은 요즘 이 시간에 자주 했다는 뜻.',()=>{location.hash='#log'},'타일 영역 보조 칩']])}})(F67);
 })();
 
 route();boot();

@@ -28,7 +28,7 @@ spDay103=(function(prev){return function(day){const r=prev.apply(this,arguments)
 
 /* ---- 카드 글자 ---- */
 metaChips=(function(prev){return function(a){const h=prev.apply(this,arguments);
-  try{const L=list(a);if(L.length&&+a.cond)return h+L.map(x=>`<span class="g96 ar103g" title="컨디션의 ${x.p}%를 ${esc(an(x.a))}에도 더 줘요">＋${esc(an(x.a))}</span>`).join('')}catch(e){}
+  try{const L=list(a);if(L.length&&(+a.cond||(a.opts||[]).some(o=>o&&+o.cond)))return h+L.map(x=>`<span class="g96 ar103g" title="컨디션의 ${x.p}%를 ${esc(an(x.a))}에도 더 줘요">＋${esc(an(x.a))}</span>`).join('')}catch(e){}
   return h}})(metaChips);
 
 /* ---- 기록 창 미리보기 ---- */
