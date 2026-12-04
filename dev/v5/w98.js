@@ -57,8 +57,8 @@ try{dopaMig=(function(prev){return function(){const r=prev.apply(this,arguments)
 /* ---- 2) D8 경보판 '나쁜 날 n일째' ---- */
 function chainInfo98(){
   const t=dateKey(),P0=C.penalty||{},ch=C.chain||{xp:15,gold:10},L=badChainNow(),days=[];
-  for(let i=0;i<=14;i++){const k=addDays(t,-i);if(badDay(k))days.push(k);else if(i>0)break}
-  let before=0;for(let i=1;i<=14;i++){if(badDay(addDays(t,-i)))before++;else break}
+  for(let i=0;i<=14;i++){const k=addDays(t,-i);if(badDay(k))days.push(k);else if(skip176(k))continue;else if(i>0)break}
+  let before=0;for(let i=1;i<=14;i++){const kk=addDays(t,-i);if(badDay(kk))before++;else if(skip176(kk))continue;else break}
   const k=Math.min(L,7);
   return {t,L,days,todayBad:badDay(t),before,P0,ch,k,xp:(+ch.xp||0)*k,gold:(+ch.gold||0)*k,mult0:Math.min(+P0.max||3,1+(+P0.chain||0)*before)}}
 // 추천이 모자랄 때(오늘 이미 다 했거나 없을 때) 빨리 끝나는 좋은 카드로 채움 — 창에서 바로 고르게
@@ -78,7 +78,7 @@ function chainSheet98(){
   sheetCtx={c98:1};
   openSheet(`<div class="sh"><h3>⛓ 나쁜 날 ${I.L}일째</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="c76g">왜 나쁜 날인가요?</div>
-    <p class="small muted" style="margin:0">나쁜 행동(▼) 기록이 하나라도 있으면 그날은 나쁜 날이에요. 이어진 날들:</p>${why}
+    <p class="small muted" style="margin:0">${typeof bdOn176==='function'&&bdOn176(I.t)?`그날 컨디션이 오히려 줄었거나(순변화 마이너스) 나쁜 행동(▼) 합이 −${bdThr176()}점 이상이면 나쁜 날이에요. 사소한 ▼ 하나만 있는 날은 '흠 있는 날' — 연쇄를 끊지도 늘리지도 않아요.`:'나쁜 행동(▼) 기록이 하나라도 있으면 그날은 나쁜 날이에요.'} 이어진 날들:</p>${why}
     <div class="c76g">붙는 페널티</div>
     <p class="small" style="margin:0">지금 나쁜 행동을 또 기록하면 점수가 <b>×${I.mult0}</b>로 깎여요.<br><span class="muted">나쁜 날 이어진 하루마다 +${+I.P0.chain||0} · 같은 행동을 7일 안에 또 하면 한 번마다 +${+I.P0.same||0} · 최대 ×${+I.P0.max||3}</span></p>
     <div class="c76g">끊으면 받는 보상</div>

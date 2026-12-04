@@ -7,7 +7,7 @@ function badDay(k){const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.kind==
 function badMult(a,date,exceptId){
   const P0=C.penalty||{};let same=0;
   for(let i=0;i<7;i++){const d=DAYS[addDays(date,-i)];if(!d)continue;(d.entries||[]).forEach(e=>{if(e.kind==='act'&&e.aid===a.id&&e.id!==exceptId)same++})}
-  let chain=0;for(let i=1;i<=14;i++){if(badDay(addDays(date,-i)))chain++;else break}
+  let chain=0;for(let i=1;i<=14;i++){const kk=addDays(date,-i);if(badDay(kk))chain++;else if(skip176(kk))continue;else break}
   const mult=Math.min(+P0.max||3,1+(+P0.same||0)*same+(+P0.chain||0)*chain);
   return{mult,same,chain};
 }
@@ -169,10 +169,10 @@ function syncChain(day){
   if(day.date!==dateKey())return;
   const y=addDays(day.date,-1);if(!DAYS[y]||!isClean(DAYS[y])||!badDay(addDays(y,-1)))return;
   if((day.entries||[]).some(e=>e.kind==='chain'))return;
-  let L=0;for(let i=1;i<=14;i++){if(badDay(addDays(y,-i)))L++;else break}
+  let L=0;for(let i=1;i<=14;i++){const kk=addDays(y,-i);if(badDay(kk))L++;else if(skip176(kk))continue;else break}
   const k=Math.min(L,7),ch=C.chain||{xp:15,gold:10};
   const wj=C.jars.find(j=>j.id==='win');
   applyEntry(day,{kind:'chain',type:'good',name:`흐름 끊기: 나쁜 날 ${L}일 연쇄를 어제 끊었어요`,xp:(+ch.xp||0)*k,gold:(+ch.gold||0)*k,...(wj?{jar:'win',mt:wj.types[0].id}:{})});
   later(()=>popup('흐름을 끊었어요','⛓️‍💥',`나쁜 날 ${L}일 연쇄를 어제 끊었어요<br><b>+${(+ch.xp||0)*k} XP · ${gtx((+ch.gold||0)*k)}</b>${wj?'<br><span class="muted">이겨냈다 병에 구슬 하나</span>':''}`,'연쇄 끊기'));
 }
-function badChainNow(){let L=0;for(let i=0;i<=14;i++){if(badDay(addDays(dateKey(),-i)))L++;else if(i>0)break;else continue}return L}
+function badChainNow(){let L=0;for(let i=0;i<=14;i++){const kk=addDays(dateKey(),-i);if(badDay(kk))L++;else if(skip176(kk))continue;else if(i>0)break;else continue}return L}

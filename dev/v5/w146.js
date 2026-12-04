@@ -109,7 +109,7 @@ function sum146(D){const t=D.downs.slice(0,2);
 /* HP 설명 창: 옛 글 줄줄이를 '들어가요/안 들어가요/계산' 세 줄로 */
 function how146(){let p={};try{p=hpParts101(curDay())}catch(e){}
   const cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
-  return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
+  return `<div class="how146"><div><b>🔋 들어가요</b><span>${cs||'—'}의 컨디션 점수${C.bv101!==0&&!(window.hpa175&&hpa175.on(curDay()))?' · ⚔ 용기 기록':''} · 그 영역의 식사 칸·방치 경보</span></div>`
     +(ps?`<div><b>⏸ 안 들어가요</b><span>${ps} — 진척·경제는 따로 쌓여요${p.out?` (오늘 ${sg(p.out)})`:''}</span></div>`:'')
     +`<div><b>🧮 계산</b><span>${window.hpa175&&window.hpa175.on(curDay())?'몸·마음 막대의 평균이에요(영역 변화는 그 영역 막대에 그대로, HP엔 영역 수로 나눠 반영) · 0~100':'시작값에 위 변화를 전부 더해요(평균 아님) · 0~100에서 멈춰요'}</span></div></div>`}
 
