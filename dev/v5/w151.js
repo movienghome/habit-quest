@@ -60,9 +60,11 @@ function twinOpt(s,pool,tn){if((s.opts||[]).filter(Boolean).length)return null;c
 /* ---------- 옵션 만들기 ---------- */
 function optsOf(s){const os=(s.opts||[]).filter(Boolean),map={},out=[];
   const f=(o,k)=>(o&&o[k]!=null&&o[k]!=='')?ab(o[k]):ab(s[k]);
-  if(!os.length){const id=uid();out.push({id,name:s.name,tp:s.type==='bad'?'bad':'good',xp:s.type==='good'?ab(s.xp):0,cond:ab(s.cond),gold:ab(s.gold)});map['']=id;return{out,map}}
+  if(!os.length){const id=uid(),n={id,name:s.name,tp:s.type==='bad'?'bad':'good',xp:s.type==='good'?ab(s.xp):0,cond:ab(s.cond),gold:ab(s.gold)};
+    if(s.brave&&n.tp==='good')n.brave=s.brave;   // v13.66: 용기 카드를 합치면 그 옵션에 용기(o.brave, w182)
+    out.push(n);map['']=id;return{out,map}}
   os.forEach(o=>{const id=uid(),tp=vt(s,o);const n={id,name:s.name+' · '+o.name,tp,xp:tp==='good'?f(o,'xp'):0,cond:f(o,'cond'),gold:f(o,'gold')};
-    ['from','to','cn'].forEach(k=>{if(o[k]!=null&&o[k]!=='')n[k]=clone(o[k])});out.push(n);map[o.id]=id});
+    ['from','to','cn','q','brave'].forEach(k=>{if(o[k]!=null&&o[k]!=='')n[k]=clone(o[k])});if(!n.brave&&s.brave&&tp==='good')n.brave=s.brave;out.push(n);map[o.id]=id});
   const d=os.find(o=>vt(s,o)===(s.type==='bad'?'bad':'good'))||os[0];map['']=map[d.id];return{out,map}}
 const ORD={good:0,mid:1,bad:2};
 
@@ -93,13 +95,13 @@ function undoLinks(T,mv){
 /* ---------- 합치기 · 풀기 ---------- */
 /* v13.35: 옵션 이름에서 앞의 합친 카드 이름 빼기 — doMerge와 미리 보기가 같이 씀 */
 function stripNm155(on,tn){on=String(on||'');tn=String(tn||'').trim();if(tn)for(const sep of [' · ',' ']){if(on.startsWith(tn+sep)&&on.length>tn.length+sep.length)return on.slice(tn.length+sep.length).trim()}return on}
-function doMerge(openId,selIds,name,area){
+function doMerge(openId,selIds,name,area,fid){   // v13.66: fid = 정해진 새 카드 id(여러 기기 한 번짜리 이주용, w182)
   const op=byId(openId);if(!op||!guard())return null;const add=!!op.mg151;
   const srcs=(add?[]:[op]).concat(selIds.map(byId).filter(x=>x&&!why0(x)&&x.id!==op.id));
   if(!srcs.length||(!add&&srcs.length<2)){toast('합칠 카드를 하나 이상 골라요');return null}
   const td=gk76();let T=op;
   if(!add){const g=srcs.find(s=>s.type==='good');
-    T={id:uid(),name:(name||'').trim()||srcs.map(s=>s.name).join('/'),type:op.type==='bad'?'bad':'good',area:area||op.area,
+    T={id:fid||uid(),name:(name||'').trim()||srcs.map(s=>s.name).join('/'),type:op.type==='bad'?'bad':'good',area:area||op.area,
       cond:ab(op.cond),gold:ab(op.gold),xp:op.type==='good'?ab(op.xp):0,marble:(g&&g.marble)||'',once:'',opts:[]};
     ['ar2','r2','desc','reframe','money','dur'].forEach(k=>{if(op[k]!=null&&op[k]!=='')T[k]=clone(op[k])});
     if(g&&g.brave)T.brave=g.brave;const dp=srcs.find(s=>s.dopa);if(dp)T.dopa=dp.dopa;
@@ -124,7 +126,7 @@ function unmerge(id,quiet){const T=byId(id);if(!T||!T.mg151)return;const ns=srcO
   if(n||linked){T.doneAt=gk76();T.ung151=1}else{try{tombAdd98([[T.id,'']])}catch(e){}C.actions=A().filter(x=>x!==T)}
   save('config');try{syncDailies(C)}catch(e){}render();
   if(!quiet)toast(`⇄ 합치기를 풀었어요 · ${ns.join(' · ')} 되살림${n?` · '${T.name}' 기록 ${n}개는 그대로(카드는 숨김)`:''}`,5200)}
-window.unmerge151=unmerge;
+window.unmerge151=unmerge;window.doMerge151=doMerge;
 /* 합친 카드를 지우면 옛 카드부터 되살림(기록·연결 잃지 않게) */
 {const _del=delActs;delActs=function(ids){try{(ids||[]).forEach(id=>{const T=byId(id);if(T&&T.mg151&&srcOf(T).length){restoreSrc(T);delete T.mg151;setTimeout(()=>toast('⇄ 합친 카드를 지워서 옛 카드들을 되살렸어요'),600)}})}catch(e){console.error(e)}
   return _del.apply(this,arguments)}}

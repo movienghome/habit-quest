@@ -19,8 +19,8 @@ function mig(){if(!C||!ready72()||C.f5mig148||!C.f4mig147||!C.ak101)return;
 render=(function(prev){return function(){let ch=false;try{ch=mig()}catch(e){console.error(e)}const r=prev.apply(this,arguments);
   try{if(!ch&&!C.f5mig148&&mig())setTimeout(()=>render(),0)}catch(e){console.error(e)}return r}})(render);   // w147 f4mig147가 이번 렌더에서 막 켜졌으면 뒤에서 한 번 더
 function barH(a){const c=care148(),v=c.v;
-  const tip=`${a.name} · 🧺 관리 상태 — HP에 안 들어가요. ${c.n?`제때 ${c.ok}/${c.n}${c.late.length?` · 밀린 것 ${c.late.length}`:''}`:'관리 할 일 없음'} · 누르면 밀린 것`;
-  return `<div class="area k148" data-info="area:${esc(a.id)}" title="${esc(tip)}"><b>${esc(a.name)}</b><div class="track"><div class="fill ${v!=null&&v<35?'low':''}" style="width:${v==null?0:v}%"></div></div><span class="num">${v==null?'—':v}</span></div>`}
+  const tip=`${a.name} · 🧺 관리 상태 — HP에 안 들어가요. ${c.n?(c.late.length?`⏳ 밀린 관리 ${c.late.length}개`:'✓ 밀린 관리 없음')+` · 제때 ${c.ok}/${c.n}`:'관리 할 일 없음'} · 누르면 밀린 것`;
+  return `<div class="area k148" data-info="area:${esc(a.id)}" title="${esc(tip)}"><b>${esc(a.name)}</b><div class="track"><div class="fill ${v!=null&&v<35?'low':''}" style="width:${v==null?0:v}%"></div></div><span class="num">${v==null?'—':'⏳'+c.late.length}</span></div>`}   // v13.66: 숫자 칸 = 밀린 관리 개수(사용자 12/4 — 비율보다 개수), 막대 길이는 그대로 제때 비율
 renderHome=(function(prev){return function(day,av){const r=prev.apply(this,arguments);
   try{if(on101()){const el=$('areaBars');if(el&&!el.querySelector('.k148')){const ks=C.areas.filter(a=>akOf101(a.id)==='k');
     if(ks.length){const h=ks.map(barH).join(''),pg=el.querySelector('.pg101');if(pg)pg.insertAdjacentHTML('beforebegin',h);else el.insertAdjacentHTML('beforeend',h);el.classList.add('k3148')}}}}catch(e){console.error(e)}
@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   try{if(r&&k&&k.startsWith('area:')&&akOf101(k.slice(5))==='k'){const c=care148(),td=c.k;
     const li=c.late.slice(0,8).map(t=>`<li>${esc(t.title||'')} <span class="tiny muted">· ${diffDays(td,t.due)}일 밀림</span></li>`).join('');
-    r.b=`<div class="cs148"><p><b>🧺 관리 상태 ${c.v==null?'—':c.v}</b> <span class="tiny muted">— 제때 하고 있는 관리 할 일 비율(HP에 안 들어가요)</span></p>
+    r.b=`<div class="cs148"><p><b>🧺 관리 상태 ${c.v==null?'—':c.late.length?'⏳ 밀린 관리 '+c.late.length+'개':'✓ 밀린 관리 없음'}</b> <span class="tiny muted">— 막대 길이는 제때 하고 있는 비율(HP에 안 들어가요)</span></p>
       <p class="num">${c.n?`✓ 제때 ${c.ok} · ⏳ 밀림 ${c.late.length} · 전체 ${c.n}`:'아직 관리 할 일이 없어요'}</p>
       ${li?`<ul class="small">${li}${c.late.length>8?`<li class="tiny muted">그 밖에 ${c.late.length-8}개</li>`:''}</ul>`:''}
       <p class="tiny muted">하나씩 하면 조금씩 오르고, 차례가 지나면 내려가요. 오늘 차례는 아직 제때로 셉니다. 묶음 머리(집 청소 등)는 빼고 하위 할 일로 셉니다.</p>
@@ -60,7 +60,7 @@ infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   return r}})(infoFor);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['💰 경제 칩(골드·참음)','홈 전투 카드 영역 막대 밑 칩 줄 → 💰 경제 칩','이번 달 골드 ▲ 번 것 · 🛒 쓴 것(상점에서 산 것) · ▼ 깎인 것(나쁜 행동 감점 등)과 충동 참음 n/m(확정한 충동 m번 중 참은 n번, 더 저렴한 것으로 바꾼 것도 참음)을 보여 줘요. 0인 칸은 숨김. 실제 돈은 안 보여요. 누르면 상점 → 📒 골드 장부.',()=>{location.hash='#home'}],
-  ['🧺 관리 상태 막대(생활)','홈 전투 카드 영역 막대 줄 → 🧺 생활 막대 누르기','관리 영역(생활)은 HP에 안 들어가고, 제때 하고 있는 관리 할 일 비율로 막대가 오르내려요. 누르면 밀린 관리 목록과 🧽 관리 창 열기.',()=>{location.hash='#home'}]])}})(F67);
+  ['🧺 관리 상태 막대(생활)','홈 전투 카드 영역 막대 줄 → 🧺 생활 막대 누르기','관리 영역(생활)은 HP에 안 들어가요. 막대 오른쪽 숫자는 밀린 관리 개수(⏳n)이고 막대 길이는 제때 하고 있는 비율이에요. 누르면 밀린 관리 목록과 🧽 관리 창 열기.',()=>{location.hash='#home'}]])}})(F67);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c148]');if(!b)return;e.preventDefault();
   try{closeInfo()}catch(_){}setTimeout(()=>careSheet76(),0)});
 /* v13.55: 생활이 '🧺 관리 상태'에서 다시 컨디션·진척으로 되돌아가 있으면(다른 기기의 옛 설정이 서버를 덮어쓰는 등) 홈을 그리기 전에 'k'로 되돌림.
