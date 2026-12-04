@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         b,pg=run(pw,w,h);closepops(pg)
         pg.evaluate("location.hash='home';render()");pg.wait_for_timeout(700)
         pg.evaluate("make165()");pg.wait_for_timeout(200)
-        ok(pg.evaluate("Array.isArray(C.ui.home1)&&C.ui.home1.length>0&&JSON.stringify(C.ui.home1.map(h=>[h[0],h[1]]))===JSON.stringify(C.ui.home.map(h=>[h[0],h[1]]))"),f'{w}px home1이 home 모양 그대로 만들어짐')
+        ok(pg.evaluate("Array.isArray(C.ui.home1)&&C.ui.home1.length>0&&(C.mig184?JSON.stringify(C.ui.home1.map(h=>h[0]).sort())===JSON.stringify(C.ui.home.map(h=>h[0]).sort()):JSON.stringify(C.ui.home1.map(h=>[h[0],h[1]]))===JSON.stringify(C.ui.home.map(h=>[h[0],h[1]])))"),f'{w}px home1이 home 칸 그대로 만들어짐(v13.67부터 w184 이주가 폰 순서를 바꿈)')
         two=pg.evaluate("homeTwo()")
         pg.evaluate("ui.homeEdit=1;applyHome();applyHomeEdit()");pg.wait_for_timeout(300)
         before2=pg.evaluate("JSON.stringify(C.ui.home)");before1=pg.evaluate("JSON.stringify(C.ui.home1)")

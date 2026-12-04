@@ -1,0 +1,21 @@
+/* v13.68 (w184) 홈 정리 */
+#homeGrid .hblock.x184{display:none!important}
+.bc184{display:inline-flex;gap:5px;margin-left:8px;vertical-align:middle;flex-wrap:wrap}
+.c184{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.5;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);white-space:nowrap}
+button.c184{cursor:pointer;font-family:inherit}
+.bv184{border-color:color-mix(in srgb,var(--brave,#8a6ad8) 70%,var(--line));color:color-mix(in srgb,var(--brave,#8a6ad8) 85%,var(--ink))}
+.bv184:hover{background:color-mix(in srgb,var(--brave,#8a6ad8) 10%,var(--panel))}
+.tb184{display:inline-flex;gap:4px;flex-wrap:wrap}
+.tb184 button{font:inherit;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.tb184 button[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tw184 .ptitle>h2{display:none}
+.hblock[data-hid="sugg"].tw184 .ptitle .qbtn{display:none}
+.qk184{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.qk184>summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none;padding:2px 0}
+.qk184>summary::-webkit-details-marker{display:none}
+.qk184>summary::before{content:'▸ ';}
+.qk184[open]>summary::before{content:'▾ '}
+.qb184{margin-top:6px}
+.sm184{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+#homeGrid .hblock.collapsed .ptitle{cursor:pointer}
+#homeGrid .hblock.collapsed .ptitle>h2{flex:0 0 auto}

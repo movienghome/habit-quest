@@ -7,6 +7,7 @@ def ok(c,m,x=None):print(('PASS ' if c else 'FAIL ')+m+((' · '+str(x)) if x is 
 with sync_playwright() as pw:
     for w in (1400,390):
         b,pg=run(pw,w,900);closepops(pg)
+        pg.evaluate("()=>{C.ui.collapsed.meal141=false;applyHome()}")  # v13.68(w184)부터 식사 칸 기본 접힘
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.evaluate("go&&go('home')") if pg.evaluate("typeof go==='function'") else None
         pg.evaluate("(()=>{for(const k of ['home','home1']){const H=C.ui[k];if(Array.isArray(H)&&!H.some(x=>x[0]==='meal141'))H.unshift(['meal141',1])}save('config');render()})()");pg.evaluate("location.hash='home'");pg.wait_for_timeout(700)
