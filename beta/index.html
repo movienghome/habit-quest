@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.75</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.76</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-05-v1375a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-05-v1376a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3651,6 +3651,37 @@ button.c184{cursor:pointer;font-family:inherit}
 .fb190{font-size:11.5px;color:var(--muted);padding:0 2px 6px 60px;margin-top:-4px;line-height:1.5}
 .fb190 b{color:var(--ink)}
 #homeLog .ml190l .mk.bad{color:var(--bad)}
+/* v13.74: 몸무게 결과 줄 나눔 · 🎯 주 목표 단추 · 맨 위 돌아보기 */
+.fb190{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;align-items:baseline;padding:2px 2px 8px 60px;margin-top:-2px;font-size:12px;color:var(--ink)}
+.fb190 .l{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.fb190 .v{font-family:var(--mono,inherit);white-space:nowrap}
+.fb190 .c{font-size:11.5px}
+.fb190 .gd{font-weight:800}
+.fb190 .bd{font-weight:800;text-decoration:underline dotted}
+.fb190 .ok{font-weight:800}
+.fb190 .mu{color:var(--muted)}
+@media(max-width:480px){.fb190{padding-left:4px}}
+.gb190{margin-left:auto;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.wt190 .r+.mu{margin-left:2px}
+.rv190{color:var(--accent);margin-left:6px;white-space:nowrap}
+.wk191t{display:grid;gap:4px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:12px;margin:4px 0 10px}
+.mn190{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.mn190 span{white-space:nowrap;color:var(--muted)}
+.mn190 input{flex:1;min-width:0;font-size:13px;padding:4px 8px}
+.pk190{display:grid;gap:6px;margin:2px 0 4px}
+.pk190 .pt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pk190 .pt input{flex:1 1 140px;min-width:110px;font-size:12.5px;padding:4px 8px}
+.pk190 .pt button{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .pt button[aria-pressed="true"]{border:2px solid var(--ink);font-weight:800}
+.pk190 .pi{display:flex;gap:5px;flex-wrap:wrap;max-height:132px;overflow:auto}
+.pk190 .pi button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.pk190 .pi button.on{border:2px solid var(--ink);font-weight:800;background:transparent}
+.pk190 .pi button small{color:var(--muted);font-size:10px}
+.pk190 .pi button.add{border-style:dashed;background:transparent}
+.pk190.ed .pi button{border-style:dashed}
+.pk190 .pi button.sel{outline:2px solid var(--accent);outline-offset:1px}
+.pk190 .pke{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px}
+.pk190 .pke button{font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 
 /* v13.72 (w191) 🎯 이번 주 몸 목표판 */
 .gc190{padding:2px 0 6px}
@@ -24490,7 +24521,7 @@ addEventListener('submit',e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.m18
 const MEALS=[['b','아침'],['l','점심'],['s','간식'],['d','저녁'],['n','야식']];
 const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
 const BADT=['over','carb','alc'];
-const E190={k:null,id:null,m:null,g:[],t:''};   // 열린 기록 칸(세션)
+const E190={k:null,id:null,m:null,g:[],t:'',mn:''};   // 열린 기록 칸(세션)
 const bodyArea=()=>C.areas.some(a=>a.id==='body')?'body':((C.areas[0]||{}).id);
 const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9}};
 function map190(create){const F=C.food||[],by=(re,pos)=>F.find(f=>re.test(f.name||'')&&(pos==null||((+f.points||0)>0)===pos));
@@ -24527,10 +24558,18 @@ function chip(x,m){const g=x.g||[],ic=TAGS.filter(t=>g.includes(t[0])).map(t=>t[
   const sc=g.reduce((s,t)=>s+pts(m,t),0);
   return `<button type="button" class="m190 rec${isBad(x)?' bad':''}${E190.id===x.id?' open':''}" data-m190e="${esc(x.id)}" aria-label="${esc(nm)} 기록 고치기 · ${esc(TAGS.filter(t=>g.includes(t[0])).map(t=>t[2]).join(' '))}">${esc(nm)} ${ic||'·'}${isBad(x)?' <small>▼</small>':''}</button>`}
 function menu190(k,slot){try{if(typeof ml80cfg!=='function')return '';const c=ml80cfg();return String(((c.menu||{})[k]||{})[slot]||'')}catch(e){return ''}}   // 캘린더 식단표(w80·w188)에 적은 그 끼니 메뉴
+// 끼니를 적으면 캘린더 식사 블록(w80 `ml80_날짜_끼니`)도: 메뉴를 먹은 것으로 고치고 ✓ 먹었어요. 끼니 기록을 지우면 이 길로 ✓한 블록만 되돌림
+function calSync190(k,slot,mn,done){if(!slot||slot==='n'||typeof setMenu80!=='function')return;
+  if(mn!=null&&String(mn).trim()&&String(mn).trim()!==menu190(k,slot))setMenu80(k,slot,mn);
+  const t=TASKS['ml80_'+k+'_'+slot];if(!t)return;
+  if(done){if(typeof title80==='function'){const w=title80(slot,k);if(t.title!==w)t.title=w}if(t.status!==2){t.status=2;t.doneAt=typeof gk76==='function'?gk76():dateKey();t.d190=1}saveTask(t)}
+  else if(t.d190&&t.status===2){t.status=0;delete t.doneAt;delete t.d190;saveTask(t)}}
+window.calSync190=calSync190;
 function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).find(y=>y.id===E190.id):null,g=E190.g,nm=(MEALS.find(z=>z[0]===E190.m)||[])[1]||'';
   const tb=t=>{const on=g.includes(t[0]),p=pts(m,t[0]),bad=BADT.includes(t[0]);return `<button type="button" class="${on?'on ':''}${bad?'bad':''}" data-m190t="${t[0]}" aria-pressed="${on}">${t[1]} ${t[2]}${t[3]?`<small>(${t[3]})</small>`:''}<small>${p>0?'+'+p:p<0?'−'+Math.abs(p):'0'}</small></button>`};
   const sc=g.reduce((s,t)=>s+pts(m,t),0),hint=(+C.mlHint190||0)<5;
-  return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각">${menu190(day.date,E190.m)?`<span class="mu">📝 ${esc(menu190(day.date,E190.m))}</span>`:''}<span class="mu">여러 개 골라도 돼요</span></div>
+  return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각"><span class="mu">여러 개 골라도 돼요</span></div>
+    <label class="mn190"><span>📝 메뉴</span><input type="text" id="mn190i" data-mn190="1" value="${esc(E190.mn||'')}" maxlength="60" placeholder="먹은 것 (예: 잡곡밥 / 된장찌개)" autocomplete="off"></label>${window.picker190?picker190('mn190i',E190.mn):''}
     <div class="t">${TAGS.slice(0,5).map(tb).join('')}</div><div class="t">${TAGS.slice(5).map(tb).join('')}</div>
     ${hint?'<p class="tiny muted" style="margin:0">🙂 보통 = 국밥·백반 같은 평범한 한 끼 · 🍚 고탄수 = 밥·면·빵이 거의 전부(라면·김밥만·떡볶이·밥 두 공기)</p>':''}
     <div class="f"><span class="s">이 끼니 몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span>${x?'<button type="button" class="del" data-m190x="1">🗑 지우기</button>':''}<button type="button" class="cc" data-m190c="1">닫기</button><button type="button" class="ok" data-m190ok="1">완료</button></div></div>`}
@@ -24542,12 +24581,14 @@ function mealLine(day){const m=map190(false),L=meals(day),has=new Set(L.map(x=>x
 function lastW(k){const ks=Object.keys(DAYS).filter(x=>x<k&&DAYS[x]&&DAYS[x].weight).sort();const x=ks[ks.length-1];return x?{k:x,w:+DAYS[x].weight}:null}
 window.lastW190=lastW;
 function wFeedback(day){if(!day.weight)return '';const p=lastW(day.date),a=weightAvg7(day.date),a0=weightAvg7(addDays(day.date,-1)),f=v=>(+v).toFixed(1);
-  const out=[];if(p){const d=day.weight-p.w;out.push(`${p.k===addDays(day.date,-1)?'어제':fmtD(p.k)}보다 <b>${Math.abs(d)<0.05?'그대로':(d<0?'▼':'▲')+f(Math.abs(d))}</b>`)}
-  if(a){let t=`7일 평균 ${f(a)}`;if(a0){const d=a-a0;t+=Math.abs(d)<0.05?' <b>그대로예요</b>':` <b>${d<0?'▼':'▲'}${f(Math.abs(d))} ${d<0?'줄었어요':'늘었어요'}</b>`}out.push(t)}
-  const g=window.wkLine190?window.wkLine190(day):'';if(g)out.push(g);
-  return `<div class="fb190">${out.join(' · ')}</div>`}
+  const R=[],ar=(d,lowGood=true)=>Math.abs(d)<0.05?'<span class="eq">→ 그대로</span>':`<span class="${(d<0)===lowGood?'gd':'bd'}">${d<0?'▼':'▲'} ${f(Math.abs(d))}</span>`;
+  if(p)R.push([p.k===addDays(day.date,-1)?'어제보다':fmtD(p.k)+'보다',ar(day.weight-p.w),`<span class="mu">${f(p.w)} → ${f(day.weight)}</span>`]);
+  if(a)R.push(['7일 평균',`<b>${f(a)}</b>`,a0?`${ar(a-a0)} <span class="mu">${Math.abs(a-a0)<0.05?'':(a<a0?'줄었어요':'늘었어요')}</span>`:'']);
+  const w=window.wkInfo190?window.wkInfo190(day):null;
+  if(w&&w.a!=null)R.push([`이번 주 평균`,`<b>${f(w.a)}</b>`,`<span class="${w.inn?'ok':''}">목표 ${f(w.t)} 이하 ${w.inn?'✓':`· ${f(w.a-w.t)} 남음`}</span>${w.b!=null&&Math.abs(w.a-w.b)>=0.05?` <span class="mu">(오늘 기록으로 ${w.a<w.b?'▼':'▲'}${f(Math.abs(w.a-w.b))})</span>`:''}`]);
+  return R.length?`<div class="fb190">${R.map(r=>`<span class="l">${r[0]}</span><span class="v">${r[1]}</span><span class="c">${r[2]}</span>`).join('')}</div>`:''}
 function weightLine(day){if(!(C.weight&&C.weight.on!==false))return '';const p=lastW(day.date),v=day.weight!=null&&day.weight!==''?day.weight:(p?p.w:'');
-  return `<form class="weightform ln190 wt190" id="w141f"><span class="k">⚖ 몸무게</span><span class="r"><button type="button" class="pm" data-w190="-1" aria-label="0.1kg 빼기">−</button><input id="w141i" class="n" type="number" step="0.1" min="30" max="250" inputmode="decimal" value="${v===''?'':(+v).toFixed(1)}" aria-label="몸무게 kg"><span class="mu">kg</span><button type="button" class="pm" data-w190="1" aria-label="0.1kg 더하기">+</button><button class="go" type="submit">${day.weight?'고치기':'기록'}</button></span><span class="mu" style="margin-left:auto">${day.weight?'✓ 기록됨':p?`${p.k===addDays(day.date,-1)?'어제':fmtD(p.k)} ${(+p.w).toFixed(1)}`:`XP +${(C.weight||{}).xp||0}`}</span></form>${wFeedback(day)}`}
+  return `<form class="weightform ln190 wt190" id="w141f"><span class="k">⚖ 몸무게</span><span class="r"><button type="button" class="pm" data-w190="-1" aria-label="0.1kg 빼기">−</button><input id="w141i" class="n" type="number" step="0.1" min="30" max="250" inputmode="decimal" value="${v===''?'':(+v).toFixed(1)}" aria-label="몸무게 kg"><span class="mu">kg</span><button type="button" class="pm" data-w190="1" aria-label="0.1kg 더하기">+</button><button class="go" type="submit">${day.weight?'고치기':'기록'}</button></span><span class="mu">${day.weight?'✓':p?`${p.k===addDays(day.date,-1)?'어제':fmtD(p.k)} ${(+p.w).toFixed(1)}`:`XP +${(C.weight||{}).xp||0}`}</span>${window.wkInfo190&&!C.bg190off?(()=>{const w=wkInfo190(day);return `<button type="button" class="gb190" data-bg191e="1" title="이번 주 몸 목표 바꾸기">🎯 ${w?'주 '+(+w.t).toFixed(1)+'↓':'목표'} ✎</button>`})():''}</form>${wFeedback(day)}`}
 function sumRows(day){const L=meals(day),m=map190(false);const f=x=>`<div class="frow" hidden><b>${x[0]}</b><span class="v">${x[1]}</span></div>`;
   const r=[];if(L.length)r.push(['🍽',L.map(x=>(MEALS.find(z=>z[0]===x.m)||[])[1]).join('·')]);const veg=m.veg?+((day.food||{})[m.veg.id]||0):0;if(veg)r.push(['🥗',veg]);if(day.weight)r.push(['⚖',(+day.weight).toFixed(1)]);
   if(!r.length)r.push(['🍽','아직']);return r.map(f).join('')}
@@ -24556,7 +24597,8 @@ function html190(day,withW){const pre=window.goalChips190?window.goalChips190(da
 window.html190=html190;
 function homeDay(){const mo=window.md159off?window.md159off():0;return mo?dayOf(dateKey(-mo)):today()}
 function busy(box){const a=document.activeElement;return a&&box.contains(a)&&(a.tagName==='INPUT')}
-function fillHome(){const box=$('meal141');if(!box||busy(box))return;const day=homeDay();if(sync190(day))save(day.date);box.innerHTML=html190(day,true)}
+function fillHome(){const box=$('meal141');if(!box||busy(box))return;const day=homeDay();if(sync190(day))save(day.date);box.innerHTML=html190(day,true);
+  try{const row=box.closest('[data-hid="meal141"]')&&box.closest('[data-hid="meal141"]').querySelector('.ptitle .row');if(row&&!row.querySelector('[data-rv190]')){const ed=row.querySelector('[data-goedit]');(ed||row.lastElementChild).insertAdjacentHTML(ed?'afterend':'beforebegin','<a class="small rv190" href="#body" data-rv190="1" title="돌아보기 → 몸 기록">📈 돌아보기</a>')}}catch(e){}}
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{fillHome()}catch(e){console.error(e)}return r}})(renderHome);   // w141 fill141(IIFE 안)이 그린 #meal141을 덮어씀
 function fillLog(){const box=$('foodList');if(!box||busy(box))return;const day=curDay();if(sync190(day))save(day.date);box.innerHTML=html190(day,false);box.removeAttribute('data-drop')}
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{fillLog()}catch(e){console.error(e)}return r}})(renderLog);
@@ -24580,22 +24622,68 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const w=T.closest('[data-w190]');if(w){e.preventDefault();const i=w.closest('form').querySelector('#w141i');const v=parseFloat(i.value)||((lastW(dayOfEl(w).date)||{}).w)||70;i.value=(Math.round((v+(+w.dataset.w190)*0.1)*10)/10).toFixed(1);return}
   const b=T.closest('[data-m190a],[data-m190e],[data-m190t],[data-m190ok],[data-m190c],[data-m190x]');if(!b||!b.closest('.c190'))return;
   e.preventDefault();e.stopPropagation();if(!guard())return;const day=dayOfEl(b),k=day.date;
-  if(b.dataset.m190a){const id=b.dataset.m190a;if(E190.m===id&&!E190.id&&E190.k===k){E190.m=null}else{Object.assign(E190,{k,id:null,m:id,g:[],t:k===dateKey()?stamp():''})}redraw();return}
-  if(b.dataset.m190e){const x=(day.ml190||[]).find(y=>y.id===b.dataset.m190e);if(!x)return;if(E190.id===x.id){E190.m=null;E190.id=null}else Object.assign(E190,{k,id:x.id,m:x.m,g:(x.g||[]).slice(),t:x.t||''});redraw();return}
+  if(b.dataset.m190a){const id=b.dataset.m190a;if(E190.m===id&&!E190.id&&E190.k===k){E190.m=null}else{Object.assign(E190,{k,id:null,m:id,g:[],t:k===dateKey()?stamp():'',mn:menu190(k,id)})}redraw();return}
+  if(b.dataset.m190e){const x=(day.ml190||[]).find(y=>y.id===b.dataset.m190e);if(!x)return;if(E190.id===x.id){E190.m=null;E190.id=null}else Object.assign(E190,{k,id:x.id,m:x.m,g:(x.g||[]).slice(),t:x.t||'',mn:x.mn!=null?x.mn:menu190(k,x.m)});redraw();return}
   if(b.dataset.m190t){const t=b.dataset.m190t,g=E190.g,i=g.indexOf(t);if(i>=0)g.splice(i,1);else{g.push(t);if(t==='good'){const j=g.indexOf('norm');if(j>=0)g.splice(j,1)}if(t==='norm'){const j=g.indexOf('good');if(j>=0)g.splice(j,1)}}
-    const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;redraw();return}
+    const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value;redraw();return}
   if(b.dataset.m190c){E190.m=null;E190.id=null;redraw();return}
-  if(b.dataset.m190x){const id=E190.id;E190.m=null;E190.id=null;withOff(k,()=>{const d=dayOf(k);d.ml190=(d.ml190||[]).filter(y=>y.id!==id);sync190(d,true)});toast('끼니 기록을 지웠어요');return}
-  if(b.dataset.m190ok){const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;
+  if(b.dataset.m190x){const id=E190.id,ms=E190.m;E190.m=null;E190.id=null;try{calSync190(k,ms,null,false)}catch(x){}withOff(k,()=>{const d=dayOf(k);d.ml190=(d.ml190||[]).filter(y=>y.id!==id);sync190(d,true)});toast('끼니 기록을 지웠어요');return}
+  if(b.dataset.m190ok){const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value.trim();
     if(!E190.g.length){toast('먹은 것을 하나 이상 골라요');return}
     const S=Object.assign({},E190),m=map190(true),sc=S.g.reduce((s,t)=>s+pts(m,t),0);E190.m=null;E190.id=null;
     withOff(k,()=>{const d=dayOf(k);if(!Array.isArray(d.ml190))d.ml190=[];sync190(d,true);
-      if(S.id){const x=d.ml190.find(y=>y.id===S.id);if(x){x.g=S.g.slice();x.t=S.t||''}}else d.ml190.push({id:uid(),m:S.m,t:S.t||'',g:S.g.slice()});sync190(d,true)});
+      if(S.id){const x=d.ml190.find(y=>y.id===S.id);if(x){x.g=S.g.slice();x.t=S.t||'';x.mn=S.mn||''}}else d.ml190.push({id:uid(),m:S.m,t:S.t||'',g:S.g.slice(),mn:S.mn||''});sync190(d,true)});
+    try{calSync190(k,S.m,S.mn,true)}catch(x){console.error(x)}
     C.mlHint190=(+C.mlHint190||0)+1;save('config');
     try{fxPop(sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'✓',sc<0?'var(--bad)':'var(--good)')}catch(x){}return}
 },true);
 addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-m190tm]'))E190.t=t.value},true);
+addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-mn190]'))E190.mn=t.value},true);
 // 몸무게 숫자 칸에서 Enter = 기록 (form 제출 길은 w141 그대로)
+
+/* ---- v13.74: 메뉴 고르기 — 식전·메인·사이드·식후 + 🔍 찾기 + ✎ 정리 (홈 끼니 칸 · 캘린더 끼니 창 · 빈 시간 식사 추가 창이 같이 씀) ----
+   C.mc190 = [{id,n,items:[...]}] (사용자 편집). '최근' = 식단표·끼니에 적었지만 어느 칸에도 없는 메뉴(w188 favs188). */
+const MC0=[{id:'pre',n:'식전',items:['냉동채소','두유','낫또순두부']},{id:'main',n:'메인',items:['잡곡밥','된장찌개','알리오 올리오']},{id:'side',n:'사이드',items:['삶은 계란','두부조림','콩나물무침']},{id:'post',n:'식후',items:['두유']}];
+function mc(){if(!Array.isArray(C.mc190)||!C.mc190.length){C.mc190=JSON.parse(JSON.stringify(MC0))}return C.mc190}
+const PK={cat:'main',q:'',ed:0,sel:''};
+const SPL=/\s*[\/,·]\s*/,parts=v=>String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean);
+function recent(){const all=new Set(mc().flatMap(c=>c.items));let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
+  Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
+function picker190(id,val){const have=parts(val),C0=mc(),q=PK.q.trim().toLowerCase(),rc=recent();
+  const tabs=C0.map(c=>`<button type="button" data-pkc="${c.id}" aria-pressed="${!q&&PK.cat===c.id}">${esc(c.n)}</button>`).join('')+(rc.length?`<button type="button" data-pkc="rc" aria-pressed="${!q&&PK.cat==='rc'}">최근</button>`:'');
+  let items;if(q){items=[];C0.forEach(c=>c.items.forEach(x=>{if(x.toLowerCase().includes(q))items.push([x,c.n])}));rc.forEach(x=>{if(x.toLowerCase().includes(q))items.push([x,'최근'])})}
+  else items=(PK.cat==='rc'?rc:((C0.find(c=>c.id===PK.cat)||C0[0]||{items:[]}).items)).map(x=>[x,'']);
+  const chip=([x,cn])=>{const on=have.includes(x);return `<button type="button" class="${on?'on':''}${PK.ed&&PK.sel===x?' sel':''}" data-pki="${esc(x)}" aria-pressed="${on}">${on?'✓ ':''}${esc(x)}${cn?` <small>${esc(cn)}</small>`:''}</button>`};
+  const exact=q&&items.some(([x])=>x.toLowerCase()===q);
+  const cats=C0.filter(c=>PK.cat!=='rc'||1);
+  const edRow=PK.ed&&PK.sel?`<div class="pke">'${esc(PK.sel)}' → ${C0.map(c=>`<button type="button" data-pkm="${c.id}">${esc(c.n)}</button>`).join('')}<button type="button" data-pkx="1">🗑 빼기</button></div>`:'';
+  return `<div class="pk190${PK.ed?' ed':''}" data-pk190="${id}"><div class="pt"><input type="search" data-pkq="1" value="${esc(PK.q)}" placeholder="🔍 메뉴 찾기·새로" autocomplete="off" enterkeyhint="done">${tabs}<button type="button" data-pke="1" aria-pressed="${!!PK.ed}" title="메뉴 칸 정리(옮기기·빼기)">✎</button></div>
+    <div class="pi">${items.map(chip).join('')||'<span class="tiny muted">비었어요</span>'}${q&&!exact?`<button type="button" class="add" data-pka="1">＋ '${esc(PK.q.trim())}' ${PK.cat==='rc'?'':'→ '+esc((C0.find(c=>c.id===PK.cat)||{}).n||'')}</button>`:''}</div>${edRow}
+    ${PK.ed?'<div class="tiny muted">✎ 정리: 메뉴를 누르면 다른 칸으로 옮기거나 뺄 수 있어요. 새 메뉴는 🔍 칸에 적고 ＋.</div>':''}</div>`}
+window.picker190=picker190;
+function pkTarget(el){const w=el.closest('[data-pk190]');return w?{w,i:document.getElementById(w.dataset.pk190)}:{}}
+function pkRepaint(w,i){const h=picker190(w.dataset.pk190,i?i.value:'');const t=document.createElement('div');t.innerHTML=h;const n=t.firstElementChild;w.replaceWith(n);return n}
+function pkSet(i,v){if(!i)return;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));if(i.id==='m80mi')i.dispatchEvent(new Event('change',{bubbles:true}))}
+const tog=(v,x)=>{const a=parts(v),j=a.indexOf(x);if(j>=0)a.splice(j,1);else a.push(x);return a.join(' / ')};
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk190'))return;const b=T.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
+  const {w,i}=pkTarget(b);if(!w)return;
+  if(b.dataset.pkc){PK.cat=b.dataset.pkc;PK.q='';PK.sel='';pkRepaint(w,i);return}
+  if(b.dataset.pke){PK.ed=PK.ed?0:1;PK.sel='';pkRepaint(w,i);return}
+  if(b.dataset.pki!=null){const x=b.dataset.pki;if(PK.ed){PK.sel=PK.sel===x?'':x;pkRepaint(w,i);return}pkSet(i,tog(i&&i.value,x));pkRepaint(w,i);return}
+  if(b.dataset.pkm){const x=PK.sel;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});const c=mc().find(c=>c.id===b.dataset.pkm);if(c&&x)c.items.push(x);PK.sel='';save('config');pkRepaint(w,i);toast(`'${x}' → ${c?c.n:''}`);return}
+  if(b.dataset.pkx){const x=PK.sel;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.sel='';save('config');pkRepaint(w,i);return}
+  if(b.dataset.pka){const x=PK.q.trim().slice(0,30);if(!x)return;const c=mc().find(c=>c.id===PK.cat)||mc().find(c=>c.id==='main')||mc()[0];if(c&&!c.items.includes(x)){c.items.push(x);save('config')}PK.q='';pkSet(i,parts(i&&i.value).includes(x)?i.value:tog(i&&i.value,x));pkRepaint(w,i);return}
+},true);
+addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;const pos=T.selectionStart;const n=pkRepaint(w,i);const q=n.querySelector('[data-pkq]');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},true);
+addEventListener('keydown',e=>{const T=e.target;if(e.key!=='Enter'||e.isComposing||!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.preventDefault();e.stopPropagation();const w=T.closest('.pk190'),a=w&&(w.querySelector('[data-pka]')||w.querySelector('[data-pki]'));if(a)a.click()},true);
+// 메뉴 칸에 직접 적으면 고른 칩 표시도 따라가게
+addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('#mn190i,#m80mi,#m188in'))return;const w=document.querySelector(`.pk190[data-pk190="${T.id}"]`);if(!w)return;w.querySelectorAll('[data-pki]').forEach(b=>{const on=parts(T.value).includes(b.dataset.pki);b.classList.toggle('on',on)})},false);
+// 캘린더 끼니 창·빈 시간 식사 추가 창: w188 자주 먹는 메뉴 칩(.m188f)을 이 고르기로 바꿈
+function swap190(){try{['m80mi','m188in'].forEach(id=>{const i=document.getElementById(id);if(!i)return;const old=document.querySelector('#sheetC .m188f');
+  if(document.querySelector(`#sheetC .pk190[data-pk190="${id}"]`)){if(old)old.remove();return}
+  PK.ed=0;const h=picker190(id,i.value);if(old)old.outerHTML=h;else{const l=i.closest('label')||i;l.insertAdjacentHTML('afterend',h)}})}catch(e){console.error(e)}}
+openSheet=(function(prev){return function(){const r=prev.apply(this,arguments);swap190();setTimeout(swap190,0);return r}})(openSheet);
+if(typeof mealItem80==='function')mealItem80=(function(prev){return function(){const r=prev.apply(this,arguments);swap190();return r}})(mealItem80);
 })();
 
 /* ================= v13.72 (w191): 몸 기록 강화 2단계 — 🎯 이번 주 몸 목표판 (사용자 12/4 밤 미리보기 previews/몸목표-1~6 "좋아")
@@ -24663,7 +24751,7 @@ function rowsOf(st,full){const g=st.g,rw=(row,txt)=>full?`<span class="rw191${st
    ['🍔','나쁜 식사',`${st.bad}번 · ${g.bad}번까지`,segN(g.bad,st.bad,true),full?`<span class="rw191${st.ok.bad?' ok':''}">${st.ok.bad?'✓ +'+RW.bad+'G':st.over.bad?'넘었어요':'지키는 중'}</span>`:'',full?dots(st,badDays,'bad'):''],
    ['🛏',`${g.slH}시간+ 잠`,`${st.slN}/${g.slD}일`,segN(g.slD,Math.min(st.slN,g.slD)),rw('sleep'),full?dots(st,st.sl,'sl'):''],
    ['🚶','움직인 날 <small>● 걷기 ★ 운동</small>',`${st.mvN}/${g.mv}일${st.exN?` · ★${st.exN}`:''}`,segN(g.mv,Math.min(st.mvN,g.mv)),rw('move'),full?dots(st,st.mv,'mv'):''],
-   ['⚖',`주 평균 ${wNow(st)}${st.wt!=null?' → '+f1(st.wt):''}`,`잰 날 ${st.wdN}/${g.wd}`,st.pa!=null&&st.wt!=null&&st.wa!=null?segP((st.pa-st.wa)/Math.max(0.05,st.pa-st.wt)*100):segN(g.wd,Math.min(st.wdN,g.wd)),full?`<span class="rw191${st.ok.wd?' ok':''}">${st.ok.wd?'✓ ':''}잰 날 +${RW.wd}G</span>`:'',full?dots(st,st.wd.map(x=>x?true:null),'w'):'']];
+   ['⚖',`주 평균 ${wNow(st)}${st.wt!=null?` <small>· 목표 ${f1(st.wt)} 이하${st.wa!=null&&st.wa<=st.wt+0.001?' ✓ 안쪽':''}</small>`:''}`,`잰 날 ${st.wdN}/${g.wd}`,st.pa!=null&&st.wt!=null&&st.wa!=null?segP((st.pa-st.wa)/Math.max(0.05,st.pa-st.wt)*100):segN(g.wd,Math.min(st.wdN,g.wd)),full?`<span class="rw191${st.ok.wd?' ok':''}">${st.ok.wd?'✓ ':''}잰 날 +${RW.wd}G</span>`:'',full?dots(st,st.wd.map(x=>x?true:null),'w'):'']];
   return R.map(([ic,nm,v,sg,r,d])=>`<div class="gr191"><span class="ic">${ic}</span><div class="mid"><div class="nm"><span>${nm}</span><span class="v">${v}</span></div>${sg}${d?`<div class="dl">${d}</div>`:''}</div>${r}</div>`).join('')}
 function boxLine(st){const left=st.done?0:diffDays(st.ks[6],st.last)+1;return `<div class="wk191"><span class="box">🎁</span><span class="small"><b>주간 상자 ${st.n}/5</b> · 다 채우면 +${RW.box}G · 구슬 3${left?` <span class="muted tiny">· ${left}일 남음</span>`:''}</span><span class="pips">${[0,1,2,3,4].map(i=>`<b class="${i<st.n?'on':''}"></b>`).join('')}</span></div>`}
 function tip(st){const g=st.g,left=st.done?0:diffDays(st.ks[6],st.last);const need=[];
@@ -24677,12 +24765,12 @@ window.goalChips190=function(day){if(C.bg190off)return '';const st=state(wkStart
   const c=(ok,warn,txt,lab)=>`<span class="c191${ok?' ok':''}${warn?' warn':''}" aria-label="${lab}">${txt}</span>`;
   const chips=`<button type="button" class="gl191" data-bg191="1" aria-expanded="${o}" title="이번 주 몸 목표 — 눌러서 펼치기">`+
     c(st.ok.veg,0,`🥗 ${st.veg}/${g.veg}`,'채소')+c(st.ok.bad,st.over.bad,`🍔 ${st.bad}/${g.bad}`,'나쁜 식사')+c(st.ok.sleep,0,`🛏 ${st.slN}/${g.slD}`,'잠')+
-    c(st.ok.move,0,`🚶 ${st.mvN}/${g.mv}`,'움직인 날')+c(st.ok.wd&&st.ok.wavg,0,`⚖ ${st.wt!=null?wNow(st)+'→'+f1(st.wt):st.wdN+'/'+g.wd}`,'몸무게')+c(st.ok.box,0,`🎁 ${st.n}/5`,'주간 상자')+`</button>`;
-  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}<div class="tiny" style="text-align:right"><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button> · <a class="linkbtn tiny" href="#body">돌아보기 ›</a></div></div>`:''}</div>`};
-window.wkLine190=function(day){if(!day.weight)return '';const s=wkStart(day.date),t=wTarget(s);if(t==null)return '';
-  const ks=days7(s).filter(k=>k<=day.date),a=wAvg(ks),b=wAvg(ks.filter(k=>k!==day.date));if(a==null)return '';
-  const gap=a-t,inn=gap<=0.001;let mv='';if(b!=null){const d=a-b;mv=Math.abs(d)<0.03?'':` · 오늘 기록으로 <b>${d<0?'▼':'▲'}${f1(Math.abs(d))} ${d<0?(inn?'더 내려갔어요':'다가갔어요'):(inn?'올라갔어요':'멀어졌어요')}</b>`}
-  return inn?`주 평균 ${f1(a)} · <b>목표 ${f1(t)} 안쪽이에요 ✓</b>${mv}`:`주 평균 ${f1(a)} → 목표 ${f1(t)}까지 ${f1(gap)}${mv}`};
+    c(st.ok.move,0,`🚶 ${st.mvN}/${g.mv}`,'움직인 날')+c(st.ok.wd&&st.ok.wavg,0,`⚖ ${st.wt!=null?`평균 ${wNow(st)} · 목표 ≤${f1(st.wt)}${st.wa!=null&&st.wa<=st.wt+0.001&&!(st.ok.wd&&st.ok.wavg)?' ✓':''}`:'잰 날 '+st.wdN+'/'+g.wd}`,'몸무게: 이번 주 평균 / 이번 주 목표(이하)')+c(st.ok.box,0,`🎁 ${st.n}/5`,'주간 상자')+`</button>`;
+  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}</div>`:''}</div>`};
+window.wkInfo190=function(day){const s=wkStart(day.date),t=wTarget(s);if(t==null)return null;
+  const ks=days7(s).filter(k=>k<=day.date),a=wAvg(ks),b=day.weight?wAvg(ks.filter(k=>k!==day.date)):null;
+  return {s,e:addDays(s,6),t,a,b,inn:a!=null&&a-t<=0.001,pa:wAvg(days7(addDays(s,-7))),n:ks.filter(k=>(DAYS[k]||{}).weight).length}};
+window.wkLine190=function(day){const w=window.wkInfo190(day);if(!w||w.a==null)return '';return `주 평균 ${f1(w.a)} · 목표 ${f1(w.t)} 이하${w.inn?' ✓':''}`};
 function boardPanel(){const k=dateKey(),s=wkStart(k),st=state(s,k);const past=[3,2,1].map(i=>{const p=addDays(s,-7*i),x=state(p,addDays(p,6));return `<div><span>${fmtD(p)} 주</span><b>${x.n===5?'✓ ':''}${x.n}/5</b></div>`}).join('')+`<div><span>이번 주</span><b>${st.n}/5</b></div>`;
   const t=tip(st);
   return `<div class="panel" id="bg191"><div class="ptitle"><h2>🎯 이번 주 몸 목표</h2><span class="tiny muted">${fmtD(s)} 월 ~ ${fmtD(addDays(s,6))} 일 · <button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button></span></div>
@@ -24693,16 +24781,19 @@ function renderBoard(){const v=document.querySelector('[data-view="body"]');if(!
 window.renderBoard191=renderBoard;
 renderBody67=(function(prev){return function(){const r=prev.apply(this,arguments);try{renderBoard()}catch(e){console.error(e)}return r}})(typeof renderBody67==='function'?renderBody67:function(){});
 // ---------- ✎ 목표 바꾸기 ----------
-function editSheet(){const g=G(),n=(k,l,st,mn,mx,u)=>`<label class="e191">${l}<input type="number" data-bg191k="${k}" value="${g[k]}" step="${st}" min="${mn}" max="${mx}"> <span class="muted small">${u}</span></label>`;
+function editSheet(){const s0=wkStart(dateKey()),t0=wTarget(s0),pa0=wAvg(days7(addDays(s0,-7))),a0=wAvg(days7(s0).filter(k=>k<=dateKey())),g=G(),n=(k,l,st,mn,mx,u)=>`<label class="e191">${l}<input type="number" data-bg191k="${k}" value="${g[k]}" step="${st}" min="${mn}" max="${mx}"> <span class="muted small">${u}</span></label>`;
   openSheet(`<div class="sh"><h3>🎯 이번 주 몸 목표</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-  <div class="eg191">${n('veg','🥗 채소','1',0,40,'번 / 주')}${n('bad','🍔 나쁜 식사','1',0,21,'번까지 / 주')}${n('slH','🛏 잠','0.5',4,10,'시간 넘게')}${n('slD','　그런 날','1',0,7,'일 / 주')}${n('mv','🚶 움직인 날','1',0,7,'일 / 주')}${n('ex','　★ 운동 덤','1',0,7,'일 넘으면 +10G')}${n('wd','⚖ 잰 날','1',0,7,'일 / 주')}${n('wdl','⚖ 주 평균','0.1',0,2,'kg 지난주보다 낮게')}</div>
-  <p class="tiny muted">주 평균 목표는 그 주 월요일에 '지난주 평균 − 이 숫자'로 정해져 그 주 동안 그대로예요(바꾸면 다음 주부터). 움직인 날 = 걷기·산책(●)이나 운동(★) 카드를 적은 날.</p>
+  <div class="wk191t"><b>⚖ 이번 주 몸무게 목표</b> <span class="muted small">${fmtD(s0)} 월 ~ ${fmtD(addDays(s0,6))} 일</span>
+    <label class="e191">주 평균 <input type="number" data-bg191w="1" step="0.1" min="30" max="250" inputmode="decimal" value="${t0!=null?f1(t0):''}"> <span class="small">kg 이하</span></label>
+    <div class="tiny muted">지난주 평균 ${pa0!=null?f1(pa0)+'kg':'—'} · 이번 주 지금 ${a0!=null?f1(a0)+'kg':'—'}${a0!=null&&t0!=null?(a0<=t0+0.001?' · <b>목표 안쪽 ✓</b>':` · 목표까지 ${f1(a0-t0)}kg`):''}</div></div>
+  <div class="eg191">${n('veg','🥗 채소','1',0,40,'번 / 주')}${n('bad','🍔 나쁜 식사','1',0,21,'번까지 / 주')}${n('slH','🛏 잠','0.5',4,10,'시간 넘게')}${n('slD','　그런 날','1',0,7,'일 / 주')}${n('mv','🚶 움직인 날','1',0,7,'일 / 주')}${n('ex','　★ 운동 덤','1',0,7,'일 넘으면 +10G')}${n('wd','⚖ 잰 날','1',0,7,'일 / 주')}${n('wdl','⚖ 다음 주부터','0.1',0,2,'kg 지난주 평균보다 낮게')}</div>
+  <p class="tiny muted">이번 주 몸무게 목표는 위 칸에서 바로 고쳐요. 다음 주부터는 월요일에 '지난주 평균 − 아래 숫자'로 자동으로 정해져요. 움직인 날 = 걷기·산책(●)이나 운동(★) 카드를 적은 날.</p>
   <div class="row" style="justify-content:space-between"><button type="button" class="linkbtn tiny" data-bg191off="1">${C.bg190off?'목표판 다시 켜기':'목표판 끄기'}</button><button type="button" class="btn" data-bg191s="1">저장</button></div>`)}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const a=T.closest('[data-bg191]');if(a){e.preventDefault();e.stopPropagation();window.BG191open=!window.BG191open;render();return}
   if(T.closest('[data-bg191e]')){e.preventDefault();e.stopPropagation();editSheet();return}
   if(T.closest('[data-bg191off]')){e.preventDefault();C.bg190off=C.bg190off?0:1;save('config');closeSheet();render();try{renderBoard()}catch(x){}return}
-  if(T.closest('[data-bg191s]')){e.preventDefault();const o=Object.assign({},G());document.querySelectorAll('[data-bg191k]').forEach(i=>{const v=parseFloat(i.value);if(isFinite(v)&&v>=0)o[i.dataset.bg191k]=v});C.bg190=o;save('config');closeSheet();render();try{renderBoard()}catch(x){}toast('🎯 몸 목표를 바꿨어요');return}},true);
+  if(T.closest('[data-bg191s]')){e.preventDefault();const o=Object.assign({},G());document.querySelectorAll('[data-bg191k]').forEach(i=>{const v=parseFloat(i.value);if(isFinite(v)&&v>=0)o[i.dataset.bg191k]=v});C.bg190=o;save('config');{const wi=document.querySelector('[data-bg191w]'),v=wi&&parseFloat(wi.value),s0=wkStart(dateKey());if(v>=30&&v<=250&&Math.abs(v-(wTarget(s0)||0))>0.01){dayOf(s0).wg190={k:s0,t:Math.round(v*10)/10};save(s0)}}closeSheet();render();try{renderBoard()}catch(x){}toast('🎯 몸 목표를 바꿨어요');return}},true);
 })();
 
 /* ================= v13.72 (w192): 몸 기록 강화 3단계 — 📈 먹기·잠·움직임·몸무게 추세 + 💡 요즘 흐름 조언 + 몸무게 목표 그 자리에서
@@ -24795,6 +24886,45 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const p=T.closest('[data-tr192]');if(p){e.preventDefault();e.stopPropagation();ui.tr192=+p.dataset.tr192;renderTr();return}
   if(T.closest('[data-wg192]')){e.preventDefault();e.stopPropagation();goalSheet();return}
   if(T.closest('[data-wg192s]')){e.preventDefault();const v=parseFloat($('wg192i').value);C.weight.goal=v>=30&&v<=250?Math.round(v*10)/10:null;save('config');closeSheet();try{renderBody();renderBody67()}catch(x){}render();toast(C.weight.goal?`🎯 목표 ${f1(C.weight.goal)}kg`:'목표를 지웠어요');return}},true);
+
+/* ---------- 몸무게 추세 그래프 새로 그림: 기간 고르기 · 7일 평균 굵은 선+옅은 면 · 하루 점 · 목표선 · 마지막 값 ---------- */
+ui.wr192=ui.wr192||30;
+function wchart192(){
+  const t=dateKey(),all=Object.values(DAYS).filter(d=>d.weight).map(d=>d.date).sort();if(!all.length)return '';
+  const R=ui.wr192,n=R==='all'?Math.max(14,Math.round((new Date(t)-new Date(all[0]))/864e5)+1):R;
+  const dates=lastNDates(Math.min(n,730)),N=dates.length;
+  const pts=dates.map(d=>({date:d,w:DAYS[d]&&DAYS[d].weight?DAYS[d].weight:null,a:weightAvg7(d)}));
+  const vs=pts.flatMap(p=>[p.w,p.a]).filter(v=>v!=null);if(!vs.length)return '<div class="empty">이 기간엔 몸무게 기록이 없어요.</div>';
+  const g=C.weight.goal;let lo=Math.min(...vs),hi=Math.max(...vs),gOff=0;
+  if(g!=null){if(g>=lo-(hi-lo)*0.6-1&&g<=hi+(hi-lo)*0.6+1){lo=Math.min(lo,g);hi=Math.max(hi,g)}else gOff=g<lo?-1:1}
+  const span=Math.max(hi-lo,1.5),step=span<=3?0.5:span<=6?1:span<=12?2:5;
+  const mn=Math.floor((lo-span*0.08)/step)*step,mx=Math.ceil((hi+span*0.08)/step)*step;
+  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=46,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(N<=1?iw/2:i*iw/(N-1)),Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=N>1?iw/(N-1):iw;
+  let grid='';for(let v=mn;v<=mx+1e-9;v+=step){grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${+v.toFixed(1)}</text>`}
+  // 7일 평균: 끊긴 곳은 이어 그리지 않음
+  let segs=[],cur=[];pts.forEach((p,i)=>{if(p.a!=null)cur.push([X(i),Y(p.a)]);else if(cur.length){segs.push(cur);cur=[]}});if(cur.length)segs.push(cur);
+  const line=segs.map(sg=>sg.length>1?`<path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:`<circle cx="${sg[0][0].toFixed(1)}" cy="${sg[0][1].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  const area=segs.filter(sg=>sg.length>1).map(sg=>`<path d="M${sg[0][0].toFixed(1)} ${pt+ih}L${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}L${sg[sg.length-1][0].toFixed(1)} ${pt+ih}Z" fill="var(--accent)" opacity=".10"/>`).join('');
+  const r=N>150?1.6:N>70?2.2:3.2;
+  const dots=pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${r}" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.4"/>`).join('');
+  // 목표선(최종) + 이번 주 평균 목표(짧은 선)
+  let gl='';if(g!=null){if(gOff)gl=`<text x="${w-4}" y="${gOff<0?h-pb-4:pt+10}" text-anchor="end" font-size="10" fill="var(--good)">🎯 목표 ${f1(g)} ${gOff<0?'▼ 아래':'▲ 위'}</text>`;
+    else gl=`<line x1="${pl}" x2="${w-pr}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${w-pr+3}" y="${(Y(g)+3.5).toFixed(1)}" font-size="10" fill="var(--good)">🎯${f1(g)}</text>`}
+  let wk='';try{const wi=window.wkInfo190&&wkInfo190(DAYS[t]||dayOf(t));if(wi&&wi.t!=null&&wi.t>=mn&&wi.t<=mx){const i0=Math.max(0,dates.indexOf(wi.s)),y=Y(wi.t).toFixed(1);wk=`<line x1="${X(i0).toFixed(1)}" x2="${X(N-1).toFixed(1)}" y1="${y}" y2="${y}" stroke="var(--good)" stroke-width="3" stroke-dasharray="2 3" opacity=".9"><title>이번 주 평균 목표 ${f1(wi.t)}</title></line>`}}catch(e){}
+  // 날짜 눈금: 달이 바뀌는 날(긴 기간) 또는 일정 간격
+  let xt='';const every=Math.max(1,Math.round(N/6));pts.forEach((p,i)=>{const d=p.date,m=d.slice(5,7),first=d.slice(8)==='01';
+    const show=N>60?first:(i%every===0||i===N-1)&&(N-1-i>=every/2||i===N-1);
+    if(show){xt+=`<text x="${X(i).toFixed(1)}" y="${h-8}" text-anchor="${i===0?'start':i===N-1?'end':'middle'}" font-size="10" fill="var(--muted)">${N>60?(+m)+'월':(+m)+'/'+(+d.slice(8))}</text>`;if(N>60&&i>0)xt+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${pt}" y2="${pt+ih}" stroke="var(--line)" stroke-dasharray="1 4"/>`}});
+  // 마지막 값
+  let li=-1;for(let i=N-1;i>=0;i--)if(pts[i].a!=null){li=i;break}
+  const last=li>=0?`<circle cx="${X(li).toFixed(1)}" cy="${Y(pts[li].a).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/><text x="${Math.min(X(li)+7,w-4).toFixed(1)}" y="${(Y(pts[li].a)-9).toFixed(1)}" text-anchor="${X(li)>w-pr-30?'end':'start'}" font-size="11" font-weight="700" fill="var(--ink)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${pts[li].a.toFixed(1)}</text>`:'';
+  const hits=pts.map((p,i)=>`<rect class="ht162" x="${(X(i)-sx/2).toFixed(1)}" y="${pt}" width="${sx.toFixed(1)}" height="${ih}" fill="transparent" data-ty="w" data-k="${p.date}" data-x="${X(i).toFixed(1)}"/>`).join('');
+  const svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="몸무게 추세 그래프" style="display:block;min-width:0;max-width:100%;height:auto">${grid}${area}${gl}${wk}${line}${dots}${last}${xt}<line class="gl162" y1="${pt}" y2="${pt+ih}" x1="0" x2="0" visibility="hidden" stroke="var(--muted)"/>${hits}</svg>`;
+  const chips=[[30,'30일'],[90,'90일'],[180,'반년'],['all','전체']].map(([v,l])=>`<button type="button" class="chipbtn${R===v?' on':''}" data-wr192="${v}" aria-pressed="${R===v}">${l}</button>`).join('');
+  const leg=`<p class="tiny muted" style="margin:4px 0 0"><b style="color:var(--accent)">━</b> 7일 평균 · ○ 그날 몸무게${g!=null?' · <span style="color:var(--good)">┅</span> 목표':''}${wk?' · <span style="color:var(--good)">┄</span> 이번 주 평균 목표':''} · 눌러 보면 숫자</p>`;
+  return `<div class="row" style="gap:4px;margin:0 0 4px;justify-content:flex-end">${chips}</div>${svg}${leg}`}
+renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1'}}catch(e){console.error(e)}return r}})(renderBody);
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-wr192]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.wr192;ui.wr192=v==='all'?'all':+v;renderBody()},true);
 })();
 
 /* v13.75 (w195): 끝낸 루틴 블록 · 홈 '오늘' 정렬 고르기 (사용자 12/5 "eos 루틴 완주했는데 또 시간표 블록에서 사라졌어" · "홈화면 오늘 칸에서도 정렬이 가능하게, 보통은 시간순")

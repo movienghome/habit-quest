@@ -35,3 +35,34 @@
 .fb190{font-size:11.5px;color:var(--muted);padding:0 2px 6px 60px;margin-top:-4px;line-height:1.5}
 .fb190 b{color:var(--ink)}
 #homeLog .ml190l .mk.bad{color:var(--bad)}
+/* v13.74: 몸무게 결과 줄 나눔 · 🎯 주 목표 단추 · 맨 위 돌아보기 */
+.fb190{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;align-items:baseline;padding:2px 2px 8px 60px;margin-top:-2px;font-size:12px;color:var(--ink)}
+.fb190 .l{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.fb190 .v{font-family:var(--mono,inherit);white-space:nowrap}
+.fb190 .c{font-size:11.5px}
+.fb190 .gd{font-weight:800}
+.fb190 .bd{font-weight:800;text-decoration:underline dotted}
+.fb190 .ok{font-weight:800}
+.fb190 .mu{color:var(--muted)}
+@media(max-width:480px){.fb190{padding-left:4px}}
+.gb190{margin-left:auto;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.wt190 .r+.mu{margin-left:2px}
+.rv190{color:var(--accent);margin-left:6px;white-space:nowrap}
+.wk191t{display:grid;gap:4px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:12px;margin:4px 0 10px}
+.mn190{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.mn190 span{white-space:nowrap;color:var(--muted)}
+.mn190 input{flex:1;min-width:0;font-size:13px;padding:4px 8px}
+.pk190{display:grid;gap:6px;margin:2px 0 4px}
+.pk190 .pt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pk190 .pt input{flex:1 1 140px;min-width:110px;font-size:12.5px;padding:4px 8px}
+.pk190 .pt button{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .pt button[aria-pressed="true"]{border:2px solid var(--ink);font-weight:800}
+.pk190 .pi{display:flex;gap:5px;flex-wrap:wrap;max-height:132px;overflow:auto}
+.pk190 .pi button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.pk190 .pi button.on{border:2px solid var(--ink);font-weight:800;background:transparent}
+.pk190 .pi button small{color:var(--muted);font-size:10px}
+.pk190 .pi button.add{border-style:dashed;background:transparent}
+.pk190.ed .pi button{border-style:dashed}
+.pk190 .pi button.sel{outline:2px solid var(--accent);outline-offset:1px}
+.pk190 .pke{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px}
+.pk190 .pke button{font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}

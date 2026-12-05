@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     pg.evaluate("()=>{const k=dateKey();delete today().weight;render()}");pg.wait_for_timeout(300)
     pg.fill('#w141i','87.0');ck(pg,'#meal141 .wt190 .go');pg.wait_for_timeout(700)
     fb=pg.evaluate("()=>(document.querySelector('#meal141 .fb190')||{}).textContent||''")
-    ok('주 평균' in fb and ('다가갔어요' in fb or '안쪽' in fb),tag+' 몸무게 기록 뒤 주 평균 목표 한 줄',fb)
+    ok('이번 주 평균' in fb and ('이하 ✓' in fb or '남음' in fb),tag+' 몸무게 기록 뒤 주 평균 목표 한 줄',fb)
     # 돌아보기 판
     pg.evaluate("()=>{location.hash='body'}");pg.wait_for_timeout(900)
     ok(pg.evaluate("()=>!!document.querySelector('#bg191 .bd191.full') && document.querySelectorAll('#bg191 .hist191>div').length===4"),tag+' 돌아보기 몸 기록 맨 위 판 + 지난 4주')

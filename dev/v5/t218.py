@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     ok(pg.evaluate("()=>document.getElementById('w141i').value")=='87.3',tag+' −0.1 두 번 = 87.3')
     ck(pg,'#meal141 .wt190 .go');pg.wait_for_timeout(700)
     fb=pg.evaluate("()=>{const e=document.querySelector('#meal141 .fb190');return e?e.textContent:''}")
-    ok(pg.evaluate("()=>today().weight")==87.3 and '어제보다 ▼0.2' in fb and '7일 평균' in fb,tag+' 기록 뒤 결과 한 줄',fb)
+    ok(pg.evaluate("()=>today().weight")==87.3 and '어제보다' in fb and '▼ 0.2' in fb and '7일 평균' in fb,tag+' 기록 뒤 결과 한 줄',fb)
     ok(pg.evaluate("()=>document.querySelector('#meal141 .frow[hidden]')!==null"),tag+' 접힌 칸 요약용 숨은 줄')
     # 기록하기 탭 같은 칸
     pg.evaluate("()=>{location.hash='log'}");pg.wait_for_timeout(700)
