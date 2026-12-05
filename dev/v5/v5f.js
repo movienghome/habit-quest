@@ -1,7 +1,8 @@
 /* ================= v5: 홈 블록 ================= */
+function htCmp(td){return (a,b)=>{const ta=a.time||'99',tb=b.time||'99';return (a.due<td?0:1)-(b.due<td?0:1)||ta.localeCompare(tb)||(b.prio||0)-(a.prio||0)}}
 function renderHomeV5(){
   const td=dateKey(),open=openTasks();
-  const list=open.filter(t=>t.due&&t.due<=td).sort((a,b)=>{const ta=a.time||'99',tb=b.time||'99';return (a.due<td?0:1)-(b.due<td?0:1)||ta.localeCompare(tb)||(b.prio||0)-(a.prio||0)});
+  const list=open.filter(t=>t.due&&t.due<=td).sort(htCmp(td));   // v13.75: 정렬은 htCmp(w195가 다시 선언 — 홈 '오늘' 정렬 고르기)
   const dn=doneOn(td);
   $('htCount').textContent=list.length||dn.length?`${dn.length} / ${list.length+dn.length}`:'';
   $('hQuest').innerHTML=questBarHTML();

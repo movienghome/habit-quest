@@ -32,13 +32,21 @@ function schedule(s){clearTimeout(s.closeT);clearTimeout(s.lootT);
   const now=Date.now(),end=Math.min(s.t0+4500,Math.max(now+(s.n>1?1700:2250),s.end||0));s.end=end;
   if(!s.bad)s.lootT=setTimeout(()=>{if(S187===s)lootHome0(s)},Math.max(0,end-now-350));
   s.closeT=setTimeout(()=>{if(S187===s)close187(false)},end-now)}
-function build(kill,bad,name){
-  const bs=bossOf(dateKey()),mood=moodKey(overallOf(today()));
+/* v13.75: 이미 쓰러뜨린 보스를 또 불러내던 것 고침 — 적 = 이번 기록 직전에 살아 있던 쪽(이번 주 보스 › 불러낸 도전 보스 › 없으면 쫄따구).
+   scene187은 기록이 이미 들어간 뒤에 불리므로 '직전' = 지금 순데미지 − 이번 XP + 이번 회복. 이 기록으로 쓰러지면 쓰러지는 장면. */
+function foeOf187(dxp,dheal){const k=dateKey(),ws=weekState(k),bs=bossOf(k),net=ws.dmg-ws.heal,before=net-dxp+dheal;
+  if(before<ws.hp)return {n:bs.name,c:bs.color,hp:ws.hp,b:Math.max(0,ws.hp-Math.max(0,before)),left:()=>{try{return weekState(dateKey()).left}catch(e){return 0}}};
+  try{const S=typeof window.chalState91==='function'?window.chalState91():null,c=S&&S.cur;
+    if(c&&before-c.base<c.hp){const n=c.n;return {n,c:c.c,hp:c.hp,b:c.hp-Math.max(0,Math.min(c.hp,before-c.base)),ch:1,left:()=>{try{const x=window.chalState91().list.find(z=>z.n===n);return x?x.left:0}catch(e){return 0}}}}}catch(e){console.error(e)}
+  return null}
+window.foeOf187=foeOf187;
+function build(kill,bad,name,foe){
+  const mood=moodKey(overallOf(today()));
   const el=document.createElement('div');el.id='sc187';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-  const ws=weekState(dateKey());const p=Math.max(0,Math.min(1,ws.left/ws.hp));
+  const p=foe?Math.max(0,Math.min(1,foe.b/foe.hp)):1;
   el.innerHTML=`<div class="hd187"><span class="nm187">${bad?'💢':'⚔'} ${esc(name||'')}</span><span class="cb187" hidden></span></div>
    <div class="av187">${spriteSVG(C.avatar.kind,mood,C.avatar.outfit,{fx:false})}<span class="hurt187"></span></div>
-   <div class="en187"><span class="enm187">${kill?'쫄따구':esc(bs.name)}</span><span class="hp187"><i style="width:${kill?100:p*100}%"></i></span>${kill?minionSVG(MINI_COL[Math.floor(Math.random()*MINI_COL.length)],false):bossSVG(bs.color,false)}</div>
+   <div class="en187"><span class="enm187">${kill||!foe?'쫄따구':(foe.ch?'👾 ':'')+esc(foe.n)}</span><span class="hp187"><i style="width:${kill||!foe?100:p*100}%"></i></span>${kill||!foe?minionSVG(MINI_COL[Math.floor(Math.random()*MINI_COL.length)],false):bossSVG(foe.c,false)}</div>
    <div class="sl187">${bad?'💢':'⚔️'}</div><div class="dm187"></div>
    <div class="ln187"></div><div class="sk187">누르면 넘기기</div>`;
   document.body.appendChild(el);
@@ -52,7 +60,7 @@ function hit(s,o,delay){
     const h=$$('.hurt187');h.textContent=o.cond?`${o.area||'HP'} ${o.cond}`:'💢';A(h,[{opacity:0,transform:'translate(-50%,10px) scale(.6)'},{opacity:1,transform:'translate(-50%,-14px) scale(1.15)',offset:.3},{opacity:0,transform:'translate(-50%,-40px)'}],{duration:1100,delay:delay+310});
     const sl=$$('.sl187');sl.style.left='70px';sl.style.right='auto';
     A(sl,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.25)',offset:.4},{opacity:0,transform:'scale(1)'}],{duration:420,delay:delay+230});
-    $$('.ln187').textContent='보스가 반격했어요! 내일 깨끗하면 흐름 끊기 보상';
+    $$('.ln187').textContent=(s.foe?'보스가':'쫄따구가')+' 반격했어요! 내일 깨끗하면 흐름 끊기 보상';
     A($$('.ln187'),[{opacity:0},{opacity:1}],{duration:200,delay:delay+700});
     setTimeout(()=>{try{const b=document.getElementById('hudHp');const m=b&&(b.closest('.mbar')||b);if(m){m.classList.remove('shk185');void m.offsetWidth;m.classList.add('shk185');setTimeout(()=>m.classList.remove('shk185'),700)}}catch(e){}},delay+400);
     return}
@@ -62,9 +70,10 @@ function hit(s,o,delay){
   const dm=$$('.dm187');dm.textContent='−'+Math.max(1,o.xp||0);
   A(dm,[{opacity:0,transform:'translateY(10px) scale(.6)'},{opacity:1,transform:'translateY(-14px) scale(1.2)',offset:.3},{opacity:0,transform:'translateY(-40px) scale(1)'}],{duration:900,delay:delay+310});
   const bar=$$('.hp187 i');
-  setTimeout(()=>{if(!bar.isConnected)return;if(o.kill)bar.style.width='0%';else{try{const ws=weekState(dateKey());bar.style.width=Math.max(0,Math.min(1,ws.left/ws.hp))*100+'%'}catch(e){}}},delay+350);
-  if(o.kill)A($$('.en187'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.7) rotate(-12deg)'}],{duration:380,delay:delay+750,easing:'ease-in'});
-  const ln=$$('.ln187');ln.textContent=o.kill?(s.n>1?`쫄따구 처치 · ${s.n}번째!`:'쫄따구 처치!'):`보스에게 ${s.xpSum} 데미지!`;
+  const fl=!o.kill&&s.foe?Math.max(0,s.foe.left()):null,down=fl===0&&!s.down;if(down)s.down=1;
+  setTimeout(()=>{if(!bar.isConnected)return;if(o.kill)bar.style.width='0%';else if(fl!=null)bar.style.width=Math.max(0,Math.min(1,fl/s.foe.hp))*100+'%'},delay+350);
+  if(o.kill||down)A($$('.en187'),[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.7) rotate(-12deg)'}],{duration:380,delay:delay+750,easing:'ease-in'});
+  const ln=$$('.ln187');ln.textContent=o.kill?(s.n>1?`쫄따구 처치 · ${s.n}번째!`:'쫄따구 처치!')+(s.foe||s.task?'':' · 이번 주 보스는 이미 쓰러뜨렸어요'):down?`👾 ${s.foe.n} 처치!`:s.down?`${s.foe.n}은(는) 이미 쓰러졌어요 · +${s.xpSum} XP`:`${s.foe.ch?'도전 보스':'보스'}에게 ${s.xpSum} 데미지!`;
   A(ln,[{opacity:0},{opacity:1}],{duration:200,delay:delay+650});
   // 전리품 — 받은 보상 그대로(골드·XP·구슬)
   const L=[];const nG=o.gold>0?Math.min(6,Math.max(1,Math.ceil(o.gold/2))):0,nX=o.xp>0?Math.min(6,Math.max(2,Math.ceil(o.xp/5))):0;
@@ -76,10 +85,12 @@ function hit(s,o,delay){
 function scene187(ne){
   const bad=ne.find(x=>x.type==='bad');
   const xp=ne.reduce((a,x)=>a+Math.max(0,x.xp||0),0),gold=ne.reduce((a,x)=>a+Math.max(0,x.gold||0),0);
-  const kill=!bad&&ne.some(x=>x.tid);
   const marbles=[];ne.forEach(x=>{if(x.jar){try{const j=C.jars.find(z=>z.id===x.jar);const t=j&&typeOf(j,x.mt);if(t)marbles.push(mGlyph(t))}catch(e){}}});
   const name=(bad||ne[0]||{}).name||'';
   let area='';if(bad){try{const ar=C.areas.find(z=>z.id===(bad.area||''));area=ar?ar.name:''}catch(e){}}
+  const heal=ne.reduce((a,x)=>a+(x.kind==='act'&&x.type==='bad'?Math.abs(x.cond||0):0),0);
+  let foe=null;try{foe=foeOf187(xp,heal)}catch(e){console.error(e)}
+  const task=ne.some(x=>x.tid),kill=!bad&&(task||!foe);   // 살아 있는 보스가 없으면 쫄따구와 싸움
   const o={bad:!!bad,kill,xp,gold,marbles:marbles.slice(0,3),cond:bad?bad.cond:0,area};
   if(!bad&&xp<=0&&gold<=0&&!marbles.length)return false;
   if(S187&&!S187.bad&&!o.bad&&Date.now()<S187.end-300){
@@ -88,8 +99,8 @@ function scene187(ne){
     if(kill&&!s.kill){/* 보스 장면 중 할 일 — 그대로 보스에게 */}
     hit(s,Object.assign(o,{kill:s.kill}),0);schedule(s);return true}
   if(S187)close187(true);
-  const el=build(kill,o.bad,name);
-  const s=S187={el,t0:Date.now(),n:1,bad:o.bad,kill,xpSum:xp};
+  const el=build(kill,o.bad,name,foe);
+  const s=S187={el,t0:Date.now(),n:1,bad:o.bad,kill,task,xpSum:xp,foe:kill?null:foe};
   const now=Date.now();CMB187=o.bad?{n:0,t:0}:(now-CMB187.t<120000?{n:CMB187.n+1,t:now}:{n:1,t:now});const cmb=CMB187.n;if(cmb>1&&!o.bad){const cb=el.querySelector('.cb187');cb.hidden=false;cb.textContent='콤보 ×'+cmb}
   hit(s,o,250);schedule(s);return true}
 window.scene187=scene187;

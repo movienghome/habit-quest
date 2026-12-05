@@ -49,6 +49,7 @@ render=(function(prev){return function(){try{if(!C.mig129&&ready72()&&(typeof tO
   C.mig129=1;save('config');if(n)console.log('mig129 last',n)}}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 function unDone129(tid,k){const t=TASKS[tid];if(!t)return;k=k||gK();let e=entToday(t,k);
   if(!e){const p=CAL77;CAL77=1;try{e=doneOn(k).filter(x=>x.tid===tid).pop()||null}finally{CAL77=p}}
+  if(!e&&t.rid){toast('루틴은 단계마다 기록돼요 — 할 일 → 루틴 카드 단계 줄의 ↩로 풀어요');return}   // v13.75: 끝낸 루틴 블록(w195)
   if(!e){toast('지울 기록을 못 찾았어요');return}
   const date=Object.values(DAYS).find(d=>(d.entries||[]).includes(e)).date;removeEntry(date,e.id);toast(`'${t.title}' 체크를 풀었어요`)}
 window.unDone129=unDone129;

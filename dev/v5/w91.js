@@ -55,6 +55,7 @@
     const list=CH91().list.map(b=>{const d=Math.max(0,Math.min(b.hp,net-b.base));return {...b,dealt:d,left:b.hp-d,dead:net-b.base>=b.hp}});
     return {ws,net,list,cur:list.length?list[list.length-1]:null};
   }
+  window.chalState91=chalState91;   // v13.75: 전투 장면(w187)이 불러낸 도전 보스를 알아보게
   const canSummon91=S=>S.ws.dead&&S.list.length<CHAL_MAX91&&(!S.cur||S.cur.dead);
   function pick91(i){
     const nm=bossOf(dateKey()).name;let idx=BOSSES.findIndex(b=>b[0]===nm);if(idx<0)idx=0;

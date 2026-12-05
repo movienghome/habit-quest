@@ -46,10 +46,11 @@ with sync_playwright() as pw:
     pg.evaluate("()=>closeSheet()")
     # 식단표 ＋🥚
     pg.evaluate("()=>mealSheet80()");pg.wait_for_timeout(400)
-    k3=pg.evaluate("()=>{const t=midKey68();let k=addDays(t,2);if(weekStart(k)!==weekStart(t))k=t;return k}")
+    k3=pg.evaluate("()=>{const bs=document.querySelectorAll('[data-m188on$=\"|b\"]'),b=bs[bs.length-1];return b?b.dataset.m188on.split('|')[0]:midKey68()}")   # 12/5: 토요일엔 오늘 아침이 이미 켜져 있어 단추가 없음 → 가장 늦은 날의 단추를 고름(오늘 아침은 시각이 지나 블록을 안 만듦)
     if pg.evaluate(f"()=>!!document.querySelector('[data-m188on=\"{k3}|b\"]')"):
       pg.click(f'[data-m188on="{k3}|b"]');pg.wait_for_timeout(400)
-      ok(pg.evaluate(f"()=>!!TASKS[id80('{k3}','b')]&&!!document.querySelector('#sheetC [data-m80=\"{k3}|b\"]')"),tag+' 식단표 ＋🥚 → 그날만 아침 칸·블록')
+      # 오늘 아침(시각이 지남)은 블록을 안 만들고 칸만 생김 — 다른 날만 블록까지 본다
+      ok(pg.evaluate(f"()=>(k=>k===midKey68()||!!TASKS[id80(k,'b')])('{k3}')&&!!document.querySelector('#sheetC [data-m80=\"{k3}|b\"]')"),tag+' 식단표 ＋🥚 → 그날만 아침 칸·블록')
     else: ok(False,tag+' 식단표 ＋🥚 단추')
     w=pg.evaluate("()=>[document.getElementById('sheetC').scrollWidth<=document.getElementById('sheetC').clientWidth+2,document.documentElement.scrollWidth<=innerWidth+2]")
     ok(all(w),tag+' 식단표 가로 안 넘침',w)
