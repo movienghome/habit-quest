@@ -61,5 +61,15 @@ with sync_playwright() as pw:
     ck(pg,'#wChart [data-wr192="90"]');pg.wait_for_timeout(400)
     ok(pg.evaluate("()=>document.querySelectorAll('#wChart .ht162').length>=90"),tag+' 90일로 바뀜')
     pg.locator('#wChart').locator('xpath=..').screenshot(path='/tmp/t224g-'+tag+'.png')
+    # 먹은 시각으로 블록 이동 + 체크한 뒤에도 끌어 옮김(그날만)
+    if tag=='PC':
+      pg.evaluate("()=>{location.hash='calendar'}");pg.wait_for_timeout(400)
+      pg.evaluate("()=>{const k=dateKey();const t=TASKS['ml80_'+k+'_l'];t.status=0;delete t.d190;saveTask(t);calSync190(k,'l','밥',true,'13:10');render()}");pg.wait_for_timeout(600)
+      ok(pg.evaluate("()=>{const t=TASKS['ml80_'+dateKey()+'_l'];return t.time==='13:10'&&t.status===2&&t.mt80!=='13:10'}"),tag+' 식사 기록하면 블록이 먹은 시각으로 옮겨짐(평소 시각 그대로)')
+      r=pg.evaluate("()=>{const e=document.querySelector('#calPane [data-drag=\"done105:ml80_'+dateKey()+'_l\"]');if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}")
+      ok(bool(r),tag+' 체크한 식사 블록을 끌 수 있음')
+      if r:
+        pg.mouse.move(r[0],r[1]);pg.mouse.down();pg.wait_for_timeout(700);pg.mouse.move(r[0],r[1]+30,steps=5);pg.mouse.move(r[0],r[1]+80,steps=8);pg.wait_for_timeout(200);pg.mouse.up();pg.wait_for_timeout(600)
+        ok(pg.evaluate("()=>{const t=TASKS['ml80_'+dateKey()+'_l'];return /^\\d\\d:\\d\\d$/.test(t.time)&&t.time!=='13:10'&&t.status===2&&t.mt80!==t.time}"),tag+' 끌면 그날 끼니 시각만 바뀜')
     er=[x for x in errs if 'favicon' not in x];ok(not er,tag+' 오류 없음',er[:3]);b.close()
 print('FAILS',len(F))

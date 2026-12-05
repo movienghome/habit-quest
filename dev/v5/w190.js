@@ -51,10 +51,11 @@ function chip(x,m){const g=x.g||[],ic=TAGS.filter(t=>g.includes(t[0])).map(t=>t[
   return `<button type="button" class="m190 rec${isBad(x)?' bad':''}${E190.id===x.id?' open':''}" data-m190e="${esc(x.id)}" aria-label="${esc(nm)} 기록 고치기 · ${esc(TAGS.filter(t=>g.includes(t[0])).map(t=>t[2]).join(' '))}">${esc(nm)} ${ic||'·'}${isBad(x)?' <small>▼</small>':''}</button>`}
 function menu190(k,slot){try{if(typeof ml80cfg!=='function')return '';const c=ml80cfg();return String(((c.menu||{})[k]||{})[slot]||'')}catch(e){return ''}}   // 캘린더 식단표(w80·w188)에 적은 그 끼니 메뉴
 // 끼니를 적으면 캘린더 식사 블록(w80 `ml80_날짜_끼니`)도: 메뉴를 먹은 것으로 고치고 ✓ 먹었어요. 끼니 기록을 지우면 이 길로 ✓한 블록만 되돌림
-function calSync190(k,slot,mn,done){if(!slot||slot==='n'||typeof setMenu80!=='function')return;
+function calSync190(k,slot,mn,done,tm){if(!slot||slot==='n'||typeof setMenu80!=='function')return;
   if(mn!=null&&String(mn).trim()&&String(mn).trim()!==menu190(k,slot))setMenu80(k,slot,mn);
   const t=TASKS['ml80_'+k+'_'+slot];if(!t)return;
-  if(done){if(typeof title80==='function'){const w=title80(slot,k);if(t.title!==w)t.title=w}if(t.status!==2){t.status=2;t.doneAt=typeof gk76==='function'?gk76():dateKey();t.d190=1}saveTask(t)}
+  if(done){if(typeof title80==='function'){const w=title80(slot,k);if(t.title!==w)t.title=w}if(/^\d\d:\d\d$/.test(tm||'')&&t.time!==tm)t.time=tm;   // 기록한 시각으로 그날 블록만 옮김(평소 시각 mt80은 그대로)
+    if(t.status!==2){t.status=2;t.doneAt=typeof gk76==='function'?gk76():dateKey();t.d190=1}saveTask(t)}
   else if(t.d190&&t.status===2){t.status=0;delete t.doneAt;delete t.d190;saveTask(t)}}
 window.calSync190=calSync190;
 function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).find(y=>y.id===E190.id):null,g=E190.g,nm=(MEALS.find(z=>z[0]===E190.m)||[])[1]||'';
@@ -77,7 +78,7 @@ function wFeedback(day){if(!day.weight)return '';const p=lastW(day.date),a=weigh
   if(p)R.push([p.k===addDays(day.date,-1)?'어제보다':fmtD(p.k)+'보다',ar(day.weight-p.w),`<span class="mu">${f(p.w)} → ${f(day.weight)}</span>`]);
   if(a)R.push(['7일 평균',`<b>${f(a)}</b>`,a0?`${ar(a-a0)} <span class="mu">${Math.abs(a-a0)<0.05?'':(a<a0?'줄었어요':'늘었어요')}</span>`:'']);
   const w=window.wkInfo190?window.wkInfo190(day):null;
-  if(w&&w.a!=null)R.push([`이번 주 평균`,`<b>${f(w.a)}</b>`,`<span class="${w.inn?'ok':''}">목표 ${f(w.t)} 이하 ${w.inn?'✓':`· ${f(w.a-w.t)} 남음`}</span>${w.b!=null&&Math.abs(w.a-w.b)>=0.05?` <span class="mu">(오늘 기록으로 ${w.a<w.b?'▼':'▲'}${f(Math.abs(w.a-w.b))})</span>`:''}`]);
+  if(w&&w.a!=null)R.push([`이번 주 평균`,`<b>${f(w.a)}</b>`,`<span class="${w.inn?'ok':''}">목표 ${f(w.t)} 이하 ${w.inn?'✓':`· ${f(w.a-w.t)} 남음`}</span>`]);
   return R.length?`<div class="fb190">${R.map(r=>`<span class="l">${r[0]}</span><span class="v">${r[1]}</span><span class="c">${r[2]}</span>`).join('')}</div>`:''}
 function weightLine(day){if(!(C.weight&&C.weight.on!==false))return '';const p=lastW(day.date),v=day.weight!=null&&day.weight!==''?day.weight:(p?p.w:'');
   return `<form class="weightform ln190 wt190" id="w141f"><span class="k">⚖ 몸무게</span><span class="r"><button type="button" class="pm" data-w190="-1" aria-label="0.1kg 빼기">−</button><input id="w141i" class="n" type="number" step="0.1" min="30" max="250" inputmode="decimal" value="${v===''?'':(+v).toFixed(1)}" aria-label="몸무게 kg"><span class="mu">kg</span><button type="button" class="pm" data-w190="1" aria-label="0.1kg 더하기">+</button><button class="go" type="submit">${day.weight?'고치기':'기록'}</button></span><span class="mu">${day.weight?'✓':p?`${p.k===addDays(day.date,-1)?'어제':fmtD(p.k)} ${(+p.w).toFixed(1)}`:`XP +${(C.weight||{}).xp||0}`}</span>${window.wkInfo190&&!C.bg190off?(()=>{const w=wkInfo190(day);return `<button type="button" class="gb190" data-bg191e="1" title="이번 주 몸 목표 바꾸기">🎯 ${w?'주 '+(+w.t).toFixed(1)+'↓':'목표'} ✎</button>`})():''}</form>${wFeedback(day)}`}
@@ -125,7 +126,7 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
     const S=Object.assign({},E190),m=map190(true),sc=S.g.reduce((s,t)=>s+pts(m,t),0);E190.m=null;E190.id=null;
     withOff(k,()=>{const d=dayOf(k);if(!Array.isArray(d.ml190))d.ml190=[];sync190(d,true);
       if(S.id){const x=d.ml190.find(y=>y.id===S.id);if(x){x.g=S.g.slice();x.t=S.t||'';x.mn=S.mn||''}}else d.ml190.push({id:uid(),m:S.m,t:S.t||'',g:S.g.slice(),mn:S.mn||''});sync190(d,true)});
-    try{calSync190(k,S.m,S.mn,true)}catch(x){console.error(x)}
+    try{calSync190(k,S.m,S.mn,true,S.t)}catch(x){console.error(x)}
     C.mlHint190=(+C.mlHint190||0)+1;save('config');
     try{fxPop(sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'✓',sc<0?'var(--bad)':'var(--good)')}catch(x){}return}
 },true);
@@ -176,4 +177,9 @@ function swap190(){try{['m80mi','m188in'].forEach(id=>{const i=document.getEleme
   PK.ed=0;const h=picker190(id,i.value);if(old)old.outerHTML=h;else{const l=i.closest('label')||i;l.insertAdjacentHTML('afterend',h)}})}catch(e){console.error(e)}}
 openSheet=(function(prev){return function(){const r=prev.apply(this,arguments);swap190();setTimeout(swap190,0);return r}})(openSheet);
 if(typeof mealItem80==='function')mealItem80=(function(prev){return function(){const r=prev.apply(this,arguments);swap190();return r}})(mealItem80);
+// 먹었어요 ✓ 한 식사 블록도 시간표에서 끌어 옮김(그날 그 끼니 시각만 — 평소 시각 mt80은 그대로). 끝낸 칩 끌기(done105)는 기록(entry)이 있어야 해서 식사 블록은 여기서 직접 처리
+dndEnd=(function(prev){return function(x,y){
+  try{if(DND&&DND.kind==='done105'){const t=TASKS[DND.id],drop=DND.drop;
+    if(t&&t.ml80&&drop&&drop.type==='time'&&typeof d105==='function'&&drop.date===d105(DND.el)){dndAbort();const tm=fmt80(drop.min);t.time=tm;saveTask(t);toast(`${t.title} · ${tm}로 옮겼어요 (평소 시각은 그대로)`);render();return}}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(dndEnd);
 })();
