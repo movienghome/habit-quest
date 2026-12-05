@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.73</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.74</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-04-v1373a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-05-v1374a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3563,7 +3563,11 @@ button.c184{cursor:pointer;font-family:inherit}
 .cg185{margin:6px 0;padding:6px 10px;border-radius:8px;border:1px dashed var(--line);font-size:12.5px;color:var(--ink)}
 
 /* v13.70 (w186): 기록하기 카드 타일 — 같은 높이 · 줄 고정(이름 / 영역 / 점수) · 주 영역 진한 칩, 보조 영역은 옆에 작고 옅은 글자 */
-:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-auto-rows:1fr}
+/* v13.74: 줄 높이를 1fr(그 칸에서 가장 큰 것)로 맞추던 것 → 접힌 ⚔ 용기 카드·＋ 추가가 같은 격자에 있어 칸마다 크기가 제각각·공백이 길어짐. 타일 높이를 한 값(--h196)으로 고정 */
+:root{--h196:93px}
+:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-auto-rows:auto;align-items:start}
+:is(#actGroups,#braveActs).t96 .act{height:var(--h196);box-sizing:border-box;overflow:hidden}
+:is(#actGroups,#braveActs).t96 .act .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 :is(#actGroups,#braveActs).t96 .act{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto;grid-template-areas:"c n p" "a a a" "s s s";gap:3px 6px;align-content:stretch;padding:7px 8px 6px}
 :is(#actGroups,#braveActs).t96 .act .chk,:is(#actGroups,#braveActs).t96 .act .pinb{align-self:center}
 :is(#actGroups,#braveActs).t96 .act .n{align-self:center}

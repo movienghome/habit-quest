@@ -1,5 +1,9 @@
 /* v13.70 (w186): 기록하기 카드 타일 — 같은 높이 · 줄 고정(이름 / 영역 / 점수) · 주 영역 진한 칩, 보조 영역은 옆에 작고 옅은 글자 */
-:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-auto-rows:1fr}
+/* v13.74: 줄 높이를 1fr(그 칸에서 가장 큰 것)로 맞추던 것 → 접힌 ⚔ 용기 카드·＋ 추가가 같은 격자에 있어 칸마다 크기가 제각각·공백이 길어짐. 타일 높이를 한 값(--h196)으로 고정 */
+:root{--h196:93px}
+:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-auto-rows:auto;align-items:start}
+:is(#actGroups,#braveActs).t96 .act{height:var(--h196);box-sizing:border-box;overflow:hidden}
+:is(#actGroups,#braveActs).t96 .act .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 :is(#actGroups,#braveActs).t96 .act{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto;grid-template-areas:"c n p" "a a a" "s s s";gap:3px 6px;align-content:stretch;padding:7px 8px 6px}
 :is(#actGroups,#braveActs).t96 .act .chk,:is(#actGroups,#braveActs).t96 .act .pinb{align-self:center}
 :is(#actGroups,#braveActs).t96 .act .n{align-self:center}
