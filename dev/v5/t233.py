@@ -16,6 +16,8 @@ def go(pg,tag):
     d=[b-a for a,b in zip(r['ticks'],r['ticks'][1:])] if r else []
     ok(r and r['bars']>=15 and r['dots']==0,f'[{tag}] 30일: 하루 값이 막대',r and (r['bars'],r['dots']))
     ok(r and set(d)=={1.0} and r['ticks'][-1]-r['ticks'][0]>=5,f'[{tag}] 눈금 1kg · 세로 5kg 이상',r and r['ticks'])
+    mxw=pg.evaluate("()=>{const t=dateKey();let m=0;for(let i=0;i<30;i++){const w=(DAYS[addDays(t,-i)]||{}).weight;if(w>m)m=w}return m}")
+    ok(r and r['ticks'][-1]-mxw<1.0+1e-9,f'[{tag}] 위쪽 빈 칸 없음(맨 위 눈금−30일 최고 < 1kg)',r and (r['ticks'][-1],mxw))
     ok(r and r['half']==len(r['ticks'])-1,f'[{tag}] 0.5kg 옅은 점선 {len(r["ticks"])-1}줄' if r else '',r and r['half'])
     ok(r and '그날 몸무게' in r['leg'] and '7일 평균' in r['leg'] and '0.5kg' in r['leg'],f'[{tag}] 범례(lg203)',r and r['leg'])
     ok(r and r['sw']<=r['cw'],f'[{tag}] 가로로 안 넘침')

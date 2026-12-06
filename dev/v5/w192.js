@@ -100,7 +100,7 @@ function wchart192(){
   const g=C.weight.goal;let lo=Math.min(...vs),hi=Math.max(...vs),gOff=0;
   if(g!=null){if(g>=lo-(hi-lo)*0.6-1&&g<=hi+(hi-lo)*0.6+1){lo=Math.min(lo,g);hi=Math.max(hi,g)}else gOff=g<lo?-1:1}
   // v13.86: 세로 눈금 1kg(옛: 범위 3kg 이하면 0.5kg) · 세로 범위 최소 5kg → 0.3~0.5kg 흔들림이 덜 출렁여 보임. 1kg 눈금일 땐 0.5kg 희미한 보조선.
-  let mn=Math.floor(lo-0.3),mx=Math.ceil(hi+0.3),k5=0;while(mx-mn<5){if(k5++%2)mx++;else mn--}
+  let mn=Math.floor(lo-0.3),mx=Math.ceil(hi+0.3);while(mx-mn<5)mn--;  // 모자란 폭은 아래로만 늘림(위쪽 빈 칸 방지 — 막대는 바닥에서 올라오니 아래가 늘어도 공간 낭비 아님)
   const step=mx-mn<=8?1:mx-mn<=16?2:5;if(step>1){mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step}
   const bars=N<=100;
   const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=46,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
