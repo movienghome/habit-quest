@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.90</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.91</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1390a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1391a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -16922,7 +16922,7 @@ function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const
     col.querySelectorAll('.blk.done').forEach(x=>x.remove());
     const h=doneBlk77(k).map(({t,e,once})=>{const s=toMin(ctOf105(t,e)),l=byList?lcOf70(t):null;
       const em=byList?(listEmoji(t.list)||listName(listOk(t.list)?t.list:'inbox').replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)):'';
-      return `<div class="blk done d77${l?' lc70':''}" data-drag="done105:${t.id}" data-dragmode="hold" style="top:${yOf(s)}px;height:${Math.max(14,yOf(s+(t.dur||30))-yOf(s)-2)}px;left:1px;width:calc(${W}% - 3px);${l?`--lc70:${l.color};border-left:4px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄${e.t?' '+esc(e.t):''} · ${esc(t.title)} · 누르면 메뉴(체크 해제·시각 바꾸기)${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}<span class="bt">✓ ${esc(t.title)}</span></div>`}).join('');
+      return `<div class="blk done d77${l?' lc70':''}" data-drag="done105:${t.id}" data-dragmode="hold" style="top:${yOf(s)}px;height:${Math.max(14,yOf(s+(e&&e.cdur205||t.dur||30))-yOf(s)-2)}px;left:1px;width:calc(${W}% - 3px);${l?`--lc70:${l.color};border-left:4px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄${e.t?' '+esc(e.t):''} · ${esc(t.title)} · 누르면 메뉴(체크 해제·시각 바꾸기)${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}<span class="bt">✓ ${esc(t.title)}</span></div>`}).join('');
     if(h){const first=col.querySelector('.blk,.act-lane,.nowl');if(first)first.insertAdjacentHTML('beforebegin',h);else col.insertAdjacentHTML('beforeend',h)}
     col.querySelectorAll('.blk').forEach(b=>{const ht=parseFloat(b.style.height)||0;b.classList.toggle('sm77',ht<30);b.classList.toggle('xs77',ht<18);
       if(ht>=44)b.style.setProperty('--tl77',Math.min(4,Math.max(1,Math.floor((ht-18)/14))));else b.style.removeProperty('--tl77')})});
@@ -25511,6 +25511,53 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
 },true);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['🏠 홈 카드 합치기','홈 → 오늘 카드 머리 밑 `🎁 일퀘 n/N` · `⚔ 용기 ○○ n/N` 칩','오늘의 일퀘 카드를 오늘 카드 칩 한 줄로(일퀘 칩=자세히 창, 용기 칩=펼쳐 기록·정하기). 맨 아래 접는 칸(식사·뽑기·유리병)은 한 카드처럼 이어 붙임.']])}})(F67);
+})();
+
+/* v13.91 (w205): 🍅 뽀모도로로 한 일이 시간표에 실제 한 시간으로 남음 (사용자 12/6 — 시나리오 쓰기 3타임 했는데 시간표에 시간이 안 떴음)
+   원인: 뽀모도로가 끝나면 w106 `pLink106`이 반복 할 일을 '오늘 한 걸로'(하루 한 번)·구슬만 기록했고, 그 기록엔 시각 정보가 없어
+   시간표엔 종일 칸 ✓ 칩으로만 떴음(`e.ct105`·`e.st`·`e.dur` 없음 → 시각·길이를 알 길이 없음).
+   고침(`pLog88` 맨 바깥 감쌈 `pt205`, 꽉 채운 일 한 타임마다):
+   ① 뽀모도로 줄에 `a`(시작 'HH:MM') 기록 · 구슬 기록(`kind:'jar'`, 이번 타임 것)에 `st`(시작)·`dur`(분) → 캘린더 '실제로 한 시간' 줄에 막대.
+   ② 그 타임이 할 일을 오늘 한 걸로 만든 것이면(`row.tid`) 그 기록에 `ct105`=시작 시각·`cdur205`=분·`pm205`=1 → 시간표에 그 시각 ✓ 블록(길이 = 실제 한 분).
+   ③ 같은 할 일의 다음 타임이 30분 안에 이어지면(쉬는 시간 포함) `cdur205`를 끝까지 늘려 ✓ 블록 하나로 이음. 30분 넘게 떨어지면 따로 두고 막대 줄에만 남김.
+   ④ ✓ 블록 높이: `e.cdur205`가 있으면 그것, 없으면 예전대로 할 일 길이(w105 `calAfter77` 직접 고침).
+   ⑤ 같이 고친 옛 버그: w106 `pLink106`이 방금 만든 할 일 기록을 `entries.slice(n0)`로 찾았는데 새 기록은 배열 맨 앞에 들어가서(unshift) 늘 못 찾았음
+      → 뽀모도로 줄에 `tid`가 안 남고 `✓ … 오늘 한 걸로 기록했어요 · 되돌리기` 알림도 한 번도 안 떴음. 기록 id를 전후로 비교해 찾도록 다시 선언.
+   ⑥ 홈 '오늘' 카드 줄에도 `✓ 오늘 함`(w106 `doneMark106`은 할 일 탭만 달았음 → 홈 오늘 카드에선 오늘 한 주 N회 줄이 안 한 것처럼 보였음). 같은 표시 `.c106ok`를 홈 줄에도 `render` 맨 바깥에서.
+   새 저장 키 없음(기록 필드 `cdur205`·`pm205`·뽀모도로 줄 `a`). 시각을 사용자가 손으로 바꾸면(`setCt105`) `pm205`는 그대로 두되 이어 늘리기는 안 함(시작 시각이 달라졌으면 멈춤). */
+(function(){
+const hm=d=>('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+function cur205(){const d=curDay();return {k:d.date||gk76(),d}}
+function patch205(k,e,f){try{const n=clone(e);f(n);replaceEntry(k,e,n);return n}catch(x){console.error(x);return null}}
+pLink106=function(row){const c=C.pomo88||{};if(c.link106===0)return;const t=pTask106(row.k);if(!t||didToday106(t))return;
+  const day=curDay(),date=day.date,before=new Set((day.entries||[]).map(x=>x.id));
+  try{completeTask(t,{direct:1})}catch(e){console.error(e);return}
+  const d2=DAYS[date]||day,e=(d2.entries||[]).find(x=>x.tid===t.id&&!before.has(x.id));if(!e)return;row.tid=t.id;save('config');
+  toastAct(`✓ '${t.title}'도 오늘 한 걸로 기록했어요 · 🍅 ${row.k}`,'되돌리기',()=>{try{removeEntry(date,e.id)}catch(x){console.error(x)}},7000)};
+pLog88=(function(prev){return function(row){
+  const k0=(function(){try{return gk76()}catch(e){return null}})();
+  const r=prev.apply(this,arguments);
+  try{if(row&&row.f===1&&row.k){
+    const w=Math.round((row.s||0)/60)||pget88().w,end=new Date(),st=new Date(end.getTime()-w*60000),sh=hm(st),eh=hm(end);
+    row.a=sh;
+    const k=k0||gk76(),day=DAYS[k];if(!day)return r;
+    // ① 이번 타임 구슬 기록(🍅 노트가 붙은 가장 마지막 jar 기록 중 아직 시각 없는 것)
+    const j=(day.entries||[]).filter(e=>e.kind==='jar'&&/🍅/.test(e.note||'')&&!e.st).pop();
+    if(j)patch205(k,j,n=>{n.st=sh;n.dur=w});
+    // ② ③ 오늘 한 걸로 만든 할 일 기록
+    const t=pTask106(row.k),ents=(DAYS[k].entries||[]).filter(e=>t&&e.tid===t.id);
+    const e=ents[ents.length-1];
+    if(e&&row.tid===t.id&&!e.pm205){patch205(k,e,n=>{n.ct105=sh;n.cdur205=w;n.pm205=1;n.pe205=eh})}
+    else if(e&&e.pm205&&e.pe205){
+      const gap=toMin(sh)-toMin(e.pe205);
+      if(gap>=-2&&gap<=30)patch205(k,e,n=>{n.cdur205=Math.max(1,toMin(eh)-toMin(n.ct105));n.pe205=eh})}
+    try{save('config')}catch(x){}
+  }}catch(x){console.error(x)}
+  return r}})(pLog88);
+function homeMark205(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];
+  if(!t||t.status!==0||!(t.rep&&t.rep.f)||el.querySelector('.c106ok'))return;const did=t.last===g||(t.pd73&&t.pd73.d===g);if(!did)return;
+  const m=el.querySelector('.tm')||el.querySelector('.tb');if(m)m.insertAdjacentHTML('beforeend','<span class="c106ok" title="오늘 이미 했어요 · 줄에 보이는 날짜는 다음 차례예요">✓ 오늘 함</span>')})}catch(e){console.error(e)}}
+render=(function(prev){return function(){const r=prev.apply(this,arguments);homeMark205();return r}})(render);
 })();
 
 route();boot();
