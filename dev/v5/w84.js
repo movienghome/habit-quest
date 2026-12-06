@@ -45,7 +45,7 @@ function bars84(){const m=$('calMain');if(!m)return;const cs=C.ui.cal||{};if(cs.
       b.innerHTML=`${cl?'‹ ':''}<span class="ck58">${esc(txt)}</span>${esc(t.title)}${cr?' ›':''}`}});
   try{place83()}catch(e){}}
 renderCal=(function(prev){return function(){const x=prev.apply(this,arguments);
-  try{if(calShown()){const md=(C.ui.cal||{}).mode;if(md==='month'){month84();bars84()}else if(md==='1day'||md==='3day'||md==='week')allday84()}}catch(e){console.error(e)}return x}})(renderCal);
+  try{if(calShown()){const md=(C.ui.cal||{}).mode;if(md==='month'){month84();bars84()}else if(ndayOf(md)||md==='week')allday84()}}catch(e){console.error(e)}return x}})(renderCal);
 
 /* ---- 3) 폰 할 일 화면 시간표(독) ---- */
 function pdock84(base){if(!base._p84||typeof base._p84!=='object'){const c={};Object.keys(base).forEach(k=>{if(k[0]!=='_'&&k!=='filter')c[k]=base[k]});base._p84=Object.assign(c,{mode:'1day',actual:true,tray:false})}return base._p84}

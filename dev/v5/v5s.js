@@ -266,7 +266,7 @@ function cal62bar(){
   const bar=document.querySelector('#calPane .calbar2');if(!bar)return;
   if(!$('cal62v')){const m=$('calModes');const v=document.createElement('button');v.id='cal62v';v.className='ib wide cal62only';v.type='button';v.title='보기 바꾸기';m.before(v);
     const o=document.createElement('button');o.id='cal62m';o.className='ib cal62only';o.type='button';o.title='설정';o.setAttribute('aria-label','캘린더 설정');o.innerHTML='⋯';bar.appendChild(o)}
-  const mode=(C.ui.cal||{}).mode||'month';$('cal62v').textContent=({'1day':'1일','3day':'3일',week:'주',month:'월',agenda:'일정'})[mode]+' ▾'}
+  const mode=(C.ui.cal||{}).mode||'month';$('cal62v').textContent=(({week:'주',month:'월',agenda:'일정'})[mode]||(ndayOf(mode)+'일'))+' ▾'}
 function cal62fit(){
   if(!document.body.classList.contains('cal62'))return;const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(!g)return;
   const nav=document.querySelector('.bnav'),nh=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
@@ -283,9 +283,10 @@ renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,a
   requestAnimationFrame(cal62fit)}catch(e){console.error(e)}return x}})(renderCal);
 addEventListener('resize',()=>{clearTimeout(window.__c62);window.__c62=setTimeout(()=>{try{const was=document.body.classList.contains('cal62');cal62tog();if(calShown()&&was!==document.body.classList.contains('cal62'))renderCal();else cal62fit()}catch(e){}},150)});
 addEventListener('hashchange',()=>setTimeout(()=>{try{cal62tog();if(curView()==='cal')cal62fit()}catch(e){}},0));
-addEventListener('click',e=>{const b=e.target.closest('#cal62v,#cal62m');if(!b)return;e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect(),x=r.left,y=r.bottom+4;
+addEventListener('click',e=>{const nb=e.target.closest('[data-calnmore]');if(nb){e.preventDefault();e.stopPropagation();const r=nb.getBoundingClientRect();menu61(r.left,r.bottom+4,'N일씩 보기',[4,5,6,7].map(n=>({l:(((C.ui.cal||{}).mode===n+'day')?'● ':'○ ')+n+'일',f:()=>{C.ui.cal.mode=n+'day';save('config');ui.calKeepScroll=false;renderCal()}})));return}
+  const b=e.target.closest('#cal62v,#cal62m');if(!b)return;e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect(),x=r.left,y=r.bottom+4;//if(!b)return;e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect(),x=r.left,y=r.bottom+4;
   const cs=C.ui.cal||{};
-  if(b.id==='cal62v'){menu61(x,y,'보기',[['1day','1일'],['3day','3일'],['week','주'],['month','월'],['agenda','일정 목록']].map(([v,l])=>({l:(cs.mode===v?'● ':'○ ')+l,f:()=>{const m=document.querySelector(`[data-calmode="${v}"]`);m&&m.click()}})));return}
+  if(b.id==='cal62v'){menu61(x,y,'보기',[['1day','1일'],['2day','2일'],['3day','3일'],['4day','4일'],['5day','5일'],['6day','6일'],['7day','7일'],['week','주'],['month','월'],['agenda','일정 목록']].map(([v,l])=>({l:(cs.mode===v?'● ':'○ ')+l,f:()=>{const m=document.querySelector(`[data-calmode="${v}"]`);m&&m.click()}})));return}
   const col=v=>()=>{const s=$('cal57Color');if(s){s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))}};
   menu61(x,y,'캘린더 설정',[{l:(!cs.color?'● ':'○ ')+'색: 중요도',f:col('')},{l:(cs.color==='area'?'● ':'○ ')+'색: 영역',f:col('area')},{l:(cs.color==='list'?'● ':'○ ')+'표시: 목록',f:col('list')},'-',
     {l:(cs.actual!==false?'☑':'☐')+' 한 일 기록 겹쳐 보기 (주·일)',f:()=>{const c=$('calActual');c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}))}},

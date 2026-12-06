@@ -16,11 +16,13 @@ function calShown(){return curView()==='cal'||splitOn()}
 function doneOn(k){const d=DAYS[k];return d?(d.entries||[]).filter(e=>e.tid):[]}
 function marksOn(k){const out=[];openTasks().forEach(t=>{if(!calPass(t))return;if(t.deadline===k)out.push(`<div class="cchip dl" data-ctask="${t.id}" title="마감: ${esc(t.title)}">⏳ ${esc(t.title)}</div>`);(t.checks||[]).forEach(c=>{if(c.d===k&&!c.ok)out.push(`<div class="cchip ck" data-ctask="${t.id}" title="중간 점검: ${esc(t.title)}">◇ ${esc(c.n||t.title)}</div>`)})});return out}
 function cchip(t,k){const late=t.due<dateKey();return `<div class="cchip p${t.prio||0} ${late?'late':''} ${t.brave?'brave':''}" data-drag="task:${t.id}" data-dragmode="hold" data-ctask="${t.id}" title="${esc(t.title)}">${t.time?`<b>${t.time}</b> `:''}${esc(t.title)}</div>`}
+function ndayOf(m){const r=/^([1-7])day$/.exec(m||'');return r?+r[1]:0}
+window.ndayOf=ndayOf;
 function renderCal(){
   if(!calShown())return;
   const cs=calState(),mode=cs.mode,A=ui.calAnchor,td=dateKey();
-  $('calModes').innerHTML=[['1day','1일'],['3day','3일'],['week','주'],['month','월'],['agenda','일정']].map(([v,l])=>`<button data-calmode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('');
-  $('calActual').checked=cs.actual!==false;$('calActual').parentElement.hidden=!(mode==='week'||mode==='3day'||mode==='1day');
+  $('calModes').innerHTML=[['1day','1일'],['2day','2일'],['3day','3일'],...(ndayOf(mode)>3?[[mode,ndayOf(mode)+'일']]:[]),['week','주'],['month','월'],['agenda','일정']].map(([v,l])=>`<button data-calmode="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')+'<button data-calnmore="1" title="4~7일씩 보기" aria-label="N일씩 보기 더 고르기">⋯</button>';
+  $('calActual').checked=cs.actual!==false;$('calActual').parentElement.hidden=!(mode==='week'||ndayOf(mode)>0);
   {const fn=calFilterN();$('calFilterBtn').innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></svg>'+(fn?`<span class="bdg">${fn}</span>`:'');$('calFilterBtn').setAttribute('aria-pressed',!!fn)}
   $('calTray').hidden=splitOn()||!C.ui.cal.tray;document.querySelector('#calPane .callay').classList.toggle('notray',$('calTray').hidden);$('calTrayBtn').hidden=splitOn();$('calTrayBtn').setAttribute('aria-pressed',!!C.ui.cal.tray);
   $('calHelp').textContent=matchMedia('(pointer:coarse)').matches?'할 일·습관을 꾹 누른 채로 끌어서 날짜나 시간에 놓아요. 시간 블록 아래 손잡이를 끌면 길이가 바뀌어요.':'할 일·습관을 끌어서 날짜나 시간에 놓아요. 블록 아래쪽을 끌면 길이가 바뀌어요. 오른쪽 서랍으로 끌면 날짜가 빠져요.';
@@ -36,8 +38,8 @@ function renderCal(){
       const more=ts.length+dn.length+mk.length-3;
       cells+=`<div class="mc ${k.slice(0,7)!==m0.slice(0,7)?'other':''} ${k===td?'today':''} ${k===ui.calSel?'sel':''}" data-drop="day:${k}" data-calday="${k}"><div class="mch"><span class="dn">${+k.slice(8)}</span>${has&&k<=td?`<span class="hp ${brv?'brv':''}" style="opacity:${(.2+v/100*.8).toFixed(2)}" title="컨디션 ${v}${brv?' · 용기':''}"></span>`:''}</div>${chips}${more>0?`<span class="more">+${more}</span>`:''}</div>`}
     main=`<div class="mgrid">${cells}</div>`;
-  }else if(mode==='week'||mode==='3day'||mode==='1day'){
-    const n=mode==='week'?7:mode==='3day'?3:1,s0=mode==='week'?weekStart(A):A;const ks=[...Array(n)].map((_,i)=>addDays(s0,i));
+  }else if(mode==='week'||ndayOf(mode)>0){
+    const n=mode==='week'?7:ndayOf(mode),s0=mode==='week'?weekStart(A):A;const ks=[...Array(n)].map((_,i)=>addDays(s0,i));
     $('calTitle').textContent=`${fmtD(ks[0])} ~ ${fmtD(ks[n-1])}`;
     const head=`<div><button class="foldtog" data-calfold="1" title="${foldH()?'0~'+foldH()+'시 펼치기':'0~'+(+C.ui.cal.fold||6)+'시 접기'}">${foldH()?'⇣ 펴기':'⇡ 접기'}</button></div>`+ks.map(k=>`<div class="dh ${k===td?'today':''}" data-drop="day:${k}" data-calday="${k}">${wdOf(k)}<b>${+k.slice(8)}</b></div>`).join('');
     const allN=Math.max(0,...ks.map(k=>tasksOn(k).filter(t=>!t.time).length+marksOn(k).length));

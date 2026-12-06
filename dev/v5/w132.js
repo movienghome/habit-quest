@@ -137,7 +137,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-f
   const c=window.C128(),id=b.dataset.f132c;c.fh=c.fh&&typeof c.fh==='object'?c.fh:{};if(c.fh[id])delete c.fh[id];else c.fh[id]=1;save('config');window.deck128()},true);
 
 /* ---------- ⑦ 캘린더 3일 보기: ‹ › 는 하루씩 (수목금 → 목금토) ---------- */
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-calnav]');if(!b)return;const n=+b.dataset.calnav;if(!n||((C.ui.cal||{}).mode!=='3day'))return;
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-calnav]');if(!b)return;const n=+b.dataset.calnav;if(!n||(!ndayOf((C.ui.cal||{}).mode)))return;
   e.preventDefault();e.stopImmediatePropagation();ui.calKeepScroll=true;ui.calAnchor=addDays(ui.calAnchor||dateKey(),n);renderCal()},true);
 
 /* ---------- ⑧ 종일 칸: 접기·펴기 표시를 내용 기준으로 + 끌어서 높이 바꾸기 고침 ---------- */
