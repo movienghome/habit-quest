@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.81</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.82</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1381a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1382a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3802,6 +3802,9 @@ button.c184{cursor:pointer;font-family:inherit}
 div.st65b{cursor:default}
 div.st65b:hover{background:var(--panel)}
 #sheetC textarea#s199{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel);color:var(--ink)}
+
+/* v13.82 (w200): 더보기의 '✅ 틱틱에서 가져오기' 칸 숨김 */
+.panel:has(>#ttBox){display:none!important}
 </style>
 
 <header class="hud" id="hud">
@@ -25279,6 +25282,24 @@ addEventListener('click',e=>{
     const ids=ps.map((p,i)=>{const d=mode==='all'?td():mode==='pick'?pick:addDays(td(),i);const c=newTask({title:p.title,list:t.list,due:d,dur:p.dur||15,effort:(p.dur||15)<=15?'quick':''});c.parent=t.id;saveTask(c);return c.id});
     closeSheet();render();toastAct(`✂ 조각 ${ids.length}개를 '${t.title}' 묶음에 넣었어요`,'되돌리기',()=>{ids.forEach(id=>{try{deleteTask(id)}catch(x){}});render()},8000);return}
 },true);
+})();
+
+/* v13.82 (w200): 더보기 타일 합치기 + 틱틱 가져오기 칸 없앰
+   (사용자 12/6 "화면 전체에 미니멀 — 비슷한 메뉴는 묶고·클릭·화면 이동 줄이기", 시안 A 승인 · "틱틱에서 가져오기는 이제 안 써, 없애도 돼")
+   ① 더보기 타일 9개 → 5개: 돌아보기 화면 맨 위 칩(이번 주·유리병·통계·여정·몸 기록)에 이미 같은 곳이 있어서
+      유리병·통계·여정·몸 기록 타일을 더보기 격자에서 뺌 — '돌아보기' 타일 설명에 이름을 적음. 표시만(화면·주소 `#jars` 등은 그대로).
+      돌아보기 타일이 격자에 없을 땐(하단 막대에 올려 둔 경우) 아무것도 안 뺌.
+   ② 더보기 '✅ 틱틱에서 가져오기' 칸 숨김(CSS). 가져오기 코드·`t.hist` 틱틱 완료 횟수 표시는 그대로 둠(지우지 않음). */
+(function(){
+const MERGED200=['jars','stats','journey','body'];
+try{const n=NAV_ITEMS.find(x=>x[0]==='review');if(n)n[2]='이번 주·유리병·통계·여정·몸 기록'}catch(e){}
+function deco200(){
+  const g=document.getElementById('moreGrid');if(!g)return;
+  if(!g.querySelector('.moretile[href="#review"]'))return;
+  MERGED200.forEach(id=>{const a=g.querySelector('.moretile[href="#'+id+'"]');if(a)a.remove()});
+}
+{const _rn=renderNav;renderNav=function(){const r=_rn.apply(this,arguments);try{deco200()}catch(e){}return r}}
+try{deco200()}catch(e){}
 })();
 
 route();boot();

@@ -1,0 +1,2 @@
+/* v13.82 (w200): 더보기의 '✅ 틱틱에서 가져오기' 칸 숨김 */
+.panel:has(>#ttBox){display:none!important}
