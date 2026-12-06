@@ -15,5 +15,36 @@ menu61=(function(prev){return function(x,y,title,items){
       it={h208:1,l:`🤝 ${esc(fmtD(k))}(${esc(wdOf(k))}) 하그둘 꼬리표 달기 <small class="muted">이 날 제목이 '하나 그리고 둘'(Fixed)로</small>`,f:()=>hgMake120(t.id,k)}}
     else if(t.hg119&&TASKS[t.hg119])it={h208:1,l:`🤝 하그둘 꼬리표 끄기 <small class="muted">${esc(TASKS[t.hg119].title)} 날로 되돌리기</small>`,f:()=>hgBack120(t.id)};
     if(it){const i=items.findIndex(z=>/자리 미루기/.test(L(z)));items=i>=0?items.slice(0,i+1).concat([it],items.slice(i+1)):[it].concat(items)}}}catch(e){console.error(e)}
-  return prev.call(this,x,y,title,items)}})(menu61);
+  const r=prev.call(this,x,y,title,items);try{tidy208()}catch(e){console.error(e)}return r}})(menu61);
+/* ---- v13.95b(사용자 12/7 "A안 · 오늘로는 드래그가 빨라서 필요없고, 날짜 변경을 두 번째 단 맨 위에 · 반복 그만두기 필요없음 · 복사해서 새로 → 복사"):
+   `tidy198`이 그린 블록·할 일 우클릭 메뉴를 한 번 더 손봄 — ⏩ 미루기…(날짜 고르기) → `📅 날짜 변경…`으로 이름 바꿔 묶음에 넣기 위로 · `📅 오늘로`·`🚫 반복 그만두기` 뺌 · `복사해서 새로` → `복사` ·
+   ⋯ 더 보기 안 `☑ 일퀘로`·`🧽 관리로`·루틴 둘은 칩 한 줄(`.ch208` — 일퀘·관리·루틴 ▸ 누르면 `루틴에 넣기…`·`이 할 일을 루틴으로` 두 줄이 펼쳐짐). 빼낸 항목은 상세 ⋯·카드에 그대로 있음. */
+function tidy208(){const m=document.getElementById('m61');if(!m||!m.querySelector('[data-sub198="more"]'))return;
+  const T=b=>b.textContent.replace(/\s+/g,' ').trim(),bs=()=>[...m.querySelectorAll(':scope > button[role="menuitem"]')];
+  bs().forEach(b=>{const x=T(b);if(/^📅 오늘로/.test(x)||/^🚫 반복 그만두기/.test(x))b.remove()});
+  const cp=bs().find(b=>/^📄 복사해서 새로/.test(T(b)));if(cp)cp.textContent='📄 복사';
+  const pack=bs().find(b=>/^📦 묶음에 넣기/.test(T(b)));
+  const dt=bs().find(b=>!b.dataset.g198&&/^⏩/.test(T(b))&&/미루기…/.test(T(b)));
+  if(dt&&pack){const hasD=/\d+\/\d+\(/.test(T(dt));dt.innerHTML=dt.innerHTML.replace('⏩','📅').replace(/자리 미루기…|미루기…/,'날짜 변경…');pack.before(dt)}
+  // 일퀘·관리·루틴 → 칩 한 줄
+  const more=[...m.querySelectorAll('[data-g198="more"]')],pick=re=>more.find(b=>re.test(T(b)));
+  const q=pick(/^☑ 일퀘로/),c=pick(/^🧽 관리로/),r1=pick(/^⏱ 루틴에 넣기/),r2=pick(/^⏱ 이 할 일을 루틴으로/);
+  const sub=m.querySelector('[data-sub198="more"]');
+  if(sub&&(q||c||r1||r2)){
+    const row=document.createElement('div');row.className='ch208 in198';row.dataset.g198='more';row.hidden=true;row.setAttribute('role','group');
+    row.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px 8px 30px';
+    const chip=(l,src,fn)=>{if(!src)return;const b=document.createElement('button');b.type='button';b.className='chip208';b.textContent=l;
+      b.style.cssText='border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel);color:inherit;font:inherit;font-size:13px;cursor:pointer';
+      b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();fn?fn():src.click()},true);row.appendChild(b)};
+    const lbl=document.createElement('span');lbl.textContent='↪ 바꾸기';lbl.style.cssText='opacity:.7;font-size:13px';row.appendChild(lbl);
+    chip('☑ 일퀘',q);chip('🧽 관리',c);
+    if(r1||r2)chip('⏱ 루틴 ▸',r1||r2,()=>{[r1,r2].forEach(b=>{if(b){b.dataset.g198='more';b.classList.add('in198');b.hidden=false}});row.hidden=true;
+      const mr=m.getBoundingClientRect();if(mr.bottom>innerHeight-8)m.style.top=Math.max(8,innerHeight-8-mr.height)+'px'});
+    [q,c,r1,r2].forEach(b=>{if(b){b.hidden=true;delete b.dataset.g198;b.classList.remove('in198')}});
+    // 칩 줄은 더 보기 바로 뒤, 루틴 두 줄은 칩 뒤(칩 ▸를 누를 때까지 숨김)
+    sub.after(row);let ref=row;[r1,r2].forEach(b=>{if(b){ref.after(b);ref=b;b.dataset.g198='more2';b.hidden=true}});
+    // 더 보기를 펼칠 때 g198=more만 풀리므로, 루틴 두 줄은 칩이 열 때까지 그대로 숨음
+  }
+  // 겹친 구분선 정리
+  let prevHr=true;[...m.querySelectorAll(':scope > *')].forEach(n=>{if(n.tagName==='HR'){if(prevHr)n.remove();else prevHr=true}else if(!n.hidden)prevHr=false});}
 })();

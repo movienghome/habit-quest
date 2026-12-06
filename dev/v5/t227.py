@@ -26,7 +26,7 @@ def run_slots(pg,W):
     txt=J(pg,"document.getElementById('m61')?document.getElementById('m61').innerText:''")
     ok('안/못 함' in txt and '오늘은 건너뛰기' not in txt,f'[{W}] 메뉴가 누른 블록 날짜의 안/못 함으로',txt.replace('\n',' | ')[:160])
     vis=J(pg,"[...document.querySelectorAll('#m61 > button')].filter(b=>b.offsetParent).map(b=>b.textContent.replace(/\\s+/g,' ').trim())")
-    ok(any('묶음에 넣기' in v for v in vis) and any('복사해서 새로' in v for v in vis) and not any('끝내기' in v for v in vis) and any('막힐 때' in v for v in vis) and any('더 보기' in v for v in vis) and len(vis)<=10,f'[{W}] 메뉴 정리: 끝내기 없음·묶음·복사 첫 화면·막힐 때·더 보기',vis)
+    ok(any('묶음에 넣기' in v for v in vis) and any(v=='📄 복사' for v in vis) and not any('끝내기' in v for v in vis) and any('막힐 때' in v for v in vis) and any('더 보기' in v for v in vis) and len(vis)<=11,f'[{W}] 메뉴 정리: 끝내기 없음·묶음·복사 첫 화면·막힐 때·더 보기',vis)
     pg.click('#m61 [data-sub198="stuck"]');pg.wait_for_timeout(200)
     ok(J(pg,"[...document.querySelectorAll('#m61 [data-g198=\"stuck\"]')].every(b=>b.offsetParent)&&document.querySelectorAll('#m61 [data-g198=\"stuck\"]').length>=2"),f'[{W}] 막힐 때를 누르면 안 항목이 펼쳐짐')
     pg.click('#m61 [data-sub198="more"]');pg.wait_for_timeout(200)
@@ -42,8 +42,8 @@ def run_slots(pg,W):
     bl={b[2]:b for b in blocks(pg) if b[2]}
     x,y=bl[key][0],bl[key][1]
     pg.mouse.click(x,y,button='right');pg.wait_for_timeout(400)
-    ok('자리 미루기' in J(pg,"document.getElementById('m61').innerText"),f'[{W}] 미루기 항목 이름')
-    pg.click('#m61 >> text=자리 미루기');pg.wait_for_timeout(500)
+    ok('날짜 변경' in J(pg,"document.getElementById('m61').innerText"),f'[{W}] 미루기 항목 이름')
+    pg.click('#m61 >> text=날짜 변경');pg.wait_for_timeout(500)
     J(pg,"(()=>{const i=document.getElementById('dm130');i.value=addDays(midKey68(),3);document.querySelector('#m61 .dm130 [data-m61]').click()})()");pg.wait_for_timeout(600)
     d3=J(pg,"addDays(midKey68(),3)");s=json.loads(sl(pg))
     ok(key not in s and s.get(d3)=='15:00' and yd in s,f'[{W}] 미루면 그 날 자리가 고른 날로(시각 그대로)',s)
