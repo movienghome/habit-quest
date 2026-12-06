@@ -1,16 +1,29 @@
-/* v13.93 (w207) 뽀모도로 플로팅 타이머·종류별 시간 칸 */
-.fl88{position:fixed;z-index:99990;display:flex;align-items:center;gap:10px;background:#2a2a2a;color:#fff;border-radius:22px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:grab;transition:border-radius .15s,padding .15s}
+/* v13.93~94 (w207) 뽀모도로 플로팅 타이머·시간 줄 */
+.fl88{position:fixed;z-index:99990;background:#2a2a2a;color:#fff;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:grab;max-width:calc(100vw - 8px)}
 .fl88[hidden]{display:none}
+.fl88p{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px}
 .fl88r{position:relative;width:40px;height:40px;border:0;background:none;color:#fff;padding:0;cursor:pointer;flex:none}
 .fl88r svg{width:100%;height:100%;transform:rotate(-90deg)}
 .fl88r .bg{fill:none;stroke:#555;stroke-width:3}.fl88r .pg{fill:none;stroke:#7aa2ff;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
 .fl88r .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
-.fl88t{min-width:88px;line-height:1.15;cursor:pointer}.fl88k{display:block;color:#bbb;font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl88t{min-width:84px;line-height:1.15}.fl88k{display:block;color:#bbb;font-size:12px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fl88m{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.fl88d{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;flex:none;font-size:13px}
+.fl88x,.fl88o{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;flex:none;font-size:14px;line-height:1;padding:0}
+.fl88x:hover,.fl88o:hover{background:rgba(255,255,255,.22)}
+.fl88e{padding:2px 14px 10px;border-top:1px solid rgba(255,255,255,.1);margin-top:2px}
+.fl88s{display:flex;justify-content:space-around;text-align:center;padding:8px 0 4px}.fl88s small{display:block;color:#bbb;font-size:11px}.fl88s b{font-size:20px;font-variant-numeric:tabular-nums}
+.fl88l{list-style:none;margin:6px 0 0;padding:0;font-size:12px;color:#ddd}.fl88l li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.fl88l .mt{color:#999;justify-content:center}
+.fl88mn{position:absolute;right:6px;top:calc(100% + 6px);min-width:190px;background:#333;border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:2}
+.fl88mn[hidden]{display:none}.fl88mn button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;padding:9px 10px;border-radius:8px;font-size:13px;cursor:pointer}.fl88mn button:hover{background:rgba(255,255,255,.12)}
+.fl88.dl .fl88mn{right:auto;left:6px}
+.fl88g{display:none}
 .fl88.dl{border-radius:0 22px 22px 0}.fl88.dr{border-radius:22px 0 0 22px}
-.fl88.col{padding:6px 4px;gap:0;cursor:pointer}.fl88.col .fl88t,.fl88.col .fl88d{display:none}
-.fl88.dl.col{border-radius:0 22px 22px 0}.fl88.dr.col{border-radius:22px 0 0 22px}
+/* 수납: 얇은 손잡이 탭 — 눌러서만 펼침(가져다 대도 안 펼침 → 일시정지 오클릭 없음) */
+.fl88.col{width:30px;height:68px;padding:0;overflow:hidden;cursor:pointer}
+.fl88.col .fl88p,.fl88.col .fl88e,.fl88.col .fl88mn{display:none}
+.fl88.col .fl88g{display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative}
+.fl88.col .fl88g i{display:block;width:6px;height:36px;border-radius:3px;background:linear-gradient(to top,#7aa2ff var(--pr,0%),#666 0)}
+.fl88.dl.col{border-radius:0 18px 18px 0}.fl88.dr.col{border-radius:18px 0 0 18px}
 body.fl88on .fab88{display:none}
-.p207k{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.p207k label{display:flex;align-items:center;gap:4px;font-size:13px}.p207k select{min-width:0;padding:4px 6px}
+.p207k{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.p207k label{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;flex:1 1 0;min-width:0}.p207k label span{flex:none}.p207k select{flex:1 1 0;min-width:0;width:auto;padding:6px 2px;font-size:13px}
 .p207g{margin:6px 0;font-size:14px}.p207g .dots{font-size:18px;letter-spacing:2px}

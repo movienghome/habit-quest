@@ -12,6 +12,9 @@ def go(pg,tag):
     # 시작 화면 종류별 칸
     J(pg,"pOpen88()");pg.wait_for_timeout(500)
     ok(J(pg,"!!document.querySelector('#sheetC .p207k')"),f'[{tag}] 시작 화면에 ⏱ 이 종류 시간 줄')
+    row=J(pg,"(()=>{const r=document.querySelector('#sheetC .p207k');const L=[...r.querySelectorAll('label')];return {t:r.innerText.replace(/\\s+/g,' '),w:r.getBoundingClientRect().width,lh:L[0].getBoundingClientRect().height,rw:r.scrollWidth}})()")
+    ok('기본' not in row['t'] and '이 종류' not in row['t'] and '집중' in row['t'] and '긴 휴식' in row['t'] and row['lh']<44 and row['rw']<=row['w']+1,f'[{tag}] 시간 줄: 기본·라벨 없이 집중/쉬기/긴 휴식 한 줄',row)
+    pg.screenshot(path=f'/tmp/t236-row-{tag}.png')
     pg.select_option('#sheetC [data-p207^="w:"]','40');pg.wait_for_timeout(300)
     pg.select_option('#sheetC [data-p207^="b:"]','10');pg.wait_for_timeout(300)
     pg.select_option('#sheetC [data-p207^="lb:"]','30');pg.wait_for_timeout(300)
@@ -52,13 +55,33 @@ def go(pg,tag):
     pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x-50,y+30,steps=4);pg.mouse.move(8,y+40,steps=6);pg.mouse.up();pg.wait_for_timeout(300)
     st=J(pg,"JSON.parse(localStorage.getItem('hq_pfl88'))")
     ok(st['e']=='l' and J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().x")==0,f'[{tag}] 왼쪽 가장자리에 놓으면 붙음',st)
-    pg.mouse.move(700,500);pg.wait_for_timeout(3600)
-    ok(J(pg,"document.getElementById('pomoFl88').classList.contains('col')") and J(pg,"document.getElementById('pomoFl88').offsetWidth")<70,f'[{tag}] 잠깐 뒤 링만 남게 수납',J(pg,"document.getElementById('pomoFl88').offsetWidth"))
-    pg.mouse.move(10,J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().y")+15);pg.wait_for_timeout(300)
-    ok(not J(pg,"document.getElementById('pomoFl88').classList.contains('col')"),f'[{tag}] 가져다 대면 펼침')
+    pg.mouse.move(700,500);pg.wait_for_timeout(4600)
+    ok(J(pg,"document.getElementById('pomoFl88').classList.contains('col')") and J(pg,"document.getElementById('pomoFl88').offsetWidth")<=32 and J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().x")==0,f'[{tag}] 4초 뒤 얇은 손잡이로 수납(끝에 딱 붙음)',J(pg,"document.getElementById('pomoFl88').offsetWidth"))
+    yy=J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().y")+30
+    pg.mouse.move(14,yy);pg.wait_for_timeout(500)
+    ok(J(pg,"document.getElementById('pomoFl88').classList.contains('col')"),f'[{tag}] 가져다 대기만 해서는 안 펼침')
+    run0=J(pg,"PM88.run")
+    pg.mouse.down();pg.mouse.up();pg.wait_for_timeout(300)
+    ok(not J(pg,"document.getElementById('pomoFl88').classList.contains('col')") and J(pg,"PM88.run")==run0,f'[{tag}] 눌러서 펼침 · 일시정지는 안 눌림')
+    J(pg,"(()=>{const st=JSON.parse(localStorage.getItem('hq_pfl88'));st.e='l';st.c=1;st.y=200;localStorage.setItem('hq_pfl88',JSON.stringify(st));FL207=null;flPlace207(document.getElementById('pomoFl88'))})()");pg.wait_for_timeout(200)
+    yy=J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().y")+30
+    pg.mouse.move(14,yy);pg.mouse.down();pg.mouse.move(80,yy,steps=5);pg.mouse.move(160,yy+10,steps=5);pg.mouse.up();pg.wait_for_timeout(800)
+    ok(J(pg,"PM88.run")==run0 and J(pg,"document.getElementById('pomoFl88').getBoundingClientRect().x")>30,f'[{tag}] 스와이프로 꺼내 옮겨도 일시정지 안 눌림')
+    pg.click('#pomoFl88 [data-fl207="exp"]');pg.wait_for_timeout(300)
+    ok(J(pg,"!document.querySelector('#pomoFl88 .fl88e').hidden") and J(pg,"document.querySelector('#pomoFl88 .s-t').textContent")!='',f'[{tag}] ▾ 펼치면 오늘·이번 주 집중',J(pg,"document.querySelector('#pomoFl88 .fl88e').innerText"))
+    pg.click('#pomoFl88 [data-fl207="menu"]');pg.wait_for_timeout(300)
+    ok(J(pg,"document.querySelectorAll('#pomoFl88 .fl88mn button').length")>=4,f'[{tag}] ⋯ 메뉴 항목',J(pg,"document.querySelector('#pomoFl88 .fl88mn').innerText"))
+    pg.click('#pomoFl88 [data-fl207="warn"]');pg.wait_for_timeout(300)
+    ok(J(pg,"C.pomo88.warn")==True,f'[{tag}] 메뉴에서 5분 전 알림 켜기')
     pg.screenshot(path=f'/tmp/t236-{tag}.png')
+    J(pg,"if(PM88)pStop88(false)")
+    r=J(pg,"""(()=>{const t=newTask({title:'시나리오 쓰기'});t.rep={f:'x',n:5};t.list='Latelier';t.dur=180;saveTask(t);const k=dateKey(),d=DAYS[k];
+      ['19:27','19:57','20:25'].forEach(tm=>d.entries.unshift({id:'x'+tm,kind:'jar',type:'good',name:'병',note:'🍅 시나리오 집필 25분',xp:20,gold:0,t:tm}));completeTask(t,{direct:1});
+      const r=retro207();const e=DAYS[k].entries.find(x=>x.tid===t.id);const js=DAYS[k].entries.filter(x=>x.kind==='jar'&&x.note&&x.st).map(x=>x.st).sort();
+      return {r,ct:e&&e.ct105,c:e&&e.cdur205,js}})()""")
+    ok(r['r']['nj']>=3 and r['js'][-3:]==['19:02','19:32','20:00'] and r['ct']=='19:02' and r['c']==83,f'[{tag}] 소급: 3타임 시작 19:02·19:32·20:00 · ✓ 블록 19:02부터 83분',r)
     # 끝내면 사라짐
-    J(pg,"pStop88(false)");pg.wait_for_timeout(700)
+    J(pg,"if(PM88)pStop88(false)");pg.wait_for_timeout(700)
     ok(J(pg,"document.getElementById('pomoFl88').hidden"),f'[{tag}] 타이머 끝내면 플로팅 숨김')
 with sync_playwright() as pw:
     for W,H,tag in [(1400,900,'PC'),(390,844,'폰')]:
@@ -66,6 +89,6 @@ with sync_playwright() as pw:
         try:go(pg,tag)
         except Exception as e:ok(False,'예외',repr(e)[:300])
         b.close()
-    print('ERRS',[x for x in errs if 'PAGEERR' in x][:5])
+    print('ERRS',[x for x in errs if 'PAGEERR' in x or 'fl88' in x or 'Stats' in x or 'TypeError' in x][:5])
     print('FAILS',len(FAILS),FAILS)
 sys.exit(1 if FAILS else 0)
