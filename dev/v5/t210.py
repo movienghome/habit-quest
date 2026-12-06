@@ -39,18 +39,16 @@ with sync_playwright() as pw:
     # ---------- S4·S5: 기록하기 영역 묶음 ----------
     pg.evaluate("""()=>{C.actions.push({id:'t210b',name:'시험 용기',type:'good',area:'mind',cond:3,xp:6,gold:0,brave:true,marble:''},{id:'t210c',name:'시험 평범',type:'good',area:'mind',cond:2,xp:2,gold:0,marble:''},{id:'t210d',name:'시험 고정 용기',type:'good',area:'mind',cond:3,xp:6,gold:0,brave:true,marble:''});
       C.pin133=['t210a','t210d'];C.ui.list=Object.assign({},C.ui.list,{group:'area'});save('config');location.hash='log';render()}""");pg.wait_for_timeout(900)
-    g=pg.evaluate("""()=>{const G=document.getElementById('actGroups');const el=G.querySelector('[data-info="act:t210b"]'),d=el&&el.closest('details.bv180');
-      const inBv=!!d,plain=!!G.querySelector(':scope .acts > [data-info="act:t210c"]');
-      const pinHas=!!G.querySelector('.pin133 [data-info="act:t210d"]');
-      return {n:G.querySelectorAll('details.bv180').length,inBv,plain,open:d&&d.open,pinHas,sum:d&&d.querySelector('summary').textContent}}""")
+    # v13.83: 접힌 '⚔ 용기 카드 n개' 줄을 없앰 — 영역 묶음에선 용기 카드 숨김(찾는 중·용기 거르기만 보임)
+    g=pg.evaluate("""()=>{const G=document.getElementById('actGroups');const el=G.querySelector('[data-info="act:t210b"]');
+      const pc=G.querySelector('.acts [data-info="act:t210c"]');
+      return {n:G.querySelectorAll('details.bv180').length,hidden:!!el&&el.offsetParent===null,plain:!!pc&&pc.offsetParent!==null,pinHas:!!G.querySelector('.pin133 [data-info="act:t210d"]')}}""")
     print(g)
-    ok(g['inBv'] and g['plain'] and not g['open'],'S4 용기 카드는 접힌 묶음 안, 평범한 카드는 그대로',g)
+    ok(g['n']==0 and g['hidden'] and g['plain'],'S4 영역 묶음에서 용기 카드는 숨고(안내 줄 없음), 평범한 카드는 그대로',g)
     ok(g['pinHas'],'S4 📌 자주 쓰는에 있는 용기 카드는 그대로 보임')
-    pg.evaluate("()=>document.querySelector('#actGroups [data-info=\"act:t210b\"]').closest('details.bv180').querySelector('summary').click()");pg.wait_for_timeout(300)
-    vis=pg.evaluate("()=>{const e=document.querySelector('#actGroups [data-info=\"act:t210b\"]');const r=e.getBoundingClientRect();return r.width>40&&r.height>20}")
-    ok(vis,'S4 눌러서 펼치면 용기 카드가 보임(격자 안 깨짐)')
-    pg.evaluate("()=>render()");pg.wait_for_timeout(500)
-    ok(pg.evaluate("()=>{const e=document.querySelector('#actGroups [data-info=\"act:t210b\"]');return !!e&&e.closest('details.bv180').open}"),'S4 다시 그려도 펼침이 유지됨')
+    pg.evaluate("()=>{C.ui.list.filter='brave';render()}");pg.wait_for_timeout(500)
+    ok(pg.evaluate("()=>{const e=document.querySelector('#actGroups .acts:not(.now96) [data-info=\"act:t210b\"]');if(!e)return false;const r=e.getBoundingClientRect();return r.width>40&&r.height>20}"),'S4 ⚔ 용기 거르기에선 영역 묶음에서도 용기 카드가 보임')
+    pg.evaluate("()=>{C.ui.list.filter='all';render()}");pg.wait_for_timeout(400)
     pin=pg.evaluate("()=>[...document.querySelectorAll('#actGroups .pin133 .ar180')].map(x=>x.textContent)")
     ok(len(pin)>=1 and ('몸' in pin or '마음' in pin),'S5 📌 자주 쓰는 카드에 영역 글자',pin)
     ov=pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+2");ok(ov,'가로로 안 넘침')

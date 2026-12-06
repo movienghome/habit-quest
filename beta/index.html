@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.82</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.83</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1382a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1383a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3492,11 +3492,6 @@ body.calfill63 .mc.open63::after{display:none}
 .un180:hover,.un180:focus-visible{color:var(--ink);border-color:var(--ink)}
 .un180s{margin-left:2px;font-size:11px;color:var(--muted);text-decoration:underline dotted;cursor:pointer;white-space:nowrap}
 .un180s:hover,.un180s:focus-visible{color:var(--ink)}
-details.bv180{grid-column:1/-1;margin:2px 0}
-details.bv180>summary{cursor:pointer;font-size:12px;color:var(--muted);padding:4px 2px;list-style:none}
-details.bv180>summary::-webkit-details-marker{display:none}
-details.bv180>summary::before{content:'▸ '}
-details.bv180[open]>summary::before{content:'▾ '}
 .ar180{font-size:10px;line-height:14px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 4px;margin-right:4px;white-space:nowrap}
 .blk.cd160{opacity:.55}
 
@@ -3805,6 +3800,14 @@ div.st65b:hover{background:var(--panel)}
 
 /* v13.82 (w200): 더보기의 '✅ 틱틱에서 가져오기' 칸 숨김 */
 .panel:has(>#ttBox){display:none!important}
+
+/* v13.83 (v201.css): 기록하기 — 영역 제목 오른쪽 작은 ＋ · 입력 줄은 영역 맨 위 · 용기 카드 줄 없앰 */
+#actGroups .add141f:not(.open142){display:none}
+#actGroups .add141f.open142{order:-1;margin:2px 0 6px}
+#actGroups .acts>.bv201h{display:none}
+.gp201{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;border-radius:50%;border:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:700;line-height:1;cursor:pointer;flex:none;background:var(--panel)}
+.gp201:hover,.gp201.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gp201:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 
 <header class="hud" id="hud">
@@ -23846,26 +23849,21 @@ function decoOK(){try{document.querySelectorAll('.st62n:not(.ok180)').forEach(n=
   bt.title='오늘 안 한 걸로 되돌리기(기록과 점수도 같이 빠져요)';bt.textContent='오늘 함 ↩';sp.replaceWith(bt)})}catch(e){}}
 
 /* ---- ② 영역 묶음 안 용기 카드 접기 · ③ 📌 자주 쓰는 영역 글자 ---- */
+/* v13.83(w201): 접힌 '⚔ 용기 카드 n개' 줄을 없앰 — 용기 카드는 용기 칸·⚔ 용기 거르기에 이미 있어서 영역 묶음에선 숨김(찾는 중·용기 거르기 땐 그대로 보임) */
+function hideBrave(){const G=document.getElementById('actGroups');if(!G||!C||!C.actions)return;
+  const q=document.getElementById('aq141i'),show=!!(q&&q.value&&q.value.trim())||((C.ui&&C.ui.list)||{}).filter==='brave';
+  G.querySelectorAll('.acts:not(.now96) > .act[data-info^="act:"]').forEach(r=>{if(r.closest('.pin133,.now96w'))return;
+    const a=C.actions.find(x=>x.id===r.dataset.info.slice(4));r.classList.toggle('bv201h',!!(a&&a.brave)&&!show)})}
 function decoLog(){try{const G=document.getElementById('actGroups');if(!G||!C||!C.actions)return;
-  const q=document.getElementById('aq141i'),searching=!!(q&&q.value&&q.value.trim());
   const card=r=>C.actions.find(x=>x.id===r.dataset.info.slice(4));
-  [...G.querySelectorAll('.acts')].forEach((box,gi)=>{
-    if(box.closest('.pin133,.now96w')||box.classList.contains('bv180i')||box.querySelector(':scope > details.bv180'))return;
-    const rows=[...box.querySelectorAll(':scope > .act[data-info^="act:"]')].filter(r=>{const a=card(r);return a&&a.brave});
-    if(!rows.length)return;
-    const gh=box.previousElementSibling,key=((gh&&gh.classList.contains('ghead')?gh.textContent:'')||('g'+gi)).replace(/\s+/g,' ').trim();
-    const d=document.createElement('details');d.className='bv180';d.dataset.k=key;if(BV[key]||searching)d.open=true;
-    const sm=document.createElement('summary');sm.innerHTML='⚔ 용기 카드 '+rows.length+'개 <span class="tiny muted">(용기 칸에도 있어요)</span>';
-    const inner=document.createElement('div');inner.className=box.className+' bv180i';
-    rows.forEach(r=>inner.appendChild(r));d.appendChild(sm);d.appendChild(inner);box.appendChild(d);
-    d.addEventListener('toggle',()=>{BV[key]=d.open})});
+  hideBrave();
   G.querySelectorAll('.pin133 .act[data-info^="act:"]:not(.ar180d)').forEach(r=>{const a=card(r);r.classList.add('ar180d');if(!a||!a.area)return;
     const ar=(C.areas||[]).find(x=>x.id===a.area);if(!ar)return;
     const sp=document.createElement('span');sp.className='ar180';sp.textContent=ar.name;sp.title='영역: '+ar.name;
     const m=r.querySelector('.mxs');if(m)m.insertBefore(sp,m.firstChild);else{const ab=r.querySelector('.ab');if(ab)ab.appendChild(sp)}})}catch(e){console.error(e)}}
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{decoLog()}catch(e){}return r}})(renderLog);
 let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;decoOK()})}).observe(document.body,{childList:true,subtree:true});
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='aq141i'){const G=document.getElementById('actGroups');if(G&&e.target.value.trim())G.querySelectorAll('details.bv180').forEach(d=>d.open=true)}},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='aq141i')hideBrave()},true);
 })();
 
 /* ================= v13.65 (12/4 밤 사용자 답) =================
@@ -25300,6 +25298,34 @@ function deco200(){
 }
 {const _rn=renderNav;renderNav=function(){const r=_rn.apply(this,arguments);try{deco200()}catch(e){}return r}}
 try{deco200()}catch(e){}
+})();
+
+/* ================= v13.83 (12/6 사용자 요청 — 미니멀 3: 기록하기 탭 반복 줄 정리) =================
+   ① 영역마다 맨 아래에 있던 `＋ 추가` 칩 줄을 없애고 영역 제목 오른쪽 작은 ＋(`.gp201`)로 — 누르면 그 영역 맨 위(제목 바로 밑)에 입력 줄이 펼쳐짐(`form.add141f.open142`, 입력·저장은 w141 그대로, 열림 기억 `ui.addOpen142`는 w142 그대로).
+   ② 영역마다 접혀 있던 `⚔ 용기 카드 n개 (용기 칸에도 있어요)` 줄을 없앰 — 영역 묶음에선 용기 카드를 숨김(`.bv201h`, w180 `hideBrave`). 찾는 중·⚔ 용기 거르기일 땐 그대로 보임.
+   표시만 바꿈(카드·기록·점수 그대로). */
+(function(){
+function deco(){try{const G=document.getElementById('actGroups');if(!G)return;
+  G.querySelectorAll(':scope > .ghead[data-gcollapse^="a:"]').forEach(h=>{
+    const ac=h.nextElementSibling,f=ac&&ac.classList&&ac.classList.contains('acts')?ac.querySelector(':scope > form.add141f'):null,old=h.querySelector('.gp201');
+    if(!f){if(old)old.remove();return}
+    const on=f.classList.contains('open142');
+    if(old){old.classList.toggle('on',on);old.setAttribute('aria-pressed',on);return}
+    const nm=(h.textContent||'').trim().replace(/\s+\d+$/,'');
+    const b=document.createElement('span');b.className='gp201'+(on?' on':'');b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label',nm+' 영역에 카드 추가');b.title=nm+' 영역에 추가';b.textContent='＋';
+    const c=h.querySelector('.c');if(c&&c.nextSibling)h.insertBefore(b,c.nextSibling);else h.appendChild(b)})}catch(e){console.error(e)}}
+renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco()}catch(e){}return r}})(renderLog);
+function toggle(b){const h=b.closest('.ghead'),ac=h&&h.nextElementSibling,f=ac&&ac.querySelector(':scope > form.add141f');if(!f)return;
+  const id=f.dataset.area,inp=f.querySelector('input');
+  if(f.classList.contains('open142')&&!(inp&&inp.value)){(ui.addOpen142=ui.addOpen142||{})[id]=0;f.classList.remove('open142');b.classList.remove('on');b.setAttribute('aria-pressed',false);if(inp)inp.blur();return}
+  (ui.addOpen142=ui.addOpen142||{})[id]=1;f.classList.add('open142');b.classList.add('on');b.setAttribute('aria-pressed',true);if(inp)inp.focus()}
+addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.gp201');if(!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();toggle(b)},true);
+addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('.gp201')){e.preventDefault();e.stopPropagation();toggle(e.target)}},true);
+// 입력 줄을 닫으면(Esc·빈 채로 벗어남, w142) ＋ 표시도 맞춤
+document.addEventListener('focusout',()=>setTimeout(()=>{try{deco()}catch(e){}},200),true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setTimeout(()=>{try{deco()}catch(x){}},0)},true);
 })();
 
 route();boot();
