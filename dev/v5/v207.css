@@ -34,3 +34,4 @@ body.fl88on .fab88{display:none}
 .fr207{background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}
 .trow.dn207 .tchk{background:var(--accent,#1d2a22);border-color:var(--accent,#1d2a22);position:relative}
 .trow.dn207 .tchk::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+.trow.x207,.tgroup.x207g{display:none}

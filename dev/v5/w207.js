@@ -239,7 +239,11 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
    - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
 function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];
   const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)));el.classList.toggle('dn207',did);
-  const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}}
+  // v13.99: 오늘 한 주 N회는 '끝냄'으로 — 열린 목록에서 빼고(끝냄 목록·시간표 ✓에 남음, 되돌리기는 끝냄 목록·방금 것 되돌리기)
+  el.classList.toggle('x207',did&&t.rep.f==='x');
+  const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}
+  try{document.querySelectorAll('#tList .tgroup').forEach(g=>{const rows=g.querySelectorAll('.trow'),n=g.querySelectorAll('.trow:not(.x207)').length,c=g.querySelector('.ghead .c');
+    if(c&&rows.length&&n!==rows.length)c.textContent=n;g.classList.toggle('x207g',rows.length>0&&n===0)})}catch(e){console.error(e)}}
 render=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(render);
 renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(renderTasks);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.trow.dn207 .tchk[data-tdone]');if(!b)return;
