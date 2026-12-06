@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.97</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.98</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-07-v1397a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-07-v1398a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3883,6 +3883,8 @@ body.fl88on .fab88{display:none}
 .rb207{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#dfe6dc;margin:6px 0}.rb207 i{display:block;height:100%}
 .p207w{display:flex;flex-direction:column;gap:4px;margin:8px 0}.p207w .c{flex:1;background:var(--panel,#fff);border-radius:12px;padding:8px 10px}.p207w .c small{display:block;color:var(--muted,#5a6b60);font-size:11px}.p207w .c b{font-size:20px}
 .fr207{background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}
+.trow.dn207 .tchk{background:var(--accent,#1d2a22);border-color:var(--accent,#1d2a22);position:relative}
+.trow.dn207 .tchk::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
 </style>
 
 <header class="hud" id="hud">
@@ -25867,6 +25869,27 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
     const bt=b.querySelector('.bt');if(bt)bt.insertAdjacentHTML('beforeend',` <span class="fr207">집중 ${rate}%</span>`);b.title=(b.title||'')+'\n'+rows.join('\n')})})}catch(e){console.error(e)}return r}}
 /* 딴짓 시간 표시 갱신 */
 {const _w=warn88;warn88=function(){_w.apply(this,arguments);const x=$('p207dt');if(x&&PM88&&PM88.dsOn)x.textContent=pFmt88(Date.now()-PM88.dsOn.a)}}
+
+/* ===== v13.98: 오늘 한 주 N회 할 일의 ○을 ✓ 채움으로(사용자 12/6 "여전히 오늘 시나리오 쓰기에 체크가 안 되어 있어") + 시간표에 안 뜬 지난 뽀모도로 맞춤 안내 =====
+   - 오늘 이미 한 반복 할 일(`t.last===오늘`)의 줄 ○(`.tchk`)을 ✓로 채워 보임(`.dn207`) — 할 일은 N회가 안 찼으니 목록에 남음(글자 `✓ 오늘 함`도 그대로).
+     채운 ○을 누르면 오늘 그 할 일 기록을 지움(= 체크 해제, 시간표 ✓ 블록의 `data-un129`와 같은 뜻 · 알림에 되돌리기 없음 → 다시 ○를 누르면 다시 기록).
+   - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
+function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];
+  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)));el.classList.toggle('dn207',did);
+  const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}}
+render=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(render);
+renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(renderTasks);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.trow.dn207 .tchk[data-tdone]');if(!b)return;
+  const t=TASKS[b.dataset.tdone];if(!t||!(t.rep&&t.rep.f))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const k=gk76(),d=DAYS[k],es=d?(d.entries||[]).filter(x=>x.tid===t.id||(t.aid&&x.aid===t.aid&&x.tid!=null)):[];
+  if(!es.length){toast('오늘 기록이 없어요');return}
+  try{es.forEach(x=>removeEntry(k,x.id))}catch(x){console.error(x)}toast(`'${t.title}' 오늘 기록을 취소했어요`);render()},true);
+function retroN207(){const td=gk76();let n=0;for(let i=0;i<=30;i++){const d=DAYS[addDays(td,-i)];if(d)(d.entries||[]).forEach(e=>{if(e.kind==='jar'&&!e.st&&e.t&&/🍅\s*.+?\s+\d+분/.test(e.note||''))n++})}return n}
+let RN207=0;
+render=(function(prev){return function(){const r=prev.apply(this,arguments);
+  try{if(!RN207&&typeof ready!=='undefined'&&ready){RN207=1;setTimeout(()=>{try{const n=retroN207(),td=gk76();if(!n||localStorage.getItem('hq_retro207')===td)return;localStorage.setItem('hq_retro207',td);
+    toastAct(`🍅 시간표에 안 뜬 지난 뽀모도로가 ${n}개 있어요`,'시간표에 맞추기',()=>{const r=retro207();toast(`🛠 실제 줄 ${r.nj}개·✓ 블록 ${r.nt}개를 시간표에 맞췄어요`);render()},15000)}catch(e){console.error(e)}},2500)}}catch(e){console.error(e)}
+  return r}})(render);
 
 /* v13.95 (w208): 시나리오 쓰기(주 N회) 블록 우클릭(폰 꾹) 메뉴 첫 화면에 `🤝 하그둘 꼬리표 달기/끄기` + 카드 ⋯ 메뉴의 꼬리표 단추 바로잡기
    (사용자 12/6 "시나리오칩은 하그둘 꼬리표 달기/끄기를 드롭다운 메뉴 첫 화면에 · 카드엔 '꼬리표 끄기'가 있는데 캘린더엔 '시나리오 쓰기'로 보여 — 꼬리표 단 날은 '하나 그리고 둘'로 바꾸기로 했는데")

@@ -232,3 +232,24 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
     const bt=b.querySelector('.bt');if(bt)bt.insertAdjacentHTML('beforeend',` <span class="fr207">집중 ${rate}%</span>`);b.title=(b.title||'')+'\n'+rows.join('\n')})})}catch(e){console.error(e)}return r}}
 /* 딴짓 시간 표시 갱신 */
 {const _w=warn88;warn88=function(){_w.apply(this,arguments);const x=$('p207dt');if(x&&PM88&&PM88.dsOn)x.textContent=pFmt88(Date.now()-PM88.dsOn.a)}}
+
+/* ===== v13.98: 오늘 한 주 N회 할 일의 ○을 ✓ 채움으로(사용자 12/6 "여전히 오늘 시나리오 쓰기에 체크가 안 되어 있어") + 시간표에 안 뜬 지난 뽀모도로 맞춤 안내 =====
+   - 오늘 이미 한 반복 할 일(`t.last===오늘`)의 줄 ○(`.tchk`)을 ✓로 채워 보임(`.dn207`) — 할 일은 N회가 안 찼으니 목록에 남음(글자 `✓ 오늘 함`도 그대로).
+     채운 ○을 누르면 오늘 그 할 일 기록을 지움(= 체크 해제, 시간표 ✓ 블록의 `data-un129`와 같은 뜻 · 알림에 되돌리기 없음 → 다시 ○를 누르면 다시 기록).
+   - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
+function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];
+  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)));el.classList.toggle('dn207',did);
+  const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}}
+render=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(render);
+renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(renderTasks);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.trow.dn207 .tchk[data-tdone]');if(!b)return;
+  const t=TASKS[b.dataset.tdone];if(!t||!(t.rep&&t.rep.f))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const k=gk76(),d=DAYS[k],es=d?(d.entries||[]).filter(x=>x.tid===t.id||(t.aid&&x.aid===t.aid&&x.tid!=null)):[];
+  if(!es.length){toast('오늘 기록이 없어요');return}
+  try{es.forEach(x=>removeEntry(k,x.id))}catch(x){console.error(x)}toast(`'${t.title}' 오늘 기록을 취소했어요`);render()},true);
+function retroN207(){const td=gk76();let n=0;for(let i=0;i<=30;i++){const d=DAYS[addDays(td,-i)];if(d)(d.entries||[]).forEach(e=>{if(e.kind==='jar'&&!e.st&&e.t&&/🍅\s*.+?\s+\d+분/.test(e.note||''))n++})}return n}
+let RN207=0;
+render=(function(prev){return function(){const r=prev.apply(this,arguments);
+  try{if(!RN207&&typeof ready!=='undefined'&&ready){RN207=1;setTimeout(()=>{try{const n=retroN207(),td=gk76();if(!n||localStorage.getItem('hq_retro207')===td)return;localStorage.setItem('hq_retro207',td);
+    toastAct(`🍅 시간표에 안 뜬 지난 뽀모도로가 ${n}개 있어요`,'시간표에 맞추기',()=>{const r=retro207();toast(`🛠 실제 줄 ${r.nj}개·✓ 블록 ${r.nt}개를 시간표에 맞췄어요`);render()},15000)}catch(e){console.error(e)}},2500)}}catch(e){console.error(e)}
+  return r}})(render);
