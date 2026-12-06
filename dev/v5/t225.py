@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     # 식사 메뉴 찾기 한글
     pg.evaluate("()=>{location.hash='home'}");pg.wait_for_timeout(500);J(SEED_M);pg.wait_for_timeout(700)
     pg.click('#meal141 [data-m190a=l]');pg.wait_for_timeout(400)
-    pg.evaluate("()=>{window.__q0=document.querySelector('#meal141 .pk190 [data-pkq]')}");pg.click('#meal141 .pk190 [data-pkq]')
+    pg.click('#meal141 .pk190 [data-pkc=main]');pg.wait_for_timeout(200);pg.evaluate("()=>{window.__q0=document.querySelector('#meal141 .pk190 [data-pkq]')}");pg.click('#meal141 .pk190 [data-pkq]')
     cdp=pg.context.new_cdp_session(pg)
     for s in ['ㅁ','모','모ㅇ','모아','모아ㅆ','모아쓰','모아쓰ㄱ','모아쓰기']:
       cdp.send('Input.imeSetComposition',{'text':s,'selectionStart':len(s),'selectionEnd':len(s)});pg.wait_for_timeout(60)
@@ -52,9 +52,9 @@ with sync_playwright() as pw:
     ok(J("()=>window.__q0.isConnected&&document.activeElement===window.__q0"),tag+' 조합 중에도 찾기 칸이 그대로(다시 안 만들어짐)')
     cdp.send('Input.insertText',{'text':'모아쓰기'});pg.wait_for_timeout(200)
     ok(J("()=>document.querySelector('#meal141 .pk190 [data-pkq]').value")=='모아쓰기',tag+' 모아쓰기 글자가 그대로')
-    ok('모아쓰기' in (J("()=>{const a=document.querySelector('#meal141 .pk190 .add');return a?a.textContent:''}")),tag+' ＋ 새 메뉴 단추가 글자를 따라감')
+    ok('모아쓰기' in (J("()=>{const a=document.querySelector('#meal141 .pk190 .pif .add');return a?a.textContent:''}")),tag+' ＋ 새 메뉴 단추가 글자를 따라감')
     pg.keyboard.press('Control+A');pg.keyboard.type('두부');pg.wait_for_timeout(250)
-    ok(J("()=>window.__q0.isConnected")and J("()=>[...document.querySelectorAll('#meal141 .pk190 [data-pki]')].some(b=>b.dataset.pki==='두부조림')"),tag+' 일반 글자 찾기도 칸 그대로 + 목록 걸러짐')
+    ok(J("()=>window.__q0.isConnected")and J("()=>[...document.querySelectorAll('#meal141 .pk190 .pif [data-pki],#meal141 .pk190 .pif [data-pkn]')].some(b=>(b.dataset.pki||b.dataset.pkn)==='두부조림')"),tag+' 일반 글자 찾기도 칸 그대로 + 목록 걸러짐')
     ok(not [e for e in errs if 'PAGEERR' in e],tag+' 오류 없음 2',errs[:2])
     b.close()
 print('\nFAILS',len(F));[print(' -',m) for m in F]

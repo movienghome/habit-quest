@@ -32,11 +32,11 @@ with sync_playwright() as pw:
     # 끼니 메뉴
     ck(pg,'#meal141 [data-m190a=l]');pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>document.getElementById('mn190i').value")=='삶은 달걀 2개',tag+' 계획한 메뉴가 미리 채워짐')
-    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 [data-pkc]')].map(b=>b.textContent).slice(0,4).join()")=='식전,메인,사이드,식후',tag+' 메뉴 칸 넷')
+    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 .sn')].map(b=>b.textContent).slice(0,4).join()")=='식전,메인,사이드,식후',tag+' 메뉴 칸 넷')
     ck(pg,'#meal141 .pk190 [data-pkc=main]');pg.wait_for_timeout(150);ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');pg.wait_for_timeout(150)
-    ok(pg.evaluate("()=>document.getElementById('mn190i').value")=='삶은 달걀 2개 / 잡곡밥',tag+' 칩 눌러 메뉴에 더함')
+    ok(pg.evaluate("()=>document.getElementById('mn190i').value")=='잡곡밥 / 삶은 달걀 2개',tag+' 칩 눌러 메뉴에 더함(구역 순서)')
     pg.fill('#meal141 .pk190 [data-pkq]','두부');pg.wait_for_timeout(250)
-    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 [data-pki]')].map(b=>b.dataset.pki).includes('두부조림')"),tag+' 찾기: 두부 → 두부조림')
+    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 [data-pki],#meal141 .pk190 [data-pkn]')].map(b=>b.dataset.pki||b.dataset.pkn).includes('두부조림')"),tag+' 찾기: 두부 → 두부조림')
     pg.fill('#meal141 .pk190 [data-pkq]','미역국');pg.wait_for_timeout(250);ck(pg,'#meal141 .pk190 [data-pka]');pg.wait_for_timeout(200)
     ok(pg.evaluate("()=>C.mc190.find(c=>c.id==='main').items.includes('미역국')&&/미역국/.test(document.getElementById('mn190i').value)"),tag+' 새 메뉴 ＋ → 칸에 저장·메뉴에 더함')
     ck(pg,'#meal141 [data-m190t=good]');ck(pg,'#meal141 [data-m190ok]');pg.wait_for_timeout(600)
@@ -45,8 +45,8 @@ with sync_playwright() as pw:
     ck(pg,'#meal141 .m190.rec');pg.wait_for_timeout(200);ck(pg,'#meal141 [data-m190x]');pg.wait_for_timeout(500)
     ok(pg.evaluate("()=>TASKS['ml80_'+dateKey()+'_l'].status")==0,tag+' 끼니 지우면 블록 ✓ 되돌림')
     # ✎ 정리: 옮기기
-    ck(pg,'#meal141 [data-m190a=d]');pg.wait_for_timeout(200);ck(pg,'#meal141 .pk190 [data-pke]');ck(pg,'#meal141 .pk190 [data-pkc=main]');ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');ck(pg,'#meal141 .pk190 [data-pkm=side]');pg.wait_for_timeout(200)
-    ok(pg.evaluate("()=>C.mc190.find(c=>c.id==='side').items.includes('잡곡밥')&&!C.mc190.find(c=>c.id==='main').items.includes('잡곡밥')"),tag+' ✎ 정리로 메인 → 사이드 옮기기')
+    ck(pg,'#meal141 [data-m190a=d]');pg.wait_for_timeout(200);ck(pg,'#meal141 .pk190 [data-pkc=main]');ck(pg,'#meal141 .pk190 [data-pke]');ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');pg.wait_for_timeout(200)
+    ok(pg.evaluate("()=>!C.mc190.find(c=>c.id==='main').items.includes('잡곡밥')"),tag+' ✎ 정리로 메인 목록에서 빼기')
     ck(pg,'#meal141 [data-m190c]');pg.wait_for_timeout(200)
     # 캘린더 끼니 창도 같은 고르기
     pg.evaluate("()=>mealItem80(TASKS['ml80_'+dateKey()+'_l'])");pg.wait_for_timeout(400)

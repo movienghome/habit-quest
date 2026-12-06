@@ -52,17 +52,29 @@
 .mn190{display:flex;align-items:center;gap:6px;font-size:12.5px}
 .mn190 span{white-space:nowrap;color:var(--muted)}
 .mn190 input{flex:1;min-width:0;font-size:13px;padding:4px 8px}
-.pk190{display:grid;gap:6px;margin:2px 0 4px}
-.pk190 .pt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.pk190 .pt input{flex:1 1 140px;min-width:110px;font-size:12.5px;padding:4px 8px}
-.pk190 .pt button{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.pk190 .pt button[aria-pressed="true"]{border:2px solid var(--ink);font-weight:800}
+.pk190{display:grid;gap:0;margin:2px 0 4px}
+.pk190 .sec190{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}
+.pk190 .sec190:first-child{border-top:0}
+.pk190 .sn{flex:0 0 42px;font-weight:700;font-size:12px;padding-top:6px;color:var(--muted)}
+.pk190 .cs{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:5px;min-height:30px;border-radius:10px;padding:2px;align-items:center}
+.pk190 .sec190.drop .cs{outline:2px dashed var(--accent);background:var(--panel2)}
+.pk190 .c{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 6px 4px 8px;font-size:12.5px;font-weight:700;background:var(--panel);cursor:grab;user-select:none;-webkit-user-select:none}
+.pk190 .c .h{font-style:normal;color:var(--muted);font-size:12px;letter-spacing:-2px;touch-action:none;cursor:grab;padding:2px 2px 2px 0}
+.pk190 .c button{border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;padding:0 3px;cursor:pointer}
+.pk190 .c.dr{opacity:.35}
+.pk190 .ghost,.c.ghost{box-shadow:0 6px 14px #0004;background:var(--panel)}
+.pk190 button.add{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px dashed var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.pk190 .in190{flex:1 1 150px;display:flex;gap:4px;align-items:center}
+.pk190 .in190 input{flex:1;min-width:0;font-size:12.5px;padding:5px 8px}
+.pk190 .in190 button{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .pif{display:grid;gap:5px;margin-top:6px}
+.pk190 .pil{display:flex;align-items:center;gap:6px}
+.pk190 .pil button{font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .pil button[aria-pressed="true"]{border:2px solid var(--ink)}
 .pk190 .pi{display:flex;gap:5px;flex-wrap:wrap;max-height:132px;overflow:auto}
 .pk190 .pi button{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
 .pk190 .pi button.on{border:2px solid var(--ink);font-weight:800;background:transparent}
+.pk190 .pi button.ed{border-style:dashed}
 .pk190 .pi button small{color:var(--muted);font-size:10px}
-.pk190 .pi button.add{border-style:dashed;background:transparent}
-.pk190.ed .pi button{border-style:dashed}
-.pk190 .pi button.sel{outline:2px solid var(--accent);outline-offset:1px}
-.pk190 .pke{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px}
-.pk190 .pke button{font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .pi button.add{border:1.5px dashed var(--line);background:transparent;color:var(--ink)}
+label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk190) input#m188in{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;pointer-events:none}

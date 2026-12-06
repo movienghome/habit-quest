@@ -51,7 +51,7 @@ function sheet188(k,m,dur,s,v,dg){const c=ml80cfg(),t=TASKS[id80(k,s)];
     has=t&&t.status===0&&t.due===k,note=has?`그날 ${SN80[s]}이 ${t.time||''}에 있어요 → 이 시간으로 옮겨요`:t&&t.status===2?`그날 ${SN80[s]}은 먹음으로 적혀 있어요 → 다시 넣어요`:!slOn80(s,c,k)?`${SN80[s]}은 평소 꺼져 있어요 → 이날만 넣어요`:'';
   openSheet(`<div class="sh"><h3>${SI80[s]} ${SN80[s]} · ${esc(fmtD(k))} · ${hm(m)}–${hm(m+dur)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="m188t" role="group" aria-label="끼니">${tabs}</div>${note?`<p class="small muted" style="margin:4px 0 6px">${esc(note)}</p>`:''}
-    <form class="tadd" data-m188add="1"><div class="in"><input id="m188in" maxlength="60" value="${esc(v)}" placeholder="메뉴 (비워도 돼요) · 아래에서 골라도 돼요" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">${t&&t.status===0&&t.due===k?'옮기기':'추가'}</button></div></form>
+    <form class="tadd" data-m188add="1"><div class="in"><input id="m188in" maxlength="120" value="${esc(v)}" placeholder="메뉴 (비워도 돼요) · 아래에서 골라도 돼요" enterkeyhint="done" autocomplete="off"><button class="btn sm" type="submit">${t&&t.status===0&&t.due===k?'옮기기':'추가'}</button></div></form>
     ${chips(v)}
     <div class="row small" style="gap:6px">걸리는 시간 ${[15,30,40,60].map(n=>`<button type="button" class="chipbtn" data-m188d="${n}" aria-pressed="${dur===n}">${durTxt(n)}</button>`).join('')}<button type="button" class="chipbtn" data-m188back="1" style="margin-left:auto">‹ 할 일로</button></div>`);
   setTimeout(()=>{const i=$('m188in');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},60)}

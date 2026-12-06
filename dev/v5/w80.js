@@ -25,7 +25,7 @@ function slOn80(s,c,k){c=c||ml80cfg();if(s==='l'||s==='d')return true;
 function id80(k,s){return 'ml80_'+k+'_'+s}
 function menuOf80(k,s){return ((ml80cfg().menu[k]||{})[s])||''}
 function title80(s,k){const m=menuOf80(k,s);return (SI80[s]||'🍱')+' '+(SN80[s]||'식사')+(m?' · '+m:'')}
-function setMenu80(k,s,v){const c=ml80cfg();v=String(v||'').replace(/\s+/g,' ').trim().slice(0,60);
+function setMenu80(k,s,v){const c=ml80cfg();v=String(v||'').replace(/\s+/g,' ').trim().slice(0,120);
   if(v){c.menu[k]=c.menu[k]||{};c.menu[k][s]=v}else if(c.menu[k]){delete c.menu[k][s];if(!Object.keys(c.menu[k]).length)delete c.menu[k]}
   save('config')}
 function hm80(s){const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null}
@@ -66,7 +66,7 @@ openTaskSheet=(function(prev){return function(id){const t=TASKS[id];if(t&&t.ml80
 /* ---- 끼니 하나 창 (캘린더에서 블록을 누르면) ---- */
 function mealItem80(t){const s=t.ms80||'l',k=t.md80||t.due;sheetCtx={m80i:t.id};
   openSheet(`<div class="sh"><h3>${SI80[s]||'🍱'} ${SN80[s]||'식사'} · ${dayName68(t.due||k)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-    <label class="small m80l">메뉴<input type="text" id="m80mi" data-m80i="menu" value="${esc(menuOf80(k,s))}" maxlength="60" placeholder="예: 김치볶음밥 · 달걀국" autocomplete="off" enterkeyhint="done"></label>
+    <label class="small m80l">메뉴<input type="text" id="m80mi" data-m80i="menu" value="${esc(menuOf80(k,s))}" maxlength="120" placeholder="예: 김치볶음밥 · 달걀국" autocomplete="off" enterkeyhint="done"></label>
     <div class="row m80t"><label class="small">시작 <input type="time" data-m80i="time" value="${esc(t.time||'')}"></label><label class="small">길이 <input type="number" data-m80i="dur" min="10" max="240" step="5" value="${+t.dur||40}"> 분</label></div>
     <div class="row"><button type="button" class="btn" data-m80i="done">${t.status===2?'↶ 안 먹었어요':'✓ 먹었어요'}</button><button type="button" class="btn ghost" data-m80i="skip">이 끼니 건너뛰기</button><button type="button" class="btn ghost" data-m80open="${esc(k)}">🍱 식단표</button></div>
     <p class="help" style="margin:6px 0 0">끼니는 점수가 없어요. 시간표에서 끌어 옮기면 그날만 바뀌고, 평소 시간은 식단표의 ⚙에서 바꿔요.</p>`)}
@@ -74,7 +74,7 @@ function mealItem80(t){const s=t.ms80||'l',k=t.md80||t.due;sheetCtx={m80i:t.id};
 /* ---- 주간 식단표 창 ---- */
 function mealSheet80(k0,op){const c=ml80cfg();if(c.on==null){c.on=1;save('config')}
   const td=midKey68(),ws=weekStart(k0||td),days=[...Array(7)].map((_,i)=>addDays(ws,i)),slD=k=>SL80.filter(([s])=>slOn80(s,c,k));sheetCtx={m80:ws};
-  const thisWk=weekStart(td)===ws,rows=days.map(k=>{const sl=slD(k),add=k<td?[]:SL80.filter(([s])=>!sl.some(x=>x[0]===s));return `<div class="m80r${sl.length>2?' nx':''}${k<td?' past':''}${k===td?' today':''}"><b class="m80d">${dayName68(k)}${k===td?'<small> 오늘</small>':''}${add.length?`<span class="m188a">${add.map(([s,n])=>`<button type="button" data-m188on="${k}|${s}" title="${dayName68(k)}만 ${n} 넣기" aria-label="${dayName68(k)}만 ${n} 넣기">＋${SI80[s]}</button>`).join('')}</span>`:''}</b>${sl.map(([s,n])=>`<input type="text" data-m80="${k}|${s}" value="${esc(menuOf80(k,s))}" maxlength="60" placeholder="${SI80[s]} ${n}" aria-label="${dayName68(k)} ${n} 메뉴" autocomplete="off" enterkeyhint="next" list="m188dl">`).join('')}</div>`}).join('');
+  const thisWk=weekStart(td)===ws,rows=days.map(k=>{const sl=slD(k),add=k<td?[]:SL80.filter(([s])=>!sl.some(x=>x[0]===s));return `<div class="m80r${sl.length>2?' nx':''}${k<td?' past':''}${k===td?' today':''}"><b class="m80d">${dayName68(k)}${k===td?'<small> 오늘</small>':''}${add.length?`<span class="m188a">${add.map(([s,n])=>`<button type="button" data-m188on="${k}|${s}" title="${dayName68(k)}만 ${n} 넣기" aria-label="${dayName68(k)}만 ${n} 넣기">＋${SI80[s]}</button>`).join('')}</span>`:''}</b>${sl.map(([s,n])=>`<input type="text" data-m80="${k}|${s}" value="${esc(menuOf80(k,s))}" maxlength="120" placeholder="${SI80[s]} ${n}" aria-label="${dayName68(k)} ${n} 메뉴" autocomplete="off" enterkeyhint="next" list="m188dl">`).join('')}</div>`}).join('');
   openSheet(`<div class="sh"><h3>🍱 식단표</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="row m80n"><button type="button" class="btn ghost sm" data-m80w="-7" aria-label="지난 주">‹</button><span class="m80wk">${dayName68(ws)} ~ ${dayName68(days[6])}${thisWk?' · 이번 주':''}</span><button type="button" class="btn ghost sm" data-m80w="7" aria-label="다음 주">›</button></div>
     <div class="m80g">${rows}</div>${typeof dl188==='function'?dl188():''}
