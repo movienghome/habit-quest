@@ -1,0 +1,38 @@
+/* v13.79 새 스킨 '구름 인디고'(cloud) — 몽글 플래너풍: 선 대신 옅은 면·그림자, 파스텔 칩, 고정폭 숫자. 캘린더 정리는 이 스킨에서만(`:root[data-skin="cloud"]` 밑). */
+:root[data-skin="cloud"]{--bg:#f5f6fb;--panel:#ffffff;--panel2:#f3f4fa;--ink:#1f2433;--muted:#667089;--line:#eceef6;--edge:#dfe3f0;--track:#eceef6;--accent:#4f5bd5;--good:#4f5bd5;--good-soft:#e8eafc;--stage:#e9ebf8;--glass:#d9def2;}
+@media (prefers-color-scheme: dark){:root[data-skin="cloud"]:not([data-theme="light"]){color-scheme:dark;--bg:#12141f;--panel:#1b1e2e;--panel2:#171a28;--ink:#e7e9f5;--muted:#a1a8c2;--line:#2a2e44;--edge:#353a55;--track:#232740;--accent:#98a4ff;--good:#98a4ff;--good-soft:#242a52;--bad:#ffaa4d;--bad-soft:#3a2912;--gold:#f0cf5a;--gold-soft:#383014;--brave:#b79bff;--brave-soft:#2c2347;--stage:#262b48;--glass:#343a5c;}}
+:root[data-skin="cloud"][data-theme="dark"]{color-scheme:dark;--bg:#12141f;--panel:#1b1e2e;--panel2:#171a28;--ink:#e7e9f5;--muted:#a1a8c2;--line:#2a2e44;--edge:#353a55;--track:#232740;--accent:#98a4ff;--good:#98a4ff;--good-soft:#242a52;--bad:#ffaa4d;--bad-soft:#3a2912;--gold:#f0cf5a;--gold-soft:#383014;--brave:#b79bff;--brave-soft:#2c2347;--stage:#262b48;--glass:#343a5c;}
+/* 공통 질감: 카드는 옅은 그림자, 아이콘 단추는 테두리 없는 옅은 면 */
+:root[data-skin="cloud"] .panel{border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 24px rgba(50,60,120,.08)}
+:root[data-skin="cloud"] .ib{border-color:transparent;background:var(--panel2);box-shadow:none;border-radius:12px}
+.hol197{display:none}
+/* ---- 캘린더 정리 (이 스킨에서만) ---- */
+:root[data-skin="cloud"] #calTitle{font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 6px 0 2px}
+:root[data-skin="cloud"] #calMain{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px rgba(50,60,120,.08);overflow:hidden}
+:root[data-skin="cloud"] .mgrid{margin:0 !important;width:100% !important;gap:0;border:0;background:var(--panel)}
+:root[data-skin="cloud"] .wh{background:var(--panel);border:0;font:600 10px 'DejaVu Sans Mono',ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);padding:9px 0 6px}
+:root[data-skin="cloud"] .mc{background:var(--panel);border:0;border-top:1px solid var(--line);border-right:1px solid var(--line);padding:4px 3px}
+:root[data-skin="cloud"] .mc.other{background:var(--panel)}
+:root[data-skin="cloud"] .mc.other .dn{color:var(--muted);opacity:.5}
+:root[data-skin="cloud"] .mc .dn{font:500 11.5px 'DejaVu Sans Mono',ui-monospace,monospace;color:var(--ink)}
+:root[data-skin="cloud"] .mc.sun197 .dn,:root[data-skin="cloud"] .mc.hday197 .dn{color:#d1587a}
+:root[data-skin="cloud"][data-theme="dark"] .mc.sun197 .dn,:root[data-skin="cloud"][data-theme="dark"] .mc.hday197 .dn{color:#ff8fb0}
+:root[data-skin="cloud"] .mc.today .dn{background:var(--accent);color:#fff;border-radius:999px;padding:1px 6px}
+:root[data-skin="cloud"][data-theme="dark"] .mc.today .dn{color:#12141f}
+:root[data-skin="cloud"] .mc.sel{outline:0;background:var(--good-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+:root[data-skin="cloud"] .mc .hol197{display:block;font-size:8.5px;line-height:1.2;color:#d1587a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-skin="cloud"][data-theme="dark"] .mc .hol197{color:#ff8fb0}
+/* 칩: 회색 막대·아이콘 대신 옅은 색 면 + 글자 (끝낸 칩의 ✓·취소선·점선 규칙은 그대로) */
+:root[data-skin="cloud"] .mc .cchip{border-left:0 !important;border-radius:6px;background:color-mix(in srgb,var(--lc70,#6b7aa8) 16%,var(--panel)) !important;color:var(--ink);box-shadow:none}
+:root[data-skin="cloud"] .mc .cchip .ck58{display:none}
+/* 폰 머리 줄: 제목 한 줄 + 보기 세그먼트(한 번 눌러 바꾸기) */
+:root[data-skin="cloud"] body.cal62 .calbar2{flex-wrap:wrap;gap:6px;padding-bottom:6px}
+:root[data-skin="cloud"] body.cal62 #calTitle{order:-1;flex:1 1 120px}
+:root[data-skin="cloud"] body.cal62 .calbar2 [data-calnav],:root[data-skin="cloud"] body.cal62 #c76tasks,:root[data-skin="cloud"] body.cal62 .calbar2 .ib.wide:not(#cal62v){order:1}
+:root[data-skin="cloud"] body.cal62 #cal62v{display:none !important}
+:root[data-skin="cloud"] body.cal62 #calModes{display:inline-flex !important;order:2;background:var(--track);border-radius:13px;padding:3px;gap:1px}
+:root[data-skin="cloud"] body.cal62 #calModes button{border:0;background:transparent;border-radius:10px;padding:6px 9px;font-size:12.5px;font-weight:600;color:var(--muted)}
+:root[data-skin="cloud"] body.cal62 #calModes button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(40,50,100,.18)}
+:root[data-skin="cloud"] body.cal62 #calFilterBtn,:root[data-skin="cloud"] body.cal62 #calTrayBtn,:root[data-skin="cloud"] body.cal62 .deck127b,:root[data-skin="cloud"] body.cal62 #cal62m{order:3}
+:root[data-skin="cloud"] .deck127b small{display:none}
+:root[data-skin="cloud"] .deck127b{padding:0 8px}
