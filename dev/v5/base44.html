@@ -591,7 +591,7 @@ details.acc .bd ul{margin:0;padding-left:18px;display:grid;gap:4px}
         <div class="panel"><div class="ptitle"><h2>행동 순위</h2><div class="row"><button class="chipbtn" data-rk="brave">⚡ 용기</button><button class="chipbtn g" data-rk="good">▲ 좋은</button><button class="chipbtn b" data-rk="bad">▼ 나쁜</button></div></div><div class="rank" id="rankList"></div><div class="small muted" id="rankZero" style="margin-top:8px"></div></div>
       </div>
       <div class="stack">
-        <div class="panel"><div class="ptitle"><h2>컨디션 달력</h2><span class="tiny muted">최근 12주 · 진할수록 좋은 날, 점은 용기 · 칸을 누르면 자세히</span></div><div class="heat" id="heat"></div></div>
+        <div class="panel"><div class="ptitle"><h2>컨디션 달력</h2><span class="tiny muted">최근 12주</span></div><div class="heat" id="heat"></div><div id="heatLg"></div></div>
         <div class="panel"><div class="ptitle"><h2>영역별 평균</h2><span class="tiny muted" id="areaCmpLbl"></span></div><div class="rank" id="areaAvg"></div></div>
         <div class="panel"><div class="ptitle"><h2>구슬</h2><span class="tiny muted">지금까지 모은 것</span></div><div class="rank" id="marbleStats"></div></div>
       </div>
@@ -1430,7 +1430,7 @@ function renderJars(){
   $('jarHint').textContent=pj?pj.hint:'';
   const jv=C.jars.find(j=>j.id===ui.jarView);
   $('notesTitle').textContent=(jv?jv.name:'')+' 병 기록';
-  if(jv){const cnt={};marblesOf(jv.id).forEach(t=>cnt[t]=(cnt[t]||0)+1);$('jarLegend').innerHTML=jv.types.map(t=>`<span>${mGlyph(t)} ${esc(t.name)} <b class="num">${cnt[t.id]||0}</b></span>`).join('')}
+  if(jv){const cnt={};marblesOf(jv.id).forEach(t=>cnt[t]=(cnt[t]||0)+1);$('jarLegend').innerHTML=jv.types.map(t=>`<span class="lgi">${mGlyph(t)} ${esc(t.name)} <b class="num">${cnt[t.id]||0}</b></span>`).join('')}
   const notes=[];Object.values(DAYS).forEach(d=>(d.entries||[]).forEach(e=>{if(e.jar===ui.jarView)notes.push({date:d.date,e})}));
   notes.sort((a,b)=>(b.date+b.e.t).localeCompare(a.date+a.e.t));
   $('jarNotes').innerHTML=notes.length&&jv?notes.slice(0,200).map(n=>`<li>${mGlyph(typeOf(jv,n.e.mt))}<span>${esc(n.e.note||n.e.name)}${n.e.note&&n.e.kind!=='jar'?`<span class="d"> · ${esc(n.e.name)}</span>`:''}<span class="d num"> · ${fmtD(n.date)} ${esc(n.e.t)}</span></span><button class="x" data-rm="${n.e.id}" data-date="${n.date}" aria-label="구슬 빼기">×</button></li>`).join(''):'<li class="empty" style="display:block;border:0">아직 넣은 구슬이 없어요.</li>';
@@ -1458,7 +1458,7 @@ function renderStats(){
   for(let w=0;w<12;w++)for(let d=0;d<7;d++){const k=addDays(start,w*7+d);if(k>end)continue;const dd=DAYS[k],has=dd&&hasData(dd),v=has?overallOf(dd):0,br=has&&dd.entries.some(isBrave);
     cells+=`<rect x="${30+w*(cs+3)}" y="${4+d*(cs+3)}" width="${cs}" height="${cs}" rx="3" fill="${has?'var(--accent)':'var(--track)'}" fill-opacity="${has?(.15+v/100*.85).toFixed(2):1}"><title>${k} ${has?'컨디션 '+v:'기록 없음'}</title></rect>${br?`<circle cx="${30+w*(cs+3)+cs/2}" cy="${4+d*(cs+3)+cs/2}" r="2.6" fill="var(--panel)" stroke="var(--brave)" stroke-width="1.5"/>`:''}`}
   const lbl=['월','','수','','금','','일'].map((l,i)=>`<text x="0" y="${4+i*(cs+3)+11}" font-size="10" fill="var(--muted)">${l}</text>`).join('');
-  $('heat').innerHTML=`<svg viewBox="0 0 ${30+12*(cs+3)} ${4+7*(cs+3)}">${lbl}${cells}</svg>`;
+  $('heat').innerHTML=`<svg viewBox="0 0 ${30+12*(cs+3)} ${4+7*(cs+3)}">${lbl}${cells}</svg>`;$('heatLg').innerHTML=lg203([{k:'fill',c:'var(--accent)',t:'진할수록 좋은 날'},{k:'g',g:'•',t:'용기 낸 날'}],'칸을 누르면 자세히');
   // 영역 평균
   const prevDs=R==='all'?[]:lastNDates(R*2).slice(0,R).map(k=>DAYS[k]).filter(d=>d&&hasData(d));
   $('areaCmpLbl').textContent=R==='all'?'':'오른쪽 숫자는 그 전 '+R+'일 대비';

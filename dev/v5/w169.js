@@ -59,7 +59,7 @@ function calendar169(){const td=gk76(),P=period(),an=IM169.anchor||td,s0=wkS71()
     <div class="ch169"><button type="button" class="nv" data-i169="prev" aria-label="${IM169.mo?'이전 달':'이전 주'}">‹</button><b class="lb">${P.lab}</b><button type="button" class="nv" data-i169="next" aria-label="${IM169.mo?'다음 달':'다음 주'}">›</button><span class="gr"></span>
       <button type="button" class="chipbtn" data-i169="today">오늘</button><button type="button" class="chipbtn" data-i169="mode" aria-pressed="${IM169.mo}">${IM169.mo?'주로 ▴':'월로 ▾'}</button></div>
     <div class="wd169" aria-hidden="true">${head}</div><div class="gd169">${cells.join('')}</div>
-    <p class="lg169"><span>✓ 참음</span><span>✕ 못 참음</span><span>◌ 참는 중</span><span class="gr"></span>${['a','f','b'].map(f=>`<button type="button" class="chipbtn" data-i169f="${f}" aria-pressed="${IM169.f===f}">${f==='a'?'전체':IK110[f][0]}</button>`).join('')}</p></section>`}
+    <p class="lg169"><span class="lgi"><b class="lgg">✓</b>참음</span><span class="lgi"><b class="lgg">✕</b>못 참음</span><span class="lgi"><b class="lgg">◌</b>참는 중</span><span class="gr"></span>${['a','f','b'].map(f=>`<button type="button" class="chipbtn" data-i169f="${f}" aria-pressed="${IM169.f===f}">${f==='a'?'전체':IK110[f][0]}</button>`).join('')}</p></section>`}
 function day169(){const td=gk76(),sd=IM169.sel||td,pend=new Set(recent110().filter(z=>z.s==='p').map(z=>z.x.id));
   const L=list110(sd).filter(x=>flt(x)&&!pend.has(x.id)).map(x=>({k:sd,x,s:st110(x)}));const st=dstat(sd);
   const ttl=sd===td?'오늘 결과':sd===addDays(td,-1)?'어제':md(sd);

@@ -69,7 +69,7 @@ function panel(){const n=ui.tr192||30,k=dateKey(),cur=stats(range(k,n)),prev=sta
     row('⚖','몸무게',wS,cur.w!=null?f1(cur.w):'—','kg 7일 평균',cur.w!=null&&wPrev!=null?`${wS[0]} ${f1(Math.abs(cur.w-wPrev))}kg (${n}일 전 ${f1(wPrev)})`:'비교할 앞 기록이 없어요',
       `${goal!=null?`목표 ${f1(goal)}kg${left!=null?(left>0?`까지 ${f1(left)}kg`:' 도착 ✓'):''}`:'<button type="button" class="linkbtn" data-wg192="1">🎯 목표 정하기</button>'}${sp!=null?` · 4주 속도 주 ${sp<0?'−':'+'}${f1(Math.abs(sp))}kg`:''}${eta?`<br>이대로면 <b>${eta.slice(0,4)!==k.slice(0,4)?eta.slice(0,4)+'년 ':''}${+eta.slice(5,7)}월 ${+eta.slice(8)<=10?'초':+eta.slice(8)<=20?'중순':'말'}</b> 도착`:''}`,spark(wkW,goal,true),'')];
   return `<div class="panel" id="tr192"><div class="ptitle"><h2>📈 먹기 · 잠 · 움직임</h2><span class="row" style="gap:4px">${[7,30,90].map(x=>`<button type="button" class="chipbtn" data-tr192="${x}" aria-pressed="${n===x}">${x}일</button>`).join('')}</span></div>
-    <p class="tiny muted" style="margin:-2px 0 8px">막대 = 주마다 평균(8주) · 점선 = 흐름 방향 · ▲▼는 그 앞 ${n}일과 비교</p><div class="tr192">${rows.join('')}</div>
+    ${lg203([{k:'bar',c:'var(--accent)',t:'주마다 평균(8주)'},{k:'dash',c:'var(--muted)',t:'흐름 방향'},{k:'g',g:'▲▼',t:`앞 ${n}일과 비교`}])}<div class="tr192">${rows.join('')}</div>
     ${tt.length?`<div class="tip191"><b>💡 요즘 흐름</b> · ${tt.join(' ')}</div>`:''}</div>`}
 function renderTr(){const v=document.querySelector('[data-view="body"]');if(!v||curView()!=='body')return;const h=panel();let el=$('tr192');
   if(!el){const b=$('bg191');if(b)b.insertAdjacentHTML('afterend',h);else{const a=$('wStats')&&$('wStats').closest('.panel');if(a)a.insertAdjacentHTML('beforebegin',h);else v.insertAdjacentHTML('afterbegin',h)}}
@@ -123,7 +123,7 @@ function wchart192(){
   const hits=pts.map((p,i)=>`<rect class="ht162" x="${(X(i)-sx/2).toFixed(1)}" y="${pt}" width="${sx.toFixed(1)}" height="${ih}" fill="transparent" data-ty="w" data-k="${p.date}" data-x="${X(i).toFixed(1)}"/>`).join('');
   const svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="몸무게 추세 그래프" style="display:block;min-width:0;max-width:100%;height:auto">${grid}${area}${gl}${wk}${line}${dots}${last}${xt}<line class="gl162" y1="${pt}" y2="${pt+ih}" x1="0" x2="0" visibility="hidden" stroke="var(--muted)"/>${hits}</svg>`;
   const chips=[[30,'30일'],[90,'90일'],[180,'반년'],['all','전체']].map(([v,l])=>`<button type="button" class="chipbtn${R===v?' on':''}" data-wr192="${v}" aria-pressed="${R===v}">${l}</button>`).join('');
-  const leg=`<p class="tiny muted" style="margin:4px 0 0"><b style="color:var(--accent)">━</b> 7일 평균 · ○ 그날 몸무게${g!=null?' · <span style="color:var(--good)">┅</span> 목표':''}${wk?' · <span style="color:var(--good)">┄</span> 이번 주 평균 목표':''} · 눌러 보면 숫자</p>`;
+  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균'},{k:'dot',c:'var(--muted)',t:'그날 몸무게'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],'점·선을 눌러 보면 숫자');
   return `<div class="row" style="gap:4px;margin:0 0 4px;justify-content:flex-end">${chips}</div>${svg}${leg}`}
 renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1'}}catch(e){console.error(e)}return r}})(renderBody);
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-wr192]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.wr192;ui.wr192=v==='all'?'all':+v;renderBody()},true);

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.84</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.85</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1384a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1385a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3818,6 +3818,16 @@ div.st65b:hover{background:var(--panel)}
 .sum202 .it b{font-weight:700;margin-left:1px}
 .sum202 em{font-style:normal;font-size:12px;font-weight:700;margin-left:1px;color:var(--accent)}
 .sum202 .st{color:var(--muted);font-size:12px}
+
+/* v13.85 (w203): 범례 공통 — 요소마다 테두리 칩, 견본+글자 한 덩어리(줄바꿈은 칩 단위), 안내 문구는 칩 밖 */
+.lgw203{margin:8px 0 0}
+.lgd{display:flex;flex-wrap:wrap;gap:6px;margin:0;align-items:center}
+.lgi{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 10px 3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:11.5px;line-height:1.3;color:var(--muted)}
+.lgi .lgs{flex:none;display:block}
+.lgi .lgg{font-size:12px;line-height:1;color:var(--ink)}
+.lgn{margin:5px 2px 0;font-size:11px;color:var(--muted)}
+.legend.lgd{margin-top:8px}
+.lg169.lgd{margin:8px 0 0}
 </style>
 
 <header class="hud" id="hud">
@@ -3954,7 +3964,7 @@ div.st65b:hover{background:var(--panel)}
         <div class="panel"><div class="ptitle"><h2>행동 순위</h2><div class="row"><button class="chipbtn" data-rk="brave">⚔️ 용기</button><button class="chipbtn g" data-rk="good">▲ 좋은</button><button class="chipbtn b" data-rk="bad">▼ 나쁜</button></div></div><div class="rank" id="rankList"></div><div class="small muted" id="rankZero" style="margin-top:8px"></div></div>
       </div>
       <div class="stack">
-        <div class="panel"><div class="ptitle"><h2>컨디션 달력</h2><span class="tiny muted">최근 12주 · 진할수록 좋은 날, 점은 용기 · 칸을 누르면 자세히</span></div><div class="heat" id="heat"></div></div>
+        <div class="panel"><div class="ptitle"><h2>컨디션 달력</h2><span class="tiny muted">최근 12주</span></div><div class="heat" id="heat"></div><div id="heatLg"></div></div>
         <div class="panel"><div class="ptitle"><h2>영역별 평균</h2><span class="tiny muted" id="areaCmpLbl"></span></div><div class="rank" id="areaAvg"></div></div>
         <div class="panel"><div class="ptitle"><h2>구슬</h2><span class="tiny muted">지금까지 모은 것</span></div><div class="rank" id="marbleStats"></div></div>
       </div>
@@ -4934,7 +4944,7 @@ function renderJars(){
   $('jarHint').textContent=pj?pj.hint:'';
   const jv=C.jars.find(j=>j.id===ui.jarView);
   $('notesTitle').textContent=(jv?jv.name:'')+' 병 기록';
-  if(jv){const cnt={};marblesOf(jv.id).forEach(t=>cnt[t]=(cnt[t]||0)+1);$('jarLegend').innerHTML=jv.types.map(t=>`<span>${mGlyph(t)} ${esc(t.name)} <b class="num">${cnt[t.id]||0}</b></span>`).join('')}
+  if(jv){const cnt={};marblesOf(jv.id).forEach(t=>cnt[t]=(cnt[t]||0)+1);$('jarLegend').innerHTML=jv.types.map(t=>`<span class="lgi">${mGlyph(t)} ${esc(t.name)} <b class="num">${cnt[t.id]||0}</b></span>`).join('')}
   const notes=[];Object.values(DAYS).forEach(d=>(d.entries||[]).forEach(e=>{if(e.jar===ui.jarView)notes.push({date:d.date,e})}));
   notes.sort((a,b)=>(b.date+b.e.t).localeCompare(a.date+a.e.t));
   $('jarNotes').innerHTML=notes.length&&jv?notes.slice(0,200).map(n=>`<li>${mGlyph(typeOf(jv,n.e.mt))}<span>${esc(n.e.note||n.e.name)}${n.e.note&&n.e.kind!=='jar'?`<span class="d"> · ${esc(n.e.name)}</span>`:''}<span class="d num"> · ${fmtD(n.date)} ${esc(n.e.t)}</span></span><button class="x" data-rm="${n.e.id}" data-date="${n.date}" aria-label="구슬 빼기">×</button></li>`).join(''):'<li class="empty" style="display:block;border:0">아직 넣은 구슬이 없어요.</li>';
@@ -4962,7 +4972,7 @@ function renderStats(){
   for(let w=0;w<12;w++)for(let d=0;d<7;d++){const k=addDays(start,w*7+d);if(k>end)continue;const dd=DAYS[k],has=dd&&hasData(dd),v=has?overallOf(dd):0,br=has&&dd.entries.some(isBrave);
     cells+=`<rect x="${30+w*(cs+3)}" y="${4+d*(cs+3)}" width="${cs}" height="${cs}" rx="3" fill="${has?'var(--accent)':'var(--track)'}" fill-opacity="${has?(.15+v/100*.85).toFixed(2):1}"><title>${k} ${has?'컨디션 '+v:'기록 없음'}</title></rect>${br?`<circle cx="${30+w*(cs+3)+cs/2}" cy="${4+d*(cs+3)+cs/2}" r="2.6" fill="var(--panel)" stroke="var(--brave)" stroke-width="1.5"/>`:''}`}
   const lbl=['월','','수','','금','','일'].map((l,i)=>`<text x="0" y="${4+i*(cs+3)+11}" font-size="10" fill="var(--muted)">${l}</text>`).join('');
-  $('heat').innerHTML=`<svg viewBox="0 0 ${30+12*(cs+3)} ${4+7*(cs+3)}">${lbl}${cells}</svg>`;
+  $('heat').innerHTML=`<svg viewBox="0 0 ${30+12*(cs+3)} ${4+7*(cs+3)}">${lbl}${cells}</svg>`;$('heatLg').innerHTML=lg203([{k:'fill',c:'var(--accent)',t:'진할수록 좋은 날'},{k:'g',g:'•',t:'용기 낸 날'}],'칸을 누르면 자세히');
   // 영역 평균
   const prevDs=R==='all'?[]:lastNDates(R*2).slice(0,R).map(k=>DAYS[k]).filter(d=>d&&hasData(d));
   $('areaCmpLbl').textContent=R==='all'?'':'오른쪽 숫자는 그 전 '+R+'일 대비';
@@ -23332,7 +23342,7 @@ function calendar169(){const td=gk76(),P=period(),an=IM169.anchor||td,s0=wkS71()
     <div class="ch169"><button type="button" class="nv" data-i169="prev" aria-label="${IM169.mo?'이전 달':'이전 주'}">‹</button><b class="lb">${P.lab}</b><button type="button" class="nv" data-i169="next" aria-label="${IM169.mo?'다음 달':'다음 주'}">›</button><span class="gr"></span>
       <button type="button" class="chipbtn" data-i169="today">오늘</button><button type="button" class="chipbtn" data-i169="mode" aria-pressed="${IM169.mo}">${IM169.mo?'주로 ▴':'월로 ▾'}</button></div>
     <div class="wd169" aria-hidden="true">${head}</div><div class="gd169">${cells.join('')}</div>
-    <p class="lg169"><span>✓ 참음</span><span>✕ 못 참음</span><span>◌ 참는 중</span><span class="gr"></span>${['a','f','b'].map(f=>`<button type="button" class="chipbtn" data-i169f="${f}" aria-pressed="${IM169.f===f}">${f==='a'?'전체':IK110[f][0]}</button>`).join('')}</p></section>`}
+    <p class="lg169"><span class="lgi"><b class="lgg">✓</b>참음</span><span class="lgi"><b class="lgg">✕</b>못 참음</span><span class="lgi"><b class="lgg">◌</b>참는 중</span><span class="gr"></span>${['a','f','b'].map(f=>`<button type="button" class="chipbtn" data-i169f="${f}" aria-pressed="${IM169.f===f}">${f==='a'?'전체':IK110[f][0]}</button>`).join('')}</p></section>`}
 function day169(){const td=gk76(),sd=IM169.sel||td,pend=new Set(recent110().filter(z=>z.s==='p').map(z=>z.x.id));
   const L=list110(sd).filter(x=>flt(x)&&!pend.has(x.id)).map(x=>({k:sd,x,s:st110(x)}));const st=dstat(sd);
   const ttl=sd===td?'오늘 결과':sd===addDays(td,-1)?'어제':md(sd);
@@ -24945,7 +24955,7 @@ function panel(){const n=ui.tr192||30,k=dateKey(),cur=stats(range(k,n)),prev=sta
     row('⚖','몸무게',wS,cur.w!=null?f1(cur.w):'—','kg 7일 평균',cur.w!=null&&wPrev!=null?`${wS[0]} ${f1(Math.abs(cur.w-wPrev))}kg (${n}일 전 ${f1(wPrev)})`:'비교할 앞 기록이 없어요',
       `${goal!=null?`목표 ${f1(goal)}kg${left!=null?(left>0?`까지 ${f1(left)}kg`:' 도착 ✓'):''}`:'<button type="button" class="linkbtn" data-wg192="1">🎯 목표 정하기</button>'}${sp!=null?` · 4주 속도 주 ${sp<0?'−':'+'}${f1(Math.abs(sp))}kg`:''}${eta?`<br>이대로면 <b>${eta.slice(0,4)!==k.slice(0,4)?eta.slice(0,4)+'년 ':''}${+eta.slice(5,7)}월 ${+eta.slice(8)<=10?'초':+eta.slice(8)<=20?'중순':'말'}</b> 도착`:''}`,spark(wkW,goal,true),'')];
   return `<div class="panel" id="tr192"><div class="ptitle"><h2>📈 먹기 · 잠 · 움직임</h2><span class="row" style="gap:4px">${[7,30,90].map(x=>`<button type="button" class="chipbtn" data-tr192="${x}" aria-pressed="${n===x}">${x}일</button>`).join('')}</span></div>
-    <p class="tiny muted" style="margin:-2px 0 8px">막대 = 주마다 평균(8주) · 점선 = 흐름 방향 · ▲▼는 그 앞 ${n}일과 비교</p><div class="tr192">${rows.join('')}</div>
+    ${lg203([{k:'bar',c:'var(--accent)',t:'주마다 평균(8주)'},{k:'dash',c:'var(--muted)',t:'흐름 방향'},{k:'g',g:'▲▼',t:`앞 ${n}일과 비교`}])}<div class="tr192">${rows.join('')}</div>
     ${tt.length?`<div class="tip191"><b>💡 요즘 흐름</b> · ${tt.join(' ')}</div>`:''}</div>`}
 function renderTr(){const v=document.querySelector('[data-view="body"]');if(!v||curView()!=='body')return;const h=panel();let el=$('tr192');
   if(!el){const b=$('bg191');if(b)b.insertAdjacentHTML('afterend',h);else{const a=$('wStats')&&$('wStats').closest('.panel');if(a)a.insertAdjacentHTML('beforebegin',h);else v.insertAdjacentHTML('afterbegin',h)}}
@@ -24999,7 +25009,7 @@ function wchart192(){
   const hits=pts.map((p,i)=>`<rect class="ht162" x="${(X(i)-sx/2).toFixed(1)}" y="${pt}" width="${sx.toFixed(1)}" height="${ih}" fill="transparent" data-ty="w" data-k="${p.date}" data-x="${X(i).toFixed(1)}"/>`).join('');
   const svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="몸무게 추세 그래프" style="display:block;min-width:0;max-width:100%;height:auto">${grid}${area}${gl}${wk}${line}${dots}${last}${xt}<line class="gl162" y1="${pt}" y2="${pt+ih}" x1="0" x2="0" visibility="hidden" stroke="var(--muted)"/>${hits}</svg>`;
   const chips=[[30,'30일'],[90,'90일'],[180,'반년'],['all','전체']].map(([v,l])=>`<button type="button" class="chipbtn${R===v?' on':''}" data-wr192="${v}" aria-pressed="${R===v}">${l}</button>`).join('');
-  const leg=`<p class="tiny muted" style="margin:4px 0 0"><b style="color:var(--accent)">━</b> 7일 평균 · ○ 그날 몸무게${g!=null?' · <span style="color:var(--good)">┅</span> 목표':''}${wk?' · <span style="color:var(--good)">┄</span> 이번 주 평균 목표':''} · 눌러 보면 숫자</p>`;
+  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균'},{k:'dot',c:'var(--muted)',t:'그날 몸무게'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],'점·선을 눌러 보면 숫자');
   return `<div class="row" style="gap:4px;margin:0 0 4px;justify-content:flex-end">${chips}</div>${svg}${leg}`}
 renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1'}}catch(e){console.error(e)}return r}})(renderBody);
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-wr192]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.wr192;ui.wr192=v==='all'?'all':+v;renderBody()},true);
@@ -25383,6 +25393,23 @@ renderReview59=function(){const r=_rr.apply(this,arguments);try{deco()}catch(e){
 window.deco202=deco;
 })();
 
+
+/* v13.85 (w203): 범례(그래프·달력 아래 '견본 + 글자' 설명) 공통 부품 — 사용자 12/6 "범례는 요소마다 구분을 확실히"
+   · lg203(items,note): items=[{k:'line|dash|dots|dot|bar|fill|ring|g',c:색변수,t:글자,g:글자견본}] → 요소마다 테두리 칩(견본+글자가 한 덩어리·nowrap, 줄바꿈은 칩 단위)
+   · 안내 문구(note, 예 '눌러 보면 숫자')는 칩 밖 별도 줄 `.lgn`. 견본은 모양(선/점선/점/막대)이 달라 색만으로 구분하지 않음.
+   · 새 범례를 만들 땐 직접 ' · '로 잇지 말고 이 함수를 쓸 것(몸무게 그래프 w192·충동 달력 w169·유리병·컨디션 달력). */
+function lg203(items,note){
+  const S=(k,c)=>{c=c||'var(--muted)';
+    const b={line:`<path d="M1 6H21" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`,
+      dash:`<path d="M1 6H21" stroke="${c}" stroke-width="1.8" stroke-dasharray="6 4"/>`,
+      dots:`<path d="M1 6H21" stroke="${c}" stroke-width="3" stroke-dasharray="2 3"/>`,
+      dot:`<circle cx="11" cy="6" r="3.4" fill="var(--panel)" stroke="${c}" stroke-width="1.5"/>`,
+      bar:`<rect x="5" y="1" width="12" height="10" rx="2" fill="${c}" opacity=".55"/>`,
+      fill:`<rect x="5" y="1" width="12" height="10" rx="3" fill="${c}"/>`,
+      ring:`<rect x="5.5" y="1.5" width="11" height="9" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/>`}[k];
+    return b?`<svg class="lgs" viewBox="0 0 22 12" width="22" height="12" aria-hidden="true">${b}</svg>`:''};
+  const esc_=x=>String(x==null?'':x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  return `<div class="lgw203"><div class="lgd" role="list">${items.filter(Boolean).map(it=>`<span class="lgi" role="listitem">${it.k==='g'?`<b class="lgg"${it.c?` style="color:${it.c}"`:''} aria-hidden="true">${esc_(it.g)}</b>`:S(it.k,it.c)}<span>${it.h?it.t:esc_(it.t)}</span></span>`).join('')}</div>${note?`<p class="lgn">${esc_(note)}</p>`:''}</div>`}
 
 route();boot();
 </script>
