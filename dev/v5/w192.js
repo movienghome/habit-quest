@@ -99,8 +99,9 @@ function wchart192(){
   const vs=pts.flatMap(p=>[p.w,p.a]).filter(v=>v!=null);if(!vs.length)return '<div class="empty">이 기간엔 몸무게 기록이 없어요.</div>';
   const g=C.weight.goal;let lo=Math.min(...vs),hi=Math.max(...vs),gOff=0;
   if(g!=null){if(g>=lo-(hi-lo)*0.6-1&&g<=hi+(hi-lo)*0.6+1){lo=Math.min(lo,g);hi=Math.max(hi,g)}else gOff=g<lo?-1:1}
-  // v13.87~89: 세로 눈금 1kg(옛: 0.5kg+자동 확대) · 범위는 데이터에 딱 맞춤(위아래 빈 칸 없음 — 감량하면 범위가 같이 내려감), 너무 납작해지지 않게 최소 3kg · 1kg 눈금일 땐 0.5kg 옅은 점선.
-  let mn=Math.floor(lo-0.3),mx=Math.ceil(hi+0.3),k5=0;while(mx-mn<3){if(k5++%2)mx++;else mn--}
+  // v13.87~89: 세로 눈금 1kg(옛: 0.5kg+자동 확대) · 범위는 데이터에 딱 맞춤(7일 평균은 창 앞 기록까지 섞여 데이터 최고보다 높을 수 있음)(위아래 빈 칸 없음 — 감량하면 범위가 같이 내려감), 너무 납작해지지 않게 최소 3kg · 1kg 눈금일 땐 0.5kg 옅은 점선.
+  let mn=Math.floor(lo-0.3),mx=Math.ceil(hi-0.001),k5=0;  // 위는 여백 없이 올림(여백 0.3을 더하면 평균 89.78 → 90.08 → 91로 한 칸 빔 — 12/6 사용자 PC), 아래는 막대가 보이게 0.3 여백
+  while(mx-mn<3){if(k5++%2)mx++;else mn--}
   const step=mx-mn<=8?1:mx-mn<=16?2:5;if(step>1){mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step}
   const bars=N<=100;
   const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=46,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
