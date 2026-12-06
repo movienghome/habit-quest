@@ -63,9 +63,8 @@ openSheet=(function(prev){return function(){const r=prev.apply(this,arguments);
 menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&t.status===0&&t.rep&&t.rep.f==='x'&&Array.isArray(items)&&items.some(i=>i&&i.keep&&i.l==='🗑 삭제')&&!items.some(i=>i&&/하그둘 꼬리표/.test(i.l||''))){
-      items=[{l:t.hg99?'🤝 하그둘 꼬리표 끄기':'🤝 하그둘 꼬리표 켜기 <small class="muted">끝낼 때 만남이면 표시</small>',
-        f:()=>{try{tsRead()}catch(z){}const u=TASKS[t.id]||t;if(u.hg99)delete u.hg99;else u.hg99=1;saveTask(u);
-          toast(u.hg99?'🤝 끝낼 때 아래 알림에서 "하그둘 만남"을 표시할 수 있어요':'🤝 꼬리표를 껐어요');render()}},'-'].concat(items)}}catch(e){console.error(e)}
+      items=[{l:'🤝 하그둘 꼬리표 달기 <small class="muted">만나는 날을 고르면 그 날 제목이 \'하나 그리고 둘\'로</small>',
+        f:()=>{try{tsRead()}catch(z){}hgPick120(t.id)}},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 function hgOn99(e){try{if(!e||e.tid==null)return false;const t=TASKS[e.tid];return !!(t&&t.hg99&&t.rep&&t.rep.f==='x')}catch(x){return false}}
 snack=(function(prev){return function(e,date){const r=prev.apply(this,arguments);

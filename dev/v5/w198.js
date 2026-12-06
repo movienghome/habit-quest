@@ -18,7 +18,7 @@ function slOf198(e){SL198=null;
     const t=TASKS[el.dataset.ctask];if(!t||!wx91(t))return;const k=srcDate91(el);if(k&&t.sl91&&t.sl91[k]!==undefined)SL198={id:t.id,k}}catch(x){}}
 // 마우스 오른쪽 단추는 pointerdown 때 메뉴가 열리고(contextmenu보다 먼저) 폰 꾹은 contextmenu로 열려서 둘 다에서 누른 블록을 기억. 다른 곳을 누르면 지워짐.
 addEventListener('pointerdown',slOf198,true);addEventListener('contextmenu',slOf198,true);
-let TM198=null;
+let TM198=null;window.ms198=()=>MS198;
 taskMenu61=(function(prev){return function(t,x,y){const s=SL198;SL198=null;MS198=(s&&t&&s.id===t.id)?s:null;
   TM198=(t&&t.status===0&&!t.rid&&!t.rstep&&!(typeof isCare76==='function'&&isCare76(t))&&!(typeof isRtKid71==='function'&&isRtKid71(t)))?t:null;
   try{return prev.apply(this,arguments)}finally{MS198=null;TM198=null}}})(taskMenu61);
@@ -27,13 +27,14 @@ function tidy198(){const m=$('m61');if(!m)return;
   const T=b=>b.textContent.replace(/\s+/g,' ').trim();
   const cls=b=>{const x=T(b);
     if(/^✎ 열기/.test(x))return 'open';if(/^✓ 끝내기/.test(x))return 'done';
-    if((/안\/못 함|미루기|건너뛰기/.test(x))&&!/^⏩ 다음 주 월요일/.test(x))return 'move';
+    if((/안\/못 함|미루기|건너뛰기|하그둘 꼬리표/.test(x))&&!/^⏩ 다음 주 월요일/.test(x))return 'move';
     if(/^📦 묶음에 넣기/.test(x))return 'pack';if(/^📄 복사해서 새로/.test(x))return 'copy';if(/^🗑 지우기/.test(x))return 'del';
     if(/^(🌱|😶|☝|🎯)/.test(x))return 'stuck';return 'more'};
   const bs=[...m.querySelectorAll(':scope > button[role="menuitem"]')],g={};bs.forEach(b=>{(g[cls(b)]=g[cls(b)]||[]).push(b)});
   m.querySelectorAll(':scope > hr').forEach(h=>h.remove());
   const hr=()=>document.createElement('hr'),sub=(k,l,list)=>{if(!list||!list.length)return [];const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.className='sub198';b.dataset.sub198=k;b.setAttribute('aria-expanded','false');
     b.innerHTML=`${l} <span class="ar198" aria-hidden="true">▸</span>`;list.forEach(x=>{x.classList.add('in198');x.hidden=true;x.dataset.g198=k});return [b,...list]};
+  if(g.move)g.move.sort((a,b)=>/하그둘 꼬리표/.test(T(a))-/하그둘 꼬리표/.test(T(b)));
   const seq=[...(g.open||[]),...(g.move||[]).length?[hr(),...g.move]:[],hr(),...(g.pack||[]),...(g.copy||[]),...sub('stuck','😶 막힐 때',g.stuck),...sub('more','⋯ 더 보기',g.more),...(g.del||[]).length?[hr(),...g.del]:[]];
   (g.done||[]).forEach(b=>{b.hidden=true;seq.push(b)});
   seq.forEach(n=>m.appendChild(n))}

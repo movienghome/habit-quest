@@ -106,10 +106,10 @@ menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&Array.isArray(items)){
       if(t.status===0&&t.rep&&t.rep.f==='x'){
-        items=items.map(i=>i&&/하그둘 꼬리표/.test(i.l||'')?{l:'🤝 하그둘 만남 날 정하기 <small class="muted">그 날을 하그둘 일정으로</small>',f:()=>hgPick120(t.id)}:i);
+        items=items.map(i=>i&&!i.h208&&/하그둘 꼬리표/.test(i.l||'')?{l:'🤝 하그둘 만남 날 정하기 <small class="muted">그 날을 하그둘 일정으로</small>',f:()=>hgPick120(t.id)}:i);
         if(!items.some(i=>i&&/정한 날·시간/.test(i.l||'')))items=[{l:'📌 정한 날·시간 고치기',f:()=>{try{tsRead()}catch(z){}closeSheet();wkSheet105(t.id)}}].concat(items)}
       if(t.status===0&&t.hg119&&TASKS[t.hg119]&&!items.some(i=>i&&/시나리오 쓰기 날로/.test(i.l||'')))
-        items=[{l:`↩ ${esc(TASKS[t.hg119].title)} 날로 되돌리기`+' <small class="muted">시나리오 쓰기 날로 되돌리기</small>',f:()=>hgBack120(t.id)},'-'].concat(items)}}catch(e){console.error(e)}
+        items=[{l:`🤝 하그둘 꼬리표 끄기 <small class="muted">${esc(TASKS[t.hg119].title)} 날로 되돌리기 · 시나리오 쓰기 날로 되돌리기</small>`,f:()=>hgBack120(t.id)},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 /* ---- ⑤ 주 N회 창: 최소 횟수·정한 날 줄 ---- */
 function aug120(){try{const sc=$('sheetC');if(!sc)return;const ws=wsNow120();

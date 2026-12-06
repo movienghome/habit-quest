@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.94</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.95</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1394a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1395a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -16238,9 +16238,8 @@ openSheet=(function(prev){return function(){const r=prev.apply(this,arguments);
 menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&t.status===0&&t.rep&&t.rep.f==='x'&&Array.isArray(items)&&items.some(i=>i&&i.keep&&i.l==='🗑 삭제')&&!items.some(i=>i&&/하그둘 꼬리표/.test(i.l||''))){
-      items=[{l:t.hg99?'🤝 하그둘 꼬리표 끄기':'🤝 하그둘 꼬리표 켜기 <small class="muted">끝낼 때 만남이면 표시</small>',
-        f:()=>{try{tsRead()}catch(z){}const u=TASKS[t.id]||t;if(u.hg99)delete u.hg99;else u.hg99=1;saveTask(u);
-          toast(u.hg99?'🤝 끝낼 때 아래 알림에서 "하그둘 만남"을 표시할 수 있어요':'🤝 꼬리표를 껐어요');render()}},'-'].concat(items)}}catch(e){console.error(e)}
+      items=[{l:'🤝 하그둘 꼬리표 달기 <small class="muted">만나는 날을 고르면 그 날 제목이 \'하나 그리고 둘\'로</small>',
+        f:()=>{try{tsRead()}catch(z){}hgPick120(t.id)}},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 function hgOn99(e){try{if(!e||e.tid==null)return false;const t=TASKS[e.tid];return !!(t&&t.hg99&&t.rep&&t.rep.f==='x')}catch(x){return false}}
 snack=(function(prev){return function(e,date){const r=prev.apply(this,arguments);
@@ -18305,10 +18304,10 @@ menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&Array.isArray(items)){
       if(t.status===0&&t.rep&&t.rep.f==='x'){
-        items=items.map(i=>i&&/하그둘 꼬리표/.test(i.l||'')?{l:'🤝 하그둘 만남 날 정하기 <small class="muted">그 날을 하그둘 일정으로</small>',f:()=>hgPick120(t.id)}:i);
+        items=items.map(i=>i&&!i.h208&&/하그둘 꼬리표/.test(i.l||'')?{l:'🤝 하그둘 만남 날 정하기 <small class="muted">그 날을 하그둘 일정으로</small>',f:()=>hgPick120(t.id)}:i);
         if(!items.some(i=>i&&/정한 날·시간/.test(i.l||'')))items=[{l:'📌 정한 날·시간 고치기',f:()=>{try{tsRead()}catch(z){}closeSheet();wkSheet105(t.id)}}].concat(items)}
       if(t.status===0&&t.hg119&&TASKS[t.hg119]&&!items.some(i=>i&&/시나리오 쓰기 날로/.test(i.l||'')))
-        items=[{l:`↩ ${esc(TASKS[t.hg119].title)} 날로 되돌리기`+' <small class="muted">시나리오 쓰기 날로 되돌리기</small>',f:()=>hgBack120(t.id)},'-'].concat(items)}}catch(e){console.error(e)}
+        items=[{l:`🤝 하그둘 꼬리표 끄기 <small class="muted">${esc(TASKS[t.hg119].title)} 날로 되돌리기 · 시나리오 쓰기 날로 되돌리기</small>`,f:()=>hgBack120(t.id)},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 /* ---- ⑤ 주 N회 창: 최소 횟수·정한 날 줄 ---- */
 function aug120(){try{const sc=$('sheetC');if(!sc)return;const ws=wsNow120();
@@ -25191,7 +25190,7 @@ function slOf198(e){SL198=null;
     const t=TASKS[el.dataset.ctask];if(!t||!wx91(t))return;const k=srcDate91(el);if(k&&t.sl91&&t.sl91[k]!==undefined)SL198={id:t.id,k}}catch(x){}}
 // 마우스 오른쪽 단추는 pointerdown 때 메뉴가 열리고(contextmenu보다 먼저) 폰 꾹은 contextmenu로 열려서 둘 다에서 누른 블록을 기억. 다른 곳을 누르면 지워짐.
 addEventListener('pointerdown',slOf198,true);addEventListener('contextmenu',slOf198,true);
-let TM198=null;
+let TM198=null;window.ms198=()=>MS198;
 taskMenu61=(function(prev){return function(t,x,y){const s=SL198;SL198=null;MS198=(s&&t&&s.id===t.id)?s:null;
   TM198=(t&&t.status===0&&!t.rid&&!t.rstep&&!(typeof isCare76==='function'&&isCare76(t))&&!(typeof isRtKid71==='function'&&isRtKid71(t)))?t:null;
   try{return prev.apply(this,arguments)}finally{MS198=null;TM198=null}}})(taskMenu61);
@@ -25200,13 +25199,14 @@ function tidy198(){const m=$('m61');if(!m)return;
   const T=b=>b.textContent.replace(/\s+/g,' ').trim();
   const cls=b=>{const x=T(b);
     if(/^✎ 열기/.test(x))return 'open';if(/^✓ 끝내기/.test(x))return 'done';
-    if((/안\/못 함|미루기|건너뛰기/.test(x))&&!/^⏩ 다음 주 월요일/.test(x))return 'move';
+    if((/안\/못 함|미루기|건너뛰기|하그둘 꼬리표/.test(x))&&!/^⏩ 다음 주 월요일/.test(x))return 'move';
     if(/^📦 묶음에 넣기/.test(x))return 'pack';if(/^📄 복사해서 새로/.test(x))return 'copy';if(/^🗑 지우기/.test(x))return 'del';
     if(/^(🌱|😶|☝|🎯)/.test(x))return 'stuck';return 'more'};
   const bs=[...m.querySelectorAll(':scope > button[role="menuitem"]')],g={};bs.forEach(b=>{(g[cls(b)]=g[cls(b)]||[]).push(b)});
   m.querySelectorAll(':scope > hr').forEach(h=>h.remove());
   const hr=()=>document.createElement('hr'),sub=(k,l,list)=>{if(!list||!list.length)return [];const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.className='sub198';b.dataset.sub198=k;b.setAttribute('aria-expanded','false');
     b.innerHTML=`${l} <span class="ar198" aria-hidden="true">▸</span>`;list.forEach(x=>{x.classList.add('in198');x.hidden=true;x.dataset.g198=k});return [b,...list]};
+  if(g.move)g.move.sort((a,b)=>/하그둘 꼬리표/.test(T(a))-/하그둘 꼬리표/.test(T(b)));
   const seq=[...(g.open||[]),...(g.move||[]).length?[hr(),...g.move]:[],hr(),...(g.pack||[]),...(g.copy||[]),...sub('stuck','😶 막힐 때',g.stuck),...sub('more','⋯ 더 보기',g.more),...(g.del||[]).length?[hr(),...g.del]:[]];
   (g.done||[]).forEach(b=>{b.hidden=true;seq.push(b)});
   seq.forEach(n=>m.appendChild(n))}
@@ -25772,6 +25772,26 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
 pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
   try{const g=pget88('-');if(row&&row.f===1&&g.goal>0){const td=gk76(),n=g.log.filter(x=>x.d===td&&x.f).length;if(n===g.goal)setTimeout(()=>toast('🎉 오늘 뽀모도로 목표 '+g.goal+'타임 달성!'),1200)}}catch(e){console.error(e)}
   return r}})(pLog88);
+
+/* v13.95 (w208): 시나리오 쓰기(주 N회) 블록 우클릭(폰 꾹) 메뉴 첫 화면에 `🤝 하그둘 꼬리표 달기/끄기` + 카드 ⋯ 메뉴의 꼬리표 단추 바로잡기
+   (사용자 12/6 "시나리오칩은 하그둘 꼬리표 달기/끄기를 드롭다운 메뉴 첫 화면에 · 카드엔 '꼬리표 끄기'가 있는데 캘린더엔 '시나리오 쓰기'로 보여 — 꼬리표 단 날은 '하나 그리고 둘'로 바꾸기로 했는데")
+   ① 원인: w99의 `🤝 하그둘 꼬리표 켜기/끄기`는 `t.hg99` 깃발만 껐다 켬(제목·목록 안 바뀜) — 11/23·11/25 결정(꼬리표 단 날 = 제목 '하나 그리고 둘' + Fixed 정해진 일정, `hgMake120`)은
+      w120이 이 단추를 '만남 날 정하기'로 바꿔치려 했으나 menu61 감쌈 순서가 거꾸로(w120이 먼저 훑고 w99가 나중에 단추를 더함)라 옛 깃발 단추가 그대로 남았음. 또 `hgMake120`이 `t.hg99=1`을 달아 두므로 하루라도 하그둘로 바꾼 할 일은 늘 '끄기'로 보였음.
+      → w99 단추를 `꼬리표 달기`(날 고르기 `hgPick120`)로 바꿈(깃발 켜고 끄기 없앰 — 깃발은 `hgMake120`이 알아서).
+   ② 블록 메뉴: 주 N회 자리 블록 = `🤝 12/08(화) 하그둘 꼬리표 달기`(그 날만 `hgMake120` → 제목 '하나 그리고 둘'·Fixed·되돌리기 알림) · 하나 그리고 둘 일정 블록 = `🤝 하그둘 꼬리표 끄기`(`hgBack120` — 끝낸 건 못 되돌림). 첫 화면(안/못 함·미루기 묶음)에 놓임(`tidy198` cls). */
+(function(){
+let TK208=null;
+taskMenu61=(function(prev){return function(t,x,y){TK208=t;try{return prev.apply(this,arguments)}finally{TK208=null}}})(taskMenu61);
+const L=it=>it&&typeof it==='object'?String(it.l||''):'';
+menu61=(function(prev){return function(x,y,title,items){
+  try{const t=TK208;if(t&&t.status===0&&Array.isArray(items)&&!items.some(i=>/하그둘 꼬리표/.test(L(i)))){
+    const m=typeof window.ms198==='function'?window.ms198():null;let it=null;
+    if(m&&m.id===t.id&&wx91(t)&&t.sl91&&t.sl91[m.k]!==undefined){const k=m.k;
+      it={h208:1,l:`🤝 ${esc(fmtD(k))}(${esc(wdOf(k))}) 하그둘 꼬리표 달기 <small class="muted">이 날 제목이 '하나 그리고 둘'(Fixed)로</small>`,f:()=>hgMake120(t.id,k)}}
+    else if(t.hg119&&TASKS[t.hg119])it={h208:1,l:`🤝 하그둘 꼬리표 끄기 <small class="muted">${esc(TASKS[t.hg119].title)} 날로 되돌리기</small>`,f:()=>hgBack120(t.id)};
+    if(it){const i=items.findIndex(z=>/자리 미루기/.test(L(z)));items=i>=0?items.slice(0,i+1).concat([it],items.slice(i+1)):[it].concat(items)}}}catch(e){console.error(e)}
+  return prev.call(this,x,y,title,items)}})(menu61);
+})();
 
 route();boot();
 </script>
