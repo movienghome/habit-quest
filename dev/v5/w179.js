@@ -10,9 +10,10 @@ function setTok(kind,tok){const i=inp();if(!i)return;let v=i.value.replace(TOK[k
 function chip(kind,txt,on){return `<button type="button" class="ch179${on?' on':''}" data-ch179="${kind}" aria-haspopup="menu">${txt} ▾</button>`}
 function html179(){const x=calCtx132(),i=x&&$(x.id);if(!i)return '';const v=i.value.trim();let p=null;try{p=v?calP132(v,x):null}catch(e){}
   let pre='';try{if(p)pre=String(parseChips(p)).replace(/<span\b[^>]*>([^<]*)<\/span>/g,(m,tx)=>/^\s*(📂|🧭|🧽|!)/.test(tx)?'':m)}catch(e){}
-  const L=p&&p.list?C.lists.find(l=>l.id===p.list):null,A=p&&p.area?C.areas.find(a=>a.id===p.area):null,P=p&&p.prio;
+  const L=p&&p.list?C.lists.find(l=>l.id===p.list):defL179(),A=p&&p.area?C.areas.find(a=>a.id===p.area):null,P=p&&p.prio;
   const care=p&&p.care77,cl=care?(typeof care==='number'?care+'일마다':'관리'):'';
   return pre+chip('list','📂 '+(L?esc(L.name):'목록'),!!L)+chip('care','🧽 '+(care?'✓ '+cl:'관리'),!!care)+chip('prio','❗ '+(P?(P>=5?'!!! 높음':P>=3?'!! 중간':'! 낮음'):'중요도'),!!P)+chip('area','🧭 '+(A?esc(A.name):'영역'),!!A)}
+function defL179(){try{const f=fixId122();return C.lists.find(l=>l.id===f)||null}catch(e){return null}}
 function refresh179(){const o=$('c132p');if(!o||!calCtx132())return;o.innerHTML=html179()}
 addEventListener('input',e=>{const x=calCtx132();if(!x||!e.target||e.target.id!==x.id)return;refresh179()},true);
 calAddDay=(function(prev){return function(){const r=prev.apply(this,arguments);try{refresh179()}catch(e){console.error(e)}return r}})(calAddDay);
@@ -24,7 +25,7 @@ function open179(kind,btn){close179();const x=calCtx132(),i=x&&$(x.id);if(!i)ret
   let items=[];
   if(kind==='list'){const cnt={};Object.values(TASKS).forEach(t=>{const k=t.list||'inbox';cnt[k]=(cnt[k]||0)+1});
     const ls=[...C.lists].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
-    items=[{l:'기본 목록으로',tok:''},...ls.map(l=>({l:l.name+(l.folder?' · '+l.folder:''),tok:'^'+(nz(l.name)||l.name),on:p&&p.list===l.id}))]}
+    items=[{l:'기본 (Fixed)',tok:'',on:!(p&&p.list)},...ls.map(l=>({l:l.name+(l.folder?' · '+l.folder:''),tok:'^'+(nz(l.name)||l.name),on:p&&p.list===l.id}))]}
   if(kind==='care')items=[{l:'관리 아님',tok:'',on:!(p&&p.care77)},{l:'관리 (주기는 알아서)',tok:'%',on:!!(p&&p.care77===true)},...[7,14,30].map(n=>({l:n+'일마다',tok:'%'+n,on:p&&p.care77===n}))];
   if(kind==='prio')items=[{l:'중요도 없음',tok:'',on:!(p&&p.prio)},{l:'!!! 높음',tok:'!!!',on:p&&p.prio>=5},{l:'!! 중간',tok:'!!',on:p&&p.prio===3},{l:'! 낮음',tok:'!',on:p&&p.prio===1}];
   if(kind==='area')items=[{l:'영역 자동',tok:'',on:!(p&&p.area)},...C.areas.map(a=>({l:a.name,tok:'@'+a.name.replace(/\s+/g,''),on:p&&p.area===a.id}))];
