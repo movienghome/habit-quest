@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.77</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.78</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-05-v1377a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1378a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -24675,7 +24675,15 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.pkx){const x=PK.sel;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.sel='';save('config');pkRepaint(w,i);return}
   if(b.dataset.pka){const x=PK.q.trim().slice(0,30);if(!x)return;const c=mc().find(c=>c.id===PK.cat)||mc().find(c=>c.id==='main')||mc()[0];if(c&&!c.items.includes(x)){c.items.push(x);save('config')}PK.q='';pkSet(i,parts(i&&i.value).includes(x)?i.value:tog(i&&i.value,x));pkRepaint(w,i);return}
 },true);
-addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;const pos=T.selectionStart;const n=pkRepaint(w,i);const q=n.querySelector('[data-pkq]');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},true);
+// v13.78: 찾기 칸 글자를 칠 때 칸(<input>) 자체를 다시 만들면 한글 조합(IME)이 끊겨 'ㅁㅗㅇㅏ'로 흩어지고 마지막 글자는 스페이스를 쳐야 확정됐음 → 칸은 그대로 두고 칩 목록(.pi)·탭 눌림·정리 줄만 바꿈(조합 중에도 목록은 따라감)
+function pkRepaintKeep(w,i){const t=document.createElement('div');t.innerHTML=picker190(w.dataset.pk190,i?i.value:'');const n=t.firstElementChild,pi=w.querySelector('.pi'),npi=n&&n.querySelector('.pi');
+  if(!n||!pi||!npi||!w.querySelector('[data-pkq]'))return pkRepaint(w,i);
+  pi.replaceWith(npi);
+  w.querySelectorAll('.pt [data-pkc]').forEach(b=>{const nb=[...n.querySelectorAll('.pt [data-pkc]')].find(x=>x.dataset.pkc===b.dataset.pkc);if(nb)b.setAttribute('aria-pressed',nb.getAttribute('aria-pressed'))});
+  const oe=w.querySelector('.pke'),ne=n.querySelector('.pke');if(oe&&ne)oe.replaceWith(ne);else if(oe)oe.remove();else if(ne)npi.after(ne);
+  return w}
+addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;pkRepaintKeep(w,i)},true);
+addEventListener('compositionend',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;PK.q=T.value;const {w,i}=pkTarget(T);if(w)pkRepaintKeep(w,i)},true);
 addEventListener('keydown',e=>{const T=e.target;if(e.key!=='Enter'||e.isComposing||!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.preventDefault();e.stopPropagation();const w=T.closest('.pk190'),a=w&&(w.querySelector('[data-pka]')||w.querySelector('[data-pki]'));if(a)a.click()},true);
 // 메뉴 칸에 직접 적으면 고른 칩 표시도 따라가게
 addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('#mn190i,#m80mi,#m188in'))return;const w=document.querySelector(`.pk190[data-pk190="${T.id}"]`);if(!w)return;w.querySelectorAll('[data-pki]').forEach(b=>{const on=parts(T.value).includes(b.dataset.pki);b.classList.toggle('on',on)})},false);
@@ -24984,6 +24992,22 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-h
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['⇅ 홈 오늘 정렬','홈 → 오늘 칸 제목 줄 ⇅ 칩','시간순(기본 — 시각 있는 일을 이른 시각부터, 시각 없는 일은 뒤) · 지난 것 먼저 · 중요도순 · 직접 순서(할 일 화면에서 끌어 정한 순서) 중에서 골라요.']])}})(F67);
 })();
+
+/* v13.78 (w196): 시간표 겹침 — 끝낸(✓) 블록과 다른 블록이 서로 가리던 것 (사용자 12/6 "선우 추천서 쓰기가 다른 할일을 덮어씀 · 식사블록도 다른 할일이 있으면 덮어쓰기 당함")
+   원인: 안 끝낸 블록은 renderCal이 겹침을 계산해 나란히 세우는데(왼쪽 `x.li*w`), 끝낸 블록은 w105 `calAfter77`이 그 뒤에 **왼쪽 1px·폭 100%로 따로** 그려 넣음
+        → 끝낸 일(길이 긴 추천서·식사 ✓)이 같은 시간의 다른 일(Vesper·새로 놓은 일)과 같은 자리에서 겹치고, 겹치는 상대가 끝나는 순간 안 끝낸 쪽도 계산에서 빠져 혼자 넓어짐.
+   고침: `calAfter77` 맨 바깥 감쌈 `relane196` — 그 열의 `.blk` 전부(끝낸 것 포함)를 보이는 위치(top·height)로 다시 겹침 묶음·줄 배정해 나란히 세움. 겹치지 않으면 그대로 폭 100%(`C.ui.cal.actual`이 켜져 있으면 82%).
+   폭이 바뀌면 `nw77`(좁은 블록 글자 줄임)도 다시 맞춤. 점수·기록·끌기·길이 조절은 안 건드림(보이는 자리만). */
+function relane196(){const pane=$('calPane');if(!pane||!calShown())return;const cs=C.ui.cal||{},W=cs.actual!==false?82:100;
+  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{
+    const bs=[...col.querySelectorAll(':scope > .blk')].map(el=>{const top=parseFloat(el.style.top)||0,h=parseFloat(el.style.height)||0;return{el,s:top,e:top+h,d:el.classList.contains('done')?1:0}}).filter(x=>x.e>x.s);
+    if(bs.length<2)return;
+    bs.sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s)||a.d-b.d);
+    let lanes=[],cl=[],clEnd=-1;const flush=()=>{const L=lanes.length||1;cl.forEach(x=>{x.L=L});cl=[];lanes=[]};
+    bs.forEach(x=>{if(cl.length&&x.s>=clEnd)flush();let li=lanes.findIndex(end=>end<=x.s);if(li<0){li=lanes.length;lanes.push(x.e)}else lanes[li]=x.e;x.li=li;cl.push(x);clEnd=Math.max(clEnd,x.e)});flush();
+    bs.forEach(x=>{const w=W/x.L;x.el.style.left=`calc(${x.li*w}% + 1px)`;x.el.style.width=`calc(${w}% - 3px)`;x.el.dataset.ln196=x.L>1?x.L:''})});
+  const all=[...pane.querySelectorAll('.tgcol .blk')],ws=all.map(b=>b.offsetWidth);all.forEach((b,i)=>b.classList.toggle('nw77',ws[i]>0&&ws[i]<76))}
+{const _f=calAfter77;calAfter77=function(){const r=_f.apply(this,arguments);try{relane196()}catch(e){console.error(e)}return r}}
 
 route();boot();
 </script>

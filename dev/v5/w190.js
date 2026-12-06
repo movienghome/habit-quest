@@ -167,7 +167,15 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.pkx){const x=PK.sel;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.sel='';save('config');pkRepaint(w,i);return}
   if(b.dataset.pka){const x=PK.q.trim().slice(0,30);if(!x)return;const c=mc().find(c=>c.id===PK.cat)||mc().find(c=>c.id==='main')||mc()[0];if(c&&!c.items.includes(x)){c.items.push(x);save('config')}PK.q='';pkSet(i,parts(i&&i.value).includes(x)?i.value:tog(i&&i.value,x));pkRepaint(w,i);return}
 },true);
-addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;const pos=T.selectionStart;const n=pkRepaint(w,i);const q=n.querySelector('[data-pkq]');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},true);
+// v13.78: 찾기 칸 글자를 칠 때 칸(<input>) 자체를 다시 만들면 한글 조합(IME)이 끊겨 'ㅁㅗㅇㅏ'로 흩어지고 마지막 글자는 스페이스를 쳐야 확정됐음 → 칸은 그대로 두고 칩 목록(.pi)·탭 눌림·정리 줄만 바꿈(조합 중에도 목록은 따라감)
+function pkRepaintKeep(w,i){const t=document.createElement('div');t.innerHTML=picker190(w.dataset.pk190,i?i.value:'');const n=t.firstElementChild,pi=w.querySelector('.pi'),npi=n&&n.querySelector('.pi');
+  if(!n||!pi||!npi||!w.querySelector('[data-pkq]'))return pkRepaint(w,i);
+  pi.replaceWith(npi);
+  w.querySelectorAll('.pt [data-pkc]').forEach(b=>{const nb=[...n.querySelectorAll('.pt [data-pkc]')].find(x=>x.dataset.pkc===b.dataset.pkc);if(nb)b.setAttribute('aria-pressed',nb.getAttribute('aria-pressed'))});
+  const oe=w.querySelector('.pke'),ne=n.querySelector('.pke');if(oe&&ne)oe.replaceWith(ne);else if(oe)oe.remove();else if(ne)npi.after(ne);
+  return w}
+addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;pkRepaintKeep(w,i)},true);
+addEventListener('compositionend',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;PK.q=T.value;const {w,i}=pkTarget(T);if(w)pkRepaintKeep(w,i)},true);
 addEventListener('keydown',e=>{const T=e.target;if(e.key!=='Enter'||e.isComposing||!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.preventDefault();e.stopPropagation();const w=T.closest('.pk190'),a=w&&(w.querySelector('[data-pka]')||w.querySelector('[data-pki]'));if(a)a.click()},true);
 // 메뉴 칸에 직접 적으면 고른 칩 표시도 따라가게
 addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('#mn190i,#m80mi,#m188in'))return;const w=document.querySelector(`.pk190[data-pk190="${T.id}"]`);if(!w)return;w.querySelectorAll('[data-pki]').forEach(b=>{const on=parts(T.value).includes(b.dataset.pki);b.classList.toggle('on',on)})},false);
