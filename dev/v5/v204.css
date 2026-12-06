@@ -1,0 +1,19 @@
+/* v13.86 (w204) 홈 카드 더 합치기 */
+#homeGrid .hblock.x204{display:none!important}
+.qc204{margin:2px 0 10px}
+.qc204r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.c204{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.c204 .tx204{position:relative;z-index:1}
+.c204 .bg204{position:absolute;left:0;top:0;bottom:0;width:var(--p204,0%);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.c204.ok{border-color:var(--accent)}
+.c204 i{font-style:normal;color:var(--muted);font-size:11px}
+.c204 .dt{letter-spacing:1px}
+.v204{border-color:color-mix(in srgb,var(--brave,#8a6ad8) 60%,var(--line))}
+.qv204{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:12px}
+/* 맨 아래 접는 칸 이어 붙이기 */
+#homeGrid .hblock.gp204{margin-bottom:0}
+#homeGrid .hblock.gp204>.panel{box-shadow:none;padding-top:12px;padding-bottom:12px}
+#homeGrid .hblock.gf204>.panel{border-radius:14px 14px 0 0}
+#homeGrid .hblock.gm204>.panel{border-radius:0;margin-top:-2px;border-top-width:1px;border-top-style:dashed}
+#homeGrid .hblock.gl204>.panel{border-radius:0 0 14px 14px;margin-top:-2px;border-top-width:1px;border-top-style:dashed;box-shadow:0 3px 0 var(--edge)}
+#homeGrid .hblock.gl204{margin-bottom:14px}

@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     ok(all(m['col'].get(k) for k in('meal141','gacha','jars')),tag+' 식사·뽑기·유리병 접힘')
     if tag=='폰':
       order=pg.evaluate("()=>[...document.querySelectorAll('#homeGrid>.hblock')].filter(e=>e.offsetParent).map(e=>e.dataset.hid)")
-      ok(order.index('quests')<order.index('today')<order.index('dopa')<order.index('pin141')<order.index('todaylog')<order.index('meal141'),tag+' 화면 순서',order)
+      ok('quests' not in order and 'gacha' not in order and 'jars' not in order and order.index('today')<order.index('dopa')<order.index('pin141')<order.index('todaylog')<order.index('meal141'),tag+' 화면 순서(v13.83: 일퀘는 오늘 칩으로 합침 · 뽑기·유리병 숨김)',order)
     # ① 용기 칩
     ok(not pg.evaluate(VIS,'brave'),tag+' ① 용기 큰 띠 숨김')
     ok(pg.evaluate("()=>!!document.querySelector('.hblock[data-hid=battle] .ptitle .bv184')"),tag+' ① 전투 제목 옆 ⚡ 용기 칩')
