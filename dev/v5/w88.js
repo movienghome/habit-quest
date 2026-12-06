@@ -76,8 +76,8 @@ function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.ra
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
 function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
-    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
-  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0})}
+    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),s0:Date.now(),ds:[],dsOn:0,n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
+  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0,ds:[],dsOn:0})}
   PM88.hold=null;PSTOP88=0;pSave88();pAfter88()}
 function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkitAudioContext)();if(AC88.state==='suspended')AC88.resume()}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.95</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.96</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1395a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1396a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3878,6 +3878,11 @@ div.st65b:hover{background:var(--panel)}
 body.fl88on .fab88{display:none}
 .p207k{display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.p207k label{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;flex:1 1 0;min-width:0}.p207k label span{flex:none}.p207k select{flex:1 1 0;min-width:0;width:auto;padding:6px 2px;font-size:13px}
 .p207g{margin:6px 0;font-size:14px}.p207g .dots{font-size:18px;letter-spacing:2px}
+.p207d{display:flex;flex-direction:column;gap:6px;margin-top:6px}.p207d .btn{width:100%}.p207r{display:flex;flex-direction:column;gap:6px}.p207r>div{display:flex;flex-wrap:wrap;gap:6px}
+.rc207{background:var(--panel,#fff);border:1px solid var(--line,#cfd8cc);border-radius:12px;padding:10px;margin:8px 0;text-align:left}.rc207 b{font-size:22px;display:block}.rc207 small{display:block;color:var(--muted,#5a6b60);font-size:12px}
+.rb207{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#dfe6dc;margin:6px 0}.rb207 i{display:block;height:100%}
+.p207w{display:flex;flex-direction:column;gap:4px;margin:8px 0}.p207w .c{flex:1;background:var(--panel,#fff);border-radius:12px;padding:8px 10px}.p207w .c small{display:block;color:var(--muted,#5a6b60);font-size:11px}.p207w .c b{font-size:20px}
+.fr207{background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}
 </style>
 
 <header class="hud" id="hud">
@@ -14833,8 +14838,8 @@ function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.ra
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
 function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
-    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
-  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0})}
+    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),s0:Date.now(),ds:[],dsOn:0,n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
+  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0,ds:[],dsOn:0})}
   PM88.hold=null;PSTOP88=0;pSave88();pAfter88()}
 function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkitAudioContext)();if(AC88.state==='suspended')AC88.resume()}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
@@ -25772,6 +25777,96 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
 pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
   try{const g=pget88('-');if(row&&row.f===1&&g.goal>0){const td=gk76(),n=g.log.filter(x=>x.d===td&&x.f).length;if(n===g.goal)setTimeout(()=>toast('🎉 오늘 뽀모도로 목표 '+g.goal+'타임 달성!'),1200)}}catch(e){console.error(e)}
   return r}})(pLog88);
+
+/* ===== v13.96: 🃏 같이 기록할 행동 카드 + 2단계(📵 딴짓 기록 · 집중률 · 시간표 칩 · 주간) ===== 
+   카드: 종류 `k.cid207`('' 자동=같은 이름 카드 · '-' 연결 안 함 · 카드 id) — 꽉 채운 타임마다 그 카드를 한 번 기록(`actEntry`, 노트 `🍅 종류`·시작·길이, 되돌리기 알림).
+   딴짓: 도는 동안 📵 딴짓했어요 → 이유 칩 → 딴짓 구간 시작(시간은 계속 감), `↩ 다시 집중`으로 끝(끝내지 않으면 타임이 끝날 때 닫힘). PM88.ds[{r,a,b}]·PM88.dsOn{r,a}·PM88.s0(시작 시각).
+   집중률 = 집중 ÷ 걸린 시간, 집중 = 돈 시간 − 딴짓, 걸린 시간 = 시작부터 끝까지(일시정지 포함). 뽀모도로 줄에 `ds`·`pz`·`rs`·`fr`(초·이유·%) · 할 일 기록에 `fm`·`fw`(합계 초). */
+function cardOf207(kindName){const g=pget88('-'),k=g.kinds.find(z=>z.name===kindName);if(k&&k.cid207==='-')return null;
+  const A=(C.actions||[]).filter(a=>a&&a.type==='good'&&!a.hid&&a.name);
+  if(k&&k.cid207){const a=A.find(x=>x.id===k.cid207);if(a)return a}
+  const nm=x=>String(x||'').replace(/[^\p{L}\p{N}]/gu,''),n=nm(kindName);if(n.length<2)return null;
+  return A.find(a=>nm(a.name)===n)||A.find(a=>nm(a.name).length>=3&&n.length>=3&&(nm(a.name).includes(n)||n.includes(nm(a.name))))||null}
+function stat207(row){const P=PM88;if(!P||P.phase!=='work'||!P.s0||!row||row.k!==P.kind)return;const now=Date.now();
+  if(P.dsOn){P.ds=(P.ds||[]).concat([{r:P.dsOn.r,a:P.dsOn.a,b:now}]);P.dsOn=0}
+  const el=(row.s||0)*1000,wall=Math.max(el,now-P.s0),ds=Math.min(el,(P.ds||[]).reduce((a,d)=>a+Math.max(0,(d.b||now)-d.a),0)),rs={};
+  (P.ds||[]).forEach(d=>{rs[d.r]=(rs[d.r]||0)+1});
+  row.ds=Math.round(ds/1000);row.pz=Math.round((wall-el)/1000);row.rs=rs;row.fw=Math.round(wall/1000);row.fr=Math.min(100,Math.round((el-ds)/wall*100))}
+pLog88=(function(prev){return function(row){
+  try{stat207(row)}catch(e){console.error(e)}
+  const r=prev.apply(this,arguments);
+  try{if(row&&row.f===1&&row.k){
+    const k=gk76(),day=DAYS[k],w=Math.round((row.s||0)/60),end=new Date(),st=new Date(end.getTime()-w*60000),sh=hm207(st);
+    // 집중 합계를 할 일 기록에
+    if(row.fw){const t=pTask106(row.k),ents=day&&t?(day.entries||[]).filter(e=>e.tid===t.id&&e.pm205):[],e=ents[ents.length-1];
+      if(e){const n=clone(e);n.fm=(n.fm||0)+(row.s-(row.ds||0));n.fw=(n.fw||0)+row.fw;replaceEntry(k,e,n)}}
+    // 🃏 카드
+    const a=cardOf207(row.k);
+    if(a){const e=actEntry(a,{});e.note='🍅 '+row.k+' '+w+'분';e.st=sh;e.dur=w;e.t=hm207(end);commit(()=>{applyEntry(curDay(),e)});row.cid=a.id;
+      const d2=DAYS[k]||curDay(),ne=(d2.entries||[]).find(x=>x===e||(x.aid===a.id&&x.note===e.note&&x.t===e.t));
+      toastAct(`🃏 '${a.name}' 카드도 기록했어요 · 🍅 ${row.k}${e.xp?' · +'+e.xp+' XP':''}`,'되돌리기',()=>{try{if(ne&&ne.id)removeEntry(k,ne.id)}catch(x){console.error(x)}},7000)}
+    try{save('config')}catch(x){}
+  }}catch(x){console.error(x)}
+  return r}})(pLog88);
+const hm207=d=>('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+/* 딴짓 동작 */
+pAct88=(function(prev){return function(a){
+  if(typeof a==='string'&&a.startsWith('ds:')&&PM88&&PM88.phase==='work'&&!PM88.hold){const r=a.slice(3);
+    if(r==='end'){if(PM88.dsOn){PM88.ds=(PM88.ds||[]).concat([{r:PM88.dsOn.r,a:PM88.dsOn.a,b:Date.now()}]);PM88.dsOn=0;pSave88()}if(sheetCtx)sheetCtx.p207o=0}
+    else if(r==='open'){if(sheetCtx)sheetCtx.p207o=!sheetCtx.p207o}
+    else{PM88.dsOn={r,a:Date.now()};if(sheetCtx)sheetCtx.p207o=0;pSave88()}
+    pAfter88();return}
+  return prev.apply(this,arguments)}})(pAct88);
+const REAS207=['📱 폰·쇼츠','💬 메신저','💭 잡생각','🚪 사람·소음'];
+const rateBar207=(f,p,d)=>{const t=Math.max(1,f+p+d);return `<div class="rb207"><i style="width:${f/t*100}%;background:var(--accent,#1d2a22)"></i><i style="width:${p/t*100}%;background:#f0b24a"></i><i style="width:${d/t*100}%;background:#d96a5a"></i></div>`};
+const mm207=s=>{s=Math.round(s);return s>=60?Math.floor(s/60)+'분'+(s%60?' '+s%60+'초':''):s+'초'};
+function rateCard207(row){if(!row||row.fr==null)return '';const f=(row.s||0)-(row.ds||0),rs=Object.keys(row.rs||{}).map(k=>k+' '+row.rs[k]).join(', ');
+  return `<div class="rc207"><b>집중률 ${row.fr}%</b><small>돈 시간에서 딴짓을 뺀 시간 ÷ 시작부터 끝까지 걸린 시간</small>${rateBar207(f,row.pz||0,row.ds||0)}<small>집중 ${mm207(f)} · 일시정지 ${mm207(row.pz||0)} · 딴짓 ${mm207(row.ds||0)}${rs?' ('+esc(rs)+')':''}</small></div>`}
+function lastRow207(){const L=pget88('-').log;for(let i=L.length-1;i>=0;i--)if(L[i].f===1&&L[i].d===gk76())return L[i];return null}
+pPop88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
+  const p=$('pomoPop88');if(!p||p.hidden||!PM88||!PM88.hold||PM88.phase!=='work'||p.querySelector('.rc207'))return r;const h=rateCard207(lastRow207());
+  if(h){const b=p.querySelector('.pp88b');if(b)b.insertAdjacentHTML('beforebegin',h)}}catch(e){console.error(e)}return r}})(pPop88);
+pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
+  const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const G=pget88('-');
+  // 🃏 같이 기록할 카드 (시작 화면)
+  const p106=sc.querySelector('.p106');
+  if(!PM88&&p106&&!sc.querySelector('.p207c')){const k=G.kinds.find(z=>z.id===sheetCtx.p88k);
+    if(k){const auto=cardOf207(k.name),sel=k.cid207==null?'':k.cid207,A=(C.actions||[]).filter(a=>a&&a.type==='good'&&!a.hid&&a.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ko'));
+      p106.insertAdjacentHTML('afterend',`<label class="small p88jar p207c">🃏 같이 기록할 카드 <select data-p207card="${k.id}"><option value="" ${sel===''?'selected':''}>자동 ${k.cid207==null||k.cid207===''?(auto?'· '+esc(auto.name):'(같은 이름 카드가 없어요)'):''}</option><option value="-" ${sel==='-'?'selected':''}>연결 안 함</option>${A.map(a=>`<option value="${a.id}" ${sel===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select></label>`)}}
+  // 📵 딴짓 (도는 중)
+  const act=sc.querySelector('.p88run .p88act');
+  if(PM88&&PM88.phase==='work'&&!PM88.hold&&!PSTOP88&&act&&!sc.querySelector('.p207d')){
+    let h;if(PM88.dsOn)h=`<div class="p207d"><button type="button" class="btn go" data-p88="ds:end">↩ 다시 집중 <small>(${esc(PM88.dsOn.r)} <span id="p207dt">${pFmt88(Date.now()-PM88.dsOn.a)}</span>)</small></button></div>`;
+    else h=`<div class="p207d"><button type="button" class="btn ghost" data-p88="ds:open" aria-expanded="${!!sheetCtx.p207o}">📵 딴짓했어요</button>${sheetCtx.p207o?`<div class="p207r"><span class="tiny muted">무슨 일이었나요? 누르면 딴짓 시간이 재져요 · 시간은 계속 가요</span><div>${REAS207.map(x=>`<button type="button" class="chipbtn" data-p88="ds:${x}">${x}</button>`).join('')}</div></div>`:''}<small class="tiny muted">이 타임 방해 ${(PM88.ds||[]).length}번</small></div>`;
+    act.insertAdjacentHTML('afterend',h)}
+  // 끝 화면 집중률
+  if(PM88&&PM88.hold&&PM88.phase==='work'&&!sc.querySelector('.rc207')){const h=rateCard207(lastRow207());const a=sc.querySelector('.p88run .p88act');if(h&&a)a.insertAdjacentHTML('beforebegin',h)}
+  // 주간·오늘 집중 요약
+  const sum=sc.querySelector('.p88sum');
+  if(sum&&!sc.querySelector('.p207w')){const W=week207();if(W)sum.insertAdjacentHTML('afterend',W)}
+  }catch(e){console.error(e)}return r}})(pOpen88);
+function week207(){const L=pget88('-').log,td=gk76(),ws=weekStart(td),we=addDays(ws,6);
+  const agg=rows=>{let f=0,w=0,n=0;rows.forEach(r=>{f+=(r.s||0)-(r.ds||0);if(r.fw){w+=r.fw;n+=(r.s||0)-(r.ds||0)}});return {min:Math.round(f/60),rate:w?Math.round(n/w*100):null}};
+  const T=agg(L.filter(r=>r.d===td)),Wk=agg(L.filter(r=>r.d>=ws&&r.d<=we)),rs={};
+  L.filter(r=>r.d>=ws&&r.d<=we).forEach(r=>Object.keys(r.rs||{}).forEach(k=>{rs[k]=(rs[k]||0)+r.rs[k]}));
+  const top=Object.keys(rs).sort((a,b)=>rs[b]-rs[a]).slice(0,3).map(k=>k+' '+rs[k]+'번').join(' · ');
+  const hrs=new Array(24).fill(0);L.filter(r=>r.d>=addDays(td,-28)&&r.a).forEach(r=>{const h=+r.a.slice(0,2);hrs[h]+=Math.max(0,(r.s||0)-(r.ds||0))/60});
+  let best=-1,bv=0;for(let h=0;h<23;h++){const v=hrs[h]+hrs[h+1];if(v>bv){bv=v;best=h}}
+  const lab=h=>(h<6?'새벽':h<12?'오전':h<18?'오후':'저녁')+' '+(h%12||12)+'~'+((h+2)%12||12)+'시';
+  if(!T.min&&!Wk.min)return '';
+  return `<div class="p207w"><div class="row" style="gap:8px"><div class="c"><small>오늘 집중</small><b>${fmtM207(T.min)}</b>${T.rate!=null?`<small>집중률 ${T.rate}%</small>`:''}</div><div class="c"><small>이번 주 집중</small><b>${fmtM207(Wk.min)}</b>${Wk.rate!=null?`<small>집중률 ${Wk.rate}%</small>`:''}</div></div>
+    ${top?`<small class="tiny muted">가장 많은 방해 · ${esc(top)}</small>`:''}${best>=0&&bv>=25?`<small class="tiny muted">집중이 잘 된 시간 · ${lab(best)}</small>`:''}</div>`}
+addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207card==null)return;e.stopPropagation();
+  const c=pset88(),k=c.kinds.find(z=>z.id===s.dataset.p207card);if(!k)return;if(s.value==='')delete k.cid207;else k.cid207=s.value;save('config');pOpen88(true)},true);
+/* 시간표 ✓ 블록에 집중 칩·타임별 내역(눌렀을 때 뜨는 말풍선 title) */
+{const _f=calAfter77;calAfter77=function(){const r=_f.apply(this,arguments);try{
+  const pane=$('calPane');if(!pane)return r;
+  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);col.querySelectorAll('.blk.done[data-ctask]').forEach(b=>{if(b.querySelector('.fr207'))return;
+    const e=entOf105(k,b.dataset.ctask);if(!e||!e.fw)return;const rate=Math.round((e.fm||0)/e.fw*100),t=TASKS[b.dataset.ctask];
+    const rows=pget88('-').log.filter(x=>x.d===k&&x.f&&t&&pTask106(x.k)&&pTask106(x.k).id===t.id).map(x=>`${x.a||''} ${Math.round(x.s/60)}분${x.fr!=null?' · 집중 '+x.fr+'%':''}${x.rs&&Object.keys(x.rs).length?' · '+Object.keys(x.rs).join(' '):''}`);
+    const bt=b.querySelector('.bt');if(bt)bt.insertAdjacentHTML('beforeend',` <span class="fr207">집중 ${rate}%</span>`);b.title=(b.title||'')+'\n'+rows.join('\n')})})}catch(e){console.error(e)}return r}}
+/* 딴짓 시간 표시 갱신 */
+{const _w=warn88;warn88=function(){_w.apply(this,arguments);const x=$('p207dt');if(x&&PM88&&PM88.dsOn)x.textContent=pFmt88(Date.now()-PM88.dsOn.a)}}
 
 /* v13.95 (w208): 시나리오 쓰기(주 N회) 블록 우클릭(폰 꾹) 메뉴 첫 화면에 `🤝 하그둘 꼬리표 달기/끄기` + 카드 ⋯ 메뉴의 꼬리표 단추 바로잡기
    (사용자 12/6 "시나리오칩은 하그둘 꼬리표 달기/끄기를 드롭다운 메뉴 첫 화면에 · 카드엔 '꼬리표 끄기'가 있는데 캘린더엔 '시나리오 쓰기'로 보여 — 꼬리표 단 날은 '하나 그리고 둘'로 바꾸기로 했는데")
