@@ -13,7 +13,7 @@ function kind137(t){ // 할 일 이름에 맞는 뽀모도로 종류: 같은 이
 function go137(t){
   if(!t)return;
   if(PM88){closeSheet();toast('🍅 이미 돌고 있어서 뽀모도로 창을 열었어요');setTimeout(()=>{try{pOpen88()}catch(e){console.error(e)}},60);return}
-  const k=kind137(t),g=pget88();
+  const k=kind137(t),g=pget88(k.id);
   try{pAudioUnlock88()}catch(e){}
   pStart88(k,'work');
   toast('🍅 '+k.name+' '+g.w+'분 시작 · 끝나면 알려 드려요')}

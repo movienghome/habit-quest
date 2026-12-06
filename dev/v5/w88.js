@@ -55,8 +55,15 @@ const PK88='hq_pomo88_run';
 let PM88=null,AC88=null,PSTOP88=0,PTITLE88=null;
 try{PM88=JSON.parse(localStorage.getItem(PK88)||'null')}catch(e){}
 function pSave88(){try{PM88?localStorage.setItem(PK88,JSON.stringify(PM88)):localStorage.removeItem(PK88)}catch(e){}}
-function pget88(){const c=C.pomo88||{};return {w:c.w||25,b:c.b==null?5:c.b,snd:c.snd!==false,kinds:(c.kinds&&c.kinds.length)?c.kinds:[{id:'sc',name:'시나리오 집필'},{id:'wl',name:'작업일지 쓰기'}],log:c.log||[]}}
-function pset88(){const c=C.pomo88=C.pomo88||{};const g=pget88();c.w=g.w;c.b=g.b;c.kinds=g.kinds;c.log=c.log||[];return c}
+function pget88(kid){const c=C.pomo88||{};const kinds=(c.kinds&&c.kinds.length)?c.kinds:[{id:'sc',name:'시나리오 집필'},{id:'wl',name:'작업일지 쓰기'}];
+  const g={w:c.w||25,b:c.b==null?5:c.b,lb:c.lb||15,ev:c.ev||4,warn:!!c.warn,goal:c.goal||0,snd:c.snd!==false,kinds,log:c.log||[]};
+  // v13.92: 종류마다 집중·쉬기·긴 휴식 시간을 따로 둘 수 있음(k.w·k.b·k.lb, 비면 기본). kid '-'는 기본값만(설정 저장용)
+  const id=kid==='-'?null:(kid||(PM88&&PM88.kid)||(typeof sheetCtx!=='undefined'&&sheetCtx&&sheetCtx.pomo88&&sheetCtx.p88k)||null),k=id&&kinds.find(z=>z.id===id);
+  if(k){if(k.w)g.w=k.w;if(k.b!=null&&k.b!=='')g.b=k.b;if(k.lb)g.lb=k.lb}
+  return g}
+function pBrkLb88(){const b=pBrk88();return b.long?'🛋 긴 휴식 '+b.m+'분':'☕ 쉬는 '+b.m+'분'}
+function pBrk88(){const g=pget88(),lg=!!(PM88&&PM88.n&&g.ev>0&&PM88.n%g.ev===0);return {m:lg?g.lb:g.b,long:lg}}
+function pset88(){const c=C.pomo88=C.pomo88||{};const g=pget88('-');c.w=g.w;c.b=g.b;c.kinds=g.kinds;c.log=c.log||[];return c}
 function pJar88(k){ // 종류에 이어진 병·구슬 {jar,mt} 또는 null (k.jar===''이면 일부러 없음, 없으면 이름으로 짐작)
   const J=C.jars||[];if(k.jar===''||k.jar===null)return null;
   if(k.jar){const j=J.find(x=>x.id===k.jar);if(j)return {jar:j.id,mt:(j.types.find(t=>t.id===k.mt)||j.types[0]||{}).id}}
@@ -67,10 +74,10 @@ function pEl88(){return PM88?(PM88.acc||0)+(PM88.run?Date.now()-PM88.t0:0):0}
 function pFmt88(ms){ms=Math.max(0,Math.ceil(ms/1000));return Math.floor(ms/60)+':'+('0'+(ms%60)).slice(-2)}
 function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
-function pStart88(kind,phase){const g=pget88();
+function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
-    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
-  else PM88=Object.assign({},PM88,{phase:'break',dur:g.b*60000,acc:0,run:true,t0:Date.now(),hold:null});
+    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
+  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0})}
   PM88.hold=null;PSTOP88=0;pSave88();pAfter88()}
 function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkitAudioContext)();if(AC88.state==='suspended')AC88.resume()}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
@@ -91,7 +98,7 @@ function pComplete88(){
     const g=pget88();let m=0;
     try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+g.w+'분');m=1}}catch(e){console.error(e)}
     pLog88({k:PM88.kind,s:g.w*60,f:1,m});
-    pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+g.b+'분 쉬어요');
+    const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'));
   }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?')}
   pAfter88(true)}
 function pStop88(rec){ // rec: true=여기까지 기록 / false=기록 안 함
@@ -132,8 +139,9 @@ function pTitle88(){if(PM88&&!PM88.hold){if(PTITLE88==null)PTITLE88=document.tit
   else if(PTITLE88!=null){document.title=PTITLE88;PTITLE88=null}}
 function pTick88(force){
   if(PM88&&PM88.run&&!PM88.hold&&pEl88()>=PM88.dur){pComplete88();return}
-  if(!PM88&&!force&&PTITLE88==null)return;
-  pBtn88();pTitle88();
+  try{warn88()}catch(e){console.error(e)}
+  if(!PM88&&!force&&PTITLE88==null){try{pFl88()}catch(e){}return}
+  pBtn88();pTitle88();try{pFl88()}catch(e){}
   const tm=$('p88time');if(tm&&PM88){tm.textContent=pFmt88(PM88.dur-pEl88());const bar=$('p88bar');if(bar)bar.style.width=Math.min(100,pEl88()/PM88.dur*100)+'%';const el=$('p88el');if(el)el.textContent=pFmt88(pEl88())}}
 setInterval(pTick88,500);
 addEventListener('visibilitychange',()=>{if(!document.hidden)pTick88(true)});
@@ -146,7 +154,7 @@ function pPop88(ringed){let p=$('pomoPop88');
   const g=pget88(),w=PM88.phase==='work',n=PM88.n||0;
   p.innerHTML=`<div class="pp88"><div class="pp88e">${w?'🍅':'☕'}</div><h3 id="pp88t">${w?`${g.w}분 끝났어요`:'쉬는 시간 끝'}</h3>
     <p>${w?`${esc(PM88.kind)} · 오늘 ${n}번째${PM88.jar?' · 구슬이 하나 들어갔어요':''}`:`${esc(PM88.kind)} 다음 ${g.w}분을 할까요?`}</p>
-    <div class="pp88b">${w?`<button type="button" class="btn go" data-p88="brk">☕ 쉬는 ${g.b}분</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}
+    <div class="pp88b">${w?`<button type="button" class="btn go" data-p88="brk">${pBrkLb88()}</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}
     <button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
   p.hidden=false;const f=p.querySelector('.btn.go');if(f)f.focus()}
 
@@ -161,11 +169,11 @@ function pStats88(){const g=pget88(),td=gk76(),ws=weekStart(td),L=g.log;
 function pDraw88(){if(!(sheetCtx&&sheetCtx.pomo88)||$('sheet').hidden)return;const y=$('sheetC').scrollTop;pOpen88(true);$('sheetC').scrollTop=y}
 function pOpen88(redraw){
   if(!redraw)sheetCtx={pomo88:1};
-  const g=pget88(),S=pStats88();let body='';
+  const g=pget88(),G=pget88('-'),S=pStats88();let body='';
   if(PM88){
     const w=PM88.phase==='work',rem=PM88.dur-pEl88();
     if(PM88.hold)body=`<div class="p88run"><div class="p88big">${w?'🍅 끝!':'☕ 끝!'}</div><p class="small muted">${esc(PM88.kind)} · 오늘 ${PM88.n||0}번째</p>
-      <div class="row p88act">${w?`<button type="button" class="btn go" data-p88="brk">☕ 쉬는 ${g.b}분</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}<button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
+      <div class="row p88act">${w?`<button type="button" class="btn go" data-p88="brk">${pBrkLb88()}</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}<button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
     else if(PSTOP88){const el=pEl88(),mins=Math.round(el/60000);
       body=`<div class="p88run"><div class="p88big small">지금까지 ${mins}분</div><p class="small muted">${g.w}분을 못 채우고 그만둬요. 어떻게 할까요?</p>
         <div class="stack p88act"><button type="button" class="btn go" data-p88="rec">✓ ${mins}분 기록하고 그만두기</button><button type="button" class="btn ghost" data-p88="norec">🗑 기록 안 하고 그만두기</button><button type="button" class="btn ghost" data-p88="cancelstop">← 계속하기</button></div>
@@ -181,7 +189,7 @@ function pOpen88(redraw){
     body=`<div class="p88set"><div class="p88kinds" role="group" aria-label="무엇을 할까요">${g.kinds.map((z,i)=>`<span class="p88k"><button type="button" class="chipbtn" data-p88k="${z.id}" aria-pressed="${z.id===k.id}">${esc(z.name)}</button>${i>1?`<button type="button" class="p88kx" data-p88="delkind:${z.id}" aria-label="${esc(z.name)} 종류 지우기">×</button>`:''}</span>`).join('')}
       <form class="p88add" data-p88form="1"><input maxlength="14" placeholder="＋ 종류" aria-label="새 종류 이름" data-p88new="1"><button type="submit" class="btn ghost sm">추가</button></form></div>
       <label class="small p88jar">🔮 구슬 <select data-p88jar="${k.id}"><option value="" ${jm?'':'selected'}>구슬 없음 (시간만 기록)</option>${opts}</select></label>
-      <p class="tiny muted" style="margin:0">${g.w}분을 채울 때마다 구슬 하나 · 끝나면 ${g.b}분 쉬어요${jm?'':' · 이 종류는 병이 안 이어져 있어요(병 편집에서 병을 만들 수 있어요)'}</p>
+      <p class="tiny muted" style="margin:0">${g.w}분을 채울 때마다 구슬 하나 · 끝나면 ${g.b}분 쉬어요(${g.ev}번째마다 긴 휴식 ${g.lb}분)${jm?'':' · 이 종류는 병이 안 이어져 있어요(병 편집에서 병을 만들 수 있어요)'}</p>
       <button type="button" class="btn go p88start" data-p88="start">▶ ${esc(k.name)} 시작</button></div>`;
   }
   const rows=[...g.log].reverse().slice(0,6).map(r=>`<li><span>${r.d.slice(5).replace('-','/')} · ${esc(r.k)} ${Math.round(r.s/60)}분${r.f?' ✓':' (중간까지)'}${r.m?' 🔮':''}</span><button type="button" class="p88kx" data-p88="dellog:${r.id}" aria-label="이 기록 지우기">×</button></li>`).join('');
@@ -193,8 +201,8 @@ function pOpen88(redraw){
       ${rows?`<p class="tiny muted" style="margin:6px 0 2px">최근 기록 (잘못 든 건 ×로 지워요)</p><ul class="p88ul">${rows}</ul>`:'<p class="tiny muted">아직 기록이 없어요.</p>'}
     </details>
     <details class="p88d"><summary>⚙ 설정</summary><div class="p88cfg">
-      <label>집중 <select data-p88cfg="w">${[15,20,25,30,40,50].map(v=>`<option ${v===g.w?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
-      <label>쉬기 <select data-p88cfg="b">${[3,5,10,15].map(v=>`<option ${v===g.b?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
+      <label>기본 집중 <select data-p88cfg="w">${[15,20,25,30,40,50].map(v=>`<option ${v===G.w?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
+      <label>기본 쉬기 <select data-p88cfg="b">${[3,5,10,15].map(v=>`<option ${v===G.b?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
       <label class="row" style="gap:6px"><input type="checkbox" data-p88cfg="snd" ${g.snd?'checked':''} style="width:auto"> 소리·진동 알람</label>
       <p class="tiny muted" style="margin:0">알림 팝업은 어느 화면에서든 떠요. 브라우저 알림을 허용하면 다른 탭에 있을 때도 알려 줘요${('Notification' in window)?` (지금: ${Notification.permission==='granted'?'허용':Notification.permission==='denied'?'차단됨':'아직 안 물어봄 — 시작을 누르면 물어봐요'})`:''}.</p></div></details>`;
   openSheet(`<div class="sh"><h3>🍅 뽀모도로</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>${body}${stats}`)}

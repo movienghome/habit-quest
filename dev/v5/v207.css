@@ -1,0 +1,16 @@
+/* v13.93 (w207) 뽀모도로 플로팅 타이머·종류별 시간 칸 */
+.fl88{position:fixed;z-index:99990;display:flex;align-items:center;gap:10px;background:#2a2a2a;color:#fff;border-radius:22px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:grab;transition:border-radius .15s,padding .15s}
+.fl88[hidden]{display:none}
+.fl88r{position:relative;width:40px;height:40px;border:0;background:none;color:#fff;padding:0;cursor:pointer;flex:none}
+.fl88r svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fl88r .bg{fill:none;stroke:#555;stroke-width:3}.fl88r .pg{fill:none;stroke:#7aa2ff;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.fl88r .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.fl88t{min-width:88px;line-height:1.15;cursor:pointer}.fl88k{display:block;color:#bbb;font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl88m{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.fl88d{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;flex:none;font-size:13px}
+.fl88.dl{border-radius:0 22px 22px 0}.fl88.dr{border-radius:22px 0 0 22px}
+.fl88.col{padding:6px 4px;gap:0;cursor:pointer}.fl88.col .fl88t,.fl88.col .fl88d{display:none}
+.fl88.dl.col{border-radius:0 22px 22px 0}.fl88.dr.col{border-radius:22px 0 0 22px}
+body.fl88on .fab88{display:none}
+.p207k{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.p207k label{display:flex;align-items:center;gap:4px;font-size:13px}.p207k select{min-width:0;padding:4px 6px}
+.p207g{margin:6px 0;font-size:14px}.p207g .dots{font-size:18px;letter-spacing:2px}

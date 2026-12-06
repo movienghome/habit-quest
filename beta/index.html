@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.92</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.93</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1392a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1393a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3848,6 +3848,23 @@ div.st65b:hover{background:var(--panel)}
 #homeGrid .hblock.gm204>.panel{border-radius:0;margin-top:-2px;border-top-width:1px;border-top-style:dashed}
 #homeGrid .hblock.gl204>.panel{border-radius:0 0 14px 14px;margin-top:-2px;border-top-width:1px;border-top-style:dashed;box-shadow:0 3px 0 var(--edge)}
 #homeGrid .hblock.gl204{margin-bottom:14px}
+
+/* v13.93 (w207) 뽀모도로 플로팅 타이머·종류별 시간 칸 */
+.fl88{position:fixed;z-index:99990;display:flex;align-items:center;gap:10px;background:#2a2a2a;color:#fff;border-radius:22px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:grab;transition:border-radius .15s,padding .15s}
+.fl88[hidden]{display:none}
+.fl88r{position:relative;width:40px;height:40px;border:0;background:none;color:#fff;padding:0;cursor:pointer;flex:none}
+.fl88r svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fl88r .bg{fill:none;stroke:#555;stroke-width:3}.fl88r .pg{fill:none;stroke:#7aa2ff;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.fl88r .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.fl88t{min-width:88px;line-height:1.15;cursor:pointer}.fl88k{display:block;color:#bbb;font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl88m{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.fl88d{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer;flex:none;font-size:13px}
+.fl88.dl{border-radius:0 22px 22px 0}.fl88.dr{border-radius:22px 0 0 22px}
+.fl88.col{padding:6px 4px;gap:0;cursor:pointer}.fl88.col .fl88t,.fl88.col .fl88d{display:none}
+.fl88.dl.col{border-radius:0 22px 22px 0}.fl88.dr.col{border-radius:22px 0 0 22px}
+body.fl88on .fab88{display:none}
+.p207k{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.p207k label{display:flex;align-items:center;gap:4px;font-size:13px}.p207k select{min-width:0;padding:4px 6px}
+.p207g{margin:6px 0;font-size:14px}.p207g .dots{font-size:18px;letter-spacing:2px}
 </style>
 
 <header class="hud" id="hud">
@@ -14782,8 +14799,15 @@ const PK88='hq_pomo88_run';
 let PM88=null,AC88=null,PSTOP88=0,PTITLE88=null;
 try{PM88=JSON.parse(localStorage.getItem(PK88)||'null')}catch(e){}
 function pSave88(){try{PM88?localStorage.setItem(PK88,JSON.stringify(PM88)):localStorage.removeItem(PK88)}catch(e){}}
-function pget88(){const c=C.pomo88||{};return {w:c.w||25,b:c.b==null?5:c.b,snd:c.snd!==false,kinds:(c.kinds&&c.kinds.length)?c.kinds:[{id:'sc',name:'시나리오 집필'},{id:'wl',name:'작업일지 쓰기'}],log:c.log||[]}}
-function pset88(){const c=C.pomo88=C.pomo88||{};const g=pget88();c.w=g.w;c.b=g.b;c.kinds=g.kinds;c.log=c.log||[];return c}
+function pget88(kid){const c=C.pomo88||{};const kinds=(c.kinds&&c.kinds.length)?c.kinds:[{id:'sc',name:'시나리오 집필'},{id:'wl',name:'작업일지 쓰기'}];
+  const g={w:c.w||25,b:c.b==null?5:c.b,lb:c.lb||15,ev:c.ev||4,warn:!!c.warn,goal:c.goal||0,snd:c.snd!==false,kinds,log:c.log||[]};
+  // v13.92: 종류마다 집중·쉬기·긴 휴식 시간을 따로 둘 수 있음(k.w·k.b·k.lb, 비면 기본). kid '-'는 기본값만(설정 저장용)
+  const id=kid==='-'?null:(kid||(PM88&&PM88.kid)||(typeof sheetCtx!=='undefined'&&sheetCtx&&sheetCtx.pomo88&&sheetCtx.p88k)||null),k=id&&kinds.find(z=>z.id===id);
+  if(k){if(k.w)g.w=k.w;if(k.b!=null&&k.b!=='')g.b=k.b;if(k.lb)g.lb=k.lb}
+  return g}
+function pBrkLb88(){const b=pBrk88();return b.long?'🛋 긴 휴식 '+b.m+'분':'☕ 쉬는 '+b.m+'분'}
+function pBrk88(){const g=pget88(),lg=!!(PM88&&PM88.n&&g.ev>0&&PM88.n%g.ev===0);return {m:lg?g.lb:g.b,long:lg}}
+function pset88(){const c=C.pomo88=C.pomo88||{};const g=pget88('-');c.w=g.w;c.b=g.b;c.kinds=g.kinds;c.log=c.log||[];return c}
 function pJar88(k){ // 종류에 이어진 병·구슬 {jar,mt} 또는 null (k.jar===''이면 일부러 없음, 없으면 이름으로 짐작)
   const J=C.jars||[];if(k.jar===''||k.jar===null)return null;
   if(k.jar){const j=J.find(x=>x.id===k.jar);if(j)return {jar:j.id,mt:(j.types.find(t=>t.id===k.mt)||j.types[0]||{}).id}}
@@ -14794,10 +14818,10 @@ function pEl88(){return PM88?(PM88.acc||0)+(PM88.run?Date.now()-PM88.t0:0):0}
 function pFmt88(ms){ms=Math.max(0,Math.ceil(ms/1000));return Math.floor(ms/60)+':'+('0'+(ms%60)).slice(-2)}
 function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
-function pStart88(kind,phase){const g=pget88();
+function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
-    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
-  else PM88=Object.assign({},PM88,{phase:'break',dur:g.b*60000,acc:0,run:true,t0:Date.now(),hold:null});
+    PM88={kid:kind.id,kind:kind.name,phase:'work',dur:g.w*60000,acc:0,run:true,t0:Date.now(),n:(PM88&&PM88.kid===kind.id?PM88.n:0)||0,w5:0,jar:jm&&jm.jar||'',mt:jm&&jm.mt||''}}
+  else{const br=pBrk88();PM88=Object.assign({},PM88,{phase:'break',dur:br.m*60000,acc:0,run:true,t0:Date.now(),hold:null,long:br.long?1:0,w5:0})}
   PM88.hold=null;PSTOP88=0;pSave88();pAfter88()}
 function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkitAudioContext)();if(AC88.state==='suspended')AC88.resume()}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
@@ -14818,7 +14842,7 @@ function pComplete88(){
     const g=pget88();let m=0;
     try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+g.w+'분');m=1}}catch(e){console.error(e)}
     pLog88({k:PM88.kind,s:g.w*60,f:1,m});
-    pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+g.b+'분 쉬어요');
+    const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'));
   }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?')}
   pAfter88(true)}
 function pStop88(rec){ // rec: true=여기까지 기록 / false=기록 안 함
@@ -14859,8 +14883,9 @@ function pTitle88(){if(PM88&&!PM88.hold){if(PTITLE88==null)PTITLE88=document.tit
   else if(PTITLE88!=null){document.title=PTITLE88;PTITLE88=null}}
 function pTick88(force){
   if(PM88&&PM88.run&&!PM88.hold&&pEl88()>=PM88.dur){pComplete88();return}
-  if(!PM88&&!force&&PTITLE88==null)return;
-  pBtn88();pTitle88();
+  try{warn88()}catch(e){console.error(e)}
+  if(!PM88&&!force&&PTITLE88==null){try{pFl88()}catch(e){}return}
+  pBtn88();pTitle88();try{pFl88()}catch(e){}
   const tm=$('p88time');if(tm&&PM88){tm.textContent=pFmt88(PM88.dur-pEl88());const bar=$('p88bar');if(bar)bar.style.width=Math.min(100,pEl88()/PM88.dur*100)+'%';const el=$('p88el');if(el)el.textContent=pFmt88(pEl88())}}
 setInterval(pTick88,500);
 addEventListener('visibilitychange',()=>{if(!document.hidden)pTick88(true)});
@@ -14873,7 +14898,7 @@ function pPop88(ringed){let p=$('pomoPop88');
   const g=pget88(),w=PM88.phase==='work',n=PM88.n||0;
   p.innerHTML=`<div class="pp88"><div class="pp88e">${w?'🍅':'☕'}</div><h3 id="pp88t">${w?`${g.w}분 끝났어요`:'쉬는 시간 끝'}</h3>
     <p>${w?`${esc(PM88.kind)} · 오늘 ${n}번째${PM88.jar?' · 구슬이 하나 들어갔어요':''}`:`${esc(PM88.kind)} 다음 ${g.w}분을 할까요?`}</p>
-    <div class="pp88b">${w?`<button type="button" class="btn go" data-p88="brk">☕ 쉬는 ${g.b}분</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}
+    <div class="pp88b">${w?`<button type="button" class="btn go" data-p88="brk">${pBrkLb88()}</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}
     <button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
   p.hidden=false;const f=p.querySelector('.btn.go');if(f)f.focus()}
 
@@ -14888,11 +14913,11 @@ function pStats88(){const g=pget88(),td=gk76(),ws=weekStart(td),L=g.log;
 function pDraw88(){if(!(sheetCtx&&sheetCtx.pomo88)||$('sheet').hidden)return;const y=$('sheetC').scrollTop;pOpen88(true);$('sheetC').scrollTop=y}
 function pOpen88(redraw){
   if(!redraw)sheetCtx={pomo88:1};
-  const g=pget88(),S=pStats88();let body='';
+  const g=pget88(),G=pget88('-'),S=pStats88();let body='';
   if(PM88){
     const w=PM88.phase==='work',rem=PM88.dur-pEl88();
     if(PM88.hold)body=`<div class="p88run"><div class="p88big">${w?'🍅 끝!':'☕ 끝!'}</div><p class="small muted">${esc(PM88.kind)} · 오늘 ${PM88.n||0}번째</p>
-      <div class="row p88act">${w?`<button type="button" class="btn go" data-p88="brk">☕ 쉬는 ${g.b}분</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}<button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
+      <div class="row p88act">${w?`<button type="button" class="btn go" data-p88="brk">${pBrkLb88()}</button><button type="button" class="btn ghost" data-p88="next">바로 다음 ${g.w}분</button>`:`<button type="button" class="btn go" data-p88="next">▶ 다음 ${g.w}분</button>`}<button type="button" class="btn ghost" data-p88="end">여기까지</button></div></div>`;
     else if(PSTOP88){const el=pEl88(),mins=Math.round(el/60000);
       body=`<div class="p88run"><div class="p88big small">지금까지 ${mins}분</div><p class="small muted">${g.w}분을 못 채우고 그만둬요. 어떻게 할까요?</p>
         <div class="stack p88act"><button type="button" class="btn go" data-p88="rec">✓ ${mins}분 기록하고 그만두기</button><button type="button" class="btn ghost" data-p88="norec">🗑 기록 안 하고 그만두기</button><button type="button" class="btn ghost" data-p88="cancelstop">← 계속하기</button></div>
@@ -14908,7 +14933,7 @@ function pOpen88(redraw){
     body=`<div class="p88set"><div class="p88kinds" role="group" aria-label="무엇을 할까요">${g.kinds.map((z,i)=>`<span class="p88k"><button type="button" class="chipbtn" data-p88k="${z.id}" aria-pressed="${z.id===k.id}">${esc(z.name)}</button>${i>1?`<button type="button" class="p88kx" data-p88="delkind:${z.id}" aria-label="${esc(z.name)} 종류 지우기">×</button>`:''}</span>`).join('')}
       <form class="p88add" data-p88form="1"><input maxlength="14" placeholder="＋ 종류" aria-label="새 종류 이름" data-p88new="1"><button type="submit" class="btn ghost sm">추가</button></form></div>
       <label class="small p88jar">🔮 구슬 <select data-p88jar="${k.id}"><option value="" ${jm?'':'selected'}>구슬 없음 (시간만 기록)</option>${opts}</select></label>
-      <p class="tiny muted" style="margin:0">${g.w}분을 채울 때마다 구슬 하나 · 끝나면 ${g.b}분 쉬어요${jm?'':' · 이 종류는 병이 안 이어져 있어요(병 편집에서 병을 만들 수 있어요)'}</p>
+      <p class="tiny muted" style="margin:0">${g.w}분을 채울 때마다 구슬 하나 · 끝나면 ${g.b}분 쉬어요(${g.ev}번째마다 긴 휴식 ${g.lb}분)${jm?'':' · 이 종류는 병이 안 이어져 있어요(병 편집에서 병을 만들 수 있어요)'}</p>
       <button type="button" class="btn go p88start" data-p88="start">▶ ${esc(k.name)} 시작</button></div>`;
   }
   const rows=[...g.log].reverse().slice(0,6).map(r=>`<li><span>${r.d.slice(5).replace('-','/')} · ${esc(r.k)} ${Math.round(r.s/60)}분${r.f?' ✓':' (중간까지)'}${r.m?' 🔮':''}</span><button type="button" class="p88kx" data-p88="dellog:${r.id}" aria-label="이 기록 지우기">×</button></li>`).join('');
@@ -14920,8 +14945,8 @@ function pOpen88(redraw){
       ${rows?`<p class="tiny muted" style="margin:6px 0 2px">최근 기록 (잘못 든 건 ×로 지워요)</p><ul class="p88ul">${rows}</ul>`:'<p class="tiny muted">아직 기록이 없어요.</p>'}
     </details>
     <details class="p88d"><summary>⚙ 설정</summary><div class="p88cfg">
-      <label>집중 <select data-p88cfg="w">${[15,20,25,30,40,50].map(v=>`<option ${v===g.w?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
-      <label>쉬기 <select data-p88cfg="b">${[3,5,10,15].map(v=>`<option ${v===g.b?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
+      <label>기본 집중 <select data-p88cfg="w">${[15,20,25,30,40,50].map(v=>`<option ${v===G.w?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
+      <label>기본 쉬기 <select data-p88cfg="b">${[3,5,10,15].map(v=>`<option ${v===G.b?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
       <label class="row" style="gap:6px"><input type="checkbox" data-p88cfg="snd" ${g.snd?'checked':''} style="width:auto"> 소리·진동 알람</label>
       <p class="tiny muted" style="margin:0">알림 팝업은 어느 화면에서든 떠요. 브라우저 알림을 허용하면 다른 탭에 있을 때도 알려 줘요${('Notification' in window)?` (지금: ${Notification.permission==='granted'?'허용':Notification.permission==='denied'?'차단됨':'아직 안 물어봄 — 시작을 누르면 물어봐요'})`:''}.</p></div></details>`;
   openSheet(`<div class="sh"><h3>🍅 뽀모도로</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>${body}${stats}`)}
@@ -17178,7 +17203,7 @@ function pLink106(row){const c=C.pomo88||{};if(c.link106===0)return;const t=pTas
   toastAct(`✓ '${t.title}'도 오늘 한 걸로 기록했어요 · 🍅 ${row.k}`,'되돌리기',()=>{try{removeEntry(date,e.id)}catch(x){console.error(x)}},7000)}
 pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);try{if(row&&row.f===1&&row.k)pLink106(row)}catch(e){console.error(e)}return r}})(pLog88);
 pComplete88=(function(prev){return function(){const ph=PM88&&PM88.phase;const r=prev.apply(this,arguments);
-  try{if(ph==='work'&&PM88&&PM88.hold==='workdone'&&(C.pomo88||{}).ab106!==0&&pget88().b>0){pAct88('brk');toast('🍅 '+pget88().w+'분 끝! 쉬는 '+pget88().b+'분을 시작했어요')}}catch(e){console.error(e)}return r}})(pComplete88);
+  try{if(ph==='work'&&PM88&&PM88.hold==='workdone'&&(C.pomo88||{}).ab106!==0&&pBrk88().m>0){const br=pBrk88();pAct88('brk');toast('🍅 '+pget88().w+'분 끝! '+(br.long?'긴 휴식 ':'쉬는 ')+br.m+'분을 시작했어요')}}catch(e){console.error(e)}return r}})(pComplete88);
 // 뽀모도로 창(시작 전)에 할 일 연결 칸
 pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const jar=document.querySelector('#sheetC .p88jar');if(!jar||document.querySelector('#sheetC .p106'))return r;
@@ -20197,7 +20222,7 @@ function kind137(t){ // 할 일 이름에 맞는 뽀모도로 종류: 같은 이
 function go137(t){
   if(!t)return;
   if(PM88){closeSheet();toast('🍅 이미 돌고 있어서 뽀모도로 창을 열었어요');setTimeout(()=>{try{pOpen88()}catch(e){console.error(e)}},60);return}
-  const k=kind137(t),g=pget88();
+  const k=kind137(t),g=pget88(k.id);
   try{pAudioUnlock88()}catch(e){}
   pStart88(k,'work');
   toast('🍅 '+k.name+' '+g.w+'분 시작 · 끝나면 알려 드려요')}
@@ -25589,6 +25614,110 @@ taskBase=(function(prev){return function(t){const b=prev.apply(this,arguments);t
   const o=(a.opts||[]).find(x=>x.id===t.av151);if(!o)return b;const d=pickVariant(a),dx=+((d&&d.xp!=null&&d.xp!=='')?d.xp:a.xp)||0,ox=+((o.xp!=null&&o.xp!=='')?o.xp:a.xp)||0;
   if(ox===dx)return b;return Object.assign({},b,{xp:dx>0?Math.round(b.xp*ox/dx):ox})}catch(e){return b}}})(taskBase);
 })();
+
+/* v13.93 (w207 + w88 직접): 🍅 뽀모도로 1단계 강화 (사용자 12/6 — 종류별 시간·5분 전 알림·플로팅·가장자리 수납·하루 타임 목표·긴 휴식)
+   ① 종류마다 집중·쉬기·긴 휴식 분을 따로 정함(`k.w`·`k.b`·`k.lb`, 비면 기본) — `pget88(kid)`가 종류 값을 덮어 돌려줌(kid 없으면 지금 도는/고른 종류, '-'면 기본값만 = 설정 저장용 `pset88`).
+      기본은 그대로(집중 25·쉬기 5). 시작 화면 구슬 줄 밑 `⏱ 이 종류 시간` 한 줄(집중·쉬기·긴 휴식 select, 맨 앞 '기본').
+   ② 긴 휴식: `C.pomo88.lb`(기본 15분)·`ev`(기본 4 — 이어서 n타임마다). `pBrk88()`이 쉬는 시간 분·긴지 알려 줌(`PM88.n % ev`) — 쉬는 단추·팝업·자동 쉬기 알림 글자가 이걸 따름.
+   ③ 5분 전 알림 `C.pomo88.warn`(기본 꺼짐): 집중이 10분 넘는 타임에서 5분 남으면 짧은 소리·진동·알림 한 번(`warn88`, `PM88.w5`로 중복 막음).
+   ④ 하루 타임 목표 `C.pomo88.goal`(기본 없음): 시작 화면 요약 위에 🍅 점 `3/5`, 채우는 순간 `🎉 오늘 목표` 알림(보상·점수는 안 바꿈).
+   ⑤ 플로팅 타이머(기기별 `hq_pfl88`, 기본 꺼짐): 다크 알약(링+⏸·종류·남은 시간)을 끌어 어디든 두고, 가장자리(왼·오른쪽)에 놓으면 붙어서 잠깐 뒤 링만 남게 수납(누르면 펼침).
+      🪟 바깥 창(크롬·엣지 PC `documentPictureInPicture`)이 되면 앱 밖에서도 떠 있는 작은 창 — 창 위치는 브라우저·OS가 정함(모니터 가장자리 수납은 못 함).
+   그리는 곳: `pTick88`(w88)이 `warn88()`·`pFl88()`을 부름. 새 저장 키 `hq_pfl88`(이 기기만)·`C.pomo88.lb/ev/warn/goal`·종류 `w/b/lb`. */
+const FLK207='hq_pfl88';
+let FL207=null,FLT207=0,PIP207=null,FLD207=null;
+function flGet207(){if(FL207)return FL207;try{FL207=JSON.parse(localStorage.getItem(FLK207)||'null')}catch(e){}return FL207=Object.assign({on:0,x:null,y:null,e:null,c:0},FL207||{})}
+function flSave207(){try{localStorage.setItem(FLK207,JSON.stringify(flGet207()))}catch(e){}}
+/* ③ 5분 전 알림 */
+function warn88(){if(!PM88||!PM88.run||PM88.hold||PM88.phase!=='work'||PM88.w5||!pget88().warn||PM88.dur<10*60000)return;
+  const rem=PM88.dur-pEl88();if(rem>5*60000||rem<=0)return;
+  PM88.w5=1;pSave88();
+  try{toast('⏳ '+PM88.kind+' 5분 남았어요')}catch(e){}
+  try{if(pget88().snd){const ac=AC88||(AC88=new (window.AudioContext||window.webkitAudioContext)());if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
+    [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0+i*0.3);g.gain.exponentialRampToValueAtTime(0.3,t0+i*0.3+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.3+0.25);o.connect(g);g.connect(ac.destination);o.start(t0+i*0.3);o.stop(t0+i*0.3+0.27)})}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([150,100,150])}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏳ 5분 남았어요',{body:PM88.kind,tag:'hq-pomo88w'})}catch(e){}}
+/* ⑤ 플로팅 타이머 */
+function flHTML207(){return `<button type="button" class="fl88r" data-fl207="pp" aria-label="일시정지·계속"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="pg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><span class="ic">⏸</span></button>
+  <div class="fl88t" data-fl207="open"><small class="fl88k"></small><b class="fl88m"></b></div><button type="button" class="fl88d" data-fl207="dock" aria-label="가장자리에 수납" title="가장자리에 수납">⇥</button>`}
+function flState207(){if(!PM88)return null;const w=PM88.phase==='work',rem=PM88.dur-pEl88();
+  return {k:PM88.hold?(w?'🍅 끝났어요':'☕ 쉬는 시간 끝'):(w?PM88.kind:(PM88.long?'🛋 긴 휴식':'☕ 쉬는 시간')),m:PM88.hold?'끝!':pFmt88(rem),pr:PM88.hold?1:Math.min(1,pEl88()/PM88.dur),run:!!PM88.run&&!PM88.hold,hold:!!PM88.hold}}
+function flPaint207(root,s){root.querySelector('.fl88k').textContent=s.k;root.querySelector('.fl88m').textContent=s.m;
+  root.querySelector('.pg').setAttribute('stroke-dashoffset',String(94.25*(1-s.pr)));root.querySelector('.ic').textContent=s.hold?'✓':s.run?'⏸':'▶'}
+function flPlace207(el){const st=flGet207(),W=innerWidth,H=innerHeight,w=el.offsetWidth||200,h=el.offsetHeight||44;
+  let x=st.x==null?W-w-12:st.x,y=st.y==null?Math.min(H-h-90,110):st.y;
+  if(st.e==='l')x=0;else if(st.e==='r')x=W-w;
+  x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h-4,y));
+  el.style.left=x+'px';el.style.top=y+'px';el.classList.toggle('dl',st.e==='l');el.classList.toggle('dr',st.e==='r');el.classList.toggle('col',!!(st.e&&st.c))}
+function flAuto207(){clearTimeout(FLT207);const st=flGet207();if(!st.e)return;FLT207=setTimeout(()=>{const el=$('pomoFl88');if(!el||FLD207)return;if(el.matches(':hover')){flAuto207();return}st.c=1;flSave207();flPlace207(el)},3000)}
+function pFl88(){const st=flGet207(),s=flState207();let el=$('pomoFl88');
+  const on=!!(st.on&&s);document.body.classList.toggle('fl88on',on);
+  if(!on){if(el)el.hidden=true}
+  else{if(!el){el=document.createElement('div');el.id='pomoFl88';el.className='fl88';el.innerHTML=flHTML207();document.body.appendChild(el);flBind207(el)}
+    const was=el.hidden;el.hidden=false;flPaint207(el,s);if(was||!el.style.left){flPlace207(el);flAuto207()}}
+  try{if(PIP207&&!PIP207.closed){const r=PIP207.document.getElementById('r');if(r&&s)flPaint207(r,s);else if(!s)PIP207.close()}}catch(e){}}
+function flBind207(el){
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-fl207]');const st=flGet207();
+    if(st.e&&st.c){st.c=0;flSave207();flPlace207(el);flAuto207();e.stopPropagation();return}
+    if(!b)return;e.stopPropagation();const a=b.dataset.fl207;
+    if(a==='pp'){if(!PM88)return;if(PM88.hold)pAct88(PM88.phase==='work'?'brk':'next');else pAct88(PM88.run?'pause':'resume')}
+    else if(a==='open'){pOpen88()}
+    else if(a==='dock'){st.e=(el.offsetLeft+el.offsetWidth/2<innerWidth/2)?'l':'r';st.c=1;flSave207();flPlace207(el)}});
+  el.addEventListener('pointerenter',()=>{const st=flGet207();if(st.e&&st.c){st.c=0;flPlace207(el)}clearTimeout(FLT207)});
+  el.addEventListener('pointerleave',()=>flAuto207());
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const st=flGet207();if(st.e&&st.c)return;
+    FLD207={sx:e.clientX,sy:e.clientY,ox:el.offsetLeft,oy:el.offsetTop,mv:0};try{el.setPointerCapture(e.pointerId)}catch(x){}});
+  el.addEventListener('pointermove',e=>{if(!FLD207)return;const dx=e.clientX-FLD207.sx,dy=e.clientY-FLD207.sy;if(!FLD207.mv&&Math.abs(dx)+Math.abs(dy)<5)return;FLD207.mv=1;
+    const st=flGet207();st.e=null;st.c=0;el.classList.remove('dl','dr','col');
+    const x=Math.max(0,Math.min(innerWidth-el.offsetWidth,FLD207.ox+dx)),y=Math.max(0,Math.min(innerHeight-el.offsetHeight-4,FLD207.oy+dy));el.style.left=x+'px';el.style.top=y+'px';st.x=x;st.y=y});
+  const end=e=>{if(!FLD207)return;const mv=FLD207.mv;FLD207=null;if(!mv)return;const st=flGet207(),x=el.offsetLeft,r=innerWidth-(x+el.offsetWidth);
+    if(x<=22){st.e='l'}else if(r<=22){st.e='r'}else st.e=null;st.c=0;flSave207();flPlace207(el);flAuto207();e.preventDefault&&e.preventDefault()};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+addEventListener('resize',()=>{const el=$('pomoFl88');if(el&&!el.hidden)flPlace207(el)});
+/* 🪟 바깥 창 */
+async function pip207(){
+  if(PIP207&&!PIP207.closed){PIP207.close();PIP207=null;return}
+  if(!('documentPictureInPicture' in window)){toast('이 브라우저는 바깥 창을 못 열어요 (PC 크롬·엣지에서 돼요) · 앱 안 플로팅을 써 보세요');return}
+  if(!PM88){toast('뽀모도로를 시작한 뒤에 바깥 창을 열 수 있어요');return}
+  try{const w=await documentPictureInPicture.requestWindow({width:270,height:90});PIP207=w;
+    const st=w.document.createElement('style');st.textContent='html,body{margin:0;height:100%;background:#2a2a2a;color:#fff;font-family:system-ui,sans-serif}#r{display:flex;align-items:center;gap:12px;height:100%;padding:0 14px;box-sizing:border-box}.fl88r{position:relative;width:46px;height:46px;border:0;background:none;color:#fff;padding:0;cursor:pointer}.fl88r svg{width:100%;height:100%;transform:rotate(-90deg)}.bg{fill:none;stroke:#555;stroke-width:3}.pg{fill:none;stroke:#7aa2ff;stroke-width:3;stroke-linecap:round}.ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px}.fl88t small{display:block;color:#bbb;font-size:13px}.fl88m{font-size:28px;font-variant-numeric:tabular-nums}.fl88d{display:none}';
+    w.document.head.appendChild(st);const r=w.document.createElement('div');r.id='r';r.innerHTML=flHTML207();w.document.body.appendChild(r);
+    r.addEventListener('click',e=>{const b=e.target.closest('[data-fl207]');if(!b||b.dataset.fl207!=='pp'||!PM88)return;if(PM88.hold)pAct88(PM88.phase==='work'?'brk':'next');else pAct88(PM88.run?'pause':'resume')});
+    w.addEventListener('pagehide',()=>{PIP207=null});const s=flState207();if(s)flPaint207(r,s);
+  }catch(e){console.error(e);toast('바깥 창을 열지 못했어요')}}
+/* 시작 화면·설정 칸 */
+const selO207=(arr,cur,base)=>`<option value="" ${!cur?'selected':''}>기본${base!=null?' ('+base+'분)':''}</option>`+arr.map(v=>`<option value="${v}" ${v===cur?'selected':''}>${v}분</option>`).join('');
+pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
+  const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const G=pget88('-'),c=C.pomo88||{};
+  const jar=sc.querySelector('.p88jar:not(.p106)');
+  if(jar&&!sc.querySelector('.p207k')){const kid=sheetCtx.p88k,k=pget88('-').kinds.find(z=>z.id===kid);
+    if(k)jar.insertAdjacentHTML('beforebegin',`<div class="p207k" role="group" aria-label="이 종류 시간"><span class="tiny muted">⏱ 이 종류 시간</span>
+      <label>집중<select data-p207="w:${k.id}">${selO207([10,15,20,25,30,40,50,60,90],k.w||0,G.w)}</select></label>
+      <label>쉬기<select data-p207="b:${k.id}"><option value="" ${k.b==null||k.b===''?'selected':''}>기본 (${G.b}분)</option>${[0,3,5,10,15].map(v=>`<option value="${v}" ${k.b===v?'selected':''}>${v?v+'분':'안 쉼'}</option>`).join('')}</select></label>
+      <label>긴 휴식<select data-p207="lb:${k.id}">${selO207([10,15,20,30,45],k.lb||0,G.lb)}</select></label></div>`)}
+  const sum=sc.querySelector('.p88sum');
+  if(sum&&G.goal>0&&!sc.querySelector('.p207g')){const td=gk76(),n=G.log.filter(x=>x.d===td&&x.f).length;
+    sum.insertAdjacentHTML('beforebegin',`<div class="p207g" title="오늘 꽉 채운 타임 / 목표"><span class="dots">${'🍅'.repeat(Math.min(n,G.goal))}<span style="opacity:.25">${'🍅'.repeat(Math.max(0,G.goal-n))}</span></span> <b>${n}/${G.goal}</b> 타임${n>=G.goal?' · 🎉 달성':''}</div>`)}
+  if(sum&&!sc.querySelector('.p207f')){const on=flGet207().on;
+    sum.insertAdjacentHTML('beforebegin',`<div class="p207f row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-p207="float" aria-pressed="${!!on}">🪟 플로팅 ${on?'끄기':'켜기'}</button>${('documentPictureInPicture' in window)?'<button type="button" class="btn ghost sm" data-p207="pip">↗ 바깥 창으로 띄우기</button>':''}</div>`)}
+  const cfg=sc.querySelector('.p88cfg');
+  if(cfg&&!cfg.querySelector('[data-p207cfg]')){cfg.insertAdjacentHTML('beforeend',`
+    <label>긴 휴식 <select data-p207cfg="lb">${[10,15,20,30,45].map(v=>`<option ${v===G.lb?'selected':''} value="${v}">${v}분</option>`).join('')}</select></label>
+    <label>긴 휴식 간격 <select data-p207cfg="ev">${[0,2,3,4,5,6].map(v=>`<option ${v===G.ev?'selected':''} value="${v}">${v?v+'타임마다':'안 씀'}</option>`).join('')}</select></label>
+    <label>하루 타임 목표 <select data-p207cfg="goal">${[0,2,3,4,5,6,8,10].map(v=>`<option ${v===G.goal?'selected':''} value="${v}">${v?v+'타임':'없음'}</option>`).join('')}</select></label>
+    <label class="row" style="gap:6px"><input type="checkbox" data-p207cfg="warn" ${G.warn?'checked':''} style="width:auto"> ⏳ 5분 남았을 때 알림 (집중 10분 넘는 타임)</label>`)}
+  }catch(e){console.error(e)}return r}})(pOpen88);
+addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset)return;
+  if(s.dataset.p207){e.stopPropagation();const[f,id]=s.dataset.p207.split(':'),c=pset88(),k=c.kinds.find(z=>z.id===id);if(!k)return;
+    if(s.value==='')delete k[f];else k[f]=+s.value;save('config');pOpen88(true);return}
+  if(s.dataset.p207cfg){e.stopPropagation();const c=pset88(),n=s.dataset.p207cfg;if(n==='warn')c.warn=s.checked;else c[n]=+s.value;save('config');pOpen88(true)}},true);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p207]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.p207;
+  if(a==='float'){e.preventDefault();e.stopPropagation();const st=flGet207();st.on=st.on?0:1;if(st.on){st.c=0}flSave207();pFl88();pOpen88(true);toast(st.on?'🪟 플로팅 켰어요 · 끌어서 옮기고 가장자리에 놓으면 수납돼요':'플로팅을 껐어요')}
+  else if(a==='pip'){e.preventDefault();e.stopPropagation();pip207()}},true);
+/* ④ 목표 달성 알림 */
+pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
+  try{const g=pget88('-');if(row&&row.f===1&&g.goal>0){const td=gk76(),n=g.log.filter(x=>x.d===td&&x.f).length;if(n===g.goal)setTimeout(()=>toast('🎉 오늘 뽀모도로 목표 '+g.goal+'타임 달성!'),1200)}}catch(e){console.error(e)}
+  return r}})(pLog88);
 
 route();boot();
 </script>

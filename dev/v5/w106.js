@@ -111,7 +111,7 @@ function pLink106(row){const c=C.pomo88||{};if(c.link106===0)return;const t=pTas
   toastAct(`✓ '${t.title}'도 오늘 한 걸로 기록했어요 · 🍅 ${row.k}`,'되돌리기',()=>{try{removeEntry(date,e.id)}catch(x){console.error(x)}},7000)}
 pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);try{if(row&&row.f===1&&row.k)pLink106(row)}catch(e){console.error(e)}return r}})(pLog88);
 pComplete88=(function(prev){return function(){const ph=PM88&&PM88.phase;const r=prev.apply(this,arguments);
-  try{if(ph==='work'&&PM88&&PM88.hold==='workdone'&&(C.pomo88||{}).ab106!==0&&pget88().b>0){pAct88('brk');toast('🍅 '+pget88().w+'분 끝! 쉬는 '+pget88().b+'분을 시작했어요')}}catch(e){console.error(e)}return r}})(pComplete88);
+  try{if(ph==='work'&&PM88&&PM88.hold==='workdone'&&(C.pomo88||{}).ab106!==0&&pBrk88().m>0){const br=pBrk88();pAct88('brk');toast('🍅 '+pget88().w+'분 끝! '+(br.long?'긴 휴식 ':'쉬는 ')+br.m+'분을 시작했어요')}}catch(e){console.error(e)}return r}})(pComplete88);
 // 뽀모도로 창(시작 전)에 할 일 연결 칸
 pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const jar=document.querySelector('#sheetC .p88jar');if(!jar||document.querySelector('#sheetC .p106'))return r;
