@@ -1,0 +1,66 @@
+# v13.81 시험 — 😶 피하고 있어요: 한 화면 추천 · ✂ 여러 조각 · 🔧 다시 정하기 · 🕊 미루기(주 N회 안/못 함·자리 옮기기)
+exec(open('h61.py').read())
+URL=os.environ.get('HQURL',URL)
+J=lambda pg,x:pg.evaluate(x)
+FAILS=[]
+def ok(c,msg,extra=''):
+    print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
+    if not c:FAILS.append(msg)
+def mk(pg,kind):
+    return J(pg,"""(k=>{const td=midKey68();const t=newTask({title:k==='wk'?'시나리오쓰기':'공고확인'});t.dur=180;
+      if(k==='wk'){t.rep={f:'x',n:5};t.due=addDays(weekStart(td),6);t.sl91={};t.sl91[td]='15:00';t.sl91[addDays(td,1)]='14:00'}else t.due=td;
+      saveTask(t);window.__t=t.id;location.hash='tasks';render();return t.id})('%s')"""%kind)
+def sheet(pg):return J(pg,"document.getElementById('sheetC')?document.getElementById('sheetC').innerText:''")
+def scen(pg,W):
+    mk(pg,'one');pg.wait_for_timeout(500)
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(500)
+    ok(J(pg,"document.querySelectorAll('[data-av65why]').length")==6 and J(pg,"!!document.querySelector('[data-av199=\"redo\"]')&&!!document.querySelector('[data-av65=\"taste\"]')&&!document.querySelector('.av65s')"),f'[{W}] 한 화면: 이유 칩 + 행동 5개(단계 머리 없음)')
+    ok(J(pg,"!document.querySelector('.rec199')"),f'[{W}] 이유 고르기 전엔 추천 없음')
+    pg.click('[data-av65why="big"]');pg.wait_for_timeout(300)
+    ok(J(pg,"(document.querySelector('.st65 > .rec199')||{}).innerText.includes('쪼개기')&&document.querySelector('.st65').firstElementChild.classList.contains('rec199')"),f'[{W}] 막막해 → 쪼개기가 맨 위 추천')
+    pg.click('[data-av65why="tired"]');pg.wait_for_timeout(300)
+    ok(J(pg,"document.querySelector('.st65').firstElementChild.innerText.includes('미루기')"),f'[{W}] 지쳤어 → 미루기 추천')
+    # 쪼개기
+    pg.click('[data-av199="split"]');pg.wait_for_timeout(300)
+    pg.fill('#s199','1. 자료 모으기 (10분)\n- 장면 목록 5줄 (15분)\n\n1장면 대충 쓰기 (25분)');pg.click('[data-av199="mk"]');pg.wait_for_timeout(600)
+    r=J(pg,"JSON.stringify(Object.values(TASKS).filter(x=>x.parent===__t).sort((a,b)=>a.due.localeCompare(b.due)).map(x=>[x.title,x.due,x.dur]))");td=J(pg,"midKey68()")
+    ch=json.loads(r)
+    ok(len(ch)==3 and ch[0][0]=='자료 모으기' and ch[0][2]==10 and ch[1][0]=='장면 목록 5줄' and ch[2][2]==25,f'[{W}] 조각 3개(번호·-·괄호 분 정리)가 원래 할 일 밑에',ch)
+    ok(len({c[1] for c in ch})==3 and ch[0][1]==td,f'[{W}] 오늘부터 하나씩(날짜가 다 다름)',[c[1] for c in ch])
+    ok(J(pg,"$('sheet').hidden"),f'[{W}] 만든 뒤 창 닫힘')
+    pg.evaluate("document.querySelector('#toast button').click()");pg.wait_for_timeout(500)
+    ok(J(pg,"Object.values(TASKS).filter(x=>x.parent===__t).length")==0,f'[{W}] 알림 되돌리기로 조각 지움')
+    # 다시 정하기
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(400);pg.click('[data-av199="redo"]');pg.wait_for_timeout(300)
+    pg.click('[data-av199len="25"]');pg.wait_for_timeout(400)
+    ok(J(pg,"TASKS[__t].dur")==25,f'[{W}] 길이 3시간 → 25분')
+    pg.evaluate("document.querySelector('#toast button').click()");pg.wait_for_timeout(300)
+    ok(J(pg,"TASKS[__t].dur")==180,f'[{W}] 되돌리기로 길이 복구')
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(400);pg.click('[data-av199="redo"]');pg.wait_for_timeout(300)
+    pg.fill('#r199n','공고 한 곳만 확인');pg.click('[data-av199="name"]');pg.wait_for_timeout(400)
+    ok(J(pg,"TASKS[__t].title")=='공고 한 곳만 확인',f'[{W}] 이름 작게 다시 쓰기')
+    # 미루기(한 번짜리): 내일
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(400);pg.click('[data-av199="later"]');pg.wait_for_timeout(300)
+    pg.click('[data-av65to]:first-child');pg.wait_for_timeout(500)
+    ok(J(pg,"TASKS[__t].due")==J(pg,"addDays(midKey68(),1)"),f'[{W}] 한 번짜리 미루기 → 내일')
+    # 주 N회
+    mk(pg,'wk');pg.wait_for_timeout(500)
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(400);pg.click('[data-av199="redo"]');pg.wait_for_timeout(300)
+    ok(J(pg,"!!document.querySelector('[data-av199n=\"4\"]')&&!document.querySelector('[data-av199=\"date\"]')"),f'[{W}] 주 N회: 횟수 줄이기 있고 날짜 바꾸기는 없음')
+    pg.click('[data-av199n="4"]');pg.wait_for_timeout(400)
+    ok(J(pg,"TASKS[__t].rep.n")==4,f'[{W}] 주 5회 → 4회')
+    J(pg,"avoid65(__t)");pg.wait_for_timeout(400);pg.click('[data-av199="later"]');pg.wait_for_timeout(300)
+    ok('안/못 함' in sheet(pg) and '다른 날로' in sheet(pg) and J(pg,"!document.querySelector('[data-av65to]')"),f'[{W}] 주 N회 미루기 = 오늘 자리 안/못 함·다른 날로')
+    pg.click('[data-av199="skipslot"]');pg.wait_for_timeout(500)
+    s=J(pg,"JSON.stringify(TASKS[__t].sl91||{})");td=J(pg,"midKey68()")
+    ok(td not in json.loads(s) and len(json.loads(s))==1,f'[{W}] 오늘 자리만 사라짐',s)
+    ok(not J(pg,"TASKS[__t].skull"),f'[{W}] ☠ 안 셈')
+with sync_playwright() as pw:
+    for W,H in [(1400,900),(390,844)]:
+        b,pg=run(pw,W,H)
+        try:scen(pg,'PC' if W>500 else '폰')
+        except Exception as e:ok(False,'예외',repr(e)[:300])
+        b.close()
+    print('ERRS',[x for x in errs if 'PAGEERR' in x][:5])
+    print('FAILS',len(FAILS),FAILS)
+sys.exit(1 if FAILS else 0)
