@@ -100,6 +100,47 @@ renderHomeV5=(function(prev){return function(){const r=prev.apply(this,arguments
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rt198]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   const t=TASKS[b.dataset.rt198],r=t&&(C.routines||[]).find(x=>x.id===t.rid);if(r)startRun({routine:r})},true);
 
+/* ---------- ②-2 (v13.101) 내일·다음 7일(·지난·오늘 묶음)도 루틴·일퀘·관리는 묶음 안 한 줄 칩 ---------- */
+// 전엔 오늘 목록만 칩이고, 내일·다음 7일엔 루틴이 큰 줄로 나오고 일퀘·관리(반복)는 아예 안 보였음(hid76) → 날짜 묶음마다 `⏱ 루틴 ☑ 일퀘 🧽 관리` 한 줄 칩. 미리 시작·끝내기는 안 되게 ○ 없이 이름(눌러서 열기)만.
+function futKey209(k,td){return k==='d0'?[null,addDays(td,-1)]:k==='d1'?[td,td]:k==='d2'?[addDays(td,1),addDays(td,1)]:k==='d3'?[addDays(td,2),addDays(td,7)]:null}
+function dow209(k){const m=String(dayName68(k)).match(/\((.)\)/);return m?m[1]:''}
+function chipsFut209(L){if(!L||L.querySelector('.f209'))return;
+  const sel=(C.ui.tasks||{}).sel;if(sel!=='tomorrow'&&sel!=='week')return;
+  const td=dateKey(),chip=(t,nm,when,ic)=>`<span class="c76c q" data-f209="${esc(t.id)}"><span class="c76n" data-ctask="${esc(t.id)}" role="button" tabindex="0" title="${esc(nm)}${when?' · '+esc(when):''} (눌러서 열기)" data-a131="1">${ic}${esc(nm)}${when?` <small>${esc(when)}</small>`:''}</span></span>`;
+  const hidden=Object.values(TASKS).filter(t=>t&&t.status===0&&t.due&&(qHide76(t)||isCare76(t)));
+  const mk=(k,g)=>{const rg=futKey209(k,td);if(!rg)return null;const [lo,hi]=rg;const wk=k==='d3'||sel==='week'&&k!=='d1'&&k!=='d0';
+    const whenOf=t=>{const d=wk&&t.due!==addDays(td,1)?dow209(t.due):'',tm=t.time||'';return (d+' '+tm).trim()};
+    const heads=g?[...g.querySelectorAll('.trow[data-task]')].filter(row=>{if(row.classList.contains('done')||row.closest('.tcomp,.twont'))return false;const t=TASKS[row.dataset.task];return isHead(t)&&(C.routines||[]).some(x=>x.id===t.rid)}).map(row=>({row,t:TASKS[row.dataset.task]})):[];
+    const inR=t=>(!lo||t.due>=lo)&&t.due<=hi&&(k!=='d1'||true);
+    // 오늘(d1)엔 밀린 일퀘·관리도 같이(오늘 목록과 같은 기준)
+    const hd=hidden.filter(t=>k==='d1'?t.due<=td:k==='d0'?false:inR(t)).sort((a,b)=>String(a.due).localeCompare(String(b.due))||(a.order||0)-(b.order||0));
+    const qs=hd.filter(t=>qHide76(t)),cs=hd.filter(t=>isCare76(t));
+    if(!heads.length&&!qs.length&&!cs.length)return null;
+    heads.sort((a,b)=>String(a.t.due).localeCompare(String(b.t.due))||String(a.t.time||'99:99').localeCompare(String(b.t.time||'99:99')));
+    const seg=(lab,ttl,arr)=>arr.length?`<span class="c76h q131h" title="${ttl}">${lab}</span>${arr.join('')}`:'';
+    const rts=heads.map(({t})=>{const nm=String(t.title||'루틴').replace(/^⏱\s*/,'').trim().split(' · ')[0];return chip(t,nm,whenOf(t),'')});
+    const html=seg('⏱ 루틴','그날 할 루틴',rts)+seg('☑ 일퀘','그날 할 일퀘',qs.map(t=>chip(t,t.title,whenOf(t),'')))+seg('🧽 관리','그날 차례인 관리',cs.map(t=>chip(t,t.title,whenOf(t),'')));
+    const d=document.createElement('div');d.className='q131 f209';d.innerHTML=html;
+    return {d,heads}};
+  (sel==='week'?['d0','d1','d2','d3']:['d2']).forEach(k=>{
+    const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);let g=h?h.parentElement:null;
+    if(g&&h.classList.contains('shut'))return;
+    const r=mk(k,g);if(!r)return;
+    r.heads.forEach(x=>x.row.remove());
+    if(!g){ // 그 날짜 묶음이 비어 있었다면 칩만 있는 묶음을 순서에 맞게 만듦
+      g=document.createElement('div');g.className='tgroup';
+      g.innerHTML=`<button class="ghead" data-tgcollapse="${k}">${ic('chev')}${{d0:'지난 할 일',d1:'오늘',d2:'내일',d3:'다음 7일'}[k]} <span class="c">0</span></button>`;
+      const nx=[...L.querySelectorAll(':scope>.tgroup>.ghead[data-tgcollapse]')].find(x=>x.dataset.tgcollapse>k);
+      if(nx)nx.parentElement.before(g);else{const em=L.querySelector(':scope > .empty');if(em)em.remove();L.append(g)}}
+    const hh=g.querySelector(':scope>.ghead'),dr=g.querySelector(':scope>[data-drop]');
+    if(hh)hh.after(r.d);else g.prepend(r.d);
+    // 머리 숫자 = 남은 일반 줄 수 · 줄도 칩도 없으면 감춤
+    const n=g.querySelectorAll('.trow[data-task]').length,c=hh&&hh.querySelector('.c');if(c)c.textContent=n;
+    if(!n&&!r.d.children.length)g.style.display='none'});
+  // 칩 안 일퀘·관리만 있는 묶음의 '0' 대신 숫자를 감춤
+  L.querySelectorAll(':scope>.tgroup').forEach(g=>{const c=g.querySelector(':scope>.ghead .c');if(c&&c.textContent==='0'&&g.querySelector('.f209'))c.style.display='none'})}
+renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);try{if(curView()==='tasks'&&!(ui.tq71&&ui.tq71.trim()))chipsFut209($('tList'))}catch(e){console.error(e)}return r}})(renderTasks);
+
 /* ---------- ③ 캘린더 추가 기본 목록 Fixed ---------- */
 addTaskFrom=(function(prev){return function(raw,o){
   try{if(BD132){const f=fixId122();if((C.lists||[]).some(l=>l.id===f)&&!(o&&o.list))o=Object.assign({},o,{list:f})}}catch(e){console.error(e)}
