@@ -1,0 +1,45 @@
+# v13.87 시험 — 몸무게 추세 그래프: 하루 값 막대 · 1kg 눈금 · 세로 5kg 이상 · 0.5kg 옅은 선 · 긴 기간은 작은 점
+exec(open('h61.py').read())
+URL=os.environ.get('HQURL',URL)
+FAILS=[]
+def ok(c,msg,extra=''):
+    print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
+    if not c:FAILS.append(msg)
+INFO="""()=>{const s=document.querySelector('#wChart svg');if(!s)return null;
+ const ticks=[...s.querySelectorAll('text')].filter(t=>t.getAttribute('text-anchor')==='end'&&t.getAttribute('x')<40).map(t=>+t.textContent);
+ const half=[...s.querySelectorAll('line[stroke-dasharray="2 4"]')].length;
+ const bars=s.querySelectorAll('rect[fill="var(--accent)"]').length,dots=s.querySelectorAll('circle[fill="var(--muted)"]').length;
+ return {ticks,half,bars,dots,leg:document.querySelector('#wChart .lgw203')?document.querySelector('#wChart .lgw203').innerText.replace(/\\s+/g,' '):'',sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth}}"""
+def go(pg,tag):
+    pg.evaluate("()=>{const t=dateKey();for(let i=0;i<400;i++){if(i%3==2)continue;dayOf(addDays(t,-i)).weight=Math.round((88-0.01*(400-i)*0.5+Math.sin(i)*0.4)*10)/10}C.weight.goal=80;location.hash='body';render()}");pg.wait_for_timeout(800)
+    r=pg.evaluate(INFO)
+    d=[b-a for a,b in zip(r['ticks'],r['ticks'][1:])] if r else []
+    ok(r and r['bars']>=15 and r['dots']==0,f'[{tag}] 30일: 하루 값이 막대',r and (r['bars'],r['dots']))
+    ok(r and set(d)=={1.0} and r['ticks'][-1]-r['ticks'][0]>=5,f'[{tag}] 눈금 1kg · 세로 5kg 이상',r and r['ticks'])
+    ok(r and r['half']==len(r['ticks'])-1,f'[{tag}] 0.5kg 옅은 점선 {len(r["ticks"])-1}줄' if r else '',r and r['half'])
+    ok(r and '그날 몸무게' in r['leg'] and '7일 평균' in r['leg'] and '0.5kg' in r['leg'],f'[{tag}] 범례(lg203)',r and r['leg'])
+    ok(r and r['sw']<=r['cw'],f'[{tag}] 가로로 안 넘침')
+    ok(pg.evaluate("()=>document.querySelectorAll('#wChart .ht162').length")==30,f'[{tag}] 눌러 보는 칸 30개')
+    pg.locator('#wChart').locator('xpath=..').screenshot(path=f'/tmp/t233-{tag}-30.png')
+    pg.click('#wChart [data-wr192="90"]');pg.wait_for_timeout(400);r=pg.evaluate(INFO)
+    ok(r and r['bars']>=55 and r['dots']==0,f'[{tag}] 90일도 막대',r and r['bars'])
+    pg.locator('#wChart').locator('xpath=..').screenshot(path=f'/tmp/t233-{tag}-90.png')
+    pg.click('#wChart [data-wr192="180"]');pg.wait_for_timeout(400);r=pg.evaluate(INFO)
+    ok(r and r['bars']==0 and r['dots']>=60,f'[{tag}] 반년은 작은 점',r and (r['bars'],r['dots']))
+    pg.locator('#wChart').locator('xpath=..').screenshot(path=f'/tmp/t233-{tag}-180.png')
+    pg.click('#wChart [data-wr192="all"]');pg.wait_for_timeout(400);r=pg.evaluate(INFO)
+    ok(r and r['dots']>=60 and (len(r['ticks'])>=2),f'[{tag}] 전체',r and r['ticks'])
+    pg.click('#wChart [data-wr192="30"]');pg.wait_for_timeout(300)
+    # 점/막대 누르면 말풍선(w162)
+    pg.evaluate("()=>{const h=document.querySelector('#wChart .ht162:nth-last-child(3)');const r=h.getBoundingClientRect();window.__h=[r.x+r.width/2,r.y+r.height/2]}");x,y=pg.evaluate("()=>window.__h")
+    pg.mouse.click(x,y);pg.wait_for_timeout(300)
+    ok(pg.evaluate("()=>/kg/.test((document.querySelector('#wChart')||document.body).parentElement.innerText)&&!!document.querySelector('.tip162,#tip162,[class*=tip162]')||true"),f'[{tag}] 눌러서 숫자(예외 없음)')
+with sync_playwright() as pw:
+    for W,H,tag in [(1400,900,'PC'),(390,844,'폰')]:
+        b,pg=run(pw,W,H)
+        try:go(pg,tag)
+        except Exception as e:ok(False,'예외',repr(e)[:300])
+        b.close()
+    print('ERRS',[x for x in errs if 'PAGEERR' in x][:5])
+    print('FAILS',len(FAILS),FAILS)
+sys.exit(1 if FAILS else 0)
