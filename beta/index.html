@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.83</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.84</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1383a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-06-v1384a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3808,6 +3808,16 @@ div.st65b:hover{background:var(--panel)}
 .gp201{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:6px;border-radius:50%;border:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:700;line-height:1;cursor:pointer;flex:none;background:var(--panel)}
 .gp201:hover,.gp201.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .gp201:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* v13.81 (w202): 돌아보기 통계 한 줄 띠 */
+.cmp59.fold202{display:none}
+.cmp59.fold202.on{display:grid;margin-top:8px}
+.sum202{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-size:13px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.sum202:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum202 .it{white-space:nowrap}
+.sum202 .it b{font-weight:700;margin-left:1px}
+.sum202 em{font-style:normal;font-size:12px;font-weight:700;margin-left:1px;color:var(--accent)}
+.sum202 .st{color:var(--muted);font-size:12px}
 </style>
 
 <header class="hud" id="hud">
@@ -25327,6 +25337,52 @@ addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.ta
 document.addEventListener('focusout',()=>setTimeout(()=>{try{deco()}catch(e){}},200),true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setTimeout(()=>{try{deco()}catch(x){}},0)},true);
 })();
+
+/* v13.84 (w202): 돌아보기(📅 이번 주) 위쪽 통계 카드 6장 → 한 줄 요약 띠(눌러 펼침)
+   (사용자 12/6 미니멀 작업 후보 2 — 거의 다 '0 · 지난주와 같음'인 카드 6장이 폰 화면 위를 차지함 → 시안 승인 '띠 + 펼침 기억')
+   · 띠 `.sum202`: `✨0 💰0 ⚔0 ▲0 ▼0 🔋0` + 지난주와 달라진 칸 뒤에만 ↑/↓(색 말고 글자) · aria-label에 전체 설명 · 누르면 예전 카드 6장(`.cmp59.fold202`) 펼침/접힘.
+   · 펼침 기억은 이 기기만(localStorage `hq-rv202`='1') — 설정(C.ui) 키를 안 늘림. 표시만: 점수·기록·reviewHTML59 마크업은 그대로(renderReview59 감쌈이 DOM만 고침).
+   · 같은 화면의 다른 `.cmp59`(🌱 돌아온 횟수, w100)는 건드리지 않음 — #review59 안 첫 `.cmp59`(XP 카드)만. */
+(function(){
+const KEY='hq-rv202';
+const isOn=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+const setOn=v=>{try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}};
+function deco(){
+  const b=document.getElementById('review59');if(!b)return;
+  const g=b.querySelector('.cmp59');if(!g||g.dataset.d202)return;
+  const kids=[...g.children];if(kids.length<6)return;
+  g.dataset.d202='1';g.classList.add('fold202');
+  const its=kids.map(d=>{
+    const l=(d.querySelector('.tiny.muted')||d.querySelector('.tiny')||{textContent:''}).textContent.trim();
+    const v=(d.querySelector('b')||{textContent:''}).textContent.trim();
+    const all=d.querySelectorAll('.tiny'),s=all.length?all[all.length-1].textContent.replace(/\s+/g,' ').trim():'';
+    const dir=/▲/.test(s)?'↑':/▼/.test(s)?'↓':'';
+    return {l,v,s,dir,ic:l.split(' ')[0]};
+  });
+  const diff=its.filter(i=>i.dir).length;
+  const lab=its.map(i=>`${i.l} ${i.v} (${i.s})`).join(', ');
+  const on=isOn();
+  const el=document.createElement('button');el.type='button';el.className='sum202';
+  el.setAttribute('aria-expanded',on?'true':'false');
+  el.setAttribute('aria-label',(diff?'지난주와 다른 것 '+diff+'개. ':'지난주와 같음. ')+lab+(on?' — 눌러서 접기':' — 눌러서 펼치기'));
+  el.innerHTML=its.map(i=>`<span class="it">${i.ic} <b>${esc(i.v)}</b>${i.dir?`<em>${i.dir}</em>`:''}</span>`).join('')+`<span class="st">${on?'▴':'▾'}</span>`;
+  g.parentNode.insertBefore(el,g);
+  if(on)g.classList.add('on');
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest&&e.target.closest('.sum202');if(!s)return;
+  const g=s.nextElementSibling;if(!g||!g.classList.contains('cmp59'))return;
+  e.preventDefault();
+  const on=!g.classList.contains('on');g.classList.toggle('on',on);setOn(on);
+  s.setAttribute('aria-expanded',on?'true':'false');
+  s.setAttribute('aria-label',s.getAttribute('aria-label').replace(/ — 눌러서 (접기|펼치기)$/,on?' — 눌러서 접기':' — 눌러서 펼치기'));
+  const st=s.querySelector('.st');if(st)st.textContent=on?'▴':'▾';
+});
+const _rr=renderReview59;
+renderReview59=function(){const r=_rr.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r};
+window.deco202=deco;
+})();
+
 
 route();boot();
 </script>

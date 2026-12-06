@@ -1,0 +1,9 @@
+/* v13.81 (w202): 돌아보기 통계 한 줄 띠 */
+.cmp59.fold202{display:none}
+.cmp59.fold202.on{display:grid;margin-top:8px}
+.sum202{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-size:13px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.sum202:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sum202 .it{white-space:nowrap}
+.sum202 .it b{font-weight:700;margin-left:1px}
+.sum202 em{font-style:normal;font-size:12px;font-weight:700;margin-left:1px;color:var(--accent)}
+.sum202 .st{color:var(--muted);font-size:12px}
