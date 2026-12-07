@@ -14,8 +14,8 @@ function push136(){
 pSave88=function(){
   AT136=Date.now();if(PM88){PM88.at=AT136;if(!PM88.dev)PM88.dev=DEV136}
   SAVE136.apply(this,arguments);try{push136()}catch(e){console.error(e)}};
-pRing88=function(t,b){
-  if(document.visibilityState==='visible'||(PM88&&PM88.dev===DEV136))return RING136(t,b)};
+pRing88=function(t,b,ev){
+  if(document.visibilityState==='visible'||(PM88&&PM88.dev===DEV136))return RING136(t,b,ev)};
 function adopt136(){
   const s=C&&C.pomoRun88;if(typeof s!=='string'||!s||s===SEEN136)return false;
   let r;try{r=JSON.parse(s)}catch(e){SEEN136=s;return false}
@@ -28,7 +28,7 @@ function adopt136(){
   const fin=!!PM88&&(prev?(PM88.hold&&(prev.hold!==PM88.hold||prev.phase!==PM88.phase||prev.n!==PM88.n)||((PM88.n||0)>(prev.n||0))):!!PM88.hold);
   try{pBtn88();pTitle88();pDraw88();pPop88(fin)}catch(e){console.error(e)}
   if(fin&&document.visibilityState==='visible'){const g=pget88(),w=PM88.phase==='work'||(PM88.n||0)>(prev&&prev.n||0);
-    RING136(w?'🍅 '+g.w+'분 끝!':'☕ 쉬는 시간 끝',PM88.kind)}
+    RING136(w?'🍅 '+g.w+'분 끝!':'☕ 쉬는 시간 끝',PM88.kind,w?'work':'brk')}
   return true}
 {const _c=pComplete88;pComplete88=function(){adopt136();if(!PM88||PM88.hold)return;return _c.apply(this,arguments)}}
 setInterval(adopt136,1000);

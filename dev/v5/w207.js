@@ -16,9 +16,8 @@ function warn88(){if(!PM88||!PM88.run||PM88.hold||PM88.phase!=='work'||PM88.w5||
   const rem=PM88.dur-pEl88();if(rem>5*60000||rem<=0)return;
   PM88.w5=1;pSave88();
   try{toast('⏳ '+PM88.kind+' 5분 남았어요')}catch(e){}
-  try{if(pget88().snd){const ac=AC88||(AC88=new (window.AudioContext||window.webkitAudioContext)());if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
-    [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0+i*0.3);g.gain.exponentialRampToValueAtTime(0.3,t0+i*0.3+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.3+0.25);o.connect(g);g.connect(ac.destination);o.start(t0+i*0.3);o.stop(t0+i*0.3+0.27)})}}catch(e){}
-  try{navigator.vibrate&&navigator.vibrate([150,100,150])}catch(e){}
+  try{snd209('warn')}catch(e){console.error(e)}
+  try{if(pget88().snd)vib209('warn')}catch(e){}
   try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏳ 5분 남았어요',{body:PM88.kind,tag:'hq-pomo88w'})}catch(e){}}
 /* ⑤ 플로팅 타이머 (v13.94 다듬음: 수납은 얇은 손잡이 탭 · 눌러서만 펼침 · 어디를 잡아도 끌림(끈 뒤엔 클릭 무시) · ▾ 펼침(오늘·이번 주·오늘 기록) · ⋯ 메뉴) */
 const fmtM207=m=>m>=60?Math.floor(m/60)+'h '+('0'+(m%60)).slice(-2)+'m':m+'m';
@@ -39,7 +38,7 @@ function flMenu207(root){const g=pget88('-'),pip=!!root.dataset.pip;
   return [['warn',g.warn?'⏳ 5분 전 알림 끄기':'⏳ 5분 전 알림 켜기'],['set','⏱ 시간 바꾸기 (뽀모도로 창)'],...(pip?[]:[['dock','⇥ 가장자리에 수납'],['pip','↗ 바깥 창으로 띄우기']]),['off',pip?'✕ 바깥 창 닫기':'✕ 플로팅 끄기']].map(([a,l])=>`<button type="button" data-fl207="${a}">${l}</button>`).join('')}
 function flAct207(a,root,el){const st=flGet207();
   if(a==='pp'){if(!PM88)return;if(PM88.hold)pAct88(PM88.phase==='work'?'brk':'next');else pAct88(PM88.run?'pause':'resume');return}
-  if(a==='exp'){if(root.dataset.pip){const on=root.classList.toggle('xp');flStats207(root);try{PIP207.resizeTo(PIP207.outerWidth,PIP207.outerHeight+(on?110:-110))}catch(x){}return}
+  if(a==='exp'){if(root.dataset.pip){const on=root.classList.toggle('xp');flStats207(root);try{PIP207.resizeTo(PIP207.outerWidth,PIP207.outerHeight+(on?84:-84))}catch(x){}return}
     const e=root.querySelector('.fl88e');e.hidden=!e.hidden;if(!e.hidden)flStats207(root);flPlace207(el);return}
   if(a==='menu'){const m=root.querySelector('.fl88mn');if(m.hidden){m.innerHTML=flMenu207(root);m.hidden=false}else m.hidden=true;return}
   const m=root.querySelector('.fl88mn');if(m)m.hidden=true;

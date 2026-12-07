@@ -81,12 +81,9 @@ function pStart88(kind,phase){const g=pget88(kind.id);
   PM88.hold=null;PSTOP88=0;pSave88();pAfter88()}
 function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkitAudioContext)();if(AC88.state==='suspended')AC88.resume()}catch(e){}
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
-function pRing88(title,body){
-  if(pget88().snd){try{const ac=AC88||(AC88=new (window.AudioContext||window.webkitAudioContext)());if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
-    for(let i=0;i<6;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=i%2?660:880;
-      g.gain.setValueAtTime(0.0001,t0+i*0.35);g.gain.exponentialRampToValueAtTime(0.4,t0+i*0.35+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.35+0.3);
-      o.connect(g);g.connect(ac.destination);o.start(t0+i*0.35);o.stop(t0+i*0.35+0.32)}}catch(e){}}
-  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+function pRing88(title,body,ev){
+  try{snd209(ev||'work')}catch(e){console.error(e)}
+  try{if(pget88().snd)vib209(ev||'work')}catch(e){}
   try{if('Notification' in window&&Notification.permission==='granted'){
     try{new Notification(title,{body,tag:'hq-pomo88',requireInteraction:true})}
     catch(x){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,tag:'hq-pomo88',requireInteraction:true}))}}}catch(e){}}
@@ -98,8 +95,8 @@ function pComplete88(){
     const g=pget88();let m=0;
     try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+g.w+'분');m=1}}catch(e){console.error(e)}
     pLog88({k:PM88.kind,s:g.w*60,f:1,m});
-    const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'));
-  }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?')}
+    const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'),'work');
+  }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?','brk')}
   pAfter88(true)}
 function pStop88(rec){ // rec: true=여기까지 기록 / false=기록 안 함
   if(!PM88)return;const el=pEl88();
