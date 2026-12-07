@@ -31,7 +31,7 @@ body.fl88on .fab88{display:none}
 .rc207{background:var(--panel,#fff);border:1px solid var(--line,#cfd8cc);border-radius:12px;padding:10px;margin:8px 0;text-align:left}.rc207 b{font-size:22px;display:block}.rc207 small{display:block;color:var(--muted,#5a6b60);font-size:12px}
 .rb207{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#dfe6dc;margin:6px 0}.rb207 i{display:block;height:100%}
 .p207w{display:flex;flex-direction:column;gap:4px;margin:8px 0}.p207w .c{flex:1;background:var(--panel,#fff);border-radius:12px;padding:8px 10px}.p207w .c small{display:block;color:var(--muted,#5a6b60);font-size:11px}.p207w .c b{font-size:20px}
-.fr207{background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}
+.fr207{display:inline-block;text-decoration:none;white-space:nowrap;background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}   /* inline-block: ✓ 블록의 취소선이 안 걸림 */
 .trow.dn207 .tchk{background:var(--accent,#1d2a22);border-color:var(--accent,#1d2a22);position:relative}
 .trow.dn207 .tchk::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
 .trow.x207,.tgroup.x207g{display:none}

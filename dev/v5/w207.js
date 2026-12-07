@@ -165,8 +165,9 @@ pLog88=(function(prev){return function(row){
     if(row.fw){const t=pTask106(row.k),ents=day&&t?(day.entries||[]).filter(e=>e.tid===t.id&&e.pm205):[],e=ents[ents.length-1];
       if(e){const n=clone(e);n.fm=(n.fm||0)+(row.s-(row.ds||0));n.fw=(n.fw||0)+row.fw;replaceEntry(k,e,n)}}
     // 🃏 카드
-    const a=cardOf207(row.k);
-    if(a){const e=actEntry(a,{});e.note='🍅 '+row.k+' '+w+'분';e.st=sh;e.dur=w;e.t=hm207(end);commit(()=>{applyEntry(curDay(),e)});row.cid=a.id;
+    const a0=cardOf207(row.k),tk=row.tid&&TASKS[row.tid],a=(a0&&tk&&tk.aid===a0.id)?null:a0;   // v13.104: 할 일 끝냄 기록이 이미 그 카드를 적었으면 또 안 적음
+    if(a){const e=actEntry(a,{});if(row.m&&e.jar){delete e.jar;delete e.mt;delete e.mn}   // 구슬은 종류가 이미 넣었음(두 개 방지)
+      e.note='🍅 '+row.k+' '+w+'분';e.st=sh;e.dur=w;e.t=hm207(end);commit(()=>{applyEntry(curDay(),e)});row.cid=a.id;
       const d2=DAYS[k]||curDay(),ne=(d2.entries||[]).find(x=>x===e||(x.aid===a.id&&x.note===e.note&&x.t===e.t));
       toastAct(`🃏 '${a.name}' 카드도 기록했어요 · 🍅 ${row.k}${e.xp?' · +'+e.xp+' XP':''}`,'되돌리기',()=>{try{if(ne&&ne.id)removeEntry(k,ne.id)}catch(x){console.error(x)}},7000)}
     try{save('config')}catch(x){}
@@ -222,13 +223,7 @@ function week207(){const L=pget88('-').log,td=gk76(),ws=weekStart(td),we=addDays
     ${top?`<small class="tiny muted">가장 많은 방해 · ${esc(top)}</small>`:''}${best>=0&&bv>=25?`<small class="tiny muted">집중이 잘 된 시간 · ${lab(best)}</small>`:''}</div>`}
 addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207card==null)return;e.stopPropagation();
   const c=pset88(),k=c.kinds.find(z=>z.id===s.dataset.p207card);if(!k)return;if(s.value==='')delete k.cid207;else k.cid207=s.value;save('config');pOpen88(true)},true);
-/* 시간표 ✓ 블록에 집중 칩·타임별 내역(눌렀을 때 뜨는 말풍선 title) */
-{const _f=calAfter77;calAfter77=function(){const r=_f.apply(this,arguments);try{
-  const pane=$('calPane');if(!pane)return r;
-  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);col.querySelectorAll('.blk.done[data-ctask]').forEach(b=>{if(b.querySelector('.fr207'))return;
-    const e=entOf105(k,b.dataset.ctask);if(!e||!e.fw)return;const rate=Math.round((e.fm||0)/e.fw*100),t=TASKS[b.dataset.ctask];
-    const rows=pget88('-').log.filter(x=>x.d===k&&x.f&&t&&pTask106(x.k)&&pTask106(x.k).id===t.id).map(x=>`${x.a||''} ${Math.round(x.s/60)}분${x.fr!=null?' · 집중 '+x.fr+'%':''}${x.rs&&Object.keys(x.rs).length?' · '+Object.keys(x.rs).join(' '):''}`);
-    const bt=b.querySelector('.bt');if(bt)bt.insertAdjacentHTML('beforeend',` <span class="fr207">집중 ${rate}%</span>`);b.title=(b.title||'')+'\n'+rows.join('\n')})})}catch(e){console.error(e)}return r}}
+/* (v13.104: 시간표 ✓ 블록 집중 칩은 w210으로 옮김) */
 /* 딴짓 시간 표시 갱신 */
 {const _w=warn88;warn88=function(){_w.apply(this,arguments);const x=$('p207dt');if(x&&PM88&&PM88.dsOn)x.textContent=pFmt88(Date.now()-PM88.dsOn.a)}}
 
