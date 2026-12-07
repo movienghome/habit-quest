@@ -1,4 +1,4 @@
-/* v13.104 (w210): 🍅 뽀모도로 ↔ 시간표·카드·구슬 이음 고치기 (사용자 12/7)
+/* v13.104~106 (w210): 🍅 뽀모도로 ↔ 시간표·카드·구슬 이음 고치기 (사용자 12/7)
    ① 같은 이름 계획 처리: 오늘 할 일에 `시나리오 쓰기`가 있는데(오늘 날짜 또는 주 N회 오늘 자리) 같은 이름 종류로 뽀모도로를 돌리면 그 계획을 한 걸로 끝냄
       → `pTask106`을 다시 선언: 직접 이은 할 일 › 오늘 이 종류로 이미 이은 할 일(`row.tid`, 한 번 끝낸 일은 status 2여도 계속 같은 일) › 이름이 같은 오늘 계획 › 옛 규칙(이름 앞 3글자 반복 할 일).
       계획 블록은 그 할 일이 끝나면서 사라지고, ✓ 블록은 뽀모도로 시작 시각(w205 `ct105`)으로 남음. 옛 버그: 반복 할 일만 이었고 같은 이름 계획(한 번짜리·날짜 지정)은 그대로 남아 두 블록이 겹침.
@@ -6,6 +6,7 @@
    ③ 구슬: `pJar88`이 종류 이름 앞 2글자를 병 이름에서만 찾아 '작업일지 쓰기'는 병 `시나리오`의 `작업일지` 구슬 칸을 못 찾았음 → 병 안 구슬 이름이 종류 이름에 들어 있으면 그 구슬(명시한 값이 먼저).
       카드도 같은 구슬을 달고 있으면 한 타임에 구슬이 두 개 들어가던 것은 w207에서 막음(구슬을 이미 넣었으면 카드 기록엔 구슬을 빼고, 할 일 끝냄 기록이 이미 그 카드를 기록했으면 카드를 또 안 적음).
    ④ 시간표: 같은 일 할 일이 없는 종류(작업일지)도 ✓ 블록 — 뽀모도로 줄(`row.cid`·`row.a`·`row.s`)을 이어 붙여(30분 안 간격) 합성 블록(`pm210:카드:시작`)을 `doneBlk77` 맨 바깥에서 더함(기록을 새로 만들지 않음 → 되돌리기·삭제해도 어긋나지 않음, 끌기 없음).
+   ⑥ 앱을 연 뒤 오늘 이미 돌린 뽀모도로 줄에 같은 이름 오늘 계획이 남아 있으면 그 자리에서 한 걸로 끝냄(`reconcile210`, 오늘 한 번 — v13.104 전에 돌린 타임·앱을 닫았다 연 경우).
    ⑤ 집중 칩: `🍅 n · 집중 n%` — 뽀모도로 줄에서 직접 셈(할 일 `fm`·`fw` 합계는 안 씀), `inline-block`이라 ✓ 블록의 취소선이 안 걸림. */
 (function(){
 const nm=x=>String(x||'').replace(/[^\p{L}\p{N}]/gu,'');
@@ -77,4 +78,24 @@ function rowsOf210(k,id){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1);
       if(bt)bt.insertAdjacentHTML('beforeend',` <span class="fr207">🍅 ${rows.length}${rate!=null?' · 집중 '+rate+'%':''}</span>`);
       const lines=rows.map(x=>`${x.a||''} ${Math.round((x.s||0)/60)}분${x.fr!=null?' · 집중 '+x.fr+'%':''}${x.rs&&Object.keys(x.rs).length?' · '+Object.keys(x.rs).join(' '):''}`);
       b.title=(b.title||'')+(id.startsWith('pm210:')?'\n(뽀모도로 기록 · 눌러도 메뉴는 없어요)':'')+'\n'+lines.join('\n')})})}catch(e){console.error(e)}return r}}
+
+/* ⑥ 이미 돌린 오늘 뽀모도로의 같은 이름 계획 맞추기(v13.104 전에 돌린 타임·앱을 닫았다 연 경우) — 앱이 기록을 다 불러온 뒤 오늘 한 번씩 */
+let REC210=0;
+function reconcile210(){
+  try{if(typeof ready!=='undefined'&&!ready)return;if(REC210)return;REC210=1;
+    const td=gk76(),all=pget88('-').log.filter(x=>x.d===td&&x.f===1&&!x.tid&&x.a);if(!all.length)return;
+    const kinds=[...new Set(all.map(x=>x.k))];let n=0;
+    kinds.forEach(kind=>{const p=planned210(kind,pT0(kind));if(!p)return;
+      const rows=all.filter(x=>x.k===kind).sort((a,b)=>toMin(a.a)-toMin(b.a)),day=curDay(),before=new Set((day.entries||[]).map(x=>x.id));
+      try{completeTask(p,{direct:1})}catch(e){console.error(e);return}
+      const d2=DAYS[td]||day,e=(d2.entries||[]).find(x=>x.tid===p.id&&!before.has(x.id));if(!e)return;
+      let end=toMin(rows[0].a)+Math.max(1,Math.round((rows[0].s||0)/60));
+      for(let j=1;j<rows.length;j++){const st=toMin(rows[j].a);if(st-end<=30)end=Math.max(end,st+Math.max(1,Math.round((rows[j].s||0)/60)));else break}
+      const nn=clone(e);nn.ct105=rows[0].a;nn.cdur205=end-toMin(rows[0].a);nn.pm205=1;nn.pe205=hmOf(end);replaceEntry(td,e,nn);
+      rows.forEach(x=>{x.tid=p.id});n++;
+      toast(`✓ 오늘 '${p.title}' 계획을 뽀모도로로 한 걸로 맞췄어요 · 🍅 ${kind}`)});
+    if(n){save('config');render()}
+  }catch(e){console.error(e)}}
+window.rec210=function(){REC210=0;reconcile210()};   // 시험용
+render=(function(prev){return function(){const r=prev.apply(this,arguments);try{if(!REC210&&(typeof ready==='undefined'||ready))setTimeout(reconcile210,600)}catch(e){}return r}})(render);
 })();
