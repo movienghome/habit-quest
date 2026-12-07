@@ -20,11 +20,12 @@ pJar88=(function(prev){return function(k){
   return prev.apply(this,arguments)}})(pJar88);
 /* ① 같은 이름 오늘 계획 */
 const cardOf0=cardOf207;
+const own210=(t,td)=>t.last===td||!!((DAYS[td]||{}).entries||[]).some(e=>e.tid===t.id);   // 자기 기록만 봄(같은 카드를 쓰는 다른 할 일의 기록 때문에 계획이 '한 것'으로 오해되지 않게)
 let PLAN210=1;   // 소급(지난 뽀모도로 맞추기) 중엔 '오늘 계획' 고르기를 끔 — 옛 규칙 그대로
 function planned210(kindName,base){if(!PLAN210)return null;try{const td=gk76(),A=cardsOf(),names=new Set([nm(kindName)]);
   if(base)names.add(nm(base.title));
   const c0=cardOf0(kindName);if(c0)names.add(nm(c0.name));
-  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!didToday106(t)
+  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!own210(t,td)
     &&((t.due===td)||(t.sl91&&t.sl91[td]!==undefined)));
   const tm=t=>(t.sl91&&t.sl91[td])||t.time||'99';
   L.sort((a,b)=>String(tm(a)).localeCompare(String(tm(b)))||String(a.title).length-String(b.title).length);
@@ -98,4 +99,18 @@ function reconcile210(){
   }catch(e){console.error(e)}}
 window.rec210=function(){REC210=0;reconcile210()};   // 시험용
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{if(!REC210&&(typeof ready==='undefined'||ready))setTimeout(reconcile210,600)}catch(e){}return r}})(render);
+
+/* ⑦ 하그둘 만남은 시나리오 쓰기만(사용자 12/7) — 다른 주 N회 할 일의 우클릭·⋯ 메뉴에서 하그둘 항목을 뺌 */
+try{menu61=(function(prev){return function(x,y,title,items){
+  try{const t=TK208;if(t&&Array.isArray(items)&&nm(t.title)!=='시나리오쓰기'&&!t.hg119){const L=i=>String((i&&(i.l||i.html))||'');
+    items=items.filter(i=>!(i&&/하그둘/.test(L(i))))}}catch(e){console.error(e)}
+  return prev.call(this,x,y,title,items)}})(menu61)}catch(e){console.error(e)}
+/* ⑧ 시간표: 같은 날 같은 이름의 끝낸(✓·카드로 채운) 블록이 있으면 그 이름의 열린 계획 블록은 안 그림(사용자 12/7 — 운동 계획 블록과 ✓ 운동이 겹쳐 두 개로 보임) */
+{const _g=calAfter77;calAfter77=function(){const r=_g.apply(this,arguments);try{
+  const pane=$('calPane');if(!pane)return r;
+  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{
+    const titleOf=b=>{const id=b.dataset.ctask,t=TASKS[id];return nm(t?t.title:(b.querySelector('.bt')||{textContent:''}).textContent.replace(/^[✓\s]+/,''))};
+    const done=new Set();col.querySelectorAll('.blk.done[data-ctask], .blk.cd160[data-ctask]').forEach(b=>{const n=titleOf(b);if(n)done.add(n)});
+    if(!done.size)return;
+    col.querySelectorAll('.blk[data-ctask]:not(.done):not(.cd160)').forEach(b=>{const t=TASKS[b.dataset.ctask];if(!t||/마감/.test(b.textContent))return;if(done.has(nm(t.title)))b.remove()})})}catch(e){console.error(e)}return r}}
 })();

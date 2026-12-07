@@ -58,9 +58,9 @@ function daySheet120(id,k){const t=TASKS[id];if(!t||!wx91(t)||!t.sl91||t.sl91[k]
       <label class="small">길이 <input type="number" id="d120l" min="5" max="600" step="5" inputmode="numeric" value="${len}" style="width:4.6em" aria-label="길이(분)">분</label></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0" data-d120sheet="1">${[15,30,45,60,90,120,180].map(m=>`<button type="button" class="chipbtn" data-len120="${m}" aria-pressed="${m===len}">${m>=60&&m%60===0?(m/60)+'시간':m+'분'}</button>`).join('')}</div>
     <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn" data-d120="save">저장</button><button type="button" class="btn ghost" data-d120="allday">종일 칸으로</button><button type="button" class="btn ghost" data-d120="rm">이 날 빼기</button></div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn ghost" data-d120="hg">🤝 이 날은 하그둘 만남으로</button><button type="button" class="btn ghost" data-d120="open">✎ 할 일 열기</button></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${String(t.title||'').replace(/\s/g,'')==='시나리오쓰기'?'<button type="button" class="btn ghost" data-d120="hg">🤝 이 날은 하그둘 만남으로</button>':''}<button type="button" class="btn ghost" data-d120="open">✎ 할 일 열기</button></div>
     ${others.length?`<div class="tiny muted" style="margin-top:10px">같은 주 다른 날: ${others.map(d=>`<button type="button" class="chipbtn" data-day120="${esc(id)}|${esc(d)}">${esc(fmtD(d))}(${wdOf(d)}) ${t.sl91[d]?esc(t.sl91[d]):'종일'}</button>`).join(' ')}</div>`:''}
-    <p class="help" style="margin:10px 0 0">🤝 하그둘로 바꾸면 이 날은 시나리오 쓰기 대신 <b>'하그둘'</b>이라는 정해진 일정이 돼요(같은 시각·길이). 끝내면 시나리오 쓰기 주 횟수에 1번으로 세어져요.</p>`)}
+    ${String(t.title||'').replace(/\s/g,'')==='시나리오쓰기'?`<p class="help" style="margin:10px 0 0">🤝 하그둘로 바꾸면 이 날은 시나리오 쓰기 대신 <b>'하그둘'</b>이라는 정해진 일정이 돼요(같은 시각·길이). 끝내면 시나리오 쓰기 주 횟수에 1번으로 세어져요.</p>`:''}`)}
 addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.blk[data-ctask]:not(.done),.cchip[data-ctask]:not(.done)');if(!el||el.classList.contains('bar83'))return;
   if(e.target.closest('[data-tdone],[data-un129]'))return;   // v13.1: 블록 안 ○·✓ 단추는 체크 처리로(이 날 창을 열지 않음 — 놓은 빨래 ○가 안 먹던 원인)
   if(typeof lpFired!=='undefined'&&lpFired)return;if(typeof DND!=='undefined'&&DND.on)return;

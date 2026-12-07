@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.106</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.107</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-07-v13106a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-07-v13107a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -18285,9 +18285,9 @@ function daySheet120(id,k){const t=TASKS[id];if(!t||!wx91(t)||!t.sl91||t.sl91[k]
       <label class="small">길이 <input type="number" id="d120l" min="5" max="600" step="5" inputmode="numeric" value="${len}" style="width:4.6em" aria-label="길이(분)">분</label></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0" data-d120sheet="1">${[15,30,45,60,90,120,180].map(m=>`<button type="button" class="chipbtn" data-len120="${m}" aria-pressed="${m===len}">${m>=60&&m%60===0?(m/60)+'시간':m+'분'}</button>`).join('')}</div>
     <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn" data-d120="save">저장</button><button type="button" class="btn ghost" data-d120="allday">종일 칸으로</button><button type="button" class="btn ghost" data-d120="rm">이 날 빼기</button></div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn ghost" data-d120="hg">🤝 이 날은 하그둘 만남으로</button><button type="button" class="btn ghost" data-d120="open">✎ 할 일 열기</button></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${String(t.title||'').replace(/\s/g,'')==='시나리오쓰기'?'<button type="button" class="btn ghost" data-d120="hg">🤝 이 날은 하그둘 만남으로</button>':''}<button type="button" class="btn ghost" data-d120="open">✎ 할 일 열기</button></div>
     ${others.length?`<div class="tiny muted" style="margin-top:10px">같은 주 다른 날: ${others.map(d=>`<button type="button" class="chipbtn" data-day120="${esc(id)}|${esc(d)}">${esc(fmtD(d))}(${wdOf(d)}) ${t.sl91[d]?esc(t.sl91[d]):'종일'}</button>`).join(' ')}</div>`:''}
-    <p class="help" style="margin:10px 0 0">🤝 하그둘로 바꾸면 이 날은 시나리오 쓰기 대신 <b>'하그둘'</b>이라는 정해진 일정이 돼요(같은 시각·길이). 끝내면 시나리오 쓰기 주 횟수에 1번으로 세어져요.</p>`)}
+    ${String(t.title||'').replace(/\s/g,'')==='시나리오쓰기'?`<p class="help" style="margin:10px 0 0">🤝 하그둘로 바꾸면 이 날은 시나리오 쓰기 대신 <b>'하그둘'</b>이라는 정해진 일정이 돼요(같은 시각·길이). 끝내면 시나리오 쓰기 주 횟수에 1번으로 세어져요.</p>`:''}`)}
 addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.blk[data-ctask]:not(.done),.cchip[data-ctask]:not(.done)');if(!el||el.classList.contains('bar83'))return;
   if(e.target.closest('[data-tdone],[data-un129]'))return;   // v13.1: 블록 안 ○·✓ 단추는 체크 처리로(이 날 창을 열지 않음 — 놓은 빨래 ○가 안 먹던 원인)
   if(typeof lpFired!=='undefined'&&lpFired)return;if(typeof DND!=='undefined'&&DND.on)return;
@@ -26179,11 +26179,12 @@ pJar88=(function(prev){return function(k){
   return prev.apply(this,arguments)}})(pJar88);
 /* ① 같은 이름 오늘 계획 */
 const cardOf0=cardOf207;
+const own210=(t,td)=>t.last===td||!!((DAYS[td]||{}).entries||[]).some(e=>e.tid===t.id);   // 자기 기록만 봄(같은 카드를 쓰는 다른 할 일의 기록 때문에 계획이 '한 것'으로 오해되지 않게)
 let PLAN210=1;   // 소급(지난 뽀모도로 맞추기) 중엔 '오늘 계획' 고르기를 끔 — 옛 규칙 그대로
 function planned210(kindName,base){if(!PLAN210)return null;try{const td=gk76(),A=cardsOf(),names=new Set([nm(kindName)]);
   if(base)names.add(nm(base.title));
   const c0=cardOf0(kindName);if(c0)names.add(nm(c0.name));
-  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!didToday106(t)
+  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!own210(t,td)
     &&((t.due===td)||(t.sl91&&t.sl91[td]!==undefined)));
   const tm=t=>(t.sl91&&t.sl91[td])||t.time||'99';
   L.sort((a,b)=>String(tm(a)).localeCompare(String(tm(b)))||String(a.title).length-String(b.title).length);
@@ -26257,6 +26258,20 @@ function reconcile210(){
   }catch(e){console.error(e)}}
 window.rec210=function(){REC210=0;reconcile210()};   // 시험용
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{if(!REC210&&(typeof ready==='undefined'||ready))setTimeout(reconcile210,600)}catch(e){}return r}})(render);
+
+/* ⑦ 하그둘 만남은 시나리오 쓰기만(사용자 12/7) — 다른 주 N회 할 일의 우클릭·⋯ 메뉴에서 하그둘 항목을 뺌 */
+try{menu61=(function(prev){return function(x,y,title,items){
+  try{const t=TK208;if(t&&Array.isArray(items)&&nm(t.title)!=='시나리오쓰기'&&!t.hg119){const L=i=>String((i&&(i.l||i.html))||'');
+    items=items.filter(i=>!(i&&/하그둘/.test(L(i))))}}catch(e){console.error(e)}
+  return prev.call(this,x,y,title,items)}})(menu61)}catch(e){console.error(e)}
+/* ⑧ 시간표: 같은 날 같은 이름의 끝낸(✓·카드로 채운) 블록이 있으면 그 이름의 열린 계획 블록은 안 그림(사용자 12/7 — 운동 계획 블록과 ✓ 운동이 겹쳐 두 개로 보임) */
+{const _g=calAfter77;calAfter77=function(){const r=_g.apply(this,arguments);try{
+  const pane=$('calPane');if(!pane)return r;
+  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{
+    const titleOf=b=>{const id=b.dataset.ctask,t=TASKS[id];return nm(t?t.title:(b.querySelector('.bt')||{textContent:''}).textContent.replace(/^[✓\s]+/,''))};
+    const done=new Set();col.querySelectorAll('.blk.done[data-ctask], .blk.cd160[data-ctask]').forEach(b=>{const n=titleOf(b);if(n)done.add(n)});
+    if(!done.size)return;
+    col.querySelectorAll('.blk[data-ctask]:not(.done):not(.cd160)').forEach(b=>{const t=TASKS[b.dataset.ctask];if(!t||/마감/.test(b.textContent))return;if(done.has(nm(t.title)))b.remove()})})}catch(e){console.error(e)}return r}}
 })();
 
 /* v13.105 (w211): 열 때 빈 화면을 한 번 더 그리던 것 없앰
