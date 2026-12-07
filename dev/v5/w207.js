@@ -38,7 +38,7 @@ function flMenu207(root){const g=pget88('-'),pip=!!root.dataset.pip;
   return [['warn',g.warn?'⏳ 5분 전 알림 끄기':'⏳ 5분 전 알림 켜기'],['set','⏱ 시간 바꾸기 (뽀모도로 창)'],...(pip?[]:[['dock','⇥ 가장자리에 수납'],['pip','↗ 바깥 창으로 띄우기']]),['off',pip?'✕ 바깥 창 닫기':'✕ 플로팅 끄기']].map(([a,l])=>`<button type="button" data-fl207="${a}">${l}</button>`).join('')}
 function flAct207(a,root,el){const st=flGet207();
   if(a==='pp'){if(!PM88)return;if(PM88.hold)pAct88(PM88.phase==='work'?'brk':'next');else pAct88(PM88.run?'pause':'resume');return}
-  if(a==='exp'){if(root.dataset.pip){const on=root.classList.toggle('xp');flStats207(root);try{PIP207.resizeTo(PIP207.outerWidth,PIP207.outerHeight+(on?84:-84))}catch(x){}return}
+  if(a==='exp'){if(root.dataset.pip){const on=root.classList.toggle('xp');flStats207(root);try{PIP207.resizeTo(PIP207.outerWidth,PIP207.outerHeight+(on?110:-110))}catch(x){}return}
     const e=root.querySelector('.fl88e');e.hidden=!e.hidden;if(!e.hidden)flStats207(root);flPlace207(el);return}
   if(a==='menu'){const m=root.querySelector('.fl88mn');if(m.hidden){m.innerHTML=flMenu207(root);m.hidden=false}else m.hidden=true;return}
   const m=root.querySelector('.fl88mn');if(m)m.hidden=true;
