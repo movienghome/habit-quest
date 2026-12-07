@@ -186,7 +186,16 @@ async function boot(){
     try{const s=JSON.parse(localStorage.getItem(LKEY));if(s){C=normConfig(s.C);P=normProgress(s.P);for(const k in (s.DAYS||{}))DAYS[k]=normDay(k,s.DAYS[k]);TASKS=s.TASKS||{}}}catch(e){}
     tasksReady=true;ready=true;setSync('이 기기에만 저장 중');afterLoad();render();return}
   db=d;mode='db';
-  let rq=0;const rr=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}; // 한 번에 여러 스냅샷이 와도 한 번만 그림
+  let rq=0,rt=0,rL=0,rSig='';const T0=Date.now();
+  // v13.105: 열 때는 기기 사본·서버 확인이 스냅샷 5~10번으로 나뉘어 와서, 한 번 그리는 데 0.3~1초 걸리는 화면을 그만큼 다시 그렸음(그동안 입력 먹통·HP 밑 숫자가 휙휙 바뀜)
+  //   → 서버 확인(설정·진행·날·할 일 둘)이 다 오거나 7초가 지날 때까지는 ① 마지막 스냅샷 뒤 0.4초(최대 2.5초)를 모아 한 번만 그리고 ② 기록(설정·진행·날·할 일)이 바로 전 그림과 똑같으면 다시 그리지 않음(기기 사본과 서버 사본이 같은 흔한 경우, 열고 15초까지). 모은 뒤엔 예전대로 다음 프레임에.
+  const early=()=>!(ready&&TSRV64&&TSRV64r)&&Date.now()-T0<7000;
+  const sigOf=()=>{let h=5381;try{const x=JSON.stringify([C,P,DAYS,TASKS]);for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return h+'/'+x.length+(ready?'r':'')+(tasksReady?'t':'')}catch(e){return ''}};
+  const paint=()=>{if(Date.now()-T0<15000){const g=sigOf();if(g&&g===rSig)return;rSig=g}render()};
+  rSig=sigOf(); // boot() 맨 앞에서 기기 사본으로 이미 한 번 그렸음
+  const rr=()=>{if(early()){const n=Date.now();if(!rL)rL=n;clearTimeout(rt);rt=setTimeout(()=>{rt=0;rL=0;if(rq){cancelAnimationFrame(rq);rq=0}paint()},Math.max(0,Math.min(400,2500-(n-rL))));return}
+    if(rt){clearTimeout(rt);rt=0;rL=0}
+    if(rq)return;rq=requestAnimationFrame(()=>{rq=0;paint()})}; // 한 번에 여러 스냅샷이 와도 한 번만 그림
   const seen=new Set();const mark=(k,srv)=>{if(srv===false)return false;seen.add(k);if(seen.size>=3&&!ready){ready=true;setSync('저장됨 · 모든 기기에서 같은 기록');afterLoad();return true}return false};
   setTimeout(()=>{if(!ready){ready=true;setSync('연결이 느려요 · 기록은 저장돼요');afterLoad();render()}},8000);
   const same=(n,raw)=>BASE69[n]!==undefined&&deq69(raw,BASE69[n]);
