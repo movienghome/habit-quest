@@ -280,6 +280,8 @@ function diagText141(){
     `저장 대기: ${(dg.dirty||[]).join(',')||'없음'} · 이 기기에 보관 중: ${(dg.pend||[]).join(',')||'없음'}`,
     `최근 오류: ${Object.entries(dg.err||{}).map(([k,v])=>`${k} ${v.code} ${v.msg}`).join(' | ')||'없음'}`,
     `재시도 대기(ms): ${JSON.stringify(dg.back||{})}`,
+    `듣는 칸 마지막 소식(c=기기 사본만 옴·서버 확인 아님): ${Object.entries(window.HQSYNC||{}).map(([k,v])=>`${k} ${new Date(v.t).toLocaleTimeString('ko-KR')} ${v.c?'c':'서버'} ${v.n}건`).join(' · ')||'없음'}`,
+    `이 화면의 열린 할 일 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0).length}개 · 그중 오늘 이전 날짜 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0&&t.due&&t.due<dateKey()).length}개`,
     `기기: ${navigator.userAgent.slice(0,120)}`];
   // v13.20b: 이 기기가 시간마다 읽은 수·연결 사건(밤새 누가 읽었나 찾기)
   try{const R=typeof window.__hqRlog==='function'?window.__hqRlog():null;if(R){

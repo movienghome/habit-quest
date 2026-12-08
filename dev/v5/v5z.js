@@ -218,7 +218,7 @@ async function boot(){
     if(!OV141.p1){OV141.p1=1;if(!ch)pendOverlay141('progress')}
     if(BASE69.progress===undefined)BASE69.progress=raw?clone(raw):null;
     if(mark('p',srv)||ch)rr()},()=>mark('p'),{meta:1});
-  db.collection('days').orderBy('date','desc').limit(400).onSnapshot(s=>{let ch=false;
+  db.collection('days').orderBy('date','desc').limit(400).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).days={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};let ch=false;
     s.docs.forEach(doc=>{const id=doc.id;if(dirty.has(id)||writing[id])return;const raw=doc.data();if(same(id,raw)&&DAYS[id])return;BASE69[id]=clone(raw);DAYS[id]=normDay(id,raw);ch=true});
     if(mark('d',!(s.metadata&&s.metadata.fromCache))||ch)rr()},()=>mark('d'),{meta:1});
   const tsnap=(kind,s)=>{const now=new Set();let ch=false;
@@ -226,8 +226,8 @@ async function boot(){
     const other=kind==='open'?tSets.recent:tSets.open;tSets[kind].forEach(id=>{if(!now.has(id)&&!other.has(id)&&!dirty.has('t:'+id)){delete TASKS[id];ch=true}});tSets[kind]=now;
     if(kind==='open'&&!tasksReady){tasksReady=true;ch=true}
     if(ch)rr()};
-  db.collection('tasks').where('status','==',0).onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
-  db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});
+  db.collection('tasks').where('status','==',0).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).open={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
+  db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).recent={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});
 }
 // 지운 할 일: 기준도 지움
 deleteTask=(function(prev){return function(id){try{delete BASE69['t:'+id]}catch(e){}return prev.apply(this,arguments)}})(deleteTask);

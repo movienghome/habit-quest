@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.109</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.110</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-08-v13109a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-08-v13110a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -11871,7 +11871,7 @@ async function boot(){
     if(!OV141.p1){OV141.p1=1;if(!ch)pendOverlay141('progress')}
     if(BASE69.progress===undefined)BASE69.progress=raw?clone(raw):null;
     if(mark('p',srv)||ch)rr()},()=>mark('p'),{meta:1});
-  db.collection('days').orderBy('date','desc').limit(400).onSnapshot(s=>{let ch=false;
+  db.collection('days').orderBy('date','desc').limit(400).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).days={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};let ch=false;
     s.docs.forEach(doc=>{const id=doc.id;if(dirty.has(id)||writing[id])return;const raw=doc.data();if(same(id,raw)&&DAYS[id])return;BASE69[id]=clone(raw);DAYS[id]=normDay(id,raw);ch=true});
     if(mark('d',!(s.metadata&&s.metadata.fromCache))||ch)rr()},()=>mark('d'),{meta:1});
   const tsnap=(kind,s)=>{const now=new Set();let ch=false;
@@ -11879,8 +11879,8 @@ async function boot(){
     const other=kind==='open'?tSets.recent:tSets.open;tSets[kind].forEach(id=>{if(!now.has(id)&&!other.has(id)&&!dirty.has('t:'+id)){delete TASKS[id];ch=true}});tSets[kind]=now;
     if(kind==='open'&&!tasksReady){tasksReady=true;ch=true}
     if(ch)rr()};
-  db.collection('tasks').where('status','==',0).onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
-  db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});
+  db.collection('tasks').where('status','==',0).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).open={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
+  db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).recent={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});
 }
 // 지운 할 일: 기준도 지움
 deleteTask=(function(prev){return function(id){try{delete BASE69['t:'+id]}catch(e){}return prev.apply(this,arguments)}})(deleteTask);
@@ -20598,6 +20598,8 @@ function diagText141(){
     `저장 대기: ${(dg.dirty||[]).join(',')||'없음'} · 이 기기에 보관 중: ${(dg.pend||[]).join(',')||'없음'}`,
     `최근 오류: ${Object.entries(dg.err||{}).map(([k,v])=>`${k} ${v.code} ${v.msg}`).join(' | ')||'없음'}`,
     `재시도 대기(ms): ${JSON.stringify(dg.back||{})}`,
+    `듣는 칸 마지막 소식(c=기기 사본만 옴·서버 확인 아님): ${Object.entries(window.HQSYNC||{}).map(([k,v])=>`${k} ${new Date(v.t).toLocaleTimeString('ko-KR')} ${v.c?'c':'서버'} ${v.n}건`).join(' · ')||'없음'}`,
+    `이 화면의 열린 할 일 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0).length}개 · 그중 오늘 이전 날짜 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0&&t.due&&t.due<dateKey()).length}개`,
     `기기: ${navigator.userAgent.slice(0,120)}`];
   // v13.20b: 이 기기가 시간마다 읽은 수·연결 사건(밤새 누가 읽었나 찾기)
   try{const R=typeof window.__hqRlog==='function'?window.__hqRlog():null;if(R){
