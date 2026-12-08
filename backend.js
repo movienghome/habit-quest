@@ -41,6 +41,11 @@ async function start() {
   const goOn = () => { clearTimeout(hideT); hideT = null; if (netOff) { netOff = false; rlog('화면 보임 · 연결 다시'); F.enableNetwork(fs).catch(() => {}); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(hideT); hideT = setTimeout(goOff, 10 * 60 * 1000); } else goOn(); });
   addEventListener('pageshow', goOn); addEventListener('online', () => { if (!document.hidden) goOn(); });
+  /* v13.109: 아이패드·사파리 계열에서 '깨어나는 순간'에 숨은 지 10분 타이머(goOff)가 먼저 돌고, 화면이 다시 보인다는 알림(visibilitychange)이 안 와서
+     연결이 끊긴 채 남던 것(연결 기록에 '연결 끊음'이 마지막이고 '연결 다시'가 없음 → 다른 기기에서 끝낸 할 일이 계속 떠 있음). 화면이 보이는데 끊겨 있으면 손댈 때·30초마다·잠금 풀 때 다시 잇는다. */
+  const wake = () => { if (netOff && !document.hidden) goOn(); };
+  for (const ev of ['focus', 'pointerdown', 'touchstart', 'keydown', 'scroll']) addEventListener(ev, wake, { capture: true, passive: true });
+  setInterval(wake, 5000);
 
   /* ---------- 로그인 화면 ---------- */
   let signup = false;
