@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.111</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.112</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-09-v13111a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-09-v13112a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -14863,7 +14863,9 @@ function pJar88(k){ // 종류에 이어진 병·구슬 {jar,mt} 또는 null (k.j
   const j=J.find(x=>String(x.name||'').replace(/\s/g,'').includes(key));return j&&j.types&&j.types[0]?{jar:j.id,mt:j.types[0].id}:null}
 function pEl88(){return PM88?(PM88.acc||0)+(PM88.run?Date.now()-PM88.t0:0):0}
 function pFmt88(ms){ms=Math.max(0,Math.ceil(ms/1000));return Math.floor(ms/60)+':'+('0'+(ms%60)).slice(-2)}
-function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
+function pLog88(row){const c=pset88();
+  if(row.id&&c.log.some(r=>r.id===row.id))return; // v13.110: 같은 타임을 두 기기가 같이 끝내도 한 번만(id가 타임마다 정해짐)
+  row.id=row.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
 function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
@@ -14875,9 +14877,7 @@ function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkit
 function pRing88(title,body,ev){
   try{snd209(ev||'work')}catch(e){console.error(e)}
   try{if(pget88().snd)vib209(ev||'work')}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted'){
-    try{new Notification(title,{body,tag:'hq-pomo88',requireInteraction:true})}
-    catch(x){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,tag:'hq-pomo88',requireInteraction:true}))}}}catch(e){}}
+  try{notify213(title,body,'hq-pomo88')}catch(e){console.error(e)}}
 function pComplete88(){
   if(!PM88||PM88.hold)return;
   PM88.run=false;PM88.acc=PM88.dur;
@@ -14885,7 +14885,7 @@ function pComplete88(){
     PM88.n=(PM88.n||0)+1;PM88.hold='workdone';pSave88();
     const g=pget88();let m=0;
     try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+g.w+'분');m=1}}catch(e){console.error(e)}
-    pLog88({k:PM88.kind,s:g.w*60,f:1,m});
+    pLog88({id:pCid213(),k:PM88.kind,s:g.w*60,f:1,m});
     const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'),'work');
   }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?','brk')}
   pAfter88(true)}
@@ -25760,7 +25760,7 @@ function warn88(){if(!PM88||!PM88.run||PM88.hold||PM88.phase!=='work'||PM88.w5||
   try{toast('⏳ '+PM88.kind+' 5분 남았어요')}catch(e){}
   try{snd209('warn')}catch(e){console.error(e)}
   try{if(pget88().snd)vib209('warn')}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏳ 5분 남았어요',{body:PM88.kind,tag:'hq-pomo88w'})}catch(e){}}
+  try{notify213('⏳ 5분 남았어요',PM88.kind,'hq-pomo88w')}catch(e){}}
 /* ⑤ 플로팅 타이머 (v13.94 다듬음: 수납은 얇은 손잡이 탭 · 눌러서만 펼침 · 어디를 잡아도 끌림(끈 뒤엔 클릭 무시) · ▾ 펼침(오늘·이번 주·오늘 기록) · ⋯ 메뉴) */
 const fmtM207=m=>m>=60?Math.floor(m/60)+'h '+('0'+(m%60)).slice(-2)+'m':m+'m';
 function flHTML207(){return `<div class="fl88p"><button type="button" class="fl88r" data-fl207="pp" aria-label="일시정지·계속"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="pg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><span class="ic">⏸</span></button>
@@ -26396,6 +26396,67 @@ pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fs209]');if(!b)return;e.preventDefault();e.stopPropagation();fs209Open()},true);
 flMenu207=(function(prev){return function(root){const h=prev.apply(this,arguments);if(root&&root.dataset&&root.dataset.pip)return h;return `<button type="button" data-fl207="full">⛶ 전체 화면</button>`+h}})(flMenu207);
 flAct207=(function(prev){return function(a,root,el){if(a==='full'){const m=root.querySelector('.fl88mn');if(m)m.hidden=true;fs209Open();return}return prev.apply(this,arguments)}})(flAct207);
+
+/* v13.112 (w213 + w88·w207 직접): 🍅 여러 기기에서 같은 타이머를 쓸 때 뽀모도로가 여러 번 기록되던 것 + 끝 알림 팝업 보강
+   원인(사용자 12/8 — 폰으로 돌리다 아이패드를 열면 4타임이 훨씬 많게 기록): 오래 닫혀 있던(또는 연결이 끊긴) 기기의 사본에는 '돌고 있는 타이머'가 예전 그대로 남아 있어,
+   그 기기를 열면 서버 소식이 오기 전에 "이미 끝난 타이머"를 자기가 끝낸 줄 알고 ① 기록 한 줄 ② 구슬 ③ 할 일 완료 ④ 자동 쉬기 시작(→ 폰의 진짜 타이머를 새 상태로 덮어씀)을 또 했음.
+   고침 ① 타임마다 정해진 번호(`pCid213` = 종류+시작 시각) — 기록 id로 써서 두 기기가 같이 끝내도 합칠 때 한 줄, 이미 있으면 안 적음(w88 `pLog88`)
+        ② 이미 그 번호 기록이 있으면(다른 기기가 끝냄) 끝 처리를 건너뜀(구슬·할 일·자동 쉬기 없음), 15초 지나도 상태가 안 바뀌면 이 기기에서만 조용히 내려놓음
+        ③ 보이는 기기에서 끝난 지 4초 넘게 지난 타이머는 6초 기다림(서버 소식·원격 상태 받기 시간) · 숨은 기기는 시작한 기기가 아니면 끝내지 않음
+   알림: `notify213` — 서비스워커(`showNotification`)를 먼저(안드로이드 크롬·아이폰 홈 화면 앱) → 안 되면 `new Notification`. ⚙ 설정에 허용하기·테스트·기기별 안내. */
+function pCid213(){return 'pc'+(PM88&&PM88.kid||'')+'_'+((PM88&&(PM88.s0||PM88.t0))||0).toString(36)}
+let WAIT213={id:'',t:0},LATE213={id:'',t:0};
+{const _c=pComplete88;pComplete88=function(){
+  if(!PM88||PM88.hold)return _c.apply(this,arguments);
+  try{
+    if(PM88.phase==='work'){
+      const id=pCid213();
+      if(WAIT213.id!==id)WAIT213={id,t:0};
+      const done=((C.pomo88&&C.pomo88.log)||[]).some(r=>r.id===id);
+      if(done){ // 다른 기기가 이미 이 타임을 끝냄 — 소식(상태)이 곧 오니 기다림, 안 오면 이 기기만 조용히 내려놓음
+        if(!WAIT213.t)WAIT213.t=Date.now();
+        if(Date.now()-WAIT213.t>15000){PM88=null;WAIT213={id:'',t:0};try{pBtn88();pTitle88();pDraw88()}catch(e){}}
+        return}
+    }
+    const late=pEl88()-PM88.dur;
+    if(document.visibilityState!=='visible'&&PM88.dev&&PM88.dev!==DEV136)return; // 숨은 기기는 시작한 기기가 끝냄
+    if(late>4000&&document.visibilityState==='visible'){ // 잠들었다 깬 기기: 서버 소식부터
+      const id=PM88.phase+pCid213();if(LATE213.id!==id)LATE213={id,t:0};
+      if(!LATE213.t)LATE213.t=Date.now();
+      if(Date.now()-LATE213.t<6000)return}
+  }catch(e){console.error(e)}
+  return _c.apply(this,arguments)}}
+
+/* 끝 알림 팝업 */
+function notify213(title,body,tag){
+  if(!('Notification' in window)||Notification.permission!=='granted')return false;
+  const o={body,tag:tag||'hq-pomo88',renotify:true,requireInteraction:true,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[200,100,200]};
+  const plain=()=>{try{new Notification(title,{body,tag:o.tag,requireInteraction:true})}catch(e){}};
+  try{const sw=navigator.serviceWorker;
+    if(sw&&sw.getRegistration){sw.getRegistration().then(r=>{if(r&&r.showNotification)return r.showNotification(title,o);plain()}).catch(plain);return true}}catch(e){}
+  plain();return true}
+function nState213(){
+  if(!('Notification' in window)){
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    return {s:'none',t:ios?'이 화면에서는 알림 팝업을 쓸 수 없어요. 아이폰·아이패드는 Safari 아래 공유 단추 → <b>홈 화면에 추가</b>로 설치한 뒤, 설치된 씩씩 앱에서 허용하면 돼요(iOS 16.4 이상).':'이 브라우저는 알림 팝업을 지원하지 않아요.'}}
+  const p=Notification.permission;
+  return p==='granted'?{s:p,t:'🔔 알림 팝업 허용됨 — 집중·쉬기가 끝나거나 5분 남으면 화면 위로 알려 줘요.'}
+   :p==='denied'?{s:p,t:'🔕 이 기기에서 알림이 차단돼 있어요. 브라우저(주소창 자물쇠)·기기 설정에서 씩씩 알림을 허용으로 바꿔 주세요.'}
+   :{s:p,t:'아직 알림 허용을 안 했어요. 아래 단추를 눌러 허용하면 다른 앱·탭에 있을 때도 끝을 알려 줘요.'}}
+pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
+  const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const cfg=sc.querySelector('.p88cfg');
+  if(!cfg||cfg.querySelector('.n213'))return r;
+  const st=nState213();
+  const btn=st.s==='default'?`<button type="button" class="btn sm" data-n213="ask">🔔 알림 허용하기</button>`:st.s==='granted'?`<button type="button" class="btn ghost sm" data-n213="test">알림 테스트</button>`:'';
+  const html=`<div class="n213" style="display:grid;gap:6px"><p class="tiny muted" style="margin:0">${st.t}</p>${btn?`<div class="row" style="gap:6px">${btn}</div>`:''}
+    <p class="tiny muted" style="margin:0">⚠ 폰·태블릿은 화면이 꺼지거나 다른 앱에 오래 있으면 브라우저가 앱을 멈춰서, 끝 알림이 앱을 다시 열 때 늦게 뜰 수 있어요(서버 없이 쓰는 앱의 한계). 알림이 꼭 필요하면 홈 화면에 설치해서 쓰세요.</p></div>`;
+  const old=[...cfg.querySelectorAll('p')].find(p=>/알림 팝업은 어느 화면에서든/.test(p.textContent));
+  if(old)old.outerHTML=html;else cfg.insertAdjacentHTML('beforeend',html)
+  }catch(e){console.error(e)}return r}})(pOpen88);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-n213]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.n213==='ask'){try{Promise.resolve(Notification.requestPermission()).then(()=>{try{pOpen88(true)}catch(x){}})}catch(x){}}
+  else if(b.dataset.n213==='test'){if(!notify213('🍅 알림 테스트','이렇게 끝을 알려 줘요','hq-pomo88t'))toast('알림을 보낼 수 없어요');else toast('알림을 보냈어요 — 화면 위에 안 보이면 기기 설정에서 씩씩 알림을 확인해 주세요')}
+},true);
 
 route();boot();
 </script>

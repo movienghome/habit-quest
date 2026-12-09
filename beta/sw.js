@@ -1,7 +1,7 @@
 // 습관 퀘스트 service worker: 기기 사본으로 바로 열고, 파일은 뒤에서 새로 받아요.
 const BETA = self.location.pathname.includes('/beta/');
 const PRE = BETA ? 'hqb-' : 'hq-';
-const VERSION = PRE + '2026-12-09-v13111a';
+const VERSION = PRE + '2026-12-09-v13112a';
 const EXT = VERSION + '-ext';
 const SHELL = ['./', './index.html', './backend.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/favicon.ico'];
@@ -53,4 +53,10 @@ self.addEventListener('fetch', e => {
   }
   if (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) { e.respondWith(cacheFirst(req)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(req)); return; }
+});
+
+// v13.111: 🍅 알림을 누르면 씩씩 창으로
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => { const c = cs.find(x => 'focus' in x); return c ? c.focus() : self.clients.openWindow('./'); }));
 });

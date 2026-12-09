@@ -18,7 +18,7 @@ function warn88(){if(!PM88||!PM88.run||PM88.hold||PM88.phase!=='work'||PM88.w5||
   try{toast('⏳ '+PM88.kind+' 5분 남았어요')}catch(e){}
   try{snd209('warn')}catch(e){console.error(e)}
   try{if(pget88().snd)vib209('warn')}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('⏳ 5분 남았어요',{body:PM88.kind,tag:'hq-pomo88w'})}catch(e){}}
+  try{notify213('⏳ 5분 남았어요',PM88.kind,'hq-pomo88w')}catch(e){}}
 /* ⑤ 플로팅 타이머 (v13.94 다듬음: 수납은 얇은 손잡이 탭 · 눌러서만 펼침 · 어디를 잡아도 끌림(끈 뒤엔 클릭 무시) · ▾ 펼침(오늘·이번 주·오늘 기록) · ⋯ 메뉴) */
 const fmtM207=m=>m>=60?Math.floor(m/60)+'h '+('0'+(m%60)).slice(-2)+'m':m+'m';
 function flHTML207(){return `<div class="fl88p"><button type="button" class="fl88r" data-fl207="pp" aria-label="일시정지·계속"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="pg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><span class="ic">⏸</span></button>

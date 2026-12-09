@@ -31,10 +31,10 @@ def go(pg,tag):
     ok(J(pg,"PM88.w5")==1,f'[{tag}] 5분 남으면 알림 한 번(w5)')
     J(pg,"C.pomo88.warn=false;PM88.w5=0;PM88.t0=Date.now()-36*60000;pTick88(true)")
     ok(J(pg,"PM88.w5")==0,f'[{tag}] 알림 꺼 두면 안 울림')
-    J(pg,"PM88.t0=Date.now()-41*60000;pTick88(true)");pg.wait_for_timeout(200)
+    J(pg,"PM88.t0=Date.now()-40*60000-500;pTick88(true)");pg.wait_for_timeout(200)
     ok(J(pg,"PM88.phase")=='break' and J(pg,"PM88.dur")==10*60000,f'[{tag}] 1타임 뒤 쉬기 10분(종류 값)')
     for i in range(3):
-        J(pg,"pAct88('next')");J(pg,"PM88.t0=Date.now()-41*60000;pTick88(true)");pg.wait_for_timeout(200)
+        J(pg,"pAct88('next')");J(pg,"PM88.t0=Date.now()-40*60000-500;pTick88(true)");pg.wait_for_timeout(200)
     ok(J(pg,"PM88.n")==4 and J(pg,"PM88.phase")=='break' and J(pg,"PM88.dur")==30*60000 and J(pg,"PM88.long")==1,f'[{tag}] 4타임째 뒤는 긴 휴식 30분',J(pg,"[PM88.n,PM88.phase,PM88.dur,PM88.long]"))
     # 하루 목표
     J(pg,"pStop88(false);C.pomo88.goal=3;save('config')")

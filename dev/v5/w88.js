@@ -72,7 +72,9 @@ function pJar88(k){ // 종류에 이어진 병·구슬 {jar,mt} 또는 null (k.j
   const j=J.find(x=>String(x.name||'').replace(/\s/g,'').includes(key));return j&&j.types&&j.types[0]?{jar:j.id,mt:j.types[0].id}:null}
 function pEl88(){return PM88?(PM88.acc||0)+(PM88.run?Date.now()-PM88.t0:0):0}
 function pFmt88(ms){ms=Math.max(0,Math.ceil(ms/1000));return Math.floor(ms/60)+':'+('0'+(ms%60)).slice(-2)}
-function pLog88(row){const c=pset88();row.id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
+function pLog88(row){const c=pset88();
+  if(row.id&&c.log.some(r=>r.id===row.id))return; // v13.110: 같은 타임을 두 기기가 같이 끝내도 한 번만(id가 타임마다 정해짐)
+  row.id=row.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);row.d=gk76();
   c.log.push(row);const lim=addDays(gk76(),-400);c.log=c.log.filter(r=>r.d>=lim);save('config')}
 function pStart88(kind,phase){const g=pget88(kind.id);
   if(!phase||phase==='work'){const jm=pJar88(kind);
@@ -84,9 +86,7 @@ function pAudioUnlock88(){try{AC88=AC88||new (window.AudioContext||window.webkit
 function pRing88(title,body,ev){
   try{snd209(ev||'work')}catch(e){console.error(e)}
   try{if(pget88().snd)vib209(ev||'work')}catch(e){}
-  try{if('Notification' in window&&Notification.permission==='granted'){
-    try{new Notification(title,{body,tag:'hq-pomo88',requireInteraction:true})}
-    catch(x){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,tag:'hq-pomo88',requireInteraction:true}))}}}catch(e){}}
+  try{notify213(title,body,'hq-pomo88')}catch(e){console.error(e)}}
 function pComplete88(){
   if(!PM88||PM88.hold)return;
   PM88.run=false;PM88.acc=PM88.dur;
@@ -94,7 +94,7 @@ function pComplete88(){
     PM88.n=(PM88.n||0)+1;PM88.hold='workdone';pSave88();
     const g=pget88();let m=0;
     try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+g.w+'분');m=1}}catch(e){console.error(e)}
-    pLog88({k:PM88.kind,s:g.w*60,f:1,m});
+    pLog88({id:pCid213(),k:PM88.kind,s:g.w*60,f:1,m});
     const br=pBrk88();pRing88('🍅 '+g.w+'분 끝!',PM88.kind+(m?' · 구슬 하나':'')+' · '+br.m+'분 '+(br.long?'긴 휴식':'쉬어요'),'work');
   }else{PM88.hold='breakdone';pSave88();pRing88('☕ 쉬는 시간 끝','다음 '+pget88().w+'분을 시작할까요?','brk')}
   pAfter88(true)}
