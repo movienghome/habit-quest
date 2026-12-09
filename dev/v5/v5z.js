@@ -225,6 +225,8 @@ async function boot(){
     s.docs.forEach(doc=>{const id=doc.id;now.add(id);const n='t:'+id;if(dirty.has(n)||writing[n])return;const raw=doc.data();if(same(n,raw)&&TASKS[id])return;BASE69[n]=clone(raw);const t=clone(raw);t.id=id;TASKS[id]=t;ch=true});
     const other=kind==='open'?tSets.recent:tSets.open;tSets[kind].forEach(id=>{if(!now.has(id)&&!other.has(id)&&!dirty.has('t:'+id)){delete TASKS[id];ch=true}});tSets[kind]=now;
     if(kind==='open'&&!tasksReady){tasksReady=true;ch=true}
+    // v13.111: 열 때 기기 사본(hq-snap)에서 올린 할 일 중, 닫혀 있는 동안 다른 기기에서 지워진 것(어느 쪽 쿼리에도 안 옴)은 아무 스냅샷도 '빠졌다'고 알려 주지 않아 영영 남았음 → 서버 확인이 둘 다 온 첫 순간에 한 번, 어느 쪽에도 없고 저장 중도 아닌 것을 지움
+    if(TSRV64&&TSRV64r&&!window.GHOST111){window.GHOST111=[];Object.keys(TASKS).forEach(id=>{const t=TASKS[id];if(!t||tSets.open.has(id)||tSets.recent.has(id)||dirty.has('t:'+id)||writing['t:'+id])return;window.GHOST111.push((t.title||'')+'|'+(t.due||'')+'|'+t.status);delete TASKS[id];ch=true})}
     if(ch)rr()};
   db.collection('tasks').where('status','==',0).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).open={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
   db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).recent={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});

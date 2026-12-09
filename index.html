@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.110</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.111</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-08-v13110a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-09-v13111a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -11878,6 +11878,8 @@ async function boot(){
     s.docs.forEach(doc=>{const id=doc.id;now.add(id);const n='t:'+id;if(dirty.has(n)||writing[n])return;const raw=doc.data();if(same(n,raw)&&TASKS[id])return;BASE69[n]=clone(raw);const t=clone(raw);t.id=id;TASKS[id]=t;ch=true});
     const other=kind==='open'?tSets.recent:tSets.open;tSets[kind].forEach(id=>{if(!now.has(id)&&!other.has(id)&&!dirty.has('t:'+id)){delete TASKS[id];ch=true}});tSets[kind]=now;
     if(kind==='open'&&!tasksReady){tasksReady=true;ch=true}
+    // v13.111: 열 때 기기 사본(hq-snap)에서 올린 할 일 중, 닫혀 있는 동안 다른 기기에서 지워진 것(어느 쪽 쿼리에도 안 옴)은 아무 스냅샷도 '빠졌다'고 알려 주지 않아 영영 남았음 → 서버 확인이 둘 다 온 첫 순간에 한 번, 어느 쪽에도 없고 저장 중도 아닌 것을 지움
+    if(TSRV64&&TSRV64r&&!window.GHOST111){window.GHOST111=[];Object.keys(TASKS).forEach(id=>{const t=TASKS[id];if(!t||tSets.open.has(id)||tSets.recent.has(id)||dirty.has('t:'+id)||writing['t:'+id])return;window.GHOST111.push((t.title||'')+'|'+(t.due||'')+'|'+t.status);delete TASKS[id];ch=true})}
     if(ch)rr()};
   db.collection('tasks').where('status','==',0).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).open={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64){TSRV64=true;rr()}tsnap('open',s)},e=>{console.error(e);tasksReady=true;render()},{meta:1});
   db.collection('tasks').where('doneAt','>=',addDays(dateKey(),-60)).onSnapshot(s=>{(window.HQSYNC=window.HQSYNC||{}).recent={t:Date.now(),c:!!(s.metadata&&s.metadata.fromCache),n:s.size};if(!(s.metadata&&s.metadata.fromCache)&&!TSRV64r){TSRV64r=true;rr()}tsnap('recent',s)},e=>{console.error(e);TSRV64r=true},{meta:1});
@@ -20599,6 +20601,7 @@ function diagText141(){
     `최근 오류: ${Object.entries(dg.err||{}).map(([k,v])=>`${k} ${v.code} ${v.msg}`).join(' | ')||'없음'}`,
     `재시도 대기(ms): ${JSON.stringify(dg.back||{})}`,
     `듣는 칸 마지막 소식(c=기기 사본만 옴·서버 확인 아님): ${Object.entries(window.HQSYNC||{}).map(([k,v])=>`${k} ${new Date(v.t).toLocaleTimeString('ko-KR')} ${v.c?'c':'서버'} ${v.n}건`).join(' · ')||'없음'}`,
+    `기기 사본에만 있어 지운 낡은 할 일(v13.111, 열 때 1회): ${(window.GHOST111||[]).length}개 ${(window.GHOST111||[]).slice(0,12).join(' · ')}`,
     `이 화면의 열린 할 일 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0).length}개 · 그중 오늘 이전 날짜 ${Object.values(typeof TASKS!=='undefined'?TASKS:{}).filter(t=>t&&t.status===0&&t.due&&t.due<dateKey()).length}개`,
     `기기: ${navigator.userAgent.slice(0,120)}`];
   // v13.20b: 이 기기가 시간마다 읽은 수·연결 사건(밤새 누가 읽었나 찾기)
