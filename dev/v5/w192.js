@@ -27,13 +27,16 @@ function stats(ks){let G=0,B=0,meals=0,veg=0,vegD=0,pro=0,eatD=0;const sl=[],mv=
 function weekly(fn){const s=window.wkStart190?wkStart190(dateKey()):dateKey();return Array.from({length:8},(_,i)=>{const a=addDays(s,-7*(7-i));return fn(range(addDays(a,6)<dateKey()?addDays(a,6):dateKey(),addDays(a,6)<dateKey()?7:diffDays(dateKey(),a)+1),a)})}
 function slope(pts){const P=pts.filter(p=>p[1]!=null);if(P.length<3)return null;const n=P.length,mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n;const den=P.reduce((s,p)=>s+(p[0]-mx)**2,0);return den?P.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0)/den:null}
 window.wSpeed192=function(){const k=dateKey(),pts=range(k,28).map((d,i)=>[i,(D(d)||{}).weight?+D(d).weight:null]);const s=slope(pts);return s==null?null:s*7};   // kg/주
-function spark(vals,goal,lowGood){const V=vals.map(v=>v==null?null:+v),ok=V.filter(v=>v!=null);if(ok.length<1)return '<div class="tiny muted">기록이 더 쌓이면 그려져요</div>';
+function spark(vals,goal,lowGood,fmt){fmt=fmt||(v=>String(v));const V=vals.map(v=>v==null?null:+v),ok=V.filter(v=>v!=null);if(ok.length<1)return '<div class="tiny muted">기록이 더 쌓이면 그려져요</div>';
   const W=160,H=46,all=ok.concat(goal!=null?[goal]:[]);let mn=Math.min(...all),mx=Math.max(...all);if(mx-mn<1e-6){mn-=1;mx+=1}const r=mx-mn,bw=W/V.length,Y=v=>H-(5+(v-mn)/r*(H-12));
   let o='';V.forEach((v,i)=>{if(v==null)return;const y=Y(v),last=i===V.length-1;o+=`<rect x="${(i*bw+2).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-5).toFixed(1)}" height="${(H-y).toFixed(1)}" rx="2" class="${last?'now':''}"/>`});
   const s=slope(V.map((v,i)=>[i,v]));if(s!=null){const P=V.map((v,i)=>[i,v]).filter(p=>p[1]!=null),n=P.length,mxi=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n,a=my-s*mxi;
     o+=`<line x1="${(bw/2).toFixed(1)}" y1="${Y(a).toFixed(1)}" x2="${((V.length-.5)*bw).toFixed(1)}" y2="${Y(a+s*(V.length-1)).toFixed(1)}" class="tr"/>`}
-  if(goal!=null)o+=`<line x1="0" y1="${Y(goal).toFixed(1)}" x2="${W}" y2="${Y(goal).toFixed(1)}" class="gl"/><text x="${W-2}" y="${(Y(goal)-3).toFixed(1)}" text-anchor="end">목표</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="sp192" role="img" aria-label="주마다 막대 8주">${o}</svg>`}
+  if(goal!=null)o+=`<line x1="0" y1="${Y(goal).toFixed(1)}" x2="${W}" y2="${Y(goal).toFixed(1)}" class="gl"/>`;
+  // v13.117: 막대 위에 값 · 목표 선 끝에 목표 값(막대 높이는 '최저~최고' 상대 높이라 바닥이 0이 아님 — 숫자로 정확한 자리를 보게)
+  let lb='';V.forEach((v,i)=>{if(v==null)return;lb+=`<span class="vl216${i===V.length-1?' now':''}" style="left:${((i+.5)/V.length*100).toFixed(2)}%;top:${(12+Y(v)).toFixed(1)}px">${fmt(v)}</span>`});
+  if(goal!=null)lb+=`<span class="gv216" style="top:${(12+Y(goal)).toFixed(1)}px">목표 ${fmt(goal)}</span>`;
+  return `<div class="spw216"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="sp192" role="img" aria-label="주마다 막대 8주">${o}</svg>${lb}</div>`}
 function dir(cur,prev,eps,lowGood){if(cur==null||prev==null)return ['→','비교할 앞 기록이 없어요',''];const d=cur-prev;if(Math.abs(d)<eps)return ['→','그대로',''];const good=lowGood?d<0:d>0;return [d>0?'▲':'▼',good?'좋아지는 중':'나빠지는 중',good?'good':'bad']}
 function row(ic,nm,st,big,unit,dl,sub,bars,det){return `<div class="t192"><div class="h">${ic} ${nm}<span class="s ${st[2]}">${st[0]} ${st[1]}</span></div><div><div class="big">${big}<small>${unit}</small></div><div class="dl">${dl}</div><div class="sub">${sub}</div></div><div>${bars}<div class="wk"><span>8주 전</span><span>이번 주</span></div></div>${det?`<details><summary>자세히 · 하루하루</summary>${det}</details>`:''}</div>`}
 function detail(ks){return '<div class="dt192">'+ks.slice().reverse().filter(k=>D(k)).slice(0,31).map(k=>{const d=D(k),e=eatOf(d),s=slOf(d),m=mvOf(d);
@@ -61,13 +64,13 @@ function panel(){const n=ui.tr192||30,k=dateKey(),cur=stats(range(k,n)),prev=sta
   const tt=tips(n);
   const rows=[
     row('🍽','먹기',eatS,pct(cur.ratio),'% 좋은 식사',cur.ratio!=null&&prev.ratio!=null?`${eatS[0]} ${Math.abs(pct(cur.ratio)-pct(prev.ratio))}%p (앞 ${n}일 ${pct(prev.ratio)}%)`:`앞 ${n}일 기록 없음`,
-      `채소 ${cur.eatD?f1(cur.veg/cur.eatD):'0'}번/일 · 단백질 ${cur.eatD?Math.round(cur.pro/cur.eatD*100):0}%의 날<br>나쁜 식사 ${cur.B}번${prev.eatD?`(앞 ${prev.B}번)`:''} · 적은 날 ${cur.eatD}/${n}일`,spark(wkE),detail(range(k,n))),
+      `채소 ${cur.eatD?f1(cur.veg/cur.eatD):'0'}번/일 · 단백질 ${cur.eatD?Math.round(cur.pro/cur.eatD*100):0}%의 날<br>나쁜 식사 ${cur.B}번${prev.eatD?`(앞 ${prev.B}번)`:''} · 적은 날 ${cur.eatD}/${n}일`,spark(wkE,null,false,v=>v+'%'),detail(range(k,n))),
     row('🛏','잠',slS,cur.sl!=null?f1(cur.sl/60):'—','시간 평균',cur.sl!=null&&prev.sl!=null?`${slS[0]} ${Math.abs(Math.round(cur.sl-prev.sl))}분 (앞 ${n}일 ${f1(prev.sl/60)}시간)`:`앞 ${n}일 기록 없음`,
-      `잠든 시각 평균 <b>${cur.slB!=null?fromMin(cur.slB):'—'}</b> · 일어난 시각 <b>${cur.slW!=null?fromMin(cur.slW):'—'}</b>${cur.slB!=null&&prev.slB!=null&&Math.abs(cur.slB-prev.slB)>=10?` (잠든 시각 ${cur.slB>prev.slB?Math.round(cur.slB-prev.slB)+'분 늦어짐':Math.round(prev.slB-cur.slB)+'분 빨라짐'})`:''}<br>7시간 넘게 잔 날 ${cur.sl7}일 · 자정 넘긴 날 ${cur.slLate}일 · 적은 날 ${cur.slN}/${n}일`,spark(wkS),''),
+      `잠든 시각 평균 <b>${cur.slB!=null?fromMin(cur.slB):'—'}</b> · 일어난 시각 <b>${cur.slW!=null?fromMin(cur.slW):'—'}</b>${cur.slB!=null&&prev.slB!=null&&Math.abs(cur.slB-prev.slB)>=10?` (잠든 시각 ${cur.slB>prev.slB?Math.round(cur.slB-prev.slB)+'분 늦어짐':Math.round(prev.slB-cur.slB)+'분 빨라짐'})`:''}<br>7시간 넘게 잔 날 ${cur.sl7}일 · 자정 넘긴 날 ${cur.slLate}일 · 적은 날 ${cur.slN}/${n}일`,spark(wkS,null,false,v=>f1(v)+'h'),''),
     row('🚶','움직임',mvS,cur.mv.n,`일 / ${n}일`,`${mvS[0]} ${cur.mv.n-prev.mv.n>=0?'+':''}${cur.mv.n-prev.mv.n}일 (앞 ${n}일 ${prev.mv.n}일)`,
-      `● 걷기·산책 ${cur.mv.w}일 · ★ 운동 ${cur.mv.x}일<br>가장 길게 쉰 때: ${cur.restMax}일`,spark(wkM),''),
+      `● 걷기·산책 ${cur.mv.w}일 · ★ 운동 ${cur.mv.x}일<br>가장 길게 쉰 때: ${cur.restMax}일`,spark(wkM,null,false,v=>v+'일'),''),
     row('⚖','몸무게',wS,cur.w!=null?f1(cur.w):'—','kg 7일 평균',cur.w!=null&&wPrev!=null?`${wS[0]} ${f1(Math.abs(cur.w-wPrev))}kg (${n}일 전 ${f1(wPrev)})`:'비교할 앞 기록이 없어요',
-      `${goal!=null?`목표 ${f1(goal)}kg${left!=null?(left>0?`까지 ${f1(left)}kg`:' 도착 ✓'):''}`:'<button type="button" class="linkbtn" data-wg192="1">🎯 목표 정하기</button>'}${sp!=null?` · 4주 속도 주 ${sp<0?'−':'+'}${f1(Math.abs(sp))}kg`:''}${eta?`<br>이대로면 <b>${eta.slice(0,4)!==k.slice(0,4)?eta.slice(0,4)+'년 ':''}${+eta.slice(5,7)}월 ${+eta.slice(8)<=10?'초':+eta.slice(8)<=20?'중순':'말'}</b> 도착`:''}`,spark(wkW,goal,true),'')];
+      `${goal!=null?`목표 ${f1(goal)}kg${left!=null?(left>0?`까지 ${f1(left)}kg`:' 도착 ✓'):''}`:'<button type="button" class="linkbtn" data-wg192="1">🎯 목표 정하기</button>'}${sp!=null?` · 4주 속도 주 ${sp<0?'−':'+'}${f1(Math.abs(sp))}kg`:''}${eta?`<br>이대로면 <b>${eta.slice(0,4)!==k.slice(0,4)?eta.slice(0,4)+'년 ':''}${+eta.slice(5,7)}월 ${+eta.slice(8)<=10?'초':+eta.slice(8)<=20?'중순':'말'}</b> 도착`:''}`,spark(wkW,goal,true,v=>f1(v)),'')];
   return `<div class="panel" id="tr192"><div class="ptitle"><h2>📈 먹기 · 잠 · 움직임</h2><span class="row" style="gap:4px">${[7,30,90].map(x=>`<button type="button" class="chipbtn" data-tr192="${x}" aria-pressed="${n===x}">${x}일</button>`).join('')}</span></div>
     ${lg203([{k:'bar',c:'var(--accent)',t:'주마다 평균(8주)'},{k:'dash',c:'var(--muted)',t:'흐름 방향'},{k:'g',g:'▲▼',t:`앞 ${n}일과 비교`}])}<div class="tr192">${rows.join('')}</div>
     ${tt.length?`<div class="tip191"><b>💡 요즘 흐름</b> · ${tt.join(' ')}</div>`:''}</div>`}
@@ -104,7 +107,7 @@ function wchart192(){
   while(mx-mn<3){if(k5++%2)mx++;else mn--}
   const step=mx-mn<=8?1:mx-mn<=16?2:5;if(step>1){mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step}
   const bars=N<=100;
-  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=46,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
+  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=58,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
   let grid='';if(step===1)for(let v=mn+0.5;v<mx;v+=1)grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>`;
   for(let v=mn;v<=mx+1e-9;v+=step){grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${+v.toFixed(1)}</text>`}
   // 7일 평균: 끊긴 곳은 이어 그리지 않음
@@ -115,9 +118,9 @@ function wchart192(){
   const bw=Math.max(1.4,sx*(N>45?0.62:0.56));
   const dots=bars?pts.map((p,i)=>p.w==null?'':`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ih-Y(p.w)).toFixed(1)}" rx="${bw>4?2:0.6}" fill="var(--accent)" opacity=".4"/>`).join(''):pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${N>300?1.1:1.6}" fill="var(--muted)" opacity=".6"/>`).join('');
   // 목표선(최종) + 이번 주 평균 목표(짧은 선)
-  let gl='';if(g!=null){if(gOff)gl=`<text x="${w-4}" y="${gOff<0?h-pb-4:pt+10}" text-anchor="end" font-size="10" fill="var(--good)" stroke="var(--panel)" stroke-width="3" paint-order="stroke">🎯 목표 ${f1(g)} ${gOff<0?'▼ 아래':'▲ 위'}</text>`;
-    else gl=`<line x1="${pl}" x2="${w-pr}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${w-pr+3}" y="${(Y(g)+3.5).toFixed(1)}" font-size="10" fill="var(--good)">🎯${f1(g)}</text>`}
-  let wk='';try{const wi=window.wkInfo190&&wkInfo190(DAYS[t]||dayOf(t));if(wi&&wi.t!=null&&wi.t>=mn&&wi.t<=mx){const i0=Math.max(0,dates.indexOf(wi.s)),y=Y(wi.t).toFixed(1);wk=`<line x1="${X(i0).toFixed(1)}" x2="${X(N-1).toFixed(1)}" y1="${y}" y2="${y}" stroke="var(--good)" stroke-width="3" stroke-dasharray="2 3" opacity=".9"><title>이번 주 평균 목표 ${f1(wi.t)}</title></line>`}}catch(e){}
+  let gl='';if(g!=null){if(gOff)gl=`<text x="${w-pr+4}" y="${gOff<0?h-pb-14:pt+8}" font-size="10" fill="var(--good)">🎯${f1(g)}</text><text x="${w-pr+4}" y="${gOff<0?h-pb-3:pt+19}" font-size="9" fill="var(--muted)">${gOff<0?'▼ 아래':'▲ 위'}</text>`;
+    else gl=`<line x1="${pl}" x2="${w-pr+6}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${w-pr+8}" y="${(Y(g)+3.5).toFixed(1)}" font-size="10" fill="var(--good)">🎯${f1(g)}</text>`}
+  let wk='';try{const wi=window.wkInfo190&&wkInfo190(DAYS[t]||dayOf(t));if(wi&&wi.t!=null&&wi.t>=mn&&wi.t<=mx){const i0=Math.max(0,dates.indexOf(wi.s)),y=Y(wi.t).toFixed(1);wk=`<line x1="${X(i0).toFixed(1)}" x2="${w-pr+6}" y1="${y}" y2="${y}" stroke="var(--good)" stroke-width="3" stroke-dasharray="2 3" opacity=".9"><title>이번 주 평균 목표 ${f1(wi.t)}</title></line><text x="${w-pr+8}" y="${(+y+3.5).toFixed(1)}" font-size="10" font-weight="700" fill="var(--good)">주 ${f1(wi.t)}</text>`}}catch(e){}
   // 날짜 눈금: 달이 바뀌는 날(긴 기간) 또는 일정 간격
   let xt='';const every=Math.max(1,Math.round(N/6));pts.forEach((p,i)=>{const d=p.date,m=d.slice(5,7),first=d.slice(8)==='01';
     const show=N>60?first:(i%every===0||i===N-1)&&(N-1-i>=every/2||i===N-1);

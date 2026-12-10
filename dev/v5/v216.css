@@ -1,0 +1,9 @@
+/* v13.117: 몸 화면 — 서버 확인 전엔 그래프·숫자 숨김 / 먹기·잠·움직임 막대 위 값 */
+.pend216{visibility:hidden;position:relative;min-height:120px}
+.pend216::after{content:'기록 불러오는 중…';visibility:visible;position:absolute;left:0;right:0;top:40px;text-align:center;color:var(--muted);font-size:12px}
+#wStats.pend216{min-height:64px}
+.spw216{position:relative;padding-top:12px}
+.spw216 .sp192{height:46px}
+.vl216{position:absolute;transform:translate(-50%,-100%);font-size:10px;line-height:1;color:var(--muted);white-space:nowrap;text-shadow:0 0 3px var(--panel2),0 0 3px var(--panel2);pointer-events:none;margin-top:-1px}
+.vl216.now{color:var(--ink);font-weight:800}
+.gv216{position:absolute;right:0;background:var(--panel2);padding:0 2px;border-radius:3px;transform:translateY(-100%);font-size:9.5px;line-height:1;color:var(--good);font-weight:700;pointer-events:none;text-shadow:0 0 3px var(--panel2),0 0 3px var(--panel2)}
