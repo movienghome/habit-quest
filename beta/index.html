@@ -3,7 +3,7 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.127</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.128</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
 <style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13127a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
@@ -19264,11 +19264,25 @@ function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id)
     ${D.multi?`<label class="d128c"><input type="checkbox" data-d128s="${id}"${sel?' checked':''} aria-label="${esc(t.title)} 고르기"></label>`:''}
     <div class="d128t" data-ctask="${id}" role="button" tabindex="0" title="눌러서 열기 · 꾹 눌러 시간표로 끌기"><b>${esc(t.title)}</b><small class="muted">${esc(sub)}</small></div>
     <div class="d128b">${on?`<button type="button" class="chipbtn on" data-pl126="${id}" aria-label="${esc(t.title)} 놓은 자리 바꾸기" title="놓은 자리 바꾸기·빼기">📅 ${esc(plTxt(t))}</button><button type="button" class="chipbtn" data-d127u="${id}" aria-label="${esc(t.title)} 놓은 자리 빼기" title="놓은 자리 빼기 (원래 차례로)">✕</button>`:`<button type="button" class="chipbtn" data-d128q="${id}|0" aria-label="${esc(t.title)} 오늘로 놓기">오늘</button><button type="button" class="chipbtn" data-d128q="${id}|1" aria-label="${esc(t.title)} 내일로 놓기">내일</button><button type="button" class="chipbtn" data-pl126="${id}" aria-label="${esc(t.title)} 날짜·시각 정해 놓기" title="날짜·시각 정해 시간표에 놓기 (이 차례만)">📅</button>`}<button type="button" class="ib" data-c76m="${id}" aria-label="${esc(t.title)} 더 보기" title="건너뛰기 · 다른 날짜로 · 열기 · 주기 · 관리에서 빼기">⋯</button></div></div>`}
-function listH(){const c=C128(),L0=listOf(),k=kK(),td0=tdK();let pl=null;
+/* v13.128: 구역 묶음 — 청소 구역(묶음 머리)은 맨 위 한 칸에 모으고, 낱개 관리는 아래서 정렬대로. '한 목록으로'(C.care128.flat)면 묶음을 풀어 모든 항목을 한 목록에 */
+function zoneH(zk,k,BX){const L=zk,seenB={};let pp=null;
+  return L.map(t=>{const P=TASKS[t.parent];if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
+    const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
+    const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">📦</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+    if(!open)return head;
+    const body=ks.map(x=>{const r=rowH(x,C128(),pp);pp=lname(x);return r}).join('');return head+`<div class="bxk143">${body}</div>`}).join('')}
+function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let pl=null;
+  const BX=window.BX143||(window.BX143=new Set()),zOn=!qq&&!D.multi&&!!window.isFold132,isZ=t=>!!(t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])),
+    nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=zm?all0.filter(t=>!isZ(t)):all0;
+  let zhtml='';
+  if(nHead>0&&zOn){const nz=new Set(zk.map(t=>t.parent)).size,nd2=zk.filter(t=>t.due&&t.due<=k).length;
+    zhtml=zm?`<div class="tgh66 g130 z223"><span>🧹 청소 구역 ${nz}개${nd2?` <small class="muted">· 차례 ${nd2}개</small>`:''}</span><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="구역 묶음을 풀어서 모든 항목을 한 목록에 섞어 봐요">한 목록으로</button></div>`+(zk.length?zoneH(zk,k,BX):'<div class="empty tiny">조건에 맞는 구역 관리가 없어요.</div>')+`<div class="tgh66 g130"><span>🧽 그 밖의 관리 ${L0.length}개</span></div>`
+      :`<div class="tgh66 g130 z223"><span>📦 구역을 풀어서 보는 중</span><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="청소 구역을 묶음 한 줄로 되돌려요">묶음으로</button></div>`}
   // v13.60: 정렬 '차례순'(전체·차례 거르기)에선 시간표에 놓은 관리를 맨 위 한 묶음으로(그날 놓은 것 먼저) — 사용자 12/3 '놓은 것을 구분해서'
   const grpP=c.s==='due'&&(c.f==='all'||c.f==='due')&&!D.q.trim(),PL=grpP?L0.filter(plOn126).sort((a,b)=>((a.cs126.d===k?0:1)-(b.cs126.d===k?0:1))||String(a.cs126.d).localeCompare(String(b.cs126.d))||String(a.cs126.m||'').localeCompare(String(b.cs126.m||''))):[],RE=grpP?L0.filter(t=>!plOn126(t)):L0,L=PL.concat(RE),np=PL.length;
   const grp=c.s==='due'&&c.f==='all'&&!D.q.trim()||(grpP&&np>0),nd=RE.filter(t=>t.due&&t.due<=k).length,iN=grp?RE.findIndex(t=>!(t.due&&t.due<=k)):-1;
-  const fold=!D.q.trim()&&!D.multi&&window.isFold132,BX=window.BX143||(window.BX143=new Set()),seenB={};
+  const fold=false,seenB={};
   const rows=L.map((t,i)=>{let g='';
     if(grpP&&np&&i===0){const mk=PL.filter(x=>x.cs126.d===k).length,lb=k===td0?'오늘':dayName68(k);g=`<div class="tgh66 g130 pl173"><span>📅 ${esc(lb)} 하기로 놓은 ${mk}개${np>mk?` <small class="muted">· 다른 날 놓은 ${np-mk}개</small>`:''}</span></div>`}
     if(grp&&i===np&&nd)g=`<div class="tgh66 g130"><span>🧽 차례 ${nd}개</span></div>`;
@@ -19282,7 +19296,7 @@ function listH(){const c=C128(),L0=listOf(),k=kK(),td0=tdK();let pl=null;
       if(!open){pl=lname(t);return g+head}
       let pp=null;const body=ks.map(x=>{const r=rowH(x,c,pp);pp=lname(x);return r}).join('');pl=lname(t);return g+head+`<div class="bxk143">${body}</div>`}
     const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');
-  return rows||`<div class="empty tiny">${careAll76().length?(c.f==='due'&&!D.q.trim()?'차례인 관리가 없어요 ✓':'조건에 맞는 관리가 없어요.'):'아직 관리로 옮긴 할 일이 없어요.'}</div>`}
+  return zhtml+(rows||(zhtml&&zk.length?'':`<div class="empty tiny">${careAll76().length?(c.f==='due'&&!D.q.trim()?'차례인 관리가 없어요 ✓':'조건에 맞는 관리가 없어요.'):'아직 관리로 옮긴 할 일이 없어요.'}</div>`))}
 function barH(){if(!D.multi)return '';const td=tdK(),c=C128(),ids=[...D.sel].filter(id=>TASKS[id]&&isCare76(TASKS[id])),ts=ids.map(id=>TASKS[id]);
   const pick=`<span class="row" style="gap:4px;flex-wrap:wrap"><button type="button" class="chipbtn" data-d128all="due">차례인 것 모두</button><button type="button" class="chipbtn" data-d128all="vis">보이는 것 모두</button>${ts.length?'<button type="button" class="chipbtn" data-d128all="none">해제</button>':''}</span>`;
   if(!ts.length)return `<div class="d128bar off">줄 왼쪽 칸을 고르면 한꺼번에 놓아요 ${pick}</div>`;
@@ -19342,6 +19356,7 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   const stop=()=>{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()};
   if((b=T.closest('[data-d128q]'))){stop();const [id,i]=b.dataset.d128q.split('|'),t=TASKS[id];if(!t)return;const k=addDays(tdK(),+i),sn=snap126(t);
     place126(t,k,'');render();window.deck128();toastAct(`🧽 ${t.title} → ${dueLabel(k)}`,'되돌리기',()=>{restore126(t,sn);render();if(sheetCtx&&sheetCtx.d128)window.deck128()});return}
+  if((b=T.closest('[data-zf223]'))){stop();const c=C128();c.flat=c.flat?0:1;save('config');window.deck128();return}
   if((b=T.closest('[data-d130m]'))){stop();D.multi=!D.multi;if(!D.multi){D.sel.clear();D.bd=null}window.deck128();return}
   if((b=T.closest('[data-d128f]'))){stop();C128().f=b.dataset.d128f;save('config');window.deck128();return}
   if((b=T.closest('[data-d128all]'))){stop();const w=b.dataset.d128all;
