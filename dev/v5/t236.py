@@ -10,7 +10,7 @@ def go(pg,tag):
     # 기본값은 그대로
     ok(J(pg,"(()=>{const g=pget88('-');return g.w===25&&g.b===5&&g.lb===15&&g.ev===4&&!g.warn&&g.goal===0})()"),f'[{tag}] 기본 25·5·긴 15·4타임마다·알림 꺼짐·목표 없음')
     # 시작 화면 종류별 칸
-    J(pg,"pOpen88()");pg.wait_for_timeout(500)
+    J(pg,"pOpen88()");pg.wait_for_timeout(500);J(pg,"(()=>{const f=document.querySelector('#sheetC .p219s');if(f)f.open=true})()")
     ok(J(pg,"!!document.querySelector('#sheetC .p207k')"),f'[{tag}] 시작 화면에 ⏱ 이 종류 시간 줄')
     row=J(pg,"(()=>{const r=document.querySelector('#sheetC .p207k');const L=[...r.querySelectorAll('label')];return {t:r.innerText.replace(/\\s+/g,' '),w:r.getBoundingClientRect().width,lh:L[0].getBoundingClientRect().height,rw:r.scrollWidth}})()")
     ok('기본' not in row['t'] and '이 종류' not in row['t'] and '집중' in row['t'] and '긴 휴식' in row['t'] and row['lh']<44 and row['rw']<=row['w']+1,f'[{tag}] 시간 줄: 기본·라벨 없이 집중/쉬기/긴 휴식 한 줄',row)

@@ -28,7 +28,7 @@ const e2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const dow=d=>'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()];
 let D=null,EDIT=null,ADD=false;
 const rowsOf=d=>(pset88().log||[]).filter(r=>r&&r.d===d).sort((a,b)=>(tmin(a.a)==null?9e9:tmin(a.a))-(tmin(b.a)==null?9e9:tmin(b.a)));
-function view(){const d=D,rs=rowsOf(d),c=pset88(),kinds=c.kinds.map(k=>k.name);
+function view(inl){const d=D,rs=rowsOf(d),c=pset88(),kinds=c.kinds.map(k=>k.name);
   const done=rs.filter(r=>r.f===1),min=Math.round(rs.reduce((n,r)=>n+(r.s||0),0)/60),sus=window.scan214?new Set(scan214().items.map(x=>x.r.id)):new Set();
   const week=[];for(let i=-3;i<=3;i++){const k=addDays(d,i);week.push({k,m:Math.round(rowsOf(k).reduce((n,r)=>n+(r.s||0),0)/60)})}
   const mx=Math.max(30,...week.map(x=>x.m));
@@ -40,7 +40,7 @@ function view(){const d=D,rs=rowsOf(d),c=pset88(),kinds=c.kinds.map(k=>k.name);
     <label class="small row" style="gap:4px"><input type="checkbox" data-p218f="f" ${r.f===1?'checked':''} style="width:auto"> 꽉 채움</label></div>
     ${nw?'<p class="tiny muted" style="margin:0">기록만 남겨요 — 구슬·XP는 새로 안 들어가요.</p>':'<p class="tiny muted" style="margin:0">종류·시간을 바꿔도 이미 들어간 🔮구슬·🃏카드 기록은 그대로예요.</p>'}
     <div class="row" style="gap:6px;justify-content:space-between"><span>${nw?'':'<button type="button" class="btn ghost sm" data-p218="del">🗑 지우기</button> <label class="tiny muted"><input type="checkbox" data-p218f="ents" checked style="width:auto"> 구슬·카드도</label>'}</span><span class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-p218="cancel">취소</button><button type="button" class="btn go sm" data-p218="${nw?'add':'save'}">저장</button></span></div></div>`};
-  return `<div class="sh"><h3>🍅 기록 보기·편집</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+  return `${inl?'':'<div class="sh"><h3>🍅 기록 보기·편집</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>'}
   <div class="p218" style="display:grid;gap:6px">
   <div class="row" style="justify-content:space-between;align-items:center"><button type="button" class="btn ghost sm" data-p218="prev" aria-label="전날">‹</button>
     <label style="display:flex;gap:6px;align-items:center"><b>${d.slice(5).replace('-','/')} (${dow(d)})</b><input type="date" data-p218d value="${d}" style="width:auto"></label>
@@ -49,8 +49,9 @@ function view(){const d=D,rs=rowsOf(d),c=pset88(),kinds=c.kinds.map(k=>k.name);
   <div class="row tiny muted" style="justify-content:space-between"><span>${week.map(x=>'일월화수목금토'[new Date(x.k+'T00:00:00Z').getUTCDay()]).join('  ')}</span><span>${done.length}타임 · ${min}분</span></div>
   ${rs.length?`<ul class="p88ul" style="list-style:none;padding:0;margin:0">${rs.map(r=>{const st=tmin(r.a),en=st==null?'':hm(st+r.s/60);return `<li data-p218="edit:${e2(r.id)}" style="cursor:pointer;display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)"><span>${r.a?`<b>${r.a}${en?'–'+en:''}</b> `:''}${e2(r.k)} ${Math.round(r.s/60)}분${r.f?' ✓':' (중간까지)'}${r.m?' 🔮':''}${sus.has(r.id)?' <span style="color:#a66a00">⚠ 중복 의심</span>':''}</span><span class="muted">✎</span></li>`}).join('')}</ul>`:'<p class="muted" style="margin:6px 0">이 날은 기록이 없어요.</p>'}
   ${EDIT?form(pset88().log.find(r=>r.id===EDIT)):ADD?form(null):'<button type="button" class="btn ghost sm" data-p218="new" style="justify-self:start">＋ 빠뜨린 기록 추가</button>'}
-  <button type="button" class="btn ghost sm" data-p218="back" style="justify-self:start;margin-top:4px">← 뽀모도로 창으로</button></div>`}
-function open218(d){D=d||D||gk76();openSheet(view())}
+  ${inl?'':'<button type="button" class="btn ghost sm" data-p218="back" style="justify-self:start;margin-top:4px">← 뽀모도로 창으로</button>'}</div>`}
+function open218(d){D=d||D||gk76();if(paint218())return;openSheet(view())}
+function paint218(){const h=document.querySelector('#sheetC .p219rec');if(!h)return false;h.innerHTML=view(true);return true}
 function read(){const g=n=>{const el=document.querySelector('#sheetC [data-p218f='+n+']');return el};
   const m=Math.max(1,Math.min(240,+g('m').value||0));return {k:g('k').value,a:g('a').value||'',s:m*60,f:g('f').checked?1:0,ents:g('ents')?g('ents').checked:false}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p218]');if(!b)return;
@@ -76,5 +77,5 @@ pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try
   const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const bx=sc.querySelector('.b214');
   if(bx&&!bx.querySelector('[data-p218=open]'))bx.insertAdjacentHTML('afterbegin','<button type="button" class="btn ghost sm" data-p218="open" style="margin-right:6px">📝 기록 보기·편집 (날짜 고르기)</button>')
   }catch(e){console.error(e)}return r}})(pOpen88);
-window.open218=open218;
+window.open218=open218;window.paint218=paint218;window.day218=()=>D||(D=gk76());
 })();
