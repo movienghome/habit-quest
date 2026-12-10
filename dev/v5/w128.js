@@ -172,7 +172,7 @@ function listH(){const c=C128(),L0=listOf(),k=kK(),td0=tdK();let pl=null;
       if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
       const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
       const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
-      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">📦</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">📦</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
       if(!open){pl=lname(t);return g+head}
       let pp=null;const body=ks.map(x=>{const r=rowH(x,c,pp);pp=lname(x);return r}).join('');pl=lname(t);return g+head+`<div class="bxk143">${body}</div>`}
     const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');
