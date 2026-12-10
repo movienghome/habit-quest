@@ -1,0 +1,15 @@
+/* v13.125 (w221) 할 일 상세 날짜·시간·반복 한 문장 */
+#sheetC .h221{display:none!important}
+#sheetC .c221 .s221{font-size:16px;line-height:2.25;font-weight:500;margin:2px 0 4px}
+#sheetC .c221 .p221{font:inherit;font-weight:800;color:var(--ink);background:var(--panel-2,rgba(120,150,110,.14));border:0;border-bottom:2.5px solid var(--accent,#2d5a45);border-radius:8px;padding:2px 9px;cursor:pointer;white-space:nowrap}
+#sheetC .c221 .p221[aria-expanded="true"]{background:var(--ink);color:var(--bg,#fff);border-bottom-color:var(--ink)}
+#sheetC .c221 .d221{display:grid;gap:8px;margin:6px 0 4px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel)}
+#sheetC .c221 .d221 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#sheetC .c221 .d221 input[type=date],#sheetC .c221 .d221 input[type=time]{width:auto;max-width:100%}
+#sheetC .c221 .step221{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+#sheetC .c221 .step221 button{width:40px;height:36px;border:0;background:transparent;font-size:18px;color:var(--ink);cursor:pointer}
+#sheetC .c221 .step221 b{min-width:48px;text-align:center;font-size:17px}
+#sheetC .c221 .n221{margin:2px 0 6px}
+#sheetC .tpanel.w221 .duedl:not(:has(>label:not(.hid78):not(.h221))){display:none}
+#sheetC .c221 .rb221 .repbox:not(:has(.wdays,#tsRepN,#tsRepTxt,#tsRepM,#tsRepMd,#tsRepUntil,.row:not(.h221))){display:none}
+#sheetC .c221 .rb221 .repbox{border:0;padding:0;background:none}
