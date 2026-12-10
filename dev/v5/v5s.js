@@ -254,7 +254,7 @@ applyEntry=(function(prev){return function(day,e){const r=prev.apply(this,argume
   if(e&&e.kind==='act'&&e.type==='good'&&e.aid&&e.tid&&day&&day.date===dateKey()){const src=TASKS[e.tid];
     if(src&&!src.hab){const a=C.actions.find(x=>x.id===e.aid),ht=a&&habT(a);
       if(ht&&ht.id!==src.id&&ht.due&&ht.due<=day.date&&!(day.entries||[]).some(x=>x!==e&&x.tid===ht.id)){
-        e.htid62=ht.id;e.hprev62=ht.due;e.hcnt62=ht.cnt||0;ht.cnt=(ht.cnt||0)+1;ht.last=day.date;let nx=nextDue(ht.rep,ht.due);while(nx&&nx<=day.date)nx=nextDue(ht.rep,nx);if(nx)ht.due=nx;saveTask(ht)}}}
+        e.htid62=ht.id;e.hprev62=ht.due;e.hcnt62=ht.cnt||0;ht.cnt=(ht.cnt||0)+1;ht.last=day.date;let nx=nextDue(ht.rep,ht.rep.after?day.date:ht.due);while(!ht.rep.after&&nx&&nx<=day.date)nx=nextDue(ht.rep,nx);if(nx)ht.due=nx;saveTask(ht)}}}
 }catch(x){console.error(x)}return r}})(applyEntry);
 unapplyEntry=(function(prev){return function(day,e){prev.apply(this,arguments);try{if(e&&e.htid62){const ht=TASKS[e.htid62];if(ht){ht.due=e.hprev62;ht.cnt=e.hcnt62||0;saveTask(ht)}}}catch(x){console.error(x)}}})(unapplyEntry);
 

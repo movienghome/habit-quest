@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.121</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.122</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13121a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13122a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -8088,7 +8088,7 @@ function habAuto(day,e){
   else if(e.kind==='quest'&&e.qid){t=Object.values(TASKS).find(x=>x.hab&&x.status===0&&x.rep&&(x.qid||('q'+x.id))===e.qid&&((C.actions.find(y=>y.id===x.aid)||{}).link))}
   if(!t||!t.due||t.due>day.date)return;
   e.tid=t.id;e.prevDue=t.due;e.prevStatus=0;e.prevCnt=t.cnt||0;
-  t.cnt=(t.cnt||0)+1;t.last=day.date;let nx=nextDue(t.rep,t.due);while(nx&&nx<=day.date)nx=nextDue(t.rep,nx);
+  t.cnt=(t.cnt||0)+1;t.last=day.date;let nx=nextDue(t.rep,t.rep.after?day.date:t.due);while(!t.rep.after&&nx&&nx<=day.date)nx=nextDue(t.rep,nx);   // v13.121: '완료 후 N일'은 끝낸 날부터 셈
   if(nx)t.due=nx;else{t.status=2;t.doneAt=day.date}saveTask(t);
 }
 {const _ae=applyEntry;applyEntry=function(day,e){const r=_ae(day,e);try{habAuto(day,e)}catch(x){console.error(x)}return r}}
@@ -9966,7 +9966,7 @@ applyEntry=(function(prev){return function(day,e){const r=prev.apply(this,argume
   if(e&&e.kind==='act'&&e.type==='good'&&e.aid&&e.tid&&day&&day.date===dateKey()){const src=TASKS[e.tid];
     if(src&&!src.hab){const a=C.actions.find(x=>x.id===e.aid),ht=a&&habT(a);
       if(ht&&ht.id!==src.id&&ht.due&&ht.due<=day.date&&!(day.entries||[]).some(x=>x!==e&&x.tid===ht.id)){
-        e.htid62=ht.id;e.hprev62=ht.due;e.hcnt62=ht.cnt||0;ht.cnt=(ht.cnt||0)+1;ht.last=day.date;let nx=nextDue(ht.rep,ht.due);while(nx&&nx<=day.date)nx=nextDue(ht.rep,nx);if(nx)ht.due=nx;saveTask(ht)}}}
+        e.htid62=ht.id;e.hprev62=ht.due;e.hcnt62=ht.cnt||0;ht.cnt=(ht.cnt||0)+1;ht.last=day.date;let nx=nextDue(ht.rep,ht.rep.after?day.date:ht.due);while(!ht.rep.after&&nx&&nx<=day.date)nx=nextDue(ht.rep,nx);if(nx)ht.due=nx;saveTask(ht)}}}
 }catch(x){console.error(x)}return r}})(applyEntry);
 unapplyEntry=(function(prev){return function(day,e){prev.apply(this,arguments);try{if(e&&e.htid62){const ht=TASKS[e.htid62];if(ht){ht.due=e.hprev62;ht.cnt=e.hcnt62||0;saveTask(ht)}}}catch(x){console.error(x)}}})(unapplyEntry);
 

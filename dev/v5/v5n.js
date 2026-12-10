@@ -184,7 +184,7 @@ function habAuto(day,e){
   else if(e.kind==='quest'&&e.qid){t=Object.values(TASKS).find(x=>x.hab&&x.status===0&&x.rep&&(x.qid||('q'+x.id))===e.qid&&((C.actions.find(y=>y.id===x.aid)||{}).link))}
   if(!t||!t.due||t.due>day.date)return;
   e.tid=t.id;e.prevDue=t.due;e.prevStatus=0;e.prevCnt=t.cnt||0;
-  t.cnt=(t.cnt||0)+1;t.last=day.date;let nx=nextDue(t.rep,t.due);while(nx&&nx<=day.date)nx=nextDue(t.rep,nx);
+  t.cnt=(t.cnt||0)+1;t.last=day.date;let nx=nextDue(t.rep,t.rep.after?day.date:t.due);while(!t.rep.after&&nx&&nx<=day.date)nx=nextDue(t.rep,nx);   // v13.121: '완료 후 N일'은 끝낸 날부터 셈
   if(nx)t.due=nx;else{t.status=2;t.doneAt=day.date}saveTask(t);
 }
 {const _ae=applyEntry;applyEntry=function(day,e){const r=_ae(day,e);try{habAuto(day,e)}catch(x){console.error(x)}return r}}
