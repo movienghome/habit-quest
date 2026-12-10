@@ -12,17 +12,26 @@
 (function(){
 const MEALS=[['b','아침'],['l','점심'],['s','간식'],['d','저녁'],['n','야식']];
 const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['bad','😖','나쁨'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
-const BADT=['bad','over','carb','alc'];window.BADT190=BADT;   // v13.113: 😖 나쁨(그냥 나쁜 끼니 — 과식·고탄수·술로 고르기 애매할 때)
+const T0=TAGS.map(t=>t.slice()),BUILT=T0.map(t=>t[0]),TAGS_ALL=[];
+const BADT=['bad','over','carb','alc'];window.BADT190=BADT;
+/* v13.113: 태그 편집 — C.mt190=[{id,e(이모지),n(이름),s(작은 설명),b(1=나쁜 끼니),p(커스텀 태그 점수),del}] (처음 고칠 때 기본 목록으로 시작, 없으면 기본 그대로).
+   TAGS(보이는 것)·TAGS_ALL(지운 것 포함, 옛 기록 표시용)·BADT를 자리에서 다시 채움 — 다른 모듈이 BADT190 배열을 그대로 읽음. */
+let ALL={};
+function rebuild(){const L=Array.isArray(C.mt190)&&C.mt190.length?C.mt190:null,src=L||T0.map(t=>({id:t[0],e:t[1],n:t[2],s:t[3]||'',b:['bad','over','carb','alc'].includes(t[0])?1:0}));
+  TAGS.length=0;TAGS_ALL.length=0;BADT.length=0;ALL={};
+  src.forEach(x=>{if(!x||!x.id)return;ALL[x.id]=x;TAGS_ALL.push([x.id,x.e||'🏷',x.n||'',x.s||'']);if(x.b)BADT.push(x.id);if(!x.del)TAGS.push([x.id,x.e||'🏷',x.n||'',x.s||''])})}
+rebuild();   // v13.113: 😖 나쁨(그냥 나쁜 끼니 — 과식·고탄수·술로 고르기 애매할 때)
 const E190={k:null,id:null,m:null,g:[],t:'',mn:''};   // 열린 기록 칸(세션)
 const bodyArea=()=>C.areas.some(a=>a.id==='body')?'body':((C.areas[0]||{}).id);
 const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9},bad:{id:'ml190d',name:'나쁨 식사',kind:'counter',points:-3,max:9}};
 function map190(create){const F=C.food||[],by=(re,pos)=>F.find(f=>re.test(f.name||'')&&(pos==null||((+f.points||0)>0)===pos));
   const m={good:F.find(f=>f.id==='ml190g')||by(/좋은\s*식사/,true),norm:F.find(f=>f.id==='ml171a')||by(/적당|일반식/,null),over:F.find(f=>f.id==='ml171b')||by(/많이|과식/,false),
     carb:F.find(f=>f.id==='ml190c')||by(/고탄수/,false),bad:F.find(f=>f.id==='ml190d'),alc:F.find(f=>f.id==='ml171c')||by(/술/,false),veg:F.find(f=>f.id==='veg')||by(/채소/,true),pro:F.find(f=>f.id==='protein')||by(/단백질/,true)};
-  let add=0;if(create){['good','carb','bad'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
+  let add=0;rebuild();Object.keys(ALL).forEach(id=>{if(BUILT.includes(id))return;const x=ALL[id];let f=F.find(f=>f.id==='ml190_'+id);if(!f&&create&&!x.del){f={id:'ml190_'+id,name:(x.n||'새 태그')+' 식사',kind:'counter',points:+x.p||0,max:9,area:bodyArea()};C.food.push(f);add=1}if(f)m[id]=f});
+  if(create){['good','carb','bad'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
   return m}
 window.map190=map190;
-const pts=(m,t)=>m[t]?(+m[t].points||0):(DEF[t]?DEF[t].points:0);
+const pts=(m,t)=>m[t]?(+m[t].points||0):(DEF[t]?DEF[t].points:(ALL[t]?(+ALL[t].p||0):0));
 const isBad=x=>(x.g||[]).some(t=>BADT.includes(t));
 function meals(day){return (Array.isArray(day.ml190)?day.ml190:[]).filter(x=>x&&x.m).slice().sort((a,b)=>MEALS.findIndex(z=>z[0]===a.m)-MEALS.findIndex(z=>z[0]===b.m)||String(a.t||'').localeCompare(String(b.t||'')))}
 window.meals190=meals;
@@ -46,9 +55,9 @@ window.sleepAvg190=sleepAvg;
 function sleepLine(day){const s=day.sl102,m=(s&&s.b&&s.w&&window.slMin102)?slMin102(s):null,a=sleepAvg(day.date,7);
   const avg=a.n>1?`<span class="mu">7일 평균 ${a.b!=null?fromMin(a.b):'—'} · ${a.w!=null?fromMin(a.w):'—'}</span>`:'';
   return `<div class="ln190 sl190" data-sl190="1" role="button" tabindex="0" title="눌러서 어젯밤 잠 적기·고치기"><span class="k">🛏 잠</span>${s&&s.b&&s.w?`<span class="num">${esc(s.b)} → ${esc(s.w)} · <b>${hm(m)}</b></span>`:'<span class="mu">어젯밤 잠든·일어난 시각 적기 ›</span>'}${avg}</div>`}
-function chip(x,m){const g=x.g||[],ic=TAGS.filter(t=>g.includes(t[0])).map(t=>t[1]).join('');const nm=(MEALS.find(z=>z[0]===x.m)||[])[1]||'';
+function chip(x,m){const g=x.g||[],ic=TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]).join('');const nm=(MEALS.find(z=>z[0]===x.m)||[])[1]||'';
   const sc=g.reduce((s,t)=>s+pts(m,t),0);
-  return `<button type="button" class="m190 rec${isBad(x)?' bad':''}${E190.id===x.id?' open':''}" data-m190e="${esc(x.id)}" aria-label="${esc(nm)} 기록 고치기 · ${esc(TAGS.filter(t=>g.includes(t[0])).map(t=>t[2]).join(' '))}">${esc(nm)} ${ic||'·'}${isBad(x)?' <small>▼</small>':''}</button>`}
+  return `<button type="button" class="m190 rec${isBad(x)?' bad':''}${E190.id===x.id?' open':''}" data-m190e="${esc(x.id)}" aria-label="${esc(nm)} 기록 고치기 · ${esc(TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[2]).join(' '))}">${esc(nm)} ${ic||'·'}${isBad(x)?' <small>▼</small>':''}</button>`}
 function menu190(k,slot){try{if(typeof ml80cfg!=='function')return '';const c=ml80cfg();return String(((c.menu||{})[k]||{})[slot]||'')}catch(e){return ''}}   // 캘린더 식단표(w80·w188)에 적은 그 끼니 메뉴
 // 끼니를 적으면 캘린더 식사 블록(w80 `ml80_날짜_끼니`)도: 메뉴를 먹은 것으로 고치고 ✓ 먹었어요. 끼니 기록을 지우면 이 길로 ✓한 블록만 되돌림
 function calSync190(k,slot,mn,done,tm){if(!slot||slot==='n'||typeof setMenu80!=='function')return;
@@ -63,9 +72,12 @@ function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).f
   const sc=g.reduce((s,t)=>s+pts(m,t),0),hint=(+C.mlHint190||0)<5;
   return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각"><span class="mu">여러 개 골라도 돼요</span></div>
     <label class="mn190"><span>📝 메뉴</span><input type="text" id="mn190i" data-mn190="1" value="${esc(E190.mn||'')}" maxlength="120" placeholder="먹은 것 (예: 잡곡밥 / 된장찌개)" autocomplete="off"></label>${window.picker190?picker190('mn190i',E190.mn):''}
-    <div class="t">${TAGS.slice(0,6).map(tb).join('')}</div><div class="t">${TAGS.slice(6).map(tb).join('')}</div>
-    ${hint?'<p class="tiny muted" style="margin:0">🙂 보통 = 국밥·백반 같은 평범한 한 끼 · 🍚 고탄수 = 밥·면·빵이 거의 전부(라면·김밥만·떡볶이·밥 두 공기)</p>':''}
+    ${E190.te?tePanel(m):`<div class="t">${TAGS.slice(0,6).map(tb).join('')}</div><div class="t">${TAGS.slice(6).map(tb).join('')}<button type="button" class="ted" data-te190="open" title="태그 추가·이름·점수·삭제">✎ 태그</button></div>`}
+    ${!E190.te&&hint?'<p class="tiny muted" style="margin:0">🙂 보통 = 국밥·백반 같은 평범한 한 끼 · 🍚 고탄수 = 밥·면·빵이 거의 전부(라면·김밥만·떡볶이·밥 두 공기)</p>':''}
     <div class="f"><span class="s">이 끼니 몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span>${x?'<button type="button" class="del" data-m190x="1">🗑 지우기</button>':''}<button type="button" class="cc" data-m190c="1">닫기</button><button type="button" class="ok" data-m190ok="1">완료</button></div></div>`}
+function tePanel(m){const row=x=>{const p=pts(m,x.id);return `<div class="r" data-ter="${esc(x.id)}"><input class="e" data-te190="e" value="${esc(x.e||'')}" maxlength="4" aria-label="이모지" autocomplete="off"><input class="n" data-te190="n" value="${esc(x.n||'')}" maxlength="10" aria-label="태그 이름" autocomplete="off"><button type="button" class="bd${x.b?' on':''}" data-te190="b" aria-pressed="${!!x.b}" title="나쁜 끼니로 셀지">${x.b?'▼ 나쁨':'좋음·보통'}</button><input class="p" type="number" step="1" min="-99" max="99" data-te190="p" value="${p}" aria-label="몸 점수"><button type="button" class="x" data-te190="x" aria-label="${esc(x.n||'')} 지우기">🗑</button></div>`};
+  const L=Array.isArray(C.mt190)&&C.mt190.length?C.mt190:T0.map(t=>({id:t[0],e:t[1],n:t[2],s:t[3]||'',b:BADT.includes(t[0])?1:0}));
+  return `<div class="te190"><div class="r tiny muted"><span style="flex:0 0 44px">모양</span><span style="flex:1">이름</span><span>나쁨?</span><span style="width:56px;text-align:center">몸 점수</span><span style="width:30px"></span></div>${L.filter(x=>!x.del).map(row).join('')}<div class="f"><button type="button" data-te190="add">＋ 새 태그</button><button type="button" data-te190="reset" title="처음 태그 모양으로">기본으로</button><button type="button" class="ok" data-te190="done">태그 편집 끝</button></div><p class="tiny muted" style="margin:0">지우거나 나쁨을 바꾸면 옛 기록 표시도 같이 바뀌어요. 점수는 이 끼니에 더해지는 몸 점수(편집 화면 식사 항목과 같은 값).</p></div>`}
 function mealLine(day){const m=map190(false),L=meals(day),has=new Set(L.map(x=>x.m));
   const chips=MEALS.map(([id,nm])=>{const xs=L.filter(x=>x.m===id);if(xs.length)return xs.map(x=>chip(x,m)).join('');
     return `<button type="button" class="m190 add${E190.m===id&&!E190.id?' open':''}" data-m190a="${id}">＋ ${nm}</button>`}).join('');
@@ -101,7 +113,7 @@ function redraw(){try{fillHome()}catch(e){}try{fillLog()}catch(e){}}
 homeLog98=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const ul=$('homeLog');if(!ul||curView()!=='home')return r;const day=curDay(),L=meals(day);if(!L.length)return r;const m=map190(false);
   const lis=L.map(x=>{const g=x.g||[],sc=g.reduce((s,t)=>s+pts(m,t),0),nm=(MEALS.find(z=>z[0]===x.m)||[])[1];
-    return {t:x.t||'',h:`<li class="ft98 ml190l"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${isBad(x)?'bad':'good'}">${isBad(x)?'▼':'🍽'}</span><span>${esc(nm)} ${TAGS.filter(t=>g.includes(t[0])).map(t=>t[1]+' '+t[2]).join(' · ')||'기록'}</span><span class="num muted tiny">몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span><span class="tiny muted" style="text-align:center">식사</span></li>`}});
+    return {t:x.t||'',h:`<li class="ft98 ml190l"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${isBad(x)?'bad':'good'}">${isBad(x)?'▼':'🍽'}</span><span>${esc(nm)} ${TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]+' '+t[2]).join(' · ')||'기록'}</span><span class="num muted tiny">몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span><span class="tiny muted" style="text-align:center">식사</span></li>`}});
   if(!ul.querySelector('li')||ul.querySelector('.empty'))ul.innerHTML='';
   lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&t<x.t});
     if(at)at.insertAdjacentHTML('beforebegin',x.h);else{const mo=ul.querySelector(':scope>li.more98');if(mo)mo.insertAdjacentHTML('beforebegin',x.h);else ul.insertAdjacentHTML('beforeend',x.h)}})
@@ -115,21 +127,43 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   const w=T.closest('[data-w190]');if(w){e.preventDefault();const i=w.closest('form').querySelector('#w141i');const v=parseFloat(i.value)||((lastW(dayOfEl(w).date)||{}).w)||70;i.value=(Math.round((v+(+w.dataset.w190)*0.1)*10)/10).toFixed(1);return}
   const b=T.closest('[data-m190a],[data-m190e],[data-m190t],[data-m190ok],[data-m190c],[data-m190x]');if(!b||!b.closest('.c190'))return;
   e.preventDefault();e.stopPropagation();if(!guard())return;const day=dayOfEl(b),k=day.date;
-  if(b.dataset.m190a){const id=b.dataset.m190a;if(E190.m===id&&!E190.id&&E190.k===k){E190.m=null}else{Object.assign(E190,{k,id:null,m:id,g:[],t:k===dateKey()?stamp():'',mn:menu190(k,id)})}redraw();return}
+  if(b.dataset.m190a){const id=b.dataset.m190a;if(E190.m===id&&!E190.id&&E190.k===k){E190.m=null}else{Object.assign(E190,{te:0,k,id:null,m:id,g:[],t:k===dateKey()?stamp():'',mn:menu190(k,id)})}redraw();return}
   if(b.dataset.m190e){const x=(day.ml190||[]).find(y=>y.id===b.dataset.m190e);if(!x)return;if(E190.id===x.id){E190.m=null;E190.id=null}else Object.assign(E190,{k,id:x.id,m:x.m,g:(x.g||[]).slice(),t:x.t||'',mn:x.mn!=null?x.mn:menu190(k,x.m)});redraw();return}
   if(b.dataset.m190t){const t=b.dataset.m190t,g=E190.g,i=g.indexOf(t);if(i>=0)g.splice(i,1);else{g.push(t);if(t==='good'){const j=g.indexOf('norm');if(j>=0)g.splice(j,1)}if(t==='norm'){const j=g.indexOf('good');if(j>=0)g.splice(j,1)}}
     const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value;redraw();return}
-  if(b.dataset.m190c){E190.m=null;E190.id=null;redraw();return}
+  if(b.dataset.m190c){E190.te=0;E190.m=null;E190.id=null;redraw();return}
   if(b.dataset.m190x){const id=E190.id,ms=E190.m;E190.m=null;E190.id=null;try{calSync190(k,ms,null,false)}catch(x){}withOff(k,()=>{const d=dayOf(k);d.ml190=(d.ml190||[]).filter(y=>y.id!==id);sync190(d,true)});toast('끼니 기록을 지웠어요');return}
   if(b.dataset.m190ok){const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value.trim();
     if(!E190.g.length){toast('먹은 것을 하나 이상 골라요');return}
-    const S=Object.assign({},E190),m=map190(true),sc=S.g.reduce((s,t)=>s+pts(m,t),0);E190.m=null;E190.id=null;
+    const S=Object.assign({},E190),m=map190(true);E190.te=0;const sc=S.g.reduce((s,t)=>s+pts(m,t),0);E190.m=null;E190.id=null;
     withOff(k,()=>{const d=dayOf(k);if(!Array.isArray(d.ml190))d.ml190=[];sync190(d,true);
       if(S.id){const x=d.ml190.find(y=>y.id===S.id);if(x){x.g=S.g.slice();x.t=S.t||'';x.mn=S.mn||''}}else d.ml190.push({id:uid(),m:S.m,t:S.t||'',g:S.g.slice(),mn:S.mn||''});sync190(d,true)});
     try{calSync190(k,S.m,S.mn,true,S.t)}catch(x){console.error(x)}
     C.mlHint190=(+C.mlHint190||0)+1;save('config');
     try{fxPop(sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'✓',sc<0?'var(--bad)':'var(--good)')}catch(x){}return}
 },true);
+function mt0(){if(!Array.isArray(C.mt190)||!C.mt190.length)C.mt190=T0.map(t=>({id:t[0],e:t[1],n:t[2],s:t[3]||'',b:['bad','over','carb','alc'].includes(t[0])?1:0}));return C.mt190}
+function teSet(id,k,v){const L=mt0(),x=L.find(y=>y.id===id);if(!x)return;
+  if(k==='e'){const e=Array.from(String(v).trim()).slice(0,2).join('');x.e=e||'🏷'}
+  else if(k==='n'){const n=String(v).trim().slice(0,10);if(!n)return;x.n=n;const f=map190(false)[id];if(f&&!BUILT.includes(id))f.name=n+' 식사'}
+  else if(k==='b'){x.b=x.b?0:1}
+  else if(k==='p'){const p=Math.max(-99,Math.min(99,Math.round(+v)||0)),f=map190(true)[id];x.p=p;if(f)f.points=p}
+  rebuild();save('config')}
+addEventListener('click',e=>{const T=e.target,b=T&&T.closest&&T.closest('[data-te190]');if(!b||!b.closest('.ed190'))return;
+  e.preventDefault();e.stopPropagation();const w=b.dataset.te190,row=b.closest('[data-ter]'),id=row&&row.dataset.ter;
+  if(w==='open'){E190.te=1;redraw();return}
+  if(w==='done'){E190.te=0;rebuild();redraw();return}
+  if(w==='b'){teSet(id,'b');redraw();return}
+  if(w==='x'){const L=mt0(),x=L.find(y=>y.id===id);if(!x)return;if(L.filter(y=>!y.del).length<=1){toast('태그는 하나는 남겨야 해요');return}
+    x.del=1;rebuild();save('config');
+    try{toastAct(`'${x.n}' 태그를 지웠어요 — 옛 기록은 그대로`,'되돌리기',()=>{x.del=0;rebuild();save('config');redraw()})}catch(er){}redraw();return}
+  if(w==='add'){const L=mt0();L.push({id:'u'+Date.now().toString(36),e:'🏷',n:'새 태그',s:'',b:0,p:0});rebuild();map190(true);save('config');redraw();
+    setTimeout(()=>{const r=[...document.querySelectorAll('.te190 [data-ter] input.n')].pop();if(r){r.focus();r.select()}},50);return}
+  if(w==='reset'){delete C.mt190;rebuild();save('config');redraw();return}
+},true);
+addEventListener('change',e=>{const t=e.target,k=t&&t.matches&&t.matches('[data-te190]')&&t.closest('.ed190')?t.dataset.te190:null;if(!k||!'enp'.includes(k)||k.length!==1)return;
+  const row=t.closest('[data-ter]');if(row){e.stopPropagation();teSet(row.dataset.ter,k,t.value)}},true);
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.matches&&e.target.matches('.te190 input')){e.preventDefault();e.target.blur()}},true);
 addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-m190tm]'))E190.t=t.value},true);
 addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-mn190]'))E190.mn=t.value},true);
 // 몸무게 숫자 칸에서 Enter = 기록 (form 제출 길은 w141 그대로)

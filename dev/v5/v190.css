@@ -78,3 +78,15 @@
 .pk190 .pi button small{color:var(--muted);font-size:10px}
 .pk190 .pi button.add{border:1.5px dashed var(--line);background:transparent;color:var(--ink)}
 label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk190) input#m188in{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;pointer-events:none}
+.ed190 .t button.ted{border-style:dashed;color:var(--muted)}
+.te190{display:grid;gap:6px}
+.te190 .r{display:flex;gap:6px;align-items:center}
+.te190 input{font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-width:0}
+.te190 input.e{width:44px;text-align:center}
+.te190 input.n{flex:1}
+.te190 input.p{width:56px;text-align:center}
+.te190 button{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.te190 button.bd.on{border:2px solid var(--bad);font-weight:800}
+.te190 button.x{width:30px;padding:4px 0}
+.te190 .f{display:flex;gap:6px;flex-wrap:wrap}
+.te190 .f button.ok{background:var(--ink);color:var(--bg);border:0;font-weight:800}
