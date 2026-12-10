@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.125</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.126</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13125a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13126a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -27107,7 +27107,7 @@ function build(t){
     pan=`<div class="d221"><div class="row">${L.map(([k,l])=>`<button type="button" class="chipbtn" data-c221="rep:${k}" aria-pressed="${cp===k}">${l}</button>`).join('')}</div>
       ${cp==='after'?`<div class="row" style="gap:10px"><div class="step221"><button type="button" data-c221="n:-1" aria-label="하루 줄이기">−</button><b>${+t.rep.i||1}</b><button type="button" data-c221="n:1" aria-label="하루 늘리기">＋</button></div><span>일 뒤에 다시 <span class="tiny muted">(끝낸 날부터 셈)</span></span></div><div class="row" style="gap:6px">${[3,7,14,30].map(n=>`<button type="button" class="chipbtn" data-c221="n=${n}" aria-pressed="${+t.rep.i===n}">${n}일</button>`).join('')}</div>`:''}
       <div class="rb221"></div></div>`}
-  const nx=r?`<div class="n221 tiny muted">다음 차례 ${esc(dueLabel(t.due)||'—')}${t.cnt?` · 지금까지 ${t.cnt}번`:''}</div>`:'';
+  const nx=r?`<div class="n221 tiny muted">다음 차례 ${esc(dueLabel(t.due)||'—')}${t.last?` · 마지막 ${esc(fmtD(t.last))}(${esc(dueLabel(t.last))})`:''}${t.cnt?` · 지금까지 ${t.cnt}번`:''}</div>`:'';
   return `<div class="c221">${sent}${pan}${nx}</div>`}
 function deco(){
   const sc=$('sheetC'),t=cur();if(!sc||!t||!$('tsTitle'))return;

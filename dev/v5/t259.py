@@ -13,6 +13,8 @@ with sync_playwright() as pw:
     pg.evaluate("()=>openTaskSheet(window.__id)");pg.wait_for_timeout(700)
     s=pg.evaluate("()=>{const e=document.querySelector('.c221 .s221');return e?e.innerText:null}")
     ok(s and '종일' in s and '7일' in s and '지나면 다시' in s,nm+' 한 문장 표시',s)
+    pg.evaluate("()=>{const t=TASKS[window.__id];t.last=addDays(dateKey(),-2);saveTask(t);tsRedraw()}");pg.wait_for_timeout(300)
+    ok(pg.evaluate("()=>/마지막 /.test((document.querySelector('.n221')||{}).innerText||'')"),nm+' 마지막으로 한 날 표시')
     ok(pg.evaluate("()=>!!document.querySelector('.n221')&&/다음 차례/.test(document.querySelector('.n221').innerText)"),nm+' 다음 차례 줄')
     ok(pg.evaluate("()=>[...document.querySelectorAll('#sheetC .tpanel[data-p=when] label')].filter(l=>l.querySelector('#tsDue')).every(l=>getComputedStyle(l).display==='none')"),nm+' 옛 날짜 칸 숨김')
     if not pg.evaluate("()=>{const p=document.querySelector('.tpanel[data-p=when]');return p&&!p.hidden}"):pg.evaluate("()=>document.querySelector('.tch[data-x56panel=when]').click()");pg.wait_for_timeout(300)

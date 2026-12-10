@@ -34,7 +34,7 @@ function build(t){
     pan=`<div class="d221"><div class="row">${L.map(([k,l])=>`<button type="button" class="chipbtn" data-c221="rep:${k}" aria-pressed="${cp===k}">${l}</button>`).join('')}</div>
       ${cp==='after'?`<div class="row" style="gap:10px"><div class="step221"><button type="button" data-c221="n:-1" aria-label="하루 줄이기">−</button><b>${+t.rep.i||1}</b><button type="button" data-c221="n:1" aria-label="하루 늘리기">＋</button></div><span>일 뒤에 다시 <span class="tiny muted">(끝낸 날부터 셈)</span></span></div><div class="row" style="gap:6px">${[3,7,14,30].map(n=>`<button type="button" class="chipbtn" data-c221="n=${n}" aria-pressed="${+t.rep.i===n}">${n}일</button>`).join('')}</div>`:''}
       <div class="rb221"></div></div>`}
-  const nx=r?`<div class="n221 tiny muted">다음 차례 ${esc(dueLabel(t.due)||'—')}${t.cnt?` · 지금까지 ${t.cnt}번`:''}</div>`:'';
+  const nx=r?`<div class="n221 tiny muted">다음 차례 ${esc(dueLabel(t.due)||'—')}${t.last?` · 마지막 ${esc(fmtD(t.last))}(${esc(dueLabel(t.last))})`:''}${t.cnt?` · 지금까지 ${t.cnt}번`:''}</div>`:'';
   return `<div class="c221">${sent}${pan}${nx}</div>`}
 function deco(){
   const sc=$('sheetC'),t=cur();if(!sc||!t||!$('tsTitle'))return;
