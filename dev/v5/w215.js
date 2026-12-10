@@ -46,6 +46,12 @@ function scan214(){
   const days={};rows.forEach(x=>{days[x.r.d]=(days[x.r.d]||0)+1});
   return {items:out,days,total:rows.length}}
 
+function linked215(r){ // 한 줄에 딸린 🔮 구슬·🃏 카드 기록(노트·시작 시각 ±1분)
+  const day=DAYS[r.d],w=Math.round(r.s/60),note='🍅 '+r.k+' '+w+'분';
+  const near=e=>!r.a||e.st==null||Math.abs((tmin(e.st)||0)-(tmin(r.a)||0))<=1||Math.abs(Math.abs((tmin(e.st)||0)-(tmin(r.a)||0))-1440)<=1;
+  const pick=f=>((day&&day.entries)||[]).find(e=>e&&e.note===note&&f(e)&&near(e));
+  return [pick(e=>e.kind==='jar'),r.cid?pick(e=>e.aid===r.cid&&e.kind!=='jar'):null].filter(Boolean)}
+window.linked215=linked215;
 function foot214(){const S=SCAN,nSel=S.items.filter(x=>SEL.has(x.r.id)).length;
   const sum=S.items.filter(x=>SEL.has(x.r.id)).reduce((o,x)=>{o.m+=x.ents.filter(e=>e.kind==='jar').length;o.c+=x.ents.filter(e=>e.kind!=='jar').length;o.xp+=x.xp;o.g+=x.gold;return o},{m:0,c:0,xp:0,g:0});
   return `<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn go" data-p214="run" ${nSel?'':'disabled'}>선택한 ${nSel}타임 정리하기</button><button type="button" class="btn ghost sm" data-p214="all">모두 선택</button><button type="button" class="btn ghost sm" data-p214="none">선택 해제</button></div>
