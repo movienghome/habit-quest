@@ -11,15 +11,15 @@
    홈(#meal141)과 기록하기(#foodList)가 같은 마크업. 접힌 홈 칸 요약(w184 sum184)은 숨은 .frow 세 개로 넘김. */
 (function(){
 const MEALS=[['b','아침'],['l','점심'],['s','간식'],['d','저녁'],['n','야식']];
-const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
-const BADT=['over','carb','alc'];
+const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['bad','😖','나쁨'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
+const BADT=['bad','over','carb','alc'];window.BADT190=BADT;   // v13.113: 😖 나쁨(그냥 나쁜 끼니 — 과식·고탄수·술로 고르기 애매할 때)
 const E190={k:null,id:null,m:null,g:[],t:'',mn:''};   // 열린 기록 칸(세션)
 const bodyArea=()=>C.areas.some(a=>a.id==='body')?'body':((C.areas[0]||{}).id);
-const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9}};
+const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9},bad:{id:'ml190d',name:'나쁨 식사',kind:'counter',points:-3,max:9}};
 function map190(create){const F=C.food||[],by=(re,pos)=>F.find(f=>re.test(f.name||'')&&(pos==null||((+f.points||0)>0)===pos));
   const m={good:F.find(f=>f.id==='ml190g')||by(/좋은\s*식사/,true),norm:F.find(f=>f.id==='ml171a')||by(/적당|일반식/,null),over:F.find(f=>f.id==='ml171b')||by(/많이|과식/,false),
-    carb:F.find(f=>f.id==='ml190c')||by(/고탄수/,false),alc:F.find(f=>f.id==='ml171c')||by(/술/,false),veg:F.find(f=>f.id==='veg')||by(/채소/,true),pro:F.find(f=>f.id==='protein')||by(/단백질/,true)};
-  let add=0;if(create){['good','carb'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
+    carb:F.find(f=>f.id==='ml190c')||by(/고탄수/,false),bad:F.find(f=>f.id==='ml190d'),alc:F.find(f=>f.id==='ml171c')||by(/술/,false),veg:F.find(f=>f.id==='veg')||by(/채소/,true),pro:F.find(f=>f.id==='protein')||by(/단백질/,true)};
+  let add=0;if(create){['good','carb','bad'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
   return m}
 window.map190=map190;
 const pts=(m,t)=>m[t]?(+m[t].points||0):(DEF[t]?DEF[t].points:0);
@@ -63,7 +63,7 @@ function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).f
   const sc=g.reduce((s,t)=>s+pts(m,t),0),hint=(+C.mlHint190||0)<5;
   return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각"><span class="mu">여러 개 골라도 돼요</span></div>
     <label class="mn190"><span>📝 메뉴</span><input type="text" id="mn190i" data-mn190="1" value="${esc(E190.mn||'')}" maxlength="120" placeholder="먹은 것 (예: 잡곡밥 / 된장찌개)" autocomplete="off"></label>${window.picker190?picker190('mn190i',E190.mn):''}
-    <div class="t">${TAGS.slice(0,5).map(tb).join('')}</div><div class="t">${TAGS.slice(5).map(tb).join('')}</div>
+    <div class="t">${TAGS.slice(0,6).map(tb).join('')}</div><div class="t">${TAGS.slice(6).map(tb).join('')}</div>
     ${hint?'<p class="tiny muted" style="margin:0">🙂 보통 = 국밥·백반 같은 평범한 한 끼 · 🍚 고탄수 = 밥·면·빵이 거의 전부(라면·김밥만·떡볶이·밥 두 공기)</p>':''}
     <div class="f"><span class="s">이 끼니 몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span>${x?'<button type="button" class="del" data-m190x="1">🗑 지우기</button>':''}<button type="button" class="cc" data-m190c="1">닫기</button><button type="button" class="ok" data-m190ok="1">완료</button></div></div>`}
 function mealLine(day){const m=map190(false),L=meals(day),has=new Set(L.map(x=>x.m));

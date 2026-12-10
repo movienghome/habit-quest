@@ -12,7 +12,7 @@ const MV=/걷기|걸음|산책|운동|러닝|달리기|조깅|요가|헬스|수�
 const EX=/운동|러닝|달리기|조깅|요가|헬스|수영|자전거|근력|유산소|필라테스|클라이밍|홈트|등산/;
 function mvOf(d){let w=0,x=0;(d.entries||[]).forEach(e=>{if(e.type==='bad'||!(e.kind==='act'||e.kind==='task'||e.kind==='routine'))return;const a=e.aid?C.actions.find(y=>y.id===e.aid):null,n=((a&&a.name)||'')+' '+(e.name||'');if(!MV.test(n))return;if(EX.test(n))x=1;else w=1});return x?'x':w?'w':''}
 function eatOf(d){const m=window.map190?map190(false):{},F=d.food||{},c=f=>f?+(F[f.id]||0):0;let G=0,B=0,meals=0;
-  if(Array.isArray(d.ml190)&&d.ml190.length){const L=window.meals190(d);meals=L.length;B=L.filter(x=>(x.g||[]).some(t=>['over','carb','alc'].includes(t))).length;G=meals-B}
+  if(Array.isArray(d.ml190)&&d.ml190.length){const L=window.meals190(d);meals=L.length;B=L.filter(x=>(x.g||[]).some(t=>(window.BADT190||['bad','over','carb','alc']).includes(t))).length;G=meals-B}
   else{G=c(m.good)+c(m.norm);B=C.food.filter(f=>(+f.points||0)<0).reduce((s,f)=>s+c(f),0);meals=G+B}
   return {G,B,meals,veg:c(m.veg),pro:c(m.pro)>0?1:0,any:meals>0||c(m.veg)>0||c(m.pro)>0}}
 function slOf(d){const s=d.sl102;if(!s||!s.b||!s.w)return null;const b=toMin(s.b),w=toMin(s.w);if(b==null||w==null)return null;const m=(w-b+1440)%1440;if(!m)return null;return {m,b:b<720?b+1440:b,w}}
@@ -37,7 +37,7 @@ function spark(vals,goal,lowGood){const V=vals.map(v=>v==null?null:+v),ok=V.filt
 function dir(cur,prev,eps,lowGood){if(cur==null||prev==null)return ['→','비교할 앞 기록이 없어요',''];const d=cur-prev;if(Math.abs(d)<eps)return ['→','그대로',''];const good=lowGood?d<0:d>0;return [d>0?'▲':'▼',good?'좋아지는 중':'나빠지는 중',good?'good':'bad']}
 function row(ic,nm,st,big,unit,dl,sub,bars,det){return `<div class="t192"><div class="h">${ic} ${nm}<span class="s ${st[2]}">${st[0]} ${st[1]}</span></div><div><div class="big">${big}<small>${unit}</small></div><div class="dl">${dl}</div><div class="sub">${sub}</div></div><div>${bars}<div class="wk"><span>8주 전</span><span>이번 주</span></div></div>${det?`<details><summary>자세히 · 하루하루</summary>${det}</details>`:''}</div>`}
 function detail(ks){return '<div class="dt192">'+ks.slice().reverse().filter(k=>D(k)).slice(0,31).map(k=>{const d=D(k),e=eatOf(d),s=slOf(d),m=mvOf(d);
-  const ml=Array.isArray(d.ml190)&&d.ml190.length?window.meals190(d).map(x=>({b:'아침',l:'점심',s:'간식',d:'저녁',n:'야식'})[x.m]+((x.g||[]).some(t=>['over','carb','alc'].includes(t))?'▼':'')).join(' '):(e.any?`좋음 ${e.G} · 나쁨 ${e.B}`:'');
+  const ml=Array.isArray(d.ml190)&&d.ml190.length?window.meals190(d).map(x=>({b:'아침',l:'점심',s:'간식',d:'저녁',n:'야식'})[x.m]+((x.g||[]).some(t=>(window.BADT190||['bad','over','carb','alc']).includes(t))?'▼':'')).join(' '):(e.any?`좋음 ${e.G} · 나쁨 ${e.B}`:'');
   return `<div class="r"><span class="num">${fmtD(k)} <span class="muted">${wdOf(k)}</span></span><span>${ml||'<span class="muted">-</span>'}${e.veg?' 🥗'+e.veg:''}</span><span class="num">${s?'🛏 '+hmTxt(s.m):''}</span><span>${m==='x'?'★':m==='w'?'●':''}</span><span class="num">${d.weight?(+d.weight).toFixed(1):''}</span></div>`}).join('')+'</div>'}
 function tips(n){const k=dateKey(),out=[],ks=range(k,28);
   // ① 짧은 잠 → 다음 날 나쁜 식사

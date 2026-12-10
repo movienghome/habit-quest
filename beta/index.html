@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.112</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.113</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-09-v13112a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13113a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -24684,15 +24684,15 @@ addEventListener('submit',e=>{const f=e.target;if(!f||!f.dataset||!f.dataset.m18
    홈(#meal141)과 기록하기(#foodList)가 같은 마크업. 접힌 홈 칸 요약(w184 sum184)은 숨은 .frow 세 개로 넘김. */
 (function(){
 const MEALS=[['b','아침'],['l','점심'],['s','간식'],['d','저녁'],['n','야식']];
-const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
-const BADT=['over','carb','alc'];
+const TAGS=[['good','😊','좋음'],['norm','🙂','보통','일반식'],['bad','😖','나쁨'],['over','😣','과식'],['carb','🍚','고탄수'],['alc','🍺','술'],['veg','🥗','채소'],['pro','🍗','단백질']];
+const BADT=['bad','over','carb','alc'];window.BADT190=BADT;   // v13.113: 😖 나쁨(그냥 나쁜 끼니 — 과식·고탄수·술로 고르기 애매할 때)
 const E190={k:null,id:null,m:null,g:[],t:'',mn:''};   // 열린 기록 칸(세션)
 const bodyArea=()=>C.areas.some(a=>a.id==='body')?'body':((C.areas[0]||{}).id);
-const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9}};
+const DEF={good:{id:'ml190g',name:'좋은 식사',kind:'counter',points:3,max:3},carb:{id:'ml190c',name:'고탄수 식사',kind:'counter',points:-3,max:9},bad:{id:'ml190d',name:'나쁨 식사',kind:'counter',points:-3,max:9}};
 function map190(create){const F=C.food||[],by=(re,pos)=>F.find(f=>re.test(f.name||'')&&(pos==null||((+f.points||0)>0)===pos));
   const m={good:F.find(f=>f.id==='ml190g')||by(/좋은\s*식사/,true),norm:F.find(f=>f.id==='ml171a')||by(/적당|일반식/,null),over:F.find(f=>f.id==='ml171b')||by(/많이|과식/,false),
-    carb:F.find(f=>f.id==='ml190c')||by(/고탄수/,false),alc:F.find(f=>f.id==='ml171c')||by(/술/,false),veg:F.find(f=>f.id==='veg')||by(/채소/,true),pro:F.find(f=>f.id==='protein')||by(/단백질/,true)};
-  let add=0;if(create){['good','carb'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
+    carb:F.find(f=>f.id==='ml190c')||by(/고탄수/,false),bad:F.find(f=>f.id==='ml190d'),alc:F.find(f=>f.id==='ml171c')||by(/술/,false),veg:F.find(f=>f.id==='veg')||by(/채소/,true),pro:F.find(f=>f.id==='protein')||by(/단백질/,true)};
+  let add=0;if(create){['good','carb','bad'].forEach(t=>{if(!m[t]){const f=Object.assign({},DEF[t],{area:bodyArea()});C.food.push(f);m[t]=f;add=1}});if(add)save('config')}
   return m}
 window.map190=map190;
 const pts=(m,t)=>m[t]?(+m[t].points||0):(DEF[t]?DEF[t].points:0);
@@ -24736,7 +24736,7 @@ function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).f
   const sc=g.reduce((s,t)=>s+pts(m,t),0),hint=(+C.mlHint190||0)<5;
   return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각"><span class="mu">여러 개 골라도 돼요</span></div>
     <label class="mn190"><span>📝 메뉴</span><input type="text" id="mn190i" data-mn190="1" value="${esc(E190.mn||'')}" maxlength="120" placeholder="먹은 것 (예: 잡곡밥 / 된장찌개)" autocomplete="off"></label>${window.picker190?picker190('mn190i',E190.mn):''}
-    <div class="t">${TAGS.slice(0,5).map(tb).join('')}</div><div class="t">${TAGS.slice(5).map(tb).join('')}</div>
+    <div class="t">${TAGS.slice(0,6).map(tb).join('')}</div><div class="t">${TAGS.slice(6).map(tb).join('')}</div>
     ${hint?'<p class="tiny muted" style="margin:0">🙂 보통 = 국밥·백반 같은 평범한 한 끼 · 🍚 고탄수 = 밥·면·빵이 거의 전부(라면·김밥만·떡볶이·밥 두 공기)</p>':''}
     <div class="f"><span class="s">이 끼니 몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span>${x?'<button type="button" class="del" data-m190x="1">🗑 지우기</button>':''}<button type="button" class="cc" data-m190c="1">닫기</button><button type="button" class="ok" data-m190ok="1">완료</button></div></div>`}
 function mealLine(day){const m=map190(false),L=meals(day),has=new Set(L.map(x=>x.m));
@@ -24921,7 +24921,7 @@ window.wkStart190=wkStart;
 const days7=s=>Array.from({length:7},(_,i)=>addDays(s,i));
 function moveKind(day){let w=0,x=0;(day.entries||[]).forEach(e=>{if(e.type==='bad'||!(e.kind==='act'||e.kind==='task'||e.kind==='routine'))return;
   const a=e.aid?C.actions.find(y=>y.id===e.aid):null,n=((a&&a.name)||'')+' '+(e.name||'');if(!MV.test(n))return;if(EX.test(n))x=1;else w=1});return x?'x':w?'w':''}
-function badOf(day){if(window.meals190&&Array.isArray(day.ml190)&&day.ml190.length){const m=map190(false),b=day.ml190b||{};let n=window.badMeals190(day);['over','carb','alc'].forEach(t=>{if(m[t])n+=+(b[m[t].id]||0)});const bd=C.food.find(f=>f.id==='bad');if(bd)n+=+(b.bad||0);return n}
+function badOf(day){if(window.meals190&&Array.isArray(day.ml190)&&day.ml190.length){const m=map190(false),b=day.ml190b||{};let n=window.badMeals190(day);(window.BADT190||['bad','over','carb','alc']).forEach(t=>{if(m[t])n+=+(b[m[t].id]||0)});const bd=C.food.find(f=>f.id==='bad');if(bd)n+=+(b.bad||0);return n}
   return C.food.filter(f=>(+f.points||0)<0).reduce((s,f)=>s+(+((day.food||{})[f.id]||0)),0)}
 function vegOf(day){const m=window.map190?map190(false):{},f=m.veg||C.food.find(x=>/채소/.test(x.name||''));return f?+((day.food||{})[f.id]||0):0}
 function slOK(day,h){const s=day.sl102;if(!s||!s.b||!s.w||!window.slMin102)return null;const m=slMin102(s);return m==null?null:m>=h*60-5}
@@ -25026,7 +25026,7 @@ const MV=/걷기|걸음|산책|운동|러닝|달리기|조깅|요가|헬스|수�
 const EX=/운동|러닝|달리기|조깅|요가|헬스|수영|자전거|근력|유산소|필라테스|클라이밍|홈트|등산/;
 function mvOf(d){let w=0,x=0;(d.entries||[]).forEach(e=>{if(e.type==='bad'||!(e.kind==='act'||e.kind==='task'||e.kind==='routine'))return;const a=e.aid?C.actions.find(y=>y.id===e.aid):null,n=((a&&a.name)||'')+' '+(e.name||'');if(!MV.test(n))return;if(EX.test(n))x=1;else w=1});return x?'x':w?'w':''}
 function eatOf(d){const m=window.map190?map190(false):{},F=d.food||{},c=f=>f?+(F[f.id]||0):0;let G=0,B=0,meals=0;
-  if(Array.isArray(d.ml190)&&d.ml190.length){const L=window.meals190(d);meals=L.length;B=L.filter(x=>(x.g||[]).some(t=>['over','carb','alc'].includes(t))).length;G=meals-B}
+  if(Array.isArray(d.ml190)&&d.ml190.length){const L=window.meals190(d);meals=L.length;B=L.filter(x=>(x.g||[]).some(t=>(window.BADT190||['bad','over','carb','alc']).includes(t))).length;G=meals-B}
   else{G=c(m.good)+c(m.norm);B=C.food.filter(f=>(+f.points||0)<0).reduce((s,f)=>s+c(f),0);meals=G+B}
   return {G,B,meals,veg:c(m.veg),pro:c(m.pro)>0?1:0,any:meals>0||c(m.veg)>0||c(m.pro)>0}}
 function slOf(d){const s=d.sl102;if(!s||!s.b||!s.w)return null;const b=toMin(s.b),w=toMin(s.w);if(b==null||w==null)return null;const m=(w-b+1440)%1440;if(!m)return null;return {m,b:b<720?b+1440:b,w}}
@@ -25051,7 +25051,7 @@ function spark(vals,goal,lowGood){const V=vals.map(v=>v==null?null:+v),ok=V.filt
 function dir(cur,prev,eps,lowGood){if(cur==null||prev==null)return ['→','비교할 앞 기록이 없어요',''];const d=cur-prev;if(Math.abs(d)<eps)return ['→','그대로',''];const good=lowGood?d<0:d>0;return [d>0?'▲':'▼',good?'좋아지는 중':'나빠지는 중',good?'good':'bad']}
 function row(ic,nm,st,big,unit,dl,sub,bars,det){return `<div class="t192"><div class="h">${ic} ${nm}<span class="s ${st[2]}">${st[0]} ${st[1]}</span></div><div><div class="big">${big}<small>${unit}</small></div><div class="dl">${dl}</div><div class="sub">${sub}</div></div><div>${bars}<div class="wk"><span>8주 전</span><span>이번 주</span></div></div>${det?`<details><summary>자세히 · 하루하루</summary>${det}</details>`:''}</div>`}
 function detail(ks){return '<div class="dt192">'+ks.slice().reverse().filter(k=>D(k)).slice(0,31).map(k=>{const d=D(k),e=eatOf(d),s=slOf(d),m=mvOf(d);
-  const ml=Array.isArray(d.ml190)&&d.ml190.length?window.meals190(d).map(x=>({b:'아침',l:'점심',s:'간식',d:'저녁',n:'야식'})[x.m]+((x.g||[]).some(t=>['over','carb','alc'].includes(t))?'▼':'')).join(' '):(e.any?`좋음 ${e.G} · 나쁨 ${e.B}`:'');
+  const ml=Array.isArray(d.ml190)&&d.ml190.length?window.meals190(d).map(x=>({b:'아침',l:'점심',s:'간식',d:'저녁',n:'야식'})[x.m]+((x.g||[]).some(t=>(window.BADT190||['bad','over','carb','alc']).includes(t))?'▼':'')).join(' '):(e.any?`좋음 ${e.G} · 나쁨 ${e.B}`:'');
   return `<div class="r"><span class="num">${fmtD(k)} <span class="muted">${wdOf(k)}</span></span><span>${ml||'<span class="muted">-</span>'}${e.veg?' 🥗'+e.veg:''}</span><span class="num">${s?'🛏 '+hmTxt(s.m):''}</span><span>${m==='x'?'★':m==='w'?'●':''}</span><span class="num">${d.weight?(+d.weight).toFixed(1):''}</span></div>`}).join('')+'</div>'}
 function tips(n){const k=dateKey(),out=[],ks=range(k,28);
   // ① 짧은 잠 → 다음 날 나쁜 식사
