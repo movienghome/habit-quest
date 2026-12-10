@@ -131,7 +131,7 @@ document.addEventListener('submit',e=>{
   const f=e.target;
   if(f.dataset.taddform){e.preventDefault();const inp=f.querySelector('input');const v=inp.value.trim();if(!v){inp.focus();return}
     const k=f.dataset.taddform;const sel=C.ui.tasks.sel||'today';
-    const opts=k==='home'?{due:dateKey()}:k==='cal'?{due:ui.calSel}:{list:sel.startsWith('l:')?sel.slice(2):undefined,due:sel==='today'?dateKey():sel==='tomorrow'?addDays(dateKey(),1):undefined};
+    const opts=k==='home'?{due:(window.HDAY223&&window.HDAY223())||dateKey()}:k==='cal'?{due:ui.calSel}:{list:sel.startsWith('l:')?sel.slice(2):undefined,due:sel==='today'?dateKey():sel==='tomorrow'?addDays(dateKey(),1):undefined};
     const p0=k==='cal'?parseQuick(v,{baseDate:ui.calSel}):null;
     if(p0&&!p0.due)opts.due=ui.calSel;
     if(sel.startsWith('#')&&k==='tasks')inp.value=v+' '+sel;

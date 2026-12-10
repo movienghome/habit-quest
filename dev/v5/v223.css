@@ -1,0 +1,4 @@
+.hd223{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.hd223 .chipbtn{min-height:32px}
+.hd223 .chipbtn b{font-weight:700;margin-left:2px}
+.hd223 .chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
