@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.126</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.127</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13126a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13127a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3938,6 +3938,11 @@ body.fl88on .fab88{display:none}
 #sheetC .tpanel.w221 .duedl:not(:has(>label:not(.hid78):not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox:not(:has(.wdays,#tsRepN,#tsRepTxt,#tsRepM,#tsRepMd,#tsRepUntil,.row:not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox{border:0;padding:0;background:none}
+
+.htoday .ptitle .h222{min-height:30px}
+.htoday .ptitle .h222[aria-pressed="true"]{border-color:var(--ink);border-width:2px;font-weight:700}
+.htoday .ptitle.z1n132 .h222 .l222{display:none}
+.htoday .trow.msel{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:10px}
 </style>
 
 <header class="hud" id="hud">
@@ -27141,6 +27146,45 @@ document.addEventListener('change',e=>{const T=e.target;if(!T||!T.dataset||!T.da
 },true);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['📅 날짜·시간·반복 한 문장','할 일 → 할 일 상세 → 📅 칩 → 문장의 알약 누르기','`오늘 12.10 종일 에 하고, 끝낸 뒤 7일 지나면 다시` — 알약(날짜·시간·반복)을 누르면 그 자리에서 아래로 펼쳐요. 기본은 종일이고, 시간 정함은 지금 다음 30분·마지막에 쓴 걸름 시간으로 시작해요.']])}})(F67);
+})();
+
+/* ================= v13.127 (w222): 홈 '오늘' 칸 ☑ 여러 개 고르기 — 할 일 화면의 여러 개 고르기(ui.msel·drawMsel·bulk)를 그대로 씀 ================= */
+(function(){
+const home=()=>{try{return curView()==='home'}catch(e){return false}};
+const rows=()=>[...document.querySelectorAll('#htList .trow[data-task]')];
+function chip222(){const tt=document.querySelector('.htoday .ptitle');if(!tt)return;const row=tt.querySelector('.row')||tt;
+  let b=tt.querySelector('#hSelBtn');
+  if(!b){b=document.createElement('button');b.type='button';b.id='hSelBtn';b.className='chipbtn h222';
+    b.innerHTML='☑<span class="l222"> 여러 개</span>';const at=row.querySelector('a[href="#cal"]')||null;row.insertBefore(b,at)}
+  b.title='할 일을 여러 개 골라 한꺼번에 내일·모레·날짜로 옮기거나 끝내요';b.setAttribute('aria-label','여러 개 고르기');b.setAttribute('aria-pressed',!!ui.mselOn)}
+function sync222(){const S=ui.msel||(ui.msel=new Set());
+  rows().forEach(r=>r.classList.toggle('msel',S.has(r.dataset.task)));
+  const sb=$('hSelBtn');if(sb)sb.setAttribute('aria-pressed',!!ui.mselOn);
+  const bar=$('mselBar');if(bar&&home()&&$('htList')&&bar.previousElementSibling!==$('htList'))$('htList').after(bar)}
+// 홈에서 옮긴 뒤 보이지 않게 된 할 일은 고른 목록에서 뺌(개수가 틀어지지 않게)
+function prune222(){if(!home()||!ui.msel||!ui.msel.size)return;const vis=new Set(rows().map(r=>r.dataset.task));
+  [...ui.msel].forEach(id=>{if(!vis.has(id))ui.msel.delete(id)});drawMsel()}
+drawMsel=(function(prev){return function(){const r=prev.apply(this,arguments);try{sync222()}catch(e){console.error(e)}return r}})(drawMsel);
+renderHomeV5=(function(prev){return function(){const r=prev.apply(this,arguments);try{chip222();sync222();prune222()}catch(e){console.error(e)}return r}})(renderHomeV5);
+bulk=(function(prev){return function(op,val){
+  if(op==='all'&&home()){const S=ui.msel||(ui.msel=new Set());rows().forEach(r=>{const t=TASKS[r.dataset.task];if(t&&t.status===0&&!r.classList.contains('wont'))S.add(t.id)});drawMsel();return}
+  return prev.apply(this,arguments)}})(bulk);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hSelBtn');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  ui.mselOn=!ui.mselOn;if(!ui.mselOn&&ui.msel)ui.msel.clear();ui.mselLast=null;drawMsel();chip222()},true);
+// 홈 줄 누르면 고르기(Ctrl·Shift도) — 할 일 화면 v5j 처리와 같은 방식
+addEventListener('click',e=>{if(typeof lpFired!=='undefined'&&lpFired)return;
+  const row=e.target.closest&&e.target.closest('#htList .trow[data-task]');if(!row||row.classList.contains('wont'))return;
+  const multi=e.ctrlKey||e.metaKey||e.shiftKey||ui.mselOn;if(!multi)return;
+  if(!ui.mselOn&&e.target.closest('button'))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const id=row.dataset.task,S=ui.msel||(ui.msel=new Set());
+  if(e.shiftKey&&ui.mselLast){const ids=rows().map(r=>r.dataset.task),a=ids.indexOf(ui.mselLast),c=ids.indexOf(id);if(a>=0&&c>=0)ids.slice(Math.min(a,c),Math.max(a,c)+1).forEach(x=>S.add(x))}
+  else if(S.has(id))S.delete(id);else S.add(id);
+  ui.mselLast=id;getSelection&&getSelection().removeAllRanges();drawMsel()},true);
+// 화면을 옮기면 고르기를 끔(홈·할 일 화면이 같은 고르기 상태를 써서 헷갈리지 않게)
+addEventListener('hashchange',()=>{try{if(ui.mselOn||(ui.msel&&ui.msel.size))mselClear()}catch(e){}});
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['☑ 홈 오늘 여러 개 고르기','홈 → 오늘 칸 제목 줄 ☑ 칩','할 일 화면의 ☑ 여러 개와 같아요. 줄을 눌러 고른 뒤 아래 막대에서 📅 오늘·🌤 내일·📅 날짜…(모레·이번 주말·다음 주 월요일·일주일 뒤·직접 고르기)로 한꺼번에 옮기거나 목록·중요도·🎯집중·✓ 완료·하지 않음·지우기를 해요. 옮기면 되돌리기가 떠요. Ctrl·Shift 클릭으로도 고를 수 있어요.']])}})(F67);
 })();
 
 route();boot();

@@ -1,0 +1,4 @@
+.htoday .ptitle .h222{min-height:30px}
+.htoday .ptitle .h222[aria-pressed="true"]{border-color:var(--ink);border-width:2px;font-weight:700}
+.htoday .ptitle.z1n132 .h222 .l222{display:none}
+.htoday .trow.msel{background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:10px}
