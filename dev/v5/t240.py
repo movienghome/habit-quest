@@ -15,16 +15,16 @@ with sync_playwright() as pw:
     pg.evaluate(MK,'낫또순두부 / 된장찌개 / 잡곡밥 / 두부조림 / 김치');pg.wait_for_timeout(500)
     S="#sheetC .pk190"
     rows=pg.evaluate("()=>[...document.querySelectorAll('#sheetC .pk190 .sec190')].map(r=>r.querySelector('.sn').textContent+':'+[...r.querySelectorAll('.c')].map(c=>c.dataset.pkv).join('+'))")
-    ok(rows[:4]==['식전:낫또순두부','메인:된장찌개+잡곡밥','사이드:두부조림','식후:'] and rows[4]=='기타:김치',tag+' 메뉴가 구역별 줄로 보임',rows)
+    ok(rows[:3]==['식전:낫또순두부','메인:된장찌개+잡곡밥','사이드:두부조림'] and rows[3]=='기타:김치',tag+' 메뉴가 구역별 줄로 보임',rows)
     ok(pg.evaluate("()=>{const i=document.getElementById('m80mi');return i.getBoundingClientRect().width<=2}"),tag+' 한 줄 글 칸은 숨김')
     # 끌어서 사이드 → 식후
     def box(sel):return pg.evaluate("(s)=>{const e=document.querySelector(s);e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return [r.x+(r.width>40?20:r.width/2),r.y+r.height/2]}",sel)
-    a=box(S+' .c[data-pkv="두부조림"] .h');z=pg.evaluate("()=>{const r=document.querySelector('#sheetC .pk190 [data-pks=post] .cs').getBoundingClientRect();return [r.x+30,r.y+r.height/2]}")
+    a=box(S+' .c[data-pkv="두부조림"] .h');z=pg.evaluate("()=>{const r=document.querySelector('#sheetC .pk190 [data-pks=post]').getBoundingClientRect();return [r.x+30,r.y+r.height/2]}")
     pg.mouse.move(*a);pg.mouse.down();pg.mouse.move(a[0]+5,a[1]+10,steps=3);pg.mouse.move(z[0],z[1],steps=8)
     ok(pg.evaluate("()=>!!document.querySelector('#sheetC .pk190 [data-pks=post].drop')"),tag+' 끄는 중 식후 칸이 열림')
     pg.mouse.up();pg.wait_for_timeout(300)
     rows=pg.evaluate("()=>[...document.querySelectorAll('#sheetC .pk190 .sec190')].map(r=>r.querySelector('.sn').textContent+':'+[...r.querySelectorAll('.c')].map(c=>c.dataset.pkv).join('+'))")
-    ok('식후:두부조림' in rows and '사이드:' in rows,tag+' 두부조림이 식후로 옮겨짐',rows)
+    ok('식후:두부조림' in rows and not any(x.startswith('사이드:') for x in rows),tag+' 두부조림이 식후로 옮겨짐',rows)
     ok(pg.evaluate("()=>{const k=dateKey();return JSON.stringify(C.ms190[k+'_d'].post)==='[\"두부조림\"]'&&C.mc190.find(c=>c.id==='side').items.includes('두부조림')&&!C.mc190.find(c=>c.id==='post').items.includes('두부조림')}"),tag+' 이 끼니만 바뀜(기본 구역 목록은 그대로)')
     ok(pg.evaluate("()=>menuOf80(dateKey(),'d').split(' / ').includes('두부조림')"),tag+' 식단표 글자도 맞춰짐')
     # 같은 메뉴를 다른 구역에도 등록
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     if tag=='폰':pg.evaluate("()=>document.querySelector('#sheetC .pk190').scrollIntoView({block:'center'})");pg.screenshot(path='/tmp/t240-filled.png')
     # 빈 끼니에서 새로 등록
     pg.evaluate("()=>closeSheet()");pg.wait_for_timeout(200);pg.evaluate(MK,'');pg.wait_for_timeout(500)
-    ok(pg.evaluate("()=>document.querySelectorAll('#sheetC .pk190 .sec190 .add').length===4&&document.querySelectorAll('#sheetC .pk190 .c').length===0"),tag+' 빈 끼니: 구역마다 ＋ 추가')
+    ok(pg.evaluate("()=>document.querySelectorAll('#sheetC .pk190 .sec190 .add').length===1&&document.querySelectorAll('#sheetC .pk190 .fold190 .add').length===3&&document.querySelectorAll('#sheetC .pk190 .c').length===0"),tag+' 빈 끼니: 메인 ＋ 추가 · 나머지 접힘')
     ok(pg.evaluate("()=>document.querySelectorAll('#sheetC .pk190 .pi [data-pki]').length>=4"),tag+' 빈 끼니: 자주 먹는 메뉴 칩')
     if tag=='폰':pg.screenshot(path='/tmp/t240-empty.png')
     pg.click(S+' [data-pkc=pre]');pg.wait_for_timeout(200)

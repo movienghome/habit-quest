@@ -32,7 +32,8 @@ with sync_playwright() as pw:
     # 끼니 메뉴
     ck(pg,'#meal141 [data-m190a=l]');pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>document.getElementById('mn190i').value")=='삶은 달걀 2개',tag+' 계획한 메뉴가 미리 채워짐')
-    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 .sn')].map(b=>b.textContent).slice(0,4).join()")=='식전,메인,사이드,식후',tag+' 메뉴 칸 넷')
+    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 .sn')].map(b=>b.textContent).slice(0,4).join()").startswith('메인'),tag+' 메뉴 칸은 메인부터(나머지는 접힘)')
+    ok(pg.evaluate("()=>[...document.querySelectorAll('#meal141 .pk190 .fold190 button')].map(b=>b.textContent.trim()).join()")=='＋ 식전,＋ 사이드,＋ 식후',tag+' 접힌 식전·사이드·식후 칩')
     ck(pg,'#meal141 .pk190 [data-pkc=main]');pg.wait_for_timeout(150);ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');pg.wait_for_timeout(150)
     ok(pg.evaluate("()=>document.getElementById('mn190i').value")=='잡곡밥 / 삶은 달걀 2개',tag+' 칩 눌러 메뉴에 더함(구역 순서)')
     pg.fill('#meal141 .pk190 [data-pkq]','두부');pg.wait_for_timeout(250)

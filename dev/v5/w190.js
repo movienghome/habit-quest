@@ -189,10 +189,13 @@ function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.ite
   return [...new Set(secs.flatMap(s=>s.items))].join(' / ')}
 function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0}
   const secs=secsOf(key,val),C0=mc(),open=PK.cat,q=PK.q.trim().toLowerCase(),esb=s=>esc(s);
-  const rows=secs.map(s=>{const o=open===s.id;
+  /* v13.120: 메인만 보이고 식전·사이드·식후(메뉴 안 적은 구역)는 한 줄 `＋ 식전 ＋ 사이드 ＋ 식후` 칩으로 접음 — 누르면 그 구역만 펼쳐 바로 입력(`data-pkc`), 적은 구역은 늘 펼침 */
+  const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
+  const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
+  const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
     const cs=s.items.map(x=>`<span class="c" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i>${esb(x)}<button type="button" data-pkd="1" aria-label="${esb(x)} 빼기">×</button></span>`).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
-    return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('');
+    return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
   const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.includes(x))};
   let pi='';
   if(open&&open!=='etc'){const oc=C0.find(c=>c.id===open)||{items:[],n:''};
@@ -232,8 +235,8 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
 },true);
 // 칩을 끌어 다른 구역에 놓기(마우스는 칩 아무 데나·터치는 ⠿ 손잡이) — 이 끼니만 바뀜
 let DR=null;
-function drOff(){document.querySelectorAll('.pk190 .sec190.drop').forEach(r=>r.classList.remove('drop'))}
-function rowAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.pk190 .sec190'):null}
+function drOff(){document.querySelectorAll('.pk190 .sec190.drop,.pk190 .fold190 .drop').forEach(r=>r.classList.remove('drop'))}
+function rowAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.pk190 .sec190,.pk190 .fold190 [data-pks]'):null}   // 접힌 구역 칩에도 놓을 수 있음
 addEventListener('pointerdown',e=>{const c=e.target&&e.target.closest?e.target.closest('.pk190 .c[data-pkr]'):null;if(!c||e.target.closest('[data-pkd]')||(e.pointerType==='mouse'&&e.button>0))return;
   if(e.pointerType!=='mouse'&&!e.target.closest('.h'))return;DR={c,x:e.clientX,y:e.clientY,on:0,src:c.dataset.pkr,v:c.dataset.pkv,g:null}},true);
 addEventListener('pointermove',e=>{if(!DR)return;

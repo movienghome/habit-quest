@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.120</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.121</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13120a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13121a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3701,6 +3701,8 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 .te190 button.x{width:30px;padding:4px 0}
 .te190 .f{display:flex;gap:6px;flex-wrap:wrap}
 .te190 .f button.ok{background:var(--ink);color:var(--bg);border:0;font-weight:800}
+.pk190 .fold190{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px;border-top:1px solid var(--line)}
+.pk190 .fold190 .drop{outline:2px dashed var(--accent);background:var(--panel2)}
 
 /* v13.72 (w191) 🎯 이번 주 몸 목표판 */
 .gc190{padding:2px 0 6px}
@@ -24884,10 +24886,13 @@ function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.ite
   return [...new Set(secs.flatMap(s=>s.items))].join(' / ')}
 function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0}
   const secs=secsOf(key,val),C0=mc(),open=PK.cat,q=PK.q.trim().toLowerCase(),esb=s=>esc(s);
-  const rows=secs.map(s=>{const o=open===s.id;
+  /* v13.120: 메인만 보이고 식전·사이드·식후(메뉴 안 적은 구역)는 한 줄 `＋ 식전 ＋ 사이드 ＋ 식후` 칩으로 접음 — 누르면 그 구역만 펼쳐 바로 입력(`data-pkc`), 적은 구역은 늘 펼침 */
+  const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
+  const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
+  const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
     const cs=s.items.map(x=>`<span class="c" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i>${esb(x)}<button type="button" data-pkd="1" aria-label="${esb(x)} 빼기">×</button></span>`).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
-    return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('');
+    return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
   const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.includes(x))};
   let pi='';
   if(open&&open!=='etc'){const oc=C0.find(c=>c.id===open)||{items:[],n:''};
@@ -24927,8 +24932,8 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
 },true);
 // 칩을 끌어 다른 구역에 놓기(마우스는 칩 아무 데나·터치는 ⠿ 손잡이) — 이 끼니만 바뀜
 let DR=null;
-function drOff(){document.querySelectorAll('.pk190 .sec190.drop').forEach(r=>r.classList.remove('drop'))}
-function rowAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.pk190 .sec190'):null}
+function drOff(){document.querySelectorAll('.pk190 .sec190.drop,.pk190 .fold190 .drop').forEach(r=>r.classList.remove('drop'))}
+function rowAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.pk190 .sec190,.pk190 .fold190 [data-pks]'):null}   // 접힌 구역 칩에도 놓을 수 있음
 addEventListener('pointerdown',e=>{const c=e.target&&e.target.closest?e.target.closest('.pk190 .c[data-pkr]'):null;if(!c||e.target.closest('[data-pkd]')||(e.pointerType==='mouse'&&e.button>0))return;
   if(e.pointerType!=='mouse'&&!e.target.closest('.h'))return;DR={c,x:e.clientX,y:e.clientY,on:0,src:c.dataset.pkr,v:c.dataset.pkv,g:null}},true);
 addEventListener('pointermove',e=>{if(!DR)return;

@@ -90,3 +90,5 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 .te190 button.x{width:30px;padding:4px 0}
 .te190 .f{display:flex;gap:6px;flex-wrap:wrap}
 .te190 .f button.ok{background:var(--ink);color:var(--bg);border:0;font-weight:800}
+.pk190 .fold190{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px;border-top:1px solid var(--line)}
+.pk190 .fold190 .drop{outline:2px dashed var(--accent);background:var(--panel2)}
