@@ -6,7 +6,7 @@
   if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.128</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13127a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13128a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -19501,11 +19501,12 @@ drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,argument
 
 /* ---------- ⑤-2 띄운 창 ---------- */
 const FL={on:false,pos:null,ret:null,cur:null,jc:null};
-try{const v=JSON.parse(localStorage.getItem('hq_fl129')||'null');if(v){FL.on=!!v.on;FL.pos=v.pos||null}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('hq_fl129')||'null');if(v){FL.on=!!v.on&&innerWidth>=760;FL.pos=innerWidth>=760?(v.pos||null):null}}catch(e){}   // v13.128: 폰(좁은 화면)은 띄운 창 상태를 기억하지 않음 — 열 때마다 원래 창으로(옛 위치·크기로 잘려 뜨던 것)
 function flSave(){try{localStorage.setItem('hq_fl129',JSON.stringify({on:FL.on,pos:FL.pos}))}catch(e){}}
 function defPos(){const W=innerWidth,H=innerHeight;if(W<760)return {x:6,y:Math.round(H*.5),w:W-12,h:Math.round(H*.48)};
   return {x:Math.max(8,W-460),y:70,w:440,h:Math.min(640,H-90)}}
 function fit(p){const W=innerWidth,H=innerHeight,w=Math.min(Math.max(260,p.w||420),W-8),h=Math.min(Math.max(180,p.h||420),H-8);
+  if(W<760)return {x:clamp(p.x,4,Math.max(4,W-w-4)),y:clamp(p.y,4,Math.max(4,H-h-4)),w,h};   // v13.128: 폰에선 창이 늘 화면 안에 다 들어오게
   return {x:clamp(p.x,4-w+80,W-80),y:clamp(p.y,4,H-44),w,h}}
 function flApply(){const sc=$('sheetC'),open=!$('sheet').hidden&&isCareCtx();
   const on=FL.on&&open;document.body.classList.toggle('fl129',on);
@@ -26102,6 +26103,7 @@ render=(function(prev){return function(){const r=prev.apply(this,arguments);
    ② 블록 메뉴: 주 N회 자리 블록 = `🤝 12/08(화) 하그둘 꼬리표 달기`(그 날만 `hgMake120` → 제목 '하나 그리고 둘'·Fixed·되돌리기 알림) · 하나 그리고 둘 일정 블록 = `🤝 하그둘 꼬리표 끄기`(`hgBack120` — 끝낸 건 못 되돌림). 첫 화면(안/못 함·미루기 묶음)에 놓임(`tidy198` cls). */
 (function(){
 let TK208=null;
+Object.defineProperty(window,'TK208',{get:()=>TK208,configurable:true});   // v13.128: w210 ⑦이 IIFE 밖에서 읽어 ReferenceError(메뉴를 열 때마다 콘솔 오류, 하그둘 항목 거르기 안 됨)
 taskMenu61=(function(prev){return function(t,x,y){TK208=t;try{return prev.apply(this,arguments)}finally{TK208=null}}})(taskMenu61);
 const L=it=>it&&typeof it==='object'?String(it.l||''):'';
 menu61=(function(prev){return function(x,y,title,items){

@@ -110,11 +110,12 @@ drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,argument
 
 /* ---------- ⑤-2 띄운 창 ---------- */
 const FL={on:false,pos:null,ret:null,cur:null,jc:null};
-try{const v=JSON.parse(localStorage.getItem('hq_fl129')||'null');if(v){FL.on=!!v.on;FL.pos=v.pos||null}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('hq_fl129')||'null');if(v){FL.on=!!v.on&&innerWidth>=760;FL.pos=innerWidth>=760?(v.pos||null):null}}catch(e){}   // v13.128: 폰(좁은 화면)은 띄운 창 상태를 기억하지 않음 — 열 때마다 원래 창으로(옛 위치·크기로 잘려 뜨던 것)
 function flSave(){try{localStorage.setItem('hq_fl129',JSON.stringify({on:FL.on,pos:FL.pos}))}catch(e){}}
 function defPos(){const W=innerWidth,H=innerHeight;if(W<760)return {x:6,y:Math.round(H*.5),w:W-12,h:Math.round(H*.48)};
   return {x:Math.max(8,W-460),y:70,w:440,h:Math.min(640,H-90)}}
 function fit(p){const W=innerWidth,H=innerHeight,w=Math.min(Math.max(260,p.w||420),W-8),h=Math.min(Math.max(180,p.h||420),H-8);
+  if(W<760)return {x:clamp(p.x,4,Math.max(4,W-w-4)),y:clamp(p.y,4,Math.max(4,H-h-4)),w,h};   // v13.128: 폰에선 창이 늘 화면 안에 다 들어오게
   return {x:clamp(p.x,4-w+80,W-80),y:clamp(p.y,4,H-44),w,h}}
 function flApply(){const sc=$('sheetC'),open=!$('sheet').hidden&&isCareCtx();
   const on=FL.on&&open;document.body.classList.toggle('fl129',on);

@@ -6,6 +6,7 @@
    ② 블록 메뉴: 주 N회 자리 블록 = `🤝 12/08(화) 하그둘 꼬리표 달기`(그 날만 `hgMake120` → 제목 '하나 그리고 둘'·Fixed·되돌리기 알림) · 하나 그리고 둘 일정 블록 = `🤝 하그둘 꼬리표 끄기`(`hgBack120` — 끝낸 건 못 되돌림). 첫 화면(안/못 함·미루기 묶음)에 놓임(`tidy198` cls). */
 (function(){
 let TK208=null;
+Object.defineProperty(window,'TK208',{get:()=>TK208,configurable:true});   // v13.128: w210 ⑦이 IIFE 밖에서 읽어 ReferenceError(메뉴를 열 때마다 콘솔 오류, 하그둘 항목 거르기 안 됨)
 taskMenu61=(function(prev){return function(t,x,y){TK208=t;try{return prev.apply(this,arguments)}finally{TK208=null}}})(taskMenu61);
 const L=it=>it&&typeof it==='object'?String(it.l||''):'';
 menu61=(function(prev){return function(x,y,title,items){
