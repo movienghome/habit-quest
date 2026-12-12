@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.138</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.139</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13138a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13139a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -19398,12 +19398,12 @@ const wkT=t=>t.rep&&t.rep.f==='x'?`이번 주 ${wkCnt91(t,weekStart(tdK()))}/${+
 const plTxt=t=>{const td=tdK();return (t.cs126.d===td?'오늘':t.cs126.d===addDays(td,1)?'내일':fmtD(t.cs126.d))+(t.cs126.m?' '+t.cs126.m:'')};
 /* v13.136: 구역 이름 → 방 이모지(📦 한 가지 대신) · 구역 안 줄은 '📦 집 청소 ·' 글자를 안 붙임 */
 let inZ229=false;
-const zi229=n=>{n=String(n||'');return /어항|수족관/.test(n)?'🐠':/작은\s?방|침실|^방/.test(n)?'🛏':/거실/.test(n)?'🛋':/주방|부엌/.test(n)?'🍳':/욕실|화장실|샤워/.test(n)?'🚿':/현관|베란다|발코니/.test(n)?'🚪':/^집/.test(n)?'🏠':'🧹'};
+const zi229=n=>{if(n&&typeof n==='object'&&n.zi229)return n.zi229;n=n&&typeof n==='object'?n.title:n;n=String(n||'');return /어항|수족관/.test(n)?'🐠':/작은\s?방|침실|^방/.test(n)?'🛏':/거실/.test(n)?'🛋':/주방|부엌/.test(n)?'🍳':/욕실|화장실|샤워/.test(n)?'🚿':/현관|베란다|발코니/.test(n)?'🚪':/^집/.test(n)?'🏠':'🧹'};
 window.zi229=zi229;
 function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id),dueNow=t.due&&t.due<=k,late=late76(t,k),id=esc(t.id);
   const head=c.s==='list'&&lname(t)!==prevL?`<div class="tgh66"><span>📂 ${esc(lname(t)||'목록 없음')}</span></div>`:'';
   const st=on?'놓음':late?'⏳ 때 지남 '+late+'일':dueNow?(k===td?'오늘 차례':dayName68(k)+' 차례'):(when76(t,td)||'날짜 없음');
-  const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?(inZ229?'':zi229(TASKS[t.parent].title)+' '+TASKS[t.parent].title):'';   // v13.4: 묶음 하위는 묶음 이름
+  const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?(inZ229?'':zi229(TASKS[t.parent])+' '+TASKS[t.parent].title):'';   // v13.4: 묶음 하위는 묶음 이름
   const sub=[pf,wkT(t),st,t.dur?'⏱'+dL(+t.dur):'',repLabel(t.rep)].filter(Boolean).join(' · ');
   return head+`<div class="d128r dg129${sel?' sel':''}${dueNow&&!on?' due':''}${late?' late':''}" data-d128r="${id}" data-k129="1" data-drag="task:${id}" data-dragmode="hold">
     <button type="button" class="tchk" data-tdone="${id}" aria-label="${esc(t.title)} 했어요"></button>
@@ -19415,13 +19415,14 @@ function zoneH(zk,k,BX){const L=zk,seenB={};let pp=null;
   return L.map(t=>{const P=TASKS[t.parent];if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
     const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
     const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
-      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P.title)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-z229e="${esc(P.id)}" aria-label="${esc(P.title)} 구역 편집" title="구역 이름·이모지 바꾸기, 지우기">✎</button><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
     if(!open)return head;
     inZ229=true;let body='';try{body=ks.map(x=>{const r=rowH(x,C128(),pp);pp=lname(x);return r}).join('')}finally{inZ229=false}return head+`<div class="bxk143">${body}</div>`}).join('')}
 function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let pl=null;
   const BX=window.BX143||(window.BX143=new Set()),zOn=!qq&&!D.multi&&!!window.isFold132,isZ=t=>!!(t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])),
     nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=zm?all0.filter(t=>!isZ(t)):all0;
   let zhtml='';
+  if(nHead===0&&zOn&&!c.flat)zhtml=`<div class="tgh66 g130 z223"><span>🧹 청소 구역 없음</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1">🗂 구역 만들기</button></div>`;
   if(nHead>0&&zOn){const nz=new Set(zk.map(t=>t.parent)).size,nd2=zk.filter(t=>t.due&&t.due<=k).length;
     zhtml=zm?`<div class="tgh66 g130 z223"><span>🧹 청소 구역 ${nz}개${nd2?` <small class="muted">· 차례 ${nd2}개</small>`:''}</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="구역 묶음을 풀어서 모든 항목을 한 목록에 섞어 봐요">한 목록으로</button></div>`+(zk.length?zoneH(zk,k,BX):'<div class="empty tiny">조건에 맞는 구역 관리가 없어요.</div>')+`<div class="tgh66 g130"><span>🧽 그 밖의 관리 ${L0.length}개</span></div>`
       :`<div class="tgh66 g130 z223"><span>📦 구역을 풀어서 보는 중</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="청소 구역을 묶음 한 줄로 되돌려요">묶음으로</button></div>`}
@@ -19438,7 +19439,7 @@ function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let
       if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
       const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
       const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
-      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P.title)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-z229e="${esc(P.id)}" aria-label="${esc(P.title)} 구역 편집" title="구역 이름·이모지 바꾸기, 지우기">✎</button><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
       if(!open){pl=lname(t);return g+head}
       let pp=null;const body=ks.map(x=>{const r=rowH(x,c,pp);pp=lname(x);return r}).join('');pl=lname(t);return g+head+`<div class="bxk143">${body}</div>`}
     const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');
@@ -20984,7 +20985,7 @@ doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments
 /* ---------- ③ 관리 창 묶음 머리 한 줄 — 누르면 하위가 펴지고 접힘(세션 동안만 기억) ---------- */
 window.BX143=window.BX143||new Set();
 function bx143(el){const id=el&&el.dataset.bx143;if(!id)return;const S=window.BX143;if(S.has(id))S.delete(id);else S.add(id);if(typeof window.deck128==='function')window.deck128()}
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219],[data-z229e]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-bx143]');if(!b||e.target!==b)return;e.preventDefault();bx143(b)},true);
 /* ---------- ④ 운동 기록: 근력 · 유산소 두 종류 + 메모 (사용자 11/26 요청) ----------
@@ -27688,24 +27689,29 @@ st.textContent='.z229 h3{display:flex;justify-content:space-between;align-items:
  '.z229 .zr{display:flex;align-items:center;gap:6px;padding:7px 2px;border-bottom:1px solid var(--line)}.z229 .zr .n{flex:1;min-width:0;font-size:14px;line-height:1.25}.z229 .zr .n small{display:block;color:var(--muted);font-size:11px}'+
  '.z229 .zc{display:flex;gap:3px;flex:none}.z229 .zc button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--panel2,#fff);color:inherit;font-size:15px;padding:0;cursor:pointer}'+
  '.z229 .zc button[aria-pressed="true"]{background:#cfe6c4;border:2px solid var(--ink);font-weight:700}.z229 .zc button.cur{outline:2px solid var(--ink);outline-offset:-2px}'+
- '.z229 .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:2px 0 6px}.z229 .go{width:100%;margin-top:10px}.z229 .sg{font-size:10.5px;background:var(--panel2,#eef2e6);border-radius:8px;padding:0 5px;margin-left:4px}';
+ '.z229 .leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin:2px 0 6px}.z229 .go{width:100%;margin-top:10px}.z229 .chipbtn[aria-pressed="true"]{background:#cfe6c4;color:inherit;border:2px solid var(--ink)}.z229 .sg{font-size:10.5px;background:var(--panel2,#eef2e6);border-radius:8px;padding:0 5px;margin-left:4px}';
 document.head.appendChild(st);
 const STD=[['집 청소',/^집(\s?청소)?$/,'🏠'],['거실 청소',/거실/,'🛋'],['작은방 청소',/작은\s?방|침실/,'🛏'],['주방 청소',/주방|부엌/,'🍳'],['어항 관리',/어항|수족관/,'🐠']];
 const SUG=[[4,/어항|환수|물갈이|여과|수초|물고기|수조/],[3,/주방|부엌|냉장고|싱크|가스레인지|가스 ?렌지|후드|전자레인지|정수기|행주|수세미|식기|음식물|조리|밥솥|냄비|인덕션|에어프라이|식탁|테이블/],[1,/거실|소파|TV|티비|러그|커튼|거울|선풍기|에어컨|방충망|창문|창틀|바닥/],[2,/작은\s?방|침대|베개|이불|침구|매트리스|책상|옷장|수납장|옷/]];
 let S=null;
 const heads=()=>Object.values(TASKS).filter(t=>t&&t.status===0&&typeof isFold132==='function'&&isFold132(t));
-function zones(){const H=heads(),used=new Set(),Z=STD.map(([nm,re,ic],i)=>{const h=H.find(x=>!used.has(x.id)&&!x.parent&&re.test(x.title));if(h)used.add(h.id);return {key:'s'+i,nm,ic,head:h||null}});
-  H.filter(h=>!used.has(h.id)&&!h.parent).forEach(h=>Z.push({key:'h'+h.id,nm:h.title,ic:window.zi229?window.zi229(h.title):'🧹',head:h}));return Z}
+const hid=()=>{if(!C.z229||typeof C.z229!=='object')C.z229={};if(!C.z229.hide||typeof C.z229.hide!=='object')C.z229.hide={};return C.z229.hide};
+const icOf=h=>window.zi229?window.zi229(h):'🧹';
+function zones(){const H=heads(),used=new Set(),hd=hid(),Z=[];
+  STD.forEach(([nm,re,ic],i)=>{const k='s'+i;let h=H.find(x=>!used.has(x.id)&&!x.parent&&x.zk229===k)||H.find(x=>!used.has(x.id)&&!x.parent&&!x.zk229&&re.test(x.title));
+    if(h)used.add(h.id);if(h||!hd[k])Z.push({key:k,nm:h?h.title:nm,ic:h?icOf(h):ic,head:h||null,std:nm})});
+  H.filter(h=>!used.has(h.id)&&!h.parent).forEach(h=>Z.push({key:'h'+h.id,nm:h.title,ic:icOf(h),head:h}));return Z}
 const items=()=>careAll76().filter(t=>t&&t.status===0);
 const curKey=(t,Z)=>{const p=t.parent&&TASKS[t.parent];if(!p)return '';const z=Z.find(z=>z.head&&z.head.id===p.id);return z?z.key:'?'};
-function sug(t){for(const [i,re] of SUG)if(re.test(String(t.title)))return 's'+i;return ''}
-function build(){const Z=zones(),I=items();S={Z,rows:I.map(t=>{const cur=curKey(t,Z),zz=Z.find(z=>z.key===cur),fresh=!cur||(zz&&zz.key==='s0');let pick='';if(fresh){pick=sug(t);if(pick===cur)pick=''}return {id:t.id,cur,pick,sg:!!pick}}),all:false}}
+function sug(t,Z){for(const [i,re] of SUG)if(re.test(String(t.title))&&(!Z||Z.some(z=>z.key==='s'+i)))return 's'+i;return ''}
+function build(){const Z=zones(),I=items();S={nz:false,Z,rows:I.map(t=>{const cur=curKey(t,Z),zz=Z.find(z=>z.key===cur),fresh=!cur||(zz&&zz.key==='s0');let pick='';if(fresh){pick=sug(t,Z);if(pick===cur)pick=''}return {id:t.id,cur,pick,sg:!!pick}}),all:false}}
 function visible(){const t=id=>TASKS[id];return S.rows.filter(r=>t(r.id)&&(S.all||!r.cur||r.cur==='s0'||r.pick)).sort((a,b)=>(a.cur?1:0)-(b.cur?1:0)||(b.sg-a.sg)||String(t(a.id).title).localeCompare(String(t(b.id).title),'ko'))}
 function draw(){const Z=S.Z,V=visible(),n=S.rows.filter(r=>r.pick).length,sc=$('sheetC'),keep=sc?sc.scrollTop:0;
   sheetCtx={z229:1};
   openSheet(`<div class="z229"><h3><span>🗂 방별로 나누기</span><button type="button" class="chipbtn" data-z229x="1" aria-label="닫기">×</button></h3>
    <div class="lab">줄마다 들어갈 구역을 누르세요 (다시 누르면 취소 · ✕ = 구역에서 빼기). 이름으로 짐작한 건 미리 눌려 있어요 <span class="sg">제안</span>.</div>
    <div class="leg">${Z.map(z=>`<span>${z.ic} ${esc(z.nm)}${z.head?'':' <small class="muted">(새로)</small>'}</span>`).join('')}</div>
+   <div class="row" style="gap:6px;margin-bottom:4px"><button type="button" class="chipbtn" data-z229nz="1" aria-pressed="${S.nz}">＋ 새 구역</button>${S.nz?`<input id="z229ni" class="nm" maxlength="4" value="🧹" aria-label="이모지" style="width:54px;text-align:center"><input id="z229nn" class="nm" maxlength="20" placeholder="구역 이름 (예: 현관)" style="flex:1;min-width:0"><button type="button" class="btn sm" data-z229nza="1">추가</button>`:''}</div>
    <div class="row" style="gap:6px;margin-bottom:4px"><button type="button" class="chipbtn" data-z229all="1" aria-pressed="${S.all}">${S.all?'다 보는 중':'방 구역에 있는 것도 보기'}</button></div>
    <div id="z229L">${V.length?V.map(r=>rowH(r,Z)).join(''):'<div class="empty tiny">나눌 항목이 없어요.</div>'}</div>
    <button type="button" class="btn go" id="z229go" data-z229go="1"${n?'':' disabled'}>${n?n+'개 옮기기':'구역을 골라 주세요'}</button></div>`);
@@ -27713,9 +27719,9 @@ function draw(){const Z=S.Z,V=visible(),n=S.rows.filter(r=>r.pick).length,sc=$('
 function rowH(r,Z){const t=TASKS[r.id],cz=Z.find(z=>z.key===r.cur);
   return `<div class="zr" data-z229r="${esc(r.id)}"><div class="n">${esc(t.title)}${r.sg?'<span class="sg">제안</span>':''}<small>${cz?esc(cz.ic+' '+cz.nm)+' 안':'구역 밖'}</small></div><div class="zc">${Z.map(z=>`<button type="button" data-z229p="${esc(r.id)}|${z.key}" aria-pressed="${r.pick===z.key}" class="${r.cur===z.key?'cur':''}" aria-label="${esc(t.title)} → ${esc(z.nm)}" title="${esc(z.nm)}${r.cur===z.key?' (지금 여기)':''}">${z.ic}</button>`).join('')}${r.cur?`<button type="button" data-z229p="${esc(r.id)}|x" aria-pressed="${r.pick==='x'}" aria-label="${esc(t.title)} 구역에서 빼기" title="구역에서 빼기">✕</button>`:''}</div></div>`}
 function mk229(z){if(z.head)return z.head;
-  const h=newTask({title:z.nm,list:'inbox'});h.rep={f:'d',i:30,after:1};h.due=addDays(midKey68(),30);careOn77(h,0);
+  const h=newTask({title:z.nm,list:'inbox'});h.zi229=z.custom?z.ic:'';if(!h.zi229)delete h.zi229;h.rep={f:'d',i:30,after:1};h.due=addDays(midKey68(),30);careOn77(h,0);
   try{const a=(C.actions||[]).find(x=>x.name==='집 청소');if(a&&!h.aid)h.aid=a.id}catch(e){}
-  saveTask(h);z.head=h;return h}
+  if(z.key[0]==='s')h.zk229=z.key;if(z.custom&&z.ic)h.zi229=z.ic;saveTask(h);z.head=h;return h}
 function apply(){const todo=S.rows.filter(r=>r.pick&&TASKS[r.id]);if(!todo.length)return;
   const snap=todo.map(r=>({id:r.id,p:TASKS[r.id].parent||''})),made=[];
   const Z=S.Z;let n=0;
@@ -27731,12 +27737,51 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(d.z229x){closeSheet();S=null;try{window.deck128()}catch(_){}return}
+  if(d.z229nz){S.nz=!S.nz;draw();return}
+  if(d.z229nza){const nm=($('z229nn')||{}).value||'',ic=(($('z229ni')||{}).value||'').trim()||'🧹';if(!nm.trim()){toast('구역 이름을 적어 주세요');return}
+    S.Z.push({key:'n'+Date.now(),nm:nm.trim().slice(0,20),ic:ic.slice(0,4),head:null,custom:true});S.nz=false;draw();return}
   if(d.z229all){S.all=!S.all;draw();return}
   if(d.z229p){const [id,k]=d.z229p.split('|'),r=S.rows.find(x=>x.id===id);if(!r)return;r.pick=r.pick===k?'':(k===r.cur?'':k);r.sg=false;
     const row=b.closest('.zr');if(row){row.outerHTML=rowH(r,S.Z)}const n=S.rows.filter(x=>x.pick).length,g=$('z229go');if(g){g.disabled=!n;g.textContent=n?n+'개 옮기기':'구역을 골라 주세요'}return}
   if(d.z229go){apply();return}
 },true);
 window.zone229=()=>{build();draw()};
+/* ---- ✎ 구역 편집: 이름·이모지 바꾸기, 구역 지우기(안의 관리는 고른 구역/낱개로) ---- */
+let E=null;
+const EMO=['🏠','🛋','🛏','🍳','🐠','🚿','🚪','🧺','🪴','🪟','🧹','🧽','🗑','📦','🐶','🐱','🚗','🌿','💻','👕'];
+function eDraw(){const h=TASKS[E.id];if(!h)return closeSheet();const ks=foldKids132(h),others=heads().filter(x=>x.id!==h.id&&!x.parent);
+  const def=E.dest!=null?E.dest:(others.find(x=>/^집/.test(x.title))||{}).id||'';E.dest=def;
+  openSheet(`<div class="z229 e229"><h3><span>✎ 구역 편집</span><button type="button" class="chipbtn" data-e229x="1" aria-label="닫기">×</button></h3>
+   <div class="lab">이모지 <small>(눌러 고르거나 직접 적어요)</small></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><input id="e229i" class="nm" maxlength="4" value="${esc(E.ic)}" aria-label="이모지" style="width:54px;text-align:center">${EMO.map(x=>`<button type="button" class="chipbtn" data-e229e="${x}" aria-pressed="${E.ic===x}">${x}</button>`).join('')}</div>
+   <div class="lab">이름</div><input id="e229n" class="nm" maxlength="20" value="${esc(E.nm)}" aria-label="구역 이름" style="width:100%">
+   <button type="button" class="btn go" data-e229s="1">저장</button>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 10px">
+   <div class="lab">🗑 구역 지우기 — 안의 관리 ${ks.length}개는 지워지지 않고 아래로 옮겨요</div>
+   <select id="e229d" aria-label="안의 관리를 옮길 곳" style="width:100%;padding:8px;border-radius:10px"><option value="">구역 밖 낱개로 두기</option>${others.map(x=>`<option value="${esc(x.id)}"${def===x.id?' selected':''}>${esc(icOf(x)+' '+x.title)} 구역으로 옮기기</option>`).join('')}</select>
+   <button type="button" class="btn ghost go" data-e229del="1">${E.conf?`정말 지울까요? 구역 '${esc(h.title)}'만 지워지고 관리 ${ks.length}개는 남아요 — 한 번 더 누르면 지워요`:'🗑 구역 지우기'}</button></div>`)}
+function eOpen(id){const h=TASKS[id];if(!h)return;E={id,nm:h.title,ic:icOf(h),dest:null,conf:false};sheetCtx={e229:1};eDraw()}
+function eSave(){const h=TASKS[E.id];if(!h)return;const nm=(($('e229n')||{}).value||'').trim().slice(0,20),ic=(($('e229i')||{}).value||'').trim().slice(0,4);
+  if(!nm){toast('구역 이름을 적어 주세요');return}
+  const z=zones().find(z=>z.head&&z.head.id===h.id);if(z&&z.key[0]==='s')h.zk229=z.key;   // 이름을 바꿔도 같은 구역으로 인식
+  h.title=nm;if(ic)h.zi229=ic;else delete h.zi229;saveTask(h);E=null;closeSheet();render();try{window.deck128()}catch(e){}toast(`✎ 구역을 '${nm}'(으)로 저장했어요`)}
+function eDel(){const h=TASKS[E.id];if(!h)return;const dsel=$('e229d'),dest=dsel?dsel.value:'',D=dest&&TASKS[dest]?TASKS[dest]:null,ks=foldKids132(h);
+  const z=zones().find(z=>z.head&&z.head.id===h.id),snap=JSON.parse(JSON.stringify(h)),ksn=ks.map(k=>({id:k.id,p:k.parent||'',a:k.aid||''}));
+  ks.forEach(k=>{if(!k.aid&&h.aid)k.aid=h.aid;if(D)k.parent=D.id;else{delete k.parent;k.parent=''}saveTask(k)});
+  const hk=z&&z.key[0]==='s'?z.key:'';if(hk){hid()[hk]=1;try{save('config')}catch(e){}}
+  deleteTask(h.id);E=null;closeSheet();render();try{window.deck128()}catch(e){}
+  toastAct(`🗑 구역 '${snap.title}'을 지웠어요 · 관리 ${ks.length}개는 ${D?D.title+' 구역으로':'낱개로'} 옮겼어요`,'되돌리기',()=>{
+    saveTask(snap);ksn.forEach(x=>{const k=TASKS[x.id];if(!k)return;k.parent=x.p;if(!x.a)delete k.aid;saveTask(k)});if(hk){delete hid()[hk];try{save('config')}catch(e){}}render();try{window.deck128()}catch(e){}})}
+document.addEventListener('click',e=>{
+  const o=e.target.closest&&e.target.closest('[data-z229e]');
+  if(o){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();eOpen(o.dataset.z229e);return}
+  if(!E||!e.target.closest||!e.target.closest('.e229'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(d.e229x){E=null;closeSheet();try{window.deck128()}catch(_){}return}
+  if(d.e229e){const i=$('e229i');if(i)i.value=d.e229e;E.ic=d.e229e;document.querySelectorAll('[data-e229e]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.e229e===E.ic)));return}
+  if(d.e229s){eSave();return}
+  if(d.e229del){if(!E.conf){E.conf=true;E.nm=($('e229n')||{}).value||E.nm;E.ic=($('e229i')||{}).value||E.ic;E.dest=($('e229d')||{}).value;eDraw();return}eDel();return}
+},true);
 })();
 
 /* ================= v13.138 (w230): 홈 오늘 칸에서 내일·모레·날짜 칩을 고르면 오늘 화면처럼 — 루틴·일퀘·관리는 한 줄 칩(`⏱ 루틴 ☑ 일퀘 🧽 관리`)으로 (사용자 12/12) =================

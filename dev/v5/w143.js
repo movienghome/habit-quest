@@ -22,7 +22,7 @@ doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments
 /* ---------- ③ 관리 창 묶음 머리 한 줄 — 누르면 하위가 펴지고 접힘(세션 동안만 기억) ---------- */
 window.BX143=window.BX143||new Set();
 function bx143(el){const id=el&&el.dataset.bx143;if(!id)return;const S=window.BX143;if(S.has(id))S.delete(id);else S.add(id);if(typeof window.deck128==='function')window.deck128()}
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219],[data-z229e]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-bx143]');if(!b||e.target!==b)return;e.preventDefault();bx143(b)},true);
 /* ---------- ④ 운동 기록: 근력 · 유산소 두 종류 + 메모 (사용자 11/26 요청) ----------
