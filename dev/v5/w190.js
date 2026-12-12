@@ -88,7 +88,8 @@ window.lastW190=lastW;
 function wFeedback(day){if(!day.weight)return '';const p=lastW(day.date),a=weightAvg7(day.date),a0=weightAvg7(addDays(day.date,-1)),f=v=>(+v).toFixed(1);
   const R=[],ar=(d,lowGood=true)=>Math.abs(d)<0.05?'<span class="eq">→ 그대로</span>':`<span class="${(d<0)===lowGood?'gd':'bd'}">${d<0?'▼':'▲'} ${f(Math.abs(d))}</span>`;
   if(p)R.push([p.k===addDays(day.date,-1)?'어제보다':fmtD(p.k)+'보다',ar(day.weight-p.w),`<span class="mu">${f(p.w)} → ${f(day.weight)}</span>`]);
-  if(a)R.push(['7일 평균',`<b>${f(a)}</b>`,a0?`${ar(a-a0)} <span class="mu">${Math.abs(a-a0)<0.05?'':(a<a0?'줄었어요':'늘었어요')}</span>`:'']);
+  // v13.130: 무엇과 비교한 변화인지 — '어제 평균 X 대비'(어제 그 시점의 7일 평균과 오늘 7일 평균을 비교) + 눌러 보는 풀이(title)
+  if(a)R.push([`<span title="7일 평균 = 오늘 포함 최근 7일 중 몸무게를 잰 날들의 평균이에요">7일 평균</span>`,`<b>${f(a)}</b>`,a0?`<span title="오늘 7일 평균(${f(a)})을 어제 7일 평균(${f(a0)})과 비교한 변화예요 — 어제 평균은 어제 포함 최근 7일(${fmtD(addDays(day.date,-6))}~${fmtD(addDays(day.date,-1))}) 기준이에요">${ar(a-a0)} <span class="mu">${Math.abs(a-a0)<0.05?'':(a<a0?'줄었어요':'늘었어요')} · 어제 평균 ${f(a0)} 대비</span></span>`:'']);
   const w=window.wkInfo190?window.wkInfo190(day):null;
   if(w&&w.a!=null)R.push([`이번 주 평균`,`<b>${f(w.a)}</b>`,`<span class="${w.inn?'ok':''}">목표 ${f(w.t)} 이하 ${w.inn?'✓':`· ${f(w.a-w.t)} 남음`}</span>`]);
   return R.length?`<div class="fb190">${R.map(r=>`<span class="l">${r[0]}</span><span class="v">${r[1]}</span><span class="c">${r[2]}</span>`).join('')}</div>`:''}

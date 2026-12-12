@@ -17,7 +17,12 @@ window.wkStart190=wkStart;
 const days7=s=>Array.from({length:7},(_,i)=>addDays(s,i));
 function moveKind(day){let w=0,x=0;(day.entries||[]).forEach(e=>{if(e.type==='bad'||!(e.kind==='act'||e.kind==='task'||e.kind==='routine'))return;
   const a=e.aid?C.actions.find(y=>y.id===e.aid):null,n=((a&&a.name)||'')+' '+(e.name||'');if(!MV.test(n))return;if(EX.test(n))x=1;else w=1});return x?'x':w?'w':''}
-function badOf(day){if(window.meals190&&Array.isArray(day.ml190)&&day.ml190.length){const m=map190(false),b=day.ml190b||{};let n=window.badMeals190(day);(window.BADT190||['bad','over','carb','alc']).forEach(t=>{if(m[t])n+=+(b[m[t].id]||0)});const bd=C.food.find(f=>f.id==='bad');if(bd)n+=+(b.bad||0);return n}
+// v13.130: 술 카드(b1·이름에 술/음주…)를 그날 기록했거나 🛏 창 '술 마심'이 넣은 것도 나쁜 식사 1번 — 같은 날 나쁨 태그 끼니가 이미 있으면 같은 술자리로 보고 더하지 않음(max)
+const ALC191=/술|음주|과음|혼술|맥주|소주|와인|막걸리/;
+function alcDay191(day){return (day.entries||[]).some(e=>e&&e.type==='bad'&&(e.aid==='b1'||ALC191.test(String(e.name||'')+' '+String(e.opt||''))))}
+window.alcDay191=alcDay191;
+function badOf(day){const n=badOf0(day);return alcDay191(day)?Math.max(n,1):n}
+function badOf0(day){if(window.meals190&&Array.isArray(day.ml190)&&day.ml190.length){const m=map190(false),b=day.ml190b||{};let n=window.badMeals190(day);(window.BADT190||['bad','over','carb','alc']).forEach(t=>{if(m[t])n+=+(b[m[t].id]||0)});const bd=C.food.find(f=>f.id==='bad');if(bd)n+=+(b.bad||0);return n}
   return C.food.filter(f=>(+f.points||0)<0).reduce((s,f)=>s+(+((day.food||{})[f.id]||0)),0)}
 function vegOf(day){const m=window.map190?map190(false):{},f=m.veg||C.food.find(x=>/채소/.test(x.name||''));return f?+((day.food||{})[f.id]||0):0}
 function slOK(day,h){const s=day.sl102;if(!s||!s.b||!s.w||!window.slMin102)return null;const m=slMin102(s);return m==null?null:m>=h*60-5}
