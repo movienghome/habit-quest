@@ -1,0 +1,97 @@
+/* v13.130 충동 창 (w224) — 글자 세 단계: 이름 15.5 굵게 · 상황 13 · 작은 회색 11.5 / 간격 4·8·12 */
+.sc .sh224{justify-content:flex-start}
+.sh224 .gr,.cmp224 .gr,.ft224 .gr,.mt224 .gr,.lg224 .gr{flex:1}
+.sh224 h3 small{font-size:12px;font-weight:400}
+.bk224{all:unset;cursor:pointer;flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;font-size:24px;line-height:1;margin-left:-6px}
+.bk224:hover,.bk224:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ic224{all:unset;cursor:pointer;flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;font-size:13px;color:var(--muted)}
+.ic224.lg{min-width:32px;height:32px;font-size:17px}
+button.ic224:hover,button.ic224:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+/* 적기 한 줄 */
+.cmp224{display:grid;gap:6px}
+.in224{display:flex;gap:6px;align-items:stretch}
+.in224 #imp110N{flex:1 1 auto;min-width:0}
+.in224 #imp110A{flex:0 0 64px;min-width:0;text-align:right}
+.in224 .btn{flex:none;padding-inline:14px}
+.kd224{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.kd224 button{all:unset;cursor:pointer;width:34px;display:grid;place-items:center;font-size:16px;opacity:.45}
+.kd224 button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 -2px 0 var(--ink)}
+.cmp224 #imp110C:empty{display:none}
+/* 카드 */
+.c224{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.c224.s-p{border:1.5px dotted var(--ink)}
+.c224.s-g{border-style:dashed}
+.hd224{display:flex;align-items:center;gap:6px;min-width:0}
+.hd224[role=button],.sm224{cursor:pointer}
+.n224{flex:1 1 auto;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dy224{font-size:11.5px;color:var(--muted)}
+.tm224{font-size:12px;font-weight:700;white-space:nowrap}
+.tm224.due{text-decoration:underline}
+.cv224{font-size:11px;color:var(--muted);width:12px;text-align:center}
+.st224{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--ink);white-space:nowrap}
+.st224 i{font-style:normal}
+.st224.p{border-style:dotted}
+.st224.h,.st224.w{background:var(--ink);color:var(--panel)}
+.st224.g{border-style:dashed}
+.sm224{display:grid;gap:4px}
+.si224{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-size:13px;line-height:1.45;color:var(--ink)}
+.si224 q{quotes:none;overflow-wrap:anywhere}
+.si224.nd{font-size:12px;color:var(--muted)}
+.tg224{font-size:11.5px;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);white-space:nowrap}
+.mt224{display:flex;align-items:center;gap:2px;font-size:11.5px;color:var(--muted);min-width:0}
+.mt224>span:first-child{min-width:0;overflow-wrap:anywhere}
+.rs224{display:grid;grid-template-columns:2fr 1fr;gap:6px}
+.rs224 .btn{padding:9px 8px;font-size:14px}
+.rs224 .btn small{font-size:11px;font-weight:400;opacity:.8}
+.c224:not(.on) .rs224 .btn{padding:6px 8px;font-size:13px}
+.hn224{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+/* 단계 */
+.sx224{display:grid;gap:6px}
+.sx224 h5{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px}
+.sx224 h5>b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:11px}
+.sx224 h5 small{font-weight:400;color:var(--muted)}
+.mm224{width:100%;box-sizing:border-box;min-height:0;resize:vertical;font:inherit;font-size:13px;line-height:1.45;padding:6px 9px}
+.cr224{display:flex;flex-wrap:wrap;gap:5px}
+.cr224 .chipbtn{padding:3px 10px;font-size:12.5px}
+.cr224.tg .chipbtn{padding:2px 9px;font-size:12px}
+.sg224{border-style:solid}
+.sg224.dp224{border-style:dashed}
+.pk224{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px}
+.pk224 i{font-style:normal;color:var(--muted)}
+.pd224{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--panel);font-weight:700}
+.pd224 b{font-weight:400}
+.wt224{margin:0;font-size:12.5px;line-height:1.5}
+.wt224 .lk169{padding:2px 4px}
+/* 맨 아래 작은 줄 */
+.ft224{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.ft224 label{display:inline-flex;align-items:center;gap:3px;color:var(--muted)}
+.ft224 input.ima110{width:5.4em;min-width:0;padding:2px 6px;min-height:0;font-size:12px;text-align:right}
+.ft224 input.t224{width:auto;min-width:0;padding:1px 4px;min-height:0;font-size:12px}
+.nt224{font-size:11px;color:var(--muted);margin:0}
+.ed224{display:grid;gap:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.nw224{display:flex;gap:6px}
+.nw224 input{flex:1;min-width:0;padding:4px 8px;font-size:12.5px}
+/* 달력·한눈에 */
+.cal224{padding:8px 10px;gap:6px}
+.cal224 .ch169 .nv{width:28px;height:28px;font-size:18px}
+.cal224 .d169{min-height:44px;padding:3px 1px}
+.cal224.mo .d169{min-height:38px}
+.lg224{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+.sg224s{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sg224s button{all:unset;cursor:pointer;padding:2px 9px;font-size:12px;color:var(--muted)}
+.sg224s button[aria-pressed="true"]{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.kp224{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.kp224 b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.st224s{gap:6px}
+/* 설정 */
+.set224{display:grid;gap:16px}
+.sl224{margin:0;font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.nm224{min-width:0;padding:2px 4px;min-height:0;font-size:13px;text-align:center}
+.set224 textarea{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;line-height:1.5}
+.tl224{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.tl224 small{font-size:11px}
+.c224 .ed224{border:0;border-top:1px dashed var(--line);border-radius:0;padding:10px 0 0;margin:0;background:none}
+.c224.on .sm224 .si224{display:none}
+.ft224.ed{gap:6px 10px}
+.ft224.ed input.ima110{width:4.8em}
+.sh224>.x{margin-left:auto}
