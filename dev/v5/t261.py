@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     J(pg,"document.querySelector('#d128list [data-zf223]').click()");pg.wait_for_timeout(400)
     order=J(pg,"[...document.querySelectorAll('#d128list > *')].map(x=>x.classList.contains('z223')?'Z':x.classList.contains('bx143')?'B':x.dataset.d128r?'R:'+x.dataset.d128r:'H')")
     ok('B' not in order and sum(1 for x in order if x.startswith('R:'))==6,f'[{W}] 한 목록으로 → 머리 없이 항목 6개 한 줄로',order)
-    ok(J(pg,"!!document.querySelector('#d128list .d128r[data-d128r=\"%s\"] small')&&/📦 욕실 청소/.test(document.querySelector('#d128list .d128r[data-d128r=\"%s\"] small').textContent)"%(ids['kb'][0],ids['kb'][0])),f'[{W}] 줄마다 📦 구역 이름')
+    ok(J(pg,"!!document.querySelector('#d128list .d128r[data-d128r=\"%s\"] small')&&/🚿 욕실 청소/.test(document.querySelector('#d128list .d128r[data-d128r=\"%s\"] small').textContent)"%(ids['kb'][0],ids['kb'][0])),f'[{W}] 줄마다 방 이모지·구역 이름(🚿)')
     rs=[x[2:] for x in order if x.startswith('R:')]
     ok(rs.index(ids['ka'][0])<rs.index(ids['kb'][0])<rs.index(ids['ot'][1]),f'[{W}] 밀린 순으로 구역·낱개가 섞여 정렬',rs)
     J(pg,"document.querySelector('#d128list [data-zf223]').click()");pg.wait_for_timeout(400)

@@ -148,10 +148,14 @@ function foldRow132(){if(!window.isFold132)return '';const c=C128(),k=kK(),fs=Ob
 const sumMin=ts=>ts.reduce((s,t)=>s+(+t.dur||30),0);
 const wkT=t=>t.rep&&t.rep.f==='x'?`이번 주 ${wkCnt91(t,weekStart(tdK()))}/${+t.rep.n||3}`:'';
 const plTxt=t=>{const td=tdK();return (t.cs126.d===td?'오늘':t.cs126.d===addDays(td,1)?'내일':fmtD(t.cs126.d))+(t.cs126.m?' '+t.cs126.m:'')};
+/* v13.136: 구역 이름 → 방 이모지(📦 한 가지 대신) · 구역 안 줄은 '📦 집 청소 ·' 글자를 안 붙임 */
+let inZ229=false;
+const zi229=n=>{n=String(n||'');return /어항|수족관/.test(n)?'🐠':/작은\s?방|침실|^방/.test(n)?'🛏':/거실/.test(n)?'🛋':/주방|부엌/.test(n)?'🍳':/욕실|화장실|샤워/.test(n)?'🚿':/현관|베란다|발코니/.test(n)?'🚪':/^집/.test(n)?'🏠':'🧹'};
+window.zi229=zi229;
 function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id),dueNow=t.due&&t.due<=k,late=late76(t,k),id=esc(t.id);
   const head=c.s==='list'&&lname(t)!==prevL?`<div class="tgh66"><span>📂 ${esc(lname(t)||'목록 없음')}</span></div>`:'';
   const st=on?'놓음':late?'⏳ 때 지남 '+late+'일':dueNow?(k===td?'오늘 차례':dayName68(k)+' 차례'):(when76(t,td)||'날짜 없음');
-  const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?'📦 '+TASKS[t.parent].title:'';   // v13.4: 묶음 하위는 묶음 이름
+  const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?(inZ229?'':zi229(TASKS[t.parent].title)+' '+TASKS[t.parent].title):'';   // v13.4: 묶음 하위는 묶음 이름
   const sub=[pf,wkT(t),st,t.dur?'⏱'+dL(+t.dur):'',repLabel(t.rep)].filter(Boolean).join(' · ');
   return head+`<div class="d128r dg129${sel?' sel':''}${dueNow&&!on?' due':''}${late?' late':''}" data-d128r="${id}" data-k129="1" data-drag="task:${id}" data-dragmode="hold">
     <button type="button" class="tchk" data-tdone="${id}" aria-label="${esc(t.title)} 했어요"></button>
@@ -163,16 +167,16 @@ function zoneH(zk,k,BX){const L=zk,seenB={};let pp=null;
   return L.map(t=>{const P=TASKS[t.parent];if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
     const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
     const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
-      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">📦</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P.title)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
     if(!open)return head;
-    const body=ks.map(x=>{const r=rowH(x,C128(),pp);pp=lname(x);return r}).join('');return head+`<div class="bxk143">${body}</div>`}).join('')}
+    inZ229=true;let body='';try{body=ks.map(x=>{const r=rowH(x,C128(),pp);pp=lname(x);return r}).join('')}finally{inZ229=false}return head+`<div class="bxk143">${body}</div>`}).join('')}
 function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let pl=null;
   const BX=window.BX143||(window.BX143=new Set()),zOn=!qq&&!D.multi&&!!window.isFold132,isZ=t=>!!(t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])),
     nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=zm?all0.filter(t=>!isZ(t)):all0;
   let zhtml='';
   if(nHead>0&&zOn){const nz=new Set(zk.map(t=>t.parent)).size,nd2=zk.filter(t=>t.due&&t.due<=k).length;
-    zhtml=zm?`<div class="tgh66 g130 z223"><span>🧹 청소 구역 ${nz}개${nd2?` <small class="muted">· 차례 ${nd2}개</small>`:''}</span><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="구역 묶음을 풀어서 모든 항목을 한 목록에 섞어 봐요">한 목록으로</button></div>`+(zk.length?zoneH(zk,k,BX):'<div class="empty tiny">조건에 맞는 구역 관리가 없어요.</div>')+`<div class="tgh66 g130"><span>🧽 그 밖의 관리 ${L0.length}개</span></div>`
-      :`<div class="tgh66 g130 z223"><span>📦 구역을 풀어서 보는 중</span><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="청소 구역을 묶음 한 줄로 되돌려요">묶음으로</button></div>`}
+    zhtml=zm?`<div class="tgh66 g130 z223"><span>🧹 청소 구역 ${nz}개${nd2?` <small class="muted">· 차례 ${nd2}개</small>`:''}</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="구역 묶음을 풀어서 모든 항목을 한 목록에 섞어 봐요">한 목록으로</button></div>`+(zk.length?zoneH(zk,k,BX):'<div class="empty tiny">조건에 맞는 구역 관리가 없어요.</div>')+`<div class="tgh66 g130"><span>🧽 그 밖의 관리 ${L0.length}개</span></div>`
+      :`<div class="tgh66 g130 z223"><span>📦 구역을 풀어서 보는 중</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="청소 구역을 묶음 한 줄로 되돌려요">묶음으로</button></div>`}
   // v13.60: 정렬 '차례순'(전체·차례 거르기)에선 시간표에 놓은 관리를 맨 위 한 묶음으로(그날 놓은 것 먼저) — 사용자 12/3 '놓은 것을 구분해서'
   const grpP=c.s==='due'&&(c.f==='all'||c.f==='due')&&!D.q.trim(),PL=grpP?L0.filter(plOn126).sort((a,b)=>((a.cs126.d===k?0:1)-(b.cs126.d===k?0:1))||String(a.cs126.d).localeCompare(String(b.cs126.d))||String(a.cs126.m||'').localeCompare(String(b.cs126.m||''))):[],RE=grpP?L0.filter(t=>!plOn126(t)):L0,L=PL.concat(RE),np=PL.length;
   const grp=c.s==='due'&&c.f==='all'&&!D.q.trim()||(grpP&&np>0),nd=RE.filter(t=>t.due&&t.due<=k).length,iN=grp?RE.findIndex(t=>!(t.due&&t.due<=k)):-1;
@@ -186,7 +190,7 @@ function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let
       if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
       const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
       const sub=[`차례 ${all.filter(x=>x.due&&x.due<=k).length}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
-      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">📦</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
+      const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P.title)}</span><div class="d128t"><b>${esc(P.title)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
       if(!open){pl=lname(t);return g+head}
       let pp=null;const body=ks.map(x=>{const r=rowH(x,c,pp);pp=lname(x);return r}).join('');pl=lname(t);return g+head+`<div class="bxk143">${body}</div>`}
     const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');
