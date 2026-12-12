@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.129</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.130</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-10-v13129a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13130a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -20843,7 +20843,8 @@ doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments
 /* ---------- ③ 관리 창 묶음 머리 한 줄 — 누르면 하위가 펴지고 접힘(세션 동안만 기억) ---------- */
 window.BX143=window.BX143||new Set();
 function bx143(el){const id=el&&el.dataset.bx143;if(!id)return;const S=window.BX143;if(S.has(id))S.delete(id);else S.add(id);if(typeof window.deck128==='function')window.deck128()}
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-bx143]');if(!b||e.target!==b)return;e.preventDefault();bx143(b)},true);
 /* ---------- ④ 운동 기록: 근력 · 유산소 두 종류 + 메모 (사용자 11/26 요청) ----------
    '어떻게 했나요?' 창은 카드의 세부 옵션(a.opts)이 있으면 열리고 메모 칸도 이미 있음 → 운동 카드에 옵션 둘만 한 번 심음(점수는 카드 그대로 — 옵션에 xp를 안 적으면 카드 값 사용).
@@ -27243,6 +27244,23 @@ addEventListener('click',e=>{
   go(k)},true);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['📅 홈 오늘 칸에서 다른 날 보기','홈 → 오늘 칸 위 칩 줄 오늘 | 내일 | 모레 | 📅 날짜','칩을 누르면 그날 할 일만 보여요(칩 옆 숫자는 그날 개수). 그 상태에서 ○로 미리 끝내거나 ☑ 여러 개로 옮길 수 있고, 위에서 할 일을 추가하면 그 날짜로 들어가요. 오늘 칩을 누르면 원래 오늘 칸으로 돌아와요(앱을 다시 열어도 오늘).']])}})(F67);
+})();
+
+/* ---- v13.130 (12/12 사용자 '날짜 입력 칸을 누르면 달력이 바로 떴으면'): 날짜 칸(input[type=date])을 처음 누를 때 바로 달력을 띄움.
+   · 대상: 🧽 관리 놓기 시트(`data-pl126dv`)·관리 창 놓기 줄(`data-d128dv`)·날짜 고르기 메뉴(`#dm130`·`#pd159`)·`data-w70d`·`data-w93dpv`·끝낸 날 `#mv119d`. 이미 showPicker를 부르는 칸(`#off133`·`#hl142d`·📅 칩 안 칸)은 손대지 않음.
+   · 날짜 칸 옆에 요일 `(토)` 한 글자 — 고를 때마다 바뀜(`.wd224`). 직접 쳐서 고치고 싶으면 달력을 Esc로 닫고 치면 됨. ---- */
+(function(){
+const SEL='input[data-pl126dv],input[data-d128dv],#dm130,#pd159,input[data-w70d],input[data-w93dpv],#mv119d';
+const WD=['일','월','화','수','목','금','토'];
+const wd=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');if(!m)return '';return '('+WD[new Date(+m[1],+m[2]-1,+m[3]).getDay()]+')'};
+const st=document.createElement('style');st.textContent='.wd224{font-size:13px;color:var(--muted);margin:0 2px;white-space:nowrap}';document.head.appendChild(st);
+function label(i){let n=i.nextElementSibling;if(!(n&&n.classList&&n.classList.contains('wd224'))){n=document.createElement('span');n.className='wd224';i.insertAdjacentElement('afterend',n)}n.textContent=wd(i.value)}
+function scan(root){(root||document).querySelectorAll&&(root||document).querySelectorAll(SEL).forEach(i=>{const n=i.nextElementSibling;if(!(n&&n.classList&&n.classList.contains('wd224')))label(i)})}
+document.addEventListener('click',e=>{const i=e.target;if(!i||i.tagName!=='INPUT'||i.type!=='date'||!i.matches(SEL))return;try{i.showPicker&&i.showPicker()}catch(_){}},true);
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const i=e.target;if(i&&i.tagName==='INPUT'&&i.type==='date'&&i.matches(SEL))label(i)},true));
+const mo=new MutationObserver(()=>{if(mo.t)return;mo.t=setTimeout(()=>{mo.t=0;scan(document)},30)});
+mo.observe(document.body,{childList:true,subtree:true});
+window.addEventListener('load',()=>scan(document));
 })();
 
 route();boot();

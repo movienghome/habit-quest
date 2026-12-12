@@ -22,7 +22,8 @@ doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments
 /* ---------- ③ 관리 창 묶음 머리 한 줄 — 누르면 하위가 펴지고 접힘(세션 동안만 기억) ---------- */
 window.BX143=window.BX143||new Set();
 function bx143(el){const id=el&&el.dataset.bx143;if(!id)return;const S=window.BX143;if(S.has(id))S.delete(id);else S.add(id);if(typeof window.deck128==='function')window.deck128()}
-addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bx143]');if(!b)return;if(e.target.closest('[data-b219]'))return;   /* v13.130: 머리줄 안 ＋(여러 개 추가)는 펼침이 아니라 w220이 처리 */
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();bx143(b)},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-bx143]');if(!b||e.target!==b)return;e.preventDefault();bx143(b)},true);
 /* ---------- ④ 운동 기록: 근력 · 유산소 두 종류 + 메모 (사용자 11/26 요청) ----------
    '어떻게 했나요?' 창은 카드의 세부 옵션(a.opts)이 있으면 열리고 메모 칸도 이미 있음 → 운동 카드에 옵션 둘만 한 번 심음(점수는 카드 그대로 — 옵션에 xp를 안 적으면 카드 값 사용).
