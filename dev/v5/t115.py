@@ -23,16 +23,16 @@ with sync_playwright() as pw:
     pg.press('#imp110N','Enter');pg.wait_for_timeout(250);notoast(pg)
     it=items(pg);ok(len(it)==1 and it[0]['a']==30000,f'[{W}] 항목에 금액이 저장됨',it)
     ok(J(pg,"!!document.querySelector('#sheetC .im110p')"),f'[{W}] 적으면 🧭 대응 순서가 바로 열림')
-    ok('먼저 든든하게' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ① 든든하게 안내')
-    ok(J(pg,"document.querySelectorAll('#sheetC [data-imfl110]').length")>=3,f'[{W}] 든든한 것 칩(두유·달걀·닭가슴살)')
+    ok('대응' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ① 대응 칸(v13.130 상황 → 대응)')
+    ok(J(pg,"document.querySelectorAll('#sheetC [data-im224r]').length")>=3,f'[{W}] 든든한 것 칩(두유·달걀·닭가슴살)')
     # ① 든든한 것 → 타이머
-    pg.click('#sheetC [data-imfl110]',timeout=3000);pg.wait_for_timeout(300);notoast(pg)
+    pg.click('#sheetC [data-im224r]',timeout=3000);pg.wait_for_timeout(300);notoast(pg)
     it=items(pg);ok(it[0]['w'] and it[0]['fl']=='두유',f'[{W}] 먹었어요 → 기다리기 시작',it)
-    ok('기다리는 중' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ② 기다리는 중 표시')
+    ok('기다려' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ② 기다리는 중 표시')
     ok('⏳' in J(pg,"document.querySelector('#battleBox .im110').innerText"),f'[{W}] 칩에 남은 시간',J(pg,"document.querySelector('#battleBox .im110').innerText"))
     # 기다림이 끝났다고 치고(바로 정할래요) → ③ 대신할 것
     pg.click('#sheetC [data-imsk110]',timeout=3000);pg.wait_for_timeout(300);notoast(pg)
-    ok('지금 당김은' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ③ 지금 당김은?')
+    ok('덜 나쁜 걸로' in J(pg,"document.querySelector('#sheetC .im110p').innerText"),f'[{W}] ③ 지금 당김은?')
     ok('지금은?' in J(pg,"document.querySelector('#battleBox .im110').innerText"),f'[{W}] 칩이 지금은? 으로')
     xp0=J(pg,"P.xp")
     pg.click('#sheetC [data-imal110]',timeout=3000);pg.wait_for_timeout(300);notoast(pg)
@@ -53,8 +53,8 @@ with sync_playwright() as pw:
     for _ in range(2):
         J(pg,"document.querySelector('#sheetC [data-img110]').click()");pg.wait_for_timeout(250);notoast(pg)
     for i in range(2):
-        el=pg.query_selector_all('#sheetC .im110r.done .ima110[value=""]')[0] if pg.query_selector_all('#sheetC .im110r.done .ima110[value=""]') else None
-        if el is None:el=[e for e in pg.query_selector_all('#sheetC .im110r.done .ima110') if not e.input_value()][0]
+        el=pg.query_selector_all('#sheetC .c224:not(.s-p) .ima110[value=""]')[0] if pg.query_selector_all('#sheetC .c224:not(.s-p) .ima110[value=""]') else None
+        if el is None:el=[e for e in pg.query_selector_all('#sheetC .c224:not(.s-p) .ima110') if not e.input_value()][0]
         el.fill('2500');el.dispatch_event('change');pg.wait_for_timeout(250);notoast(pg)
     it=items(pg);ok(sum(1 for x in it if x['s']=='g' and x['a']==2500)==2,f'[{W}] 먹은 뒤 금액 적기',it)
     ok('만 원 미만 2건' in J(pg,"document.getElementById('sheetC').innerText"),f'[{W}] 자잘한 소비 합계')
@@ -65,11 +65,12 @@ with sync_playwright() as pw:
     ok(J(pg,"C.shop.some(z=>z.name==='새 이어폰'&&!(z.price>0))"),f'[{W}] 보상함(가격 없음)에 올라감')
     ok(any(x['n']=='새 이어폰' and x['s']=='h' for x in items(pg)),f'[{W}] 안 샀음으로 확정됨',items(pg))
     # 설정
-    J(pg,"document.querySelector('#sheetC .im110s').open=true")
+    J(pg,"document.querySelector('#sheetC [data-im224v=set]').click()");pg.wait_for_timeout(200)
     pg.fill('#sheetC [data-imc110="wait"]','10');pg.dispatch_event('#sheetC [data-imc110="wait"]','change');pg.wait_for_timeout(150);notoast(pg)
     ok(J(pg,"cfg110().wait")==10,f'[{W}] 기다리는 시간 설정')
-    pg.fill('#sheetC [data-imt110="fill"]','바나나, 요거트');pg.dispatch_event('#sheetC [data-imt110="fill"]','change');pg.wait_for_timeout(150);notoast(pg)
-    ok(J(pg,"cfg110().fill.join('|')")=='바나나|요거트',f'[{W}] 든든한 것 목록 설정')
+    pg.fill('#sheetC [data-im224sr]','배고픔: 바나나, 요거트\n스트레스: 산책');pg.dispatch_event('#sheetC [data-im224sr]','change');pg.wait_for_timeout(150);notoast(pg)
+    ok(J(pg,"cfg110().fill.join('|')")=='바나나|요거트',f'[{W}] 든든한 것 목록 설정(상황별 대응의 배고픔 줄)')
+    ok(J(pg,"srOf224()['스트레스'].join('|')")=='산책',f'[{W}] 상황별 대응 설정')
     pg.fill('#sheetC [data-imt110="altf"]','라면 하나 3000\n김밥 한 줄 4500');pg.dispatch_event('#sheetC [data-imt110="altf"]','change');pg.wait_for_timeout(150);notoast(pg)
     ok(J(pg,"JSON.stringify(cfg110().alts.f)")=='[{"n":"라면 하나","c":3000},{"n":"김밥 한 줄","c":4500}]',f'[{W}] 대신할 것(금액 포함) 설정',J(pg,"JSON.stringify(cfg110().alts.f)"))
     # normDay 보존

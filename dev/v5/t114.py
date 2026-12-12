@@ -76,7 +76,7 @@ with sync_playwright() as pw:
     ok(J(pg,"!!document.querySelector('#sheetC .im110d [data-imopen110]')"),f'[{W}] 🍬 당김 창에 🍰 적어 두기 단추')
     pg.click('#sheetC [data-imopen110]',timeout=3000);pg.wait_for_timeout(400)
     ok(J(pg,"!!document.getElementById('imp110N')"),f'[{W}] 그 단추로 적기 창이 열림')
-    pg.click('#sheetC [data-imdopa110]',timeout=3000);pg.wait_for_timeout(600)
+    pg.click('#sheetC [data-im224bd]',timeout=3000);pg.wait_for_timeout(600)
     ok(J(pg,"!!document.querySelector('#sheetC .im110d')"),f'[{W}] 적기 창에서 🍬 대신할 것으로 돌아갈 수 있음')
     J(pg,"closeSheet()");notoast(pg)
     # --- 폰 폭: 칩이 기분 줄을 가로로 넘치지 않음 ---

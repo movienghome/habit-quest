@@ -95,3 +95,20 @@ button.ic224:hover,button.ic224:focus-visible{color:var(--ink);background:color-
 .ft224.ed{gap:6px 10px}
 .ft224.ed input.ima110{width:4.8em}
 .sh224>.x{margin-left:auto}
+.c224 .sx224.im110p{border:0;padding:0;margin:0;flex-basis:auto}
+/* 2차 다듬기 */
+.kh224{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;width:100%;font-size:12px;color:var(--muted)}
+.kh224 .lb{font-size:14px;color:var(--ink);margin-right:2px}
+.kh224 span b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.kh224 .cv224{align-self:center}
+.st224s{padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.st224s:not(.on) .kb224{display:none}
+.kb224{display:grid;gap:8px;margin-top:8px}
+.st224s .br169 .t{height:6px}
+.st224s .br169 .t i{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.st224s .br169{font-size:12px}
+.hn224{font-size:11.5px}
+.ft224.ed{flex-wrap:nowrap;gap:8px}
+.ft224.ed label{min-width:0;white-space:nowrap}
+.ft224.ed input.ima110{width:4.4em}
+.ft224.ed input.t224{font-size:11.5px;padding:1px 2px;max-width:7.6em}

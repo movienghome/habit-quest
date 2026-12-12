@@ -16,8 +16,8 @@ const rsOf=x=>Array.isArray(x.rs)?x.rs:(x.fl?[x.fl]:[]);
 const RSN='①②③④⑤⑥';
 const rsNm=z=>z===TG110?'💪 '+z:z;
 /* ---- 상황별 대응 ---- */
-const DEF224={'피곤':['씻고 오기','10분 눕기'],'스트레스':['물 한 잔','5분 걷기'],'심심함':['다른 거 10분'],'외로움':['누구에게 연락'],'술자리':['물 한 잔','단백질 안주'],'보상심리':['보상함에 적기'],'습관적으로':['자리 옮기기','앱 닫기']};
-const BUY224=['보상함에 적기','장바구니에만 두기','하루 자고 보기'];
+const DEF224={'피곤':['씻고 오기','10분 눕기'],'스트레스':['물 한 잔','5분 걷기'],'심심함':['다른 거 10분'],'외로움':['누구에게 연락'],'술자리':['물 한 잔','단백질 안주'],'보상심리':['작은 보상 고르기'],'습관적으로':['자리 옮기기','앱 닫기']};
+const BUY224=['장바구니에만 두기','하루 자고 보기'];
 function srOf224(){const c=cfg110(),u=(C.imp110||{}).sr224||{},o={};SIT110.forEach(s=>{o[s]=s==='배고픔'?c.fill.slice():Array.isArray(u[s])?u[s].slice(0,6):(DEF224[s]||[]).slice()});return o}
 window.srOf224=srOf224;
 function sug224(x){const sr=srOf224(),sit=x.sit||[],have=new Set(rsOf(x));let a=[];
@@ -45,20 +45,22 @@ function pendCard(z,n){const x=z.x,K=IK110[x.k]||IK110.f,td=gk76(),c=cfg110(),op
   const rm=x.w?Math.ceil((x.w-now)/60000):null;
   const tmr=x.w?(rm>0?`<span class="tm224">⏳ ${rm}분</span>`:`<span class="tm224 due">⏰ 지금은?</span>`):'';
   const pv=pv110(x.k);
-  const head=`<header class="hd224" data-im224t="${x.id}" role="button" aria-expanded="${open}"><b class="n224">${K[0]} ${esc(x.n)}</b>${z.k!==td?`<span class="dy224">${md(z.k)}</span>`:''}${tmr}<span class="st224 p"><i aria-hidden="true">◌</i> 참는 중</span><span class="cv224" aria-hidden="true">${open?'▴':'▾'}</span></header>`;
+  const head=`<header class="hd224" data-im224t="${x.id}" role="button" aria-expanded="${open}"><b class="n224">${K[0]} ${esc(x.n)}</b>${z.k!==td?`<span class="dy224">${md(z.k)}</span>`:''}${tmr}<span class="cv224" aria-hidden="true">${open?'▴':'▾'}</span></header>`;
   const res=`<div class="rs224"><button type="button" class="btn" data-imh110="${x.id}">✓ ${K[2]} <small>+${pv.xp}XP</small></button><button type="button" class="btn ghost" data-img110="${x.id}">${K[3]}</button></div>`;
   if(!open)return `<article class="c224 s-p">${head}${sitLine(x)}${res}</article>`;
-  const hn=hint110(x)[0];
-  let flow='';
-  if(rsOf(x).length){
-    if(rm>0)flow=`<p class="wt224">⏳ ${rm}분 기다려 봐요 — 물 한 잔·잠깐 씻기면 금방 가요 <button type="button" class="lk169" data-imsk110="${x.id}">바로 정할래요</button></p>`;
-    else flow=`<p class="wt224">그래도 당기면 덜 나쁜 걸로 끝내요</p><div class="cr224">${c.alts[x.k].map((a,i)=>`<button type="button" class="chipbtn" data-imal110="${x.id}:${i}">${esc(a.n)}${a.c?' · '+won110(a.c):''}</button>`).join('')}</div>`}
+  const foot=`<footer class="ft224"><span>${ap(x.t)} 적음</span><label>약 <input type="text" inputmode="numeric" data-cm111="1" class="ima110" data-imam110="${x.id}" placeholder="—" value="${cm110(x.a)}" aria-label="대략 얼마인지(원)">원</label><span class="gr"></span><button type="button" class="ic224" data-imed110="${x.id}" aria-pressed="${IM110.ed===x.id}" aria-label="고치기(순서·시각)" title="고치기(순서·시각)">✎</button><button type="button" class="ic224" data-imd110="${x.id}" aria-label="지우기" title="지우기">🗑</button></footer>`;
+  if(IM110.ed===x.id)return `<article class="c224 s-p on">${head}${fdet110(x)}${res}${foot}</article>`;
+  const lz=last110(x),hn=lz?`💡 지난번 ${md(lz.k)} ${esc(lz.x.n)}${(lz.x.sit||[]).length?' — '+esc(lz.x.sit.join('·')):''}${rsOf(lz.x).length?' · 대응 '+esc(rsOf(lz.x).map(rsNm).join(' → ')):' · 대응 없이 먹었어요'}`:'';
+  let flow='';const altRow=`<div class="cr224">${c.alts[x.k].map((a,i)=>`<button type="button" class="chipbtn" data-imal110="${x.id}:${i}">${esc(a.n)}${a.c?' · '+won110(a.c):''}</button>`).join('')}</div>`;
+  if(x.k==='b')flow=(rm>0?`<p class="wt224">⏳ ${rm}분 기다려 봐요 <button type="button" class="lk169" data-imsk110="${x.id}">바로 정할래요</button></p>`:'')+`<p class="wt224">물건은 오늘 사지 않는 게 먼저예요 — 정말 갖고 싶으면 보상함에</p>${altRow}`;
+  else if(rsOf(x).length){
+    if(rm>0)flow=`<p class="wt224">⏳ ${rm}분 기다려 봐요 · <button type="button" class="lk169" data-imsk110="${x.id}">바로 정할래요</button></p>`;
+    else flow=`<p class="wt224">그래도 당기면 덜 나쁜 걸로 끝내요</p>${altRow}`}
   return `<article class="c224 s-p on">${head}
-    ${hn?`<p class="hn224">${esc(hn.replace(/^💡\s*/,'💡 '))}</p>`:''}
+    ${hn?`<p class="hn224">${hn}</p>`:''}
     <section class="sx224"><h5><b>1</b> 지금 상황</h5>${memoIn(x,'어디서 뭐 하다가 당겼어요? (예: 녹음 끝나고 오는 길)')}<div class="cr224 tg">${tagChips(x)}</div></section>
-    <section class="sx224"><h5><b>2</b> 대응 <small>${(x.sit||[]).length?'고른 상황에 맞춰':'상황을 고르면 맞는 대응이 떠요'}</small></h5>${picked(x)}<div class="cr224">${sugChips(x,'data-im224r')}<button type="button" class="chipbtn sg224 dp224" data-im224d="${x.k}">🍬 다른 걸로 ›</button></div>${flow}</section>
-    ${res}
-    <footer class="ft224"><span>${ap(x.t)} 적음</span><label>약 <input type="text" inputmode="numeric" data-cm111="1" class="ima110" data-imam110="${x.id}" placeholder="—" value="${cm110(x.a)}" aria-label="대략 얼마인지(원)">원</label><span class="gr"></span><button type="button" class="ic224" data-imd110="${x.id}" aria-label="지우기" title="지우기">🗑</button></footer></article>`}
+    <section class="sx224 im110p"><h5><b>2</b> 대응 <small>${(x.sit||[]).length?'고른 상황에 맞춰':'상황을 고르면 맞는 대응이 떠요'}</small></h5>${picked(x)}<div class="cr224">${sugChips(x,'data-im224r')}<button type="button" class="chipbtn sg224 dp224" data-im224d="${x.k}">🍬 다른 걸로 ›</button></div>${flow}</section>
+    ${res}${foot}</article>`}
 /* ---- 끝난 카드 ---- */
 function doneCard(z){const x=z.x,s=z.s,K=IK110[x.k]||IK110.f,open=IM110.ed===x.id,e=(s==='h'||s==='w')&&entryOf110(x),S=stt(x,s);
   const endT=x.gt||(e&&e.t&&/^\d{1,2}:\d{2}$/.test(e.t)?e.t:'')||x.t;
@@ -68,14 +70,14 @@ function doneCard(z){const x=z.x,s=z.s,K=IK110[x.k]||IK110.f,open=IM110.ed===x.i
   bits.push(esc(ap(endT)));
   if(e&&e.xp)bits.push('+'+e.xp+'XP');
   if(x.a)bits.push(s==='g'?'약 '+won110(x.a):'약 '+won110(s==='w'&&x.ac&&x.a>x.ac?x.a-x.ac:x.a)+' 아낌');
-  else if(s==='g')bits.push('얼마였는지 —');
+
   const need=s==='g'&&!(x.sit||[]).length&&!x.m;
   return `<article class="c224 s-${s}${open?' on':''}">
     <div class="sm224" data-imed110="${x.id}" role="button" aria-expanded="${open}">
       <header class="hd224"><b class="n224">${K[0]} ${esc(x.n)}</b><span class="st224 ${s}"><i aria-hidden="true">${S[0]}</i> ${S[1]}</span></header>
       ${sitLine(x)||(need?'<div class="si224 nd">어떤 상황이었는지 적어 두면 다음에 도움이 돼요 ›</div>':'')}
       <div class="mt224"><span>${bits.join(' · ')}</span><span class="gr"></span><span class="ic224" aria-hidden="true">✎</span><button type="button" class="ic224" data-imu110="${x.id}" aria-label="되돌리기" title="되돌리기">↩</button></div>
-    </div>${open?fdet110(x):''}</article>`}
+    </div>${s==='g'&&!x.a&&!open?`<div class="ft224 ga224"><label>얼마였어요? 약 <input type="text" inputmode="numeric" data-cm111="1" class="ima110" data-imam110="${x.id}" placeholder="—" value="" aria-label="얼마 썼는지(원)">원</label></div>`:''}${open?fdet110(x):''}</article>`}
 /* 편집 칸: 상황 → 대응 → 금액·시각 한 줄 (data-* 처리는 w110·w166 그대로) */
 fdet110=function(x){const id=x.id,s=st110(x),e=(s==='h'||s==='w')&&entryOf110(x);
   const endT=x.gt||(e&&e.t&&/^\d{1,2}:\d{2}$/.test(e.t)?e.t:'');
@@ -110,9 +112,9 @@ function calendar224(){const td=gk76(),P=period(),an=IM169.anchor||td,s0=wkS71()
     <div class="lg224"><span class="lgt">✓ 참음 · ✕ 못 참음 · ◌ 참는 중</span><span class="gr"></span><span class="sg224s" role="group" aria-label="보기">${['a','f','b'].map(f=>`<button type="button" data-i169f="${f}" aria-pressed="${IM169.f===f}">${f==='a'?'전체':IK110[f][0]}</button>`).join('')}</span></div></section>`}
 function day224(){const td=gk76(),sd=IM169.sel||td,pend=new Set(recent110().filter(z=>z.s==='p').map(z=>z.x.id));
   const L=list110(sd).filter(x=>flt(x)&&!pend.has(x.id)).map(x=>({k:sd,x,s:st110(x)}));const st=dstat(sd);
-  const ttl=sd===td?'오늘':sd===addDays(td,-1)?'어제':md(sd);
+  const ttl=sd===td?'오늘 결과':sd===addDays(td,-1)?'어제':md(sd);
   return `<section class="sec169"><h4 class="h169">${ttl} <small>${md(sd)} (${wdn(sd)})${st.ok?' · ✓ '+st.ok:''}${st.bad?' · ✕ '+st.bad:''}</small></h4>
-    ${L.length?L.map(doneCard).join(''):`<p class="emp169">${sd===td?'오늘 결과는 아직 없어요. 당길 때 위에 적어 두면 밤에 결과만 누르면 돼요.':'이 날은 기록이 없어요.'}</p>`}</section>`}
+    ${L.length?L.map(doneCard).join(''):`<p class="emp169">${sd===td?'당길 때 위에 적어 두면, 참은 건 밤에 ✓ 하나로 확정돼요.':'이 날은 기록이 없어요.'}</p>`}</section>`}
 function stats224(){const P=period();let ok=0,bad=0,hold=0,sav=0,spent=0,tried=0;const bands={},sits={};
   eachDay(P.a,P.b,k=>list110(k).forEach(x=>{if(!flt(x))return;const s=st110(x);
     if(s==='h'){ok++;hold+=x.a||0}else if(s==='w'){ok++;sav+=x.a&&x.ac&&x.a>x.ac?x.a-x.ac:0}
@@ -121,11 +123,12 @@ function stats224(){const P=period();let ok=0,bad=0,hold=0,sav=0,spent=0,tried=0
   const bar=m=>{const a=top110(m,3);if(!a.length)return '<p class="emp169">—</p>';const mx=a[0][1];
     return a.map(([n,v])=>`<div class="br169"><span class="l">${esc(n)}</span><span class="t" aria-hidden="true"><i style="width:${Math.max(8,Math.round(v/mx*100))}%"></i></span><b>${v}</b></div>`).join('')};
   const eqS=spent?eq110(spent,1):'';
-  return `<section class="sec169 st224s im110hs"><h4 class="h169">${P.scope} 한눈에</h4>
-    <div class="kp224"><span><b>${ok}</b> ✓ 참음</span><span><b>${bad}</b> ✕ 못 참음</span><span><b>${pct==null?'–':pct+'%'}</b> 참은 비율</span></div>
+  const op=!!IM224.st;
+  return `<section class="sec169 st224s st169s im110hs${op?' on':''}"><button type="button" class="kh224" data-im224st="1" aria-expanded="${op}"><b class="lb">${P.scope}</b><span><b>${ok}</b> ✓ 참음</span><span><b>${bad}</b> ✕ 못 참음</span><span><b>${pct==null?'–':pct+'%'}</b> 참은 비율</span><span class="gr"></span><span class="cv224" aria-hidden="true">${op?'▴':'▾'}</span></button><div class="kb224">
     ${(hold+sav||spent)?`<p class="mn169">${hold+sav?`아낀 약 <b>${won110(hold+sav)}</b>`:''}${hold+sav&&spent?' · ':''}${spent?`못 참아 쓴 약 <b>${won110(spent)}</b>${eqS?' ≈ '+esc(eqS):''}`:''}</p>`:''}
+    ${sum110().filter(l=>/미만/.test(l)).map(l=>`<p class="mn169">${esc(l)}</p>`).join('')}
     ${bad?`<div class="g2-169"><div><h5>언제 못 참았나</h5>${bar(bands)}</div><div><h5>그때 상황</h5>${bar(sits)}</div></div>
-      <p class="tr169">못 참은 ${bad}건 중 대응을 해 본 건 <b>${tried}건</b></p>`:''}</section>`}
+      <p class="tr169">못 참은 ${bad}건 중 대응을 해 본 건 <b>${tried}건</b></p>`:''}${!(hold+sav||spent)&&!bad?'<p class="emp169">더 볼 건 아직 없어요.</p>':''}</div></section>`}
 /* ---- 설정 화면 ---- */
 function n224(k,v,lo,hi,w){return `<input type="number" class="nm224" min="${lo}" max="${hi}" data-imc110="${k}" value="${v}" style="width:${w||3.4}em">`}
 function settings224(){const c=cfg110(),af=card110('f'),ab=card110('b'),sr=srOf224();
@@ -149,18 +152,20 @@ function compose224(){return `<div class="cmp224"><div class="in224"><span class
     <div class="row rc169" id="imp110R"></div><div id="imp110C" class="tiny muted"></div></div>`}
 function shell224(){
   if(IM224.v==='set')return `<div class="sh sh224"><button type="button" class="bk224" data-im224v="main" aria-label="뒤로">‹</button><h3>충동 설정</h3><span class="gr"></span><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div id="imp224S">${settings224()}</div>`;
-  return `<div class="sh sh224"><h3>🍰 충동 <small class="muted">참으면 밤에 확정</small></h3><span class="gr"></span><button type="button" class="ic224 lg" data-im224v="set" aria-label="보상·대응 설정" title="보상·대응 설정">⚙</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+  return `<div class="sh sh224">${IM224.from?'<button type="button" class="bk224" data-im224bd="1" aria-label="지금 어때?로 돌아가기">‹</button>':''}<h3>🍰 충동</h3><span class="gr"></span><button type="button" class="ic224 lg" data-im224v="set" aria-label="보상·대응 설정" title="보상·대응 설정">⚙</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     ${compose224()}<div id="imp110L"></div>`}
 redraw110=function(){const L=$('imp110L');if(L)L.innerHTML=body224();upd110();const R=$('imp110R');if(R)R.innerHTML=recipes110();
   document.querySelectorAll('#sheetC [data-imk110]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.imk110===IM110.kind));
   const i=$('imp110N');if(i)i.placeholder=IM110.kind==='f'?'먹고 싶은 것 (예: 치킨)':'사고 싶은 것 (예: 이어폰)'};
 function draw224(){sheetCtx={imp110:1};openSheet(shell224());if(IM224.v==='main')redraw110()}
 window.draw224=draw224;
-sheet110=function(kind){if(kind)IM110.kind=kind==='b'?'b':'f';IM224.v='main';IM169.sel=gk76();IM169.anchor=IM169.sel;draw224()};
+sheet110=function(kind){IM224.from=sheetCtx&&sheetCtx.dnow&&!$('sheet').hidden?(ui.dst||'urge'):null;if(kind)IM110.kind=kind==='b'?'b':'f';IM224.v='main';IM169.sel=gk76();IM169.anchor=IM169.sel;draw224()};
 /* ---- 동작 ---- */
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;const done=()=>{e.preventDefault();e.stopPropagation()};
   if((b=T.closest('[data-im224b]'))){done();IM224.dopa=false;closeSheet();setTimeout(()=>{IM224.v='main';draw224()},60);return}
   if(!(sheetCtx&&sheetCtx.imp110))return;
+  if((b=T.closest('[data-im224bd]'))){done();const st=IM224.from||'urge';IM224.from=null;IM224.dopa=false;closeSheet();setTimeout(()=>{ui.dst=st;openDopaNow(st)},60);return}
+  if((b=T.closest('[data-im224st]'))){done();IM224.st=!IM224.st;redraw110();return}
   if((b=T.closest('[data-im224v]'))){done();IM224.v=b.dataset.im224v;draw224();const s=$('sheetC');if(s)s.scrollTop=0;return}
   if((b=T.closest('[data-im224t]'))){done();const id=b.dataset.im224t,n=recent110().filter(z=>z.s==='p').length,f=find110(id);if(f){IM224.open[id]=!isOpen(f.x,n);if(!IM224.open[id]&&IM110.plan===id)IM110.plan=null}redraw110();return}
   if((b=T.closest('[data-im224r]'))){done();const q=b.dataset.im224r,i=q.indexOf('|');react224(q.slice(0,i),q.slice(i+1));redraw110();return}
