@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     g0=J(pg,"P.gold");pg.click('#sheetC [data-imh110]',timeout=3000);pg.wait_for_timeout(300);notoast(pg)
     ok(J(pg,"P.gold")-g0>=50,f'[{W}] 3만 원 참음 → 아낀 돈 골드(100원 단위 아님, 300원당 1G 최대 50)',J(pg,"P.gold")-g0)
     J(pg,"IM227.st=1;redraw110()")   # v13.134 한눈에는 접혀 있음 → 펼쳐서 봄
-    ok('아낀 약' in J(pg,"document.getElementById('sheetC').innerText"),f'[{W}] 이번 주 한눈에에 아낀 돈')
+    ok('아낀 돈' in J(pg,"document.getElementById('sheetC').innerText"),f'[{W}] 이번 주 한눈에에 아낀 돈')
     # 먹었어요 + 나중에 금액 → 자잘한 소비 합계
     add(pg,'과자');add(pg,'젤리')
     for _ in range(2):

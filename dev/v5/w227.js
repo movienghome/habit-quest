@@ -46,7 +46,7 @@ function pendCard(z,n){const x=z.x,K=IK110[x.k]||IK110.f,td=gk76(),c=cfg110(),op
   const tmr=x.w?(rm>0?`<span class="tm227">⏳ ${rm}분</span>`:`<span class="tm227 due">⏰ 지금은?</span>`):'';
   const pv=pv110(x.k);
   const head=`<header class="hd227" data-im227t="${x.id}" role="button" aria-expanded="${open}"><b class="n227">${K[0]} ${esc(x.n)}</b>${z.k!==td?`<span class="dy227">${md(z.k)}</span>`:''}${tmr}<span class="cv227" aria-hidden="true">${open?'▴':'▾'}</span></header>`;
-  const res=`<div class="rs227"><button type="button" class="btn" data-imh110="${x.id}">✓ ${K[2]} <small>+${pv.xp}XP</small></button><button type="button" class="btn ghost" data-img110="${x.id}">${K[3]}</button></div>`;
+  const res=`<div class="rs227"><button type="button" class="btn" data-imh110="${x.id}">✓ ${K[2]} <small>+${pv.xp}XP${x.a?' · 💰'+won110(x.a):''}</small></button><button type="button" class="btn ghost" data-img110="${x.id}">${K[3]}</button></div>`;
   if(!open)return `<article class="c227 s-p">${head}${sitLine(x)}${res}</article>`;
   const foot=`<footer class="ft227"><span>${ap(x.t)} 적음</span><label>약 <input type="text" inputmode="numeric" data-cm111="1" class="ima110" data-imam110="${x.id}" placeholder="—" value="${cm110(x.a)}" aria-label="대략 얼마인지(원)">원</label><span class="gr"></span><button type="button" class="ic227" data-imed110="${x.id}" aria-pressed="${IM110.ed===x.id}" aria-label="고치기(순서·시각)" title="고치기(순서·시각)">✎</button><button type="button" class="ic227" data-imd110="${x.id}" aria-label="지우기" title="지우기">🗑</button></footer>`;
   if(IM110.ed===x.id)return `<article class="c227 s-p on">${head}${fdet110(x)}${res}${foot}</article>`;
@@ -69,7 +69,7 @@ function doneCard(z){const x=z.x,s=z.s,K=IK110[x.k]||IK110.f,open=IM110.ed===x.i
   if(s==='w')bits.push(esc(x.alt||'')+'로 대신');
   bits.push(esc(ap(endT)));
   if(e&&e.xp)bits.push('+'+e.xp+'XP');
-  if(x.a)bits.push(s==='g'?'약 '+won110(x.a):'약 '+won110(s==='w'&&x.ac&&x.a>x.ac?x.a-x.ac:x.a)+' 아낌');
+  if(x.a)bits.push(s==='g'?`<b class="mx227 sp">💸 ${won110(x.a)}</b>`:`<b class="mx227 sv">💰 ${won110(s==='w'&&x.ac&&x.a>x.ac?x.a-x.ac:x.a)} 아낌</b>`);
 
   const need=s==='g'&&!(x.sit||[]).length&&!x.m;
   return `<article class="c227 s-${s}${open?' on':''}">
@@ -115,20 +115,23 @@ function day227(){const td=gk76(),sd=IM169.sel||td,pend=new Set(recent110().filt
   const ttl=sd===td?'오늘 결과':sd===addDays(td,-1)?'어제':md(sd);
   return `<section class="sec169"><h4 class="h169">${ttl} <small>${md(sd)} (${wdn(sd)})${st.ok?' · ✓ '+st.ok:''}${st.bad?' · ✕ '+st.bad:''}</small></h4>
     ${L.length?L.map(doneCard).join(''):`<p class="emp169">${sd===td?'당길 때 위에 적어 두면, 참은 건 밤에 ✓ 하나로 확정돼요.':'이 날은 기록이 없어요.'}</p>`}</section>`}
-function stats227(){const P=period();let ok=0,bad=0,hold=0,sav=0,spent=0,tried=0;const bands={},sits={};
+function stats227(){const P=period();let ok=0,bad=0,hold=0,sav=0,spent=0,tried=0,nS=0,nG=0,nU=0,smN=0,smS=0;const bands={},sits={};
   eachDay(P.a,P.b,k=>list110(k).forEach(x=>{if(!flt(x))return;const s=st110(x);
-    if(s==='h'){ok++;hold+=x.a||0}else if(s==='w'){ok++;sav+=x.a&&x.ac&&x.a>x.ac?x.a-x.ac:0}
-    else if(s==='g'){bad++;spent+=x.a||0;if(x.fl||x.w||(x.rs||[]).length)tried++;const h=hr110(x);if(h!=null){const b=band110(h);bands[b]=(bands[b]||0)+1}(x.sit||[]).forEach(z=>sits[z]=(sits[z]||0)+1)}}));
+    if(s==='h'){ok++;hold+=x.a||0;if(x.a)nS++}else if(s==='w'){ok++;const v=x.a&&x.ac&&x.a>x.ac?x.a-x.ac:0;sav+=v;if(v)nS++}
+    else if(s==='g'){bad++;spent+=x.a||0;if(x.a){nG++;if(x.a<10000){smN++;smS+=x.a}}else nU++;if(x.fl||x.w||(x.rs||[]).length)tried++;const h=hr110(x);if(h!=null){const b=band110(h);bands[b]=(bands[b]||0)+1}(x.sit||[]).forEach(z=>sits[z]=(sits[z]||0)+1)}}));
   const tot=ok+bad,pct=tot?Math.round(ok/tot*100):null;
   const bar=m=>{const a=top110(m,3);if(!a.length)return '<p class="emp169">—</p>';const mx=a[0][1];
     return a.map(([n,v])=>`<div class="br169"><span class="l">${esc(n)}</span><span class="t" aria-hidden="true"><i style="width:${Math.max(8,Math.round(v/mx*100))}%"></i></span><b>${v}</b></div>`).join('')};
-  const eqS=spent?eq110(spent,1):'';
-  const op=!!IM227.st;
-  return `<section class="sec169 st227s st169s im110hs${op?' on':''}"><button type="button" class="kh227" data-im227st="1" aria-expanded="${op}"><b class="lb">${P.scope}</b><span><b>${ok}</b> ✓ 참음</span><span><b>${bad}</b> ✕ 못 참음</span><span><b>${pct==null?'–':pct+'%'}</b> 참은 비율</span><span class="gr"></span><span class="cv227" aria-hidden="true">${op?'▴':'▾'}</span></button><div class="kb227">
-    ${(hold+sav||spent)?`<p class="mn169">${hold+sav?`아낀 약 <b>${won110(hold+sav)}</b>`:''}${hold+sav&&spent?' · ':''}${spent?`못 참아 쓴 약 <b>${won110(spent)}</b>${eqS?' ≈ '+esc(eqS):''}`:''}</p>`:''}
-    ${sum110().filter(l=>/미만/.test(l)).map(l=>`<p class="mn169">${esc(l)}</p>`).join('')}
-    ${bad?`<div class="g2-169"><div><h5>언제 못 참았나</h5>${bar(bands)}</div><div><h5>그때 상황</h5>${bar(sits)}</div></div>
-      <p class="tr169">못 참은 ${bad}건 중 대응을 해 본 건 <b>${tried}건</b></p>`:''}${!(hold+sav||spent)&&!bad?'<p class="emp169">더 볼 건 아직 없어요.</p>':''}</div></section>`}
+  const op=!!IM227.st,svd=hold+sav;
+  const eqv=n=>{const e=n>0?eq110(n,1):'';return e?'≈ '+esc(e):''};
+  const g=svd>0?goal110(svd):null,gl=g&&g.aff?`🎁 보상함 ‘${esc(g.aff.n)}’ 값`:g&&g.near?`🎁 ‘${esc(g.near.n)}’까지 ${Math.min(99,Math.round(svd/g.near.w*100))}%`:'';
+  const money=(svd||spent||ok||bad)?`<div class="mo227" aria-label="돈">
+      <div class="mq227 sv"><span class="ml">💰 아낀 돈</span><b class="mv">${svd?won110(svd):'—'}</b><span class="ms">${svd?`참아서 ${nS}번${eqv(svd)?' · '+eqv(svd):''}`:ok?'금액을 적으면 쌓여요':'아직 없어요'}</span>${gl?`<span class="ms">${gl}</span>`:''}</div>
+      <div class="mq227 sp"><span class="ml">💸 나간 돈</span><b class="mv">${spent?won110(spent):'—'}</b><span class="ms">${spent?`못 참아서 ${nG}번${eqv(spent)?' · '+eqv(spent):''}`:bad?'얼마였는지 적어 두면 보여요':'없어요 👍'}</span>${smN>1?`<span class="ms">그중 만 원 미만 ${smN}건 ${won110(smS)}</span>`:''}${nU?`<span class="ms">금액 모름 ${nU}건</span>`:''}</div>
+      ${svd&&spent?`<p class="df227">${svd>=spent?`아낀 돈이 <b>${won110(svd-spent)}</b> 더 많아요`:`나간 돈이 <b>${won110(spent-svd)}</b> 더 많아요`}</p>`:''}</div>`:'';
+  return `<section class="sec169 st227s st169s im110hs${op?' on':''}"><button type="button" class="kh227" data-im227st="1" aria-expanded="${op}"><b class="lb">${P.scope}</b><span><b>${ok}</b> ✓ 참음</span><span><b>${bad}</b> ✕ 못 참음</span><span><b>${pct==null?'–':pct+'%'}</b> 참은 비율</span><span class="gr"></span><span class="cv227" aria-hidden="true">${op?'▴':'▾'}</span></button>${money}<div class="kb227">
+    ${bad?`<div class="g2-169${Object.keys(sits).length?'':' one'}"><div><h5>⏰ 언제 못 참았나</h5>${bar(bands)}</div>${Object.keys(sits).length?`<div><h5>🏷 그때 상황</h5>${bar(sits)}</div>`:''}</div>
+      <p class="tr169">못 참은 ${bad}건 중 대응을 해 본 건 <b>${tried}건</b></p>`:''}${!bad?'<p class="emp169">못 참은 기록이 없어서 더 볼 건 없어요.</p>':''}</div></section>`}
 /* ---- 설정 화면 ---- */
 function n227(k,v,lo,hi,w){return `<input type="number" class="nm227" min="${lo}" max="${hi}" data-imc110="${k}" value="${v}" style="width:${w||3.4}em">`}
 function settings227(){const c=cfg110(),af=card110('f'),ab=card110('b'),sr=srOf227();
@@ -147,7 +150,7 @@ function settings227(){const c=cfg110(),af=card110('f'),ab=card110('b'),sr=srOf2
       <label class="tl227">${IK110.b[0]} 사고 싶을 때 <small>'보상함'이 들어가면 보상함에 적어요</small><textarea rows="2" data-imt110="altb">${esc(altTxt110(c.alts.b))}</textarea></label></section>
     <section class="sx227"><h5>내 기준 <small>쓴 돈이 이것의 몇 개 값인지 — 한 줄에 '이름 금액'</small></h5><textarea rows="5" data-imt110="units">${esc(altTxt110(c.units))}</textarea></section></div>`}
 /* ---- 그리기 ---- */
-function body227(){return pending227()+calendar227()+day227()+stats227()}
+function body227(){return pending227()+stats227()+calendar227()+day227()}   // v13.137: 돈·요약을 달력 위로(눈에 먼저), 달력과 그날 기록은 붙여 둠
 function compose227(){return `<div class="cmp227"><div class="in227"><span class="kd227" role="group" aria-label="무엇이 당기나요">${['f','b'].map(k=>`<button type="button" data-imk110="${k}" aria-pressed="${IM110.kind===k}" aria-label="${IK110[k][1]}" title="${IK110[k][1]}">${IK110[k][0]}</button>`).join('')}</span><input id="imp110N" maxlength="30" autocomplete="off" placeholder=""><input id="imp110A" type="text" inputmode="numeric" data-cm111="1" autocomplete="off" placeholder="약 원" aria-label="대략 얼마(원, 선택)"><button type="button" class="btn" data-imadd110="1">적기</button></div>
     <div class="row rc169" id="imp110R"></div><div id="imp110C" class="tiny muted"></div></div>`}
 function shell227(){
