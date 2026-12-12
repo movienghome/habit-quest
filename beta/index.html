@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.137</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.138</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13137a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13138a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -27737,6 +27737,39 @@ document.addEventListener('click',e=>{
   if(d.z229go){apply();return}
 },true);
 window.zone229=()=>{build();draw()};
+})();
+
+/* ================= v13.138 (w230): 홈 오늘 칸에서 내일·모레·날짜 칩을 고르면 오늘 화면처럼 — 루틴·일퀘·관리는 한 줄 칩(`⏱ 루틴 ☑ 일퀘 🧽 관리`)으로 (사용자 12/12) =================
+   원인: w223이 다른 날은 `taskRow` 목록만 그려 오늘 칸의 칩 줄(w198 루틴 칩·w76 일퀘/관리 줄)이 없었음. ○ 없이 이름(눌러서 열기)만 — 미리 끝내기는 안 됨(w198 ②-2와 같은 규칙). */
+(function(){
+const isHd=t=>!!(t&&t.rid&&!t.rstep&&t.status===0);
+function paint230(){
+  const d=window.HDAY223&&HDAY223();const L=$('htList');if(!d||!L)return;
+  L.querySelectorAll('.f209,.f230').forEach(x=>x.remove());
+  const td=dateKey(),all=Object.values(TASKS).filter(t=>t&&t.status===0&&t.due===d);
+  const heads=all.filter(t=>isHd(t)&&(C.routines||[]).some(x=>x.id===t.rid));
+  const hid=new Set(heads.map(t=>t.id));
+  const qs=all.filter(t=>!isHd(t)&&!hid.has(t.parent)&&typeof qHide76==='function'&&qHide76(t)&&!(typeof isCare76==='function'&&isCare76(t)));
+  const cs=all.filter(t=>typeof isCare76==='function'&&isCare76(t));
+  // 큰 줄로 떠 있던 루틴(머리·단계)·일퀘·관리는 칩으로 옮김
+  const mv=new Set([...heads,...qs,...cs].map(t=>t.id));
+  L.querySelectorAll('.trow[data-task]').forEach(r=>{const t=TASKS[r.dataset.task];if(t&&(mv.has(t.id)||(t.parent&&hid.has(t.parent)&&typeof isRtKid71==='function'&&isRtKid71(t))))r.remove()});
+  if(!mv.size)return;
+  const chip=(t,nm,tm)=>`<span class="c76c q" data-f209="${esc(t.id)}"><span class="c76n" data-ctask="${esc(t.id)}" role="button" tabindex="0" title="${esc(nm)}${tm?' · '+esc(tm):''} (눌러서 열기)" data-a131="1">${esc(nm)}${tm?` <small>${esc(tm)}</small>`:''}</span></span>`;
+  const byT=(a,b)=>String(a.time||'99:99').localeCompare(String(b.time||'99:99'))||(a.order||0)-(b.order||0);
+  const seg=(lab,ttl,arr)=>arr.length?`<span class="c76h q131h" title="${ttl}">${lab}</span>${arr.join('')}`:'';
+  const html=seg('⏱ 루틴','그날 할 루틴',heads.sort(byT).map(t=>chip(t,String(t.title||'루틴').replace(/^⏱\s*/,'').trim().split(' · ')[0],t.time||'')))
+    +seg('☑ 일퀘','그날 할 일퀘',qs.sort(byT).map(t=>chip(t,t.title,t.time||'')))
+    +seg('🧽 관리','그날 차례인 관리',cs.sort(byT).map(t=>chip(t,t.title,t.time||'')));
+  const el=document.createElement('div');el.className='q131 f209 f230';el.innerHTML=html;
+  const first=L.querySelector('.trow[data-task]');
+  // 오늘 칸과 같은 순서: 할 일 줄 → 칩 줄 (안내 글 `📅 … 할 일` 앞)
+  const note=[...L.querySelectorAll(':scope > .tiny.muted')].pop();
+  if(note)note.before(el);else L.append(el);
+  L.querySelectorAll(':scope > .empty').forEach(x=>x.remove());
+  const n=L.querySelectorAll('.trow[data-task]').length,c=$('htCount');if(c)c.textContent=n?n+'개':'';
+}
+renderHomeV5=(function(prev){return function(){const r=prev.apply(this,arguments);try{paint230()}catch(e){console.error(e)}return r}})(renderHomeV5);
 })();
 
 route();boot();
