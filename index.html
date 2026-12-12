@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.131</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.132</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13131a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-12-v13132a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3948,6 +3948,11 @@ body.fl88on .fab88{display:none}
 .hd223 .chipbtn{min-height:32px}
 .hd223 .chipbtn b{font-weight:700;margin-left:2px}
 .hd223 .chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+
+/* v13.132 끝낸 ✓ 블록 길이 손잡이 */
+#calPane .blk.done.d77 .rz{display:block}
+#calPane .blk.done.d77 .bm{display:block}
+@media (pointer:coarse){#calPane .blk.done.d77 .rz{height:min(20px,60%)}}
 </style>
 
 <header class="hud" id="hud">
@@ -17055,16 +17060,16 @@ function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
 // 끝낸 블록·칩이 놓인 날(열) 찾기
 function d105(el){const c=el&&el.closest&&el.closest('[data-drop]');const dv=c&&c.dataset.drop;if(!dv)return null;const k=dv.slice(dv.indexOf(':')+1);return /^\d{4}-\d\d-\d\d$/.test(k)?k:null}
 function entOf105(k,tid){const p=CAL77;CAL77=1;try{return doneOn(k).find(e=>e.tid===tid)||null}finally{CAL77=p}}
-function setCt105(k,tid,v){const e=entOf105(k,tid);if(!e)return false;const n=clone(e);n.ct105=v;replaceEntry(k,e,n);return true}
+function setCt105(k,tid,v,dur){const e=entOf105(k,tid);if(!e)return false;const n=clone(e);n.ct105=v;if(dur>0)n.cdur205=dur;replaceEntry(k,e,n);return true}
 function ctSheet105(k,tid){const t=TASKS[tid],e=entOf105(k,tid);if(!t||!e)return;sheetCtx={ct105:{k,tid}};
-  openSheet(`<div class="sh"><h3>🕒 ${esc(t.title)} · 캘린더에 그리는 시각</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-    <p class="small" style="margin:4px 0 8px">${esc(fmtD(k))} 끝낸 기록을 캘린더에서 몇 시에 보일지만 바꿔요. 점수·기록 시각은 그대로고, 할 일의 평소 시각도 안 바뀌어요.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><input type="time" id="ct105v" value="${esc(ctOf105(t,e)||e.t||'')}" aria-label="시각"><button type="button" class="btn" data-ct105="save">이 시각으로</button><button type="button" class="btn ghost" data-ct105="allday">종일 칸으로</button><button type="button" class="btn ghost" data-sheet="close">취소</button></div>`)}
+  openSheet(`<div class="sh"><h3>🕒 ${esc(t.title)} · 시각·걸린 시간</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+    <p class="small" style="margin:4px 0 8px">${esc(fmtD(k))} 끝낸 기록을 캘린더에서 몇 시에 얼마 동안 보일지만 바꿔요(블록 아래를 끌어도 돼요). 점수·기록 시각은 그대로고, 할 일의 평소 시각도 안 바뀌어요.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><input type="time" id="ct105v" value="${esc(ctOf105(t,e)||e.t||'')}" aria-label="시각"><input type="number" id="ct105m" min="5" max="1440" step="5" value="${(e&&e.cdur205)||t.dur||30}" style="width:72px" aria-label="걸린 분"> 분 <button type="button" class="btn" data-ct105="save">이대로</button><button type="button" class="btn ghost" data-ct105="allday">종일 칸으로</button><button type="button" class="btn ghost" data-sheet="close">취소</button></div>`)}
 function doneMenu105(el,x,y){const tid=el.dataset.ctask,k=d105(el),t=TASKS[tid];if(!t||!k)return false;const e=entOf105(k,tid);if(!e)return false;
   menu61(x,y,`✓ ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)} · ${esc(fmtD(k))}`,[
     {l:'✎ 할 일 열기',f:()=>openTaskSheet(tid)},
     {l:'↩ 체크 해제 (이 기록 지우기)',bad:1,f:()=>{removeEntry(k,e.id);toast(`'${t.title}' 체크를 풀었어요`)}},
-    {l:'🕒 캘린더에 보이는 시각 바꾸기…',f:()=>ctSheet105(k,tid)}]);return true}
+    {l:'🕒 시각·걸린 시간 바꾸기…',f:()=>ctSheet105(k,tid)}]);return true}
 addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.blk.done.d77[data-ctask],.cchip.done.d84[data-ctask]');if(!el)return;if(e.target.closest('[data-un129]'))return;   // v13.1: 끝낸 블록의 ✓ 단추 = 바로 체크 풀기(w129)
 
   if(typeof lpFired!=='undefined'&&lpFired)return;if(typeof DND!=='undefined'&&DND.on)return;
@@ -17075,7 +17080,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c
   const c=(sheetCtx||{}).ct105;if(!c){closeSheet();return}
   if(b.dataset.ct105==='allday'){setCt105(c.k,c.tid,'');closeSheet();return}
   const v=($('ct105v')||{}).value;if(!v||hm80(v)==null){toast('시각을 골라 주세요');return}
-  setCt105(c.k,c.tid,v);closeSheet();toast(`${fmtD(c.k)} · ${v}에 보여요`)},true);
+  const dm=parseInt(($('ct105m')||{}).value,10);setCt105(c.k,c.tid,v,dm>0?dm:0);closeSheet();toast(`${fmtD(c.k)} · ${v}부터 ${dm>0?durTxt(dm):''}`.trim())},true);
 // 끌어 옮기기(PC 마우스 끌기 / 폰 꾹): 같은 날 안에서만
 dndStart=(function(prev){return function(e){const r=prev.apply(this,arguments);try{if(DND.kind==='done105'&&DND.ghost){const t=TASKS[DND.id];DND.ghost.textContent='✓ '+(t?t.title:'')}}catch(x){}return r}})(dndStart);
 dndEnd=(function(prev){return function(x,y){
@@ -27267,6 +27272,51 @@ document.addEventListener('click',e=>{const i=e.target;if(!i||i.tagName!=='INPUT
 const mo=new MutationObserver(()=>{if(mo.t)return;mo.t=setTimeout(()=>{mo.t=0;scan(document)},30)});
 mo.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('load',()=>scan(document));
+})();
+
+/* ================= v13.132 (w225): 끝낸 ✓ 블록 아래를 끌어 '언제부터 언제까지' 조정 =================
+   끝낸 블록(.blk.done.d77)에 길이 손잡이 .rz를 붙임(드래그 종류 dresize225). 길이 = 기록 e.cdur205(분, 5분 단위, 없으면 할 일 길이).
+   시작 시각 e.ct105·뽀모도로 블록(pm205)·점수·기록 시각은 그대로. 루틴(t.rid)·합성 뽀모도로 블록(기록 없음)은 손잡이 없음. */
+(function(){
+const STEP=5;
+const rng=(s,d)=>hm(s)+'–'+hm(s+d);
+function durOf(t,e){return (e&&e.cdur205)||t.dur||30}
+function decorate(){
+  const pane=$('calPane');if(!pane||!calShown())return;
+  pane.querySelectorAll('.blk.done.d77[data-ctask]').forEach(b=>{
+    const tid=b.dataset.ctask,t=TASKS[tid],col=b.closest('.tgcol[data-drop^="col:"]');if(!t||!col||t.rid)return;
+    const k=col.dataset.drop.slice(4),e=entOf105(k,tid);if(!e||e.kind==='routine')return;
+    const s=toMin(ctOf105(t,e)||''),d=durOf(t,e);if(isNaN(s))return;
+    if(!b.querySelector('.bm'))b.insertAdjacentHTML('beforeend',`<span class="bm">${rng(s,d)}</span>`);
+    if(!b.querySelector('.rz'))b.insertAdjacentHTML('beforeend',`<span class="rz" data-drag="dresize225:${tid}" data-dragmode="now" aria-label="끝낸 시간 길이 바꾸기"></span>`);
+    b.dataset.k225=k})}
+{const _f=calAfter77;calAfter77=function(){const r=_f.apply(this,arguments);try{decorate()}catch(e){console.error(e)}return r}}
+dndStart=(function(prev){return function(e){
+  if(DND.src&&DND.src.startsWith('dresize225:')){
+    const tid=DND.src.slice(11),b=DND.el&&DND.el.closest('.blk.done'),k=b&&b.dataset.k225,t=TASKS[tid],en=k&&entOf105(k,tid);
+    if(!b||!t||!en){dndAbort();return}
+    DND.kind='dresize225';DND.id=tid;DND.pending=false;DND.on=true;lpFired=true;clearTimeout(lpTimer);
+    DND.k225=k;DND.b225=b;DND.s225=toMin(ctOf105(t,en));DND.d225=durOf(t,en);DND.n225=DND.d225;DND.sy=e.clientY;
+    document.body.classList.add('dragging','rs134');buzz(8);return}
+  return prev.apply(this,arguments)}})(dndStart);
+dndMove=(function(prev){return function(x,y,fs){
+  if(DND.kind==='dresize225'&&DND.on){DND.lastX=x;DND.lastY=y;
+    const mx=Math.max(STEP,1440-DND.s225);
+    const nd=Math.min(mx,Math.max(STEP,Math.round((DND.d225+(y-DND.sy)/PXM)/STEP)*STEP));DND.n225=nd;
+    const b=DND.b225;if(b){b.style.height=Math.max(14,yOf(DND.s225+nd)-yOf(DND.s225)-2)+'px';const m=b.querySelector('.bm');if(m)m.textContent=rng(DND.s225,nd)+' · '+durTxt(nd)}
+    return}
+  return prev.apply(this,arguments)}})(dndMove);
+dndEnd=(function(prev){return function(x,y){
+  if(DND.kind==='dresize225'){
+    const k=DND.k225,id=DND.id,nd=DND.n225,d0=DND.d225,s=DND.s225;
+    document.body.classList.remove('dragging','rs134');DND.on=false;DND.kind=null;DND.b225=null;
+    setTimeout(()=>{lpFired=false},50);
+    const t=TASKS[id],e=entOf105(k,id);
+    if(t&&e&&nd&&nd!==d0){const n=clone(e);n.cdur205=nd;if(n.pe205)n.pe205=hm(s+nd);replaceEntry(k,e,n);ui.calKeepScroll=true;render();toast(`✓ ${t.title} · ${rng(s,nd)} (${durTxt(nd)})`)}
+    else{try{render()}catch(_){}}
+    return}
+  return prev.apply(this,arguments)}})(dndEnd);
+window.durOf225=durOf;
 })();
 
 route();boot();

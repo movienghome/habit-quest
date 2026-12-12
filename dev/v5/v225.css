@@ -1,0 +1,4 @@
+/* v13.132 끝낸 ✓ 블록 길이 손잡이 */
+#calPane .blk.done.d77 .rz{display:block}
+#calPane .blk.done.d77 .bm{display:block}
+@media (pointer:coarse){#calPane .blk.done.d77 .rz{height:min(20px,60%)}}

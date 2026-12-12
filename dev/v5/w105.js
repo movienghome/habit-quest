@@ -33,16 +33,16 @@ function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
 // 끝낸 블록·칩이 놓인 날(열) 찾기
 function d105(el){const c=el&&el.closest&&el.closest('[data-drop]');const dv=c&&c.dataset.drop;if(!dv)return null;const k=dv.slice(dv.indexOf(':')+1);return /^\d{4}-\d\d-\d\d$/.test(k)?k:null}
 function entOf105(k,tid){const p=CAL77;CAL77=1;try{return doneOn(k).find(e=>e.tid===tid)||null}finally{CAL77=p}}
-function setCt105(k,tid,v){const e=entOf105(k,tid);if(!e)return false;const n=clone(e);n.ct105=v;replaceEntry(k,e,n);return true}
+function setCt105(k,tid,v,dur){const e=entOf105(k,tid);if(!e)return false;const n=clone(e);n.ct105=v;if(dur>0)n.cdur205=dur;replaceEntry(k,e,n);return true}
 function ctSheet105(k,tid){const t=TASKS[tid],e=entOf105(k,tid);if(!t||!e)return;sheetCtx={ct105:{k,tid}};
-  openSheet(`<div class="sh"><h3>🕒 ${esc(t.title)} · 캘린더에 그리는 시각</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-    <p class="small" style="margin:4px 0 8px">${esc(fmtD(k))} 끝낸 기록을 캘린더에서 몇 시에 보일지만 바꿔요. 점수·기록 시각은 그대로고, 할 일의 평소 시각도 안 바뀌어요.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><input type="time" id="ct105v" value="${esc(ctOf105(t,e)||e.t||'')}" aria-label="시각"><button type="button" class="btn" data-ct105="save">이 시각으로</button><button type="button" class="btn ghost" data-ct105="allday">종일 칸으로</button><button type="button" class="btn ghost" data-sheet="close">취소</button></div>`)}
+  openSheet(`<div class="sh"><h3>🕒 ${esc(t.title)} · 시각·걸린 시간</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
+    <p class="small" style="margin:4px 0 8px">${esc(fmtD(k))} 끝낸 기록을 캘린더에서 몇 시에 얼마 동안 보일지만 바꿔요(블록 아래를 끌어도 돼요). 점수·기록 시각은 그대로고, 할 일의 평소 시각도 안 바뀌어요.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><input type="time" id="ct105v" value="${esc(ctOf105(t,e)||e.t||'')}" aria-label="시각"><input type="number" id="ct105m" min="5" max="1440" step="5" value="${(e&&e.cdur205)||t.dur||30}" style="width:72px" aria-label="걸린 분"> 분 <button type="button" class="btn" data-ct105="save">이대로</button><button type="button" class="btn ghost" data-ct105="allday">종일 칸으로</button><button type="button" class="btn ghost" data-sheet="close">취소</button></div>`)}
 function doneMenu105(el,x,y){const tid=el.dataset.ctask,k=d105(el),t=TASKS[tid];if(!t||!k)return false;const e=entOf105(k,tid);if(!e)return false;
   menu61(x,y,`✓ ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)} · ${esc(fmtD(k))}`,[
     {l:'✎ 할 일 열기',f:()=>openTaskSheet(tid)},
     {l:'↩ 체크 해제 (이 기록 지우기)',bad:1,f:()=>{removeEntry(k,e.id);toast(`'${t.title}' 체크를 풀었어요`)}},
-    {l:'🕒 캘린더에 보이는 시각 바꾸기…',f:()=>ctSheet105(k,tid)}]);return true}
+    {l:'🕒 시각·걸린 시간 바꾸기…',f:()=>ctSheet105(k,tid)}]);return true}
 addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.blk.done.d77[data-ctask],.cchip.done.d84[data-ctask]');if(!el)return;if(e.target.closest('[data-un129]'))return;   // v13.1: 끝낸 블록의 ✓ 단추 = 바로 체크 풀기(w129)
 
   if(typeof lpFired!=='undefined'&&lpFired)return;if(typeof DND!=='undefined'&&DND.on)return;
@@ -53,7 +53,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c
   const c=(sheetCtx||{}).ct105;if(!c){closeSheet();return}
   if(b.dataset.ct105==='allday'){setCt105(c.k,c.tid,'');closeSheet();return}
   const v=($('ct105v')||{}).value;if(!v||hm80(v)==null){toast('시각을 골라 주세요');return}
-  setCt105(c.k,c.tid,v);closeSheet();toast(`${fmtD(c.k)} · ${v}에 보여요`)},true);
+  const dm=parseInt(($('ct105m')||{}).value,10);setCt105(c.k,c.tid,v,dm>0?dm:0);closeSheet();toast(`${fmtD(c.k)} · ${v}부터 ${dm>0?durTxt(dm):''}`.trim())},true);
 // 끌어 옮기기(PC 마우스 끌기 / 폰 꾹): 같은 날 안에서만
 dndStart=(function(prev){return function(e){const r=prev.apply(this,arguments);try{if(DND.kind==='done105'&&DND.ghost){const t=TASKS[DND.id];DND.ghost.textContent='✓ '+(t?t.title:'')}}catch(x){}return r}})(dndStart);
 dndEnd=(function(prev){return function(x,y){
