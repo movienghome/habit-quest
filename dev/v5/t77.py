@@ -146,7 +146,7 @@ with sync_playwright() as pw:
     clk(pg,'#sheetC .more79',300)   # v7.9: 안 쓴 칩은 ＋ 더 안에
     ok(cnt(pg,f'#sheetC [data-c77t="{ids["plan"]}"]')==1,'할 일 상세 칩 줄에 🧽 관리')
     clk(pg,f'#sheetC [data-c77t="{ids["plan"]}"]',400)
-    safe(lambda:(pg.locator('#m61 button',has_text='3일마다').first.click(),pg.wait_for_timeout(600)),'상세 → 3일 고르기')
+    safe(lambda:(pg.locator('#m61 [data-m232="af:3"]').first.click(),pg.wait_for_timeout(600)),'상세 → 3일 고르기')
     ok(J(pg,f"TASKS['{ids['plan']}'].care76===1&&TASKS['{ids['plan']}'].rep.i===3"),'상세 칩으로 관리 · 3일마다')
     J(pg,"closeSheet()");notoast(pg);pg.wait_for_timeout(300)
     # 관리 창 ⋯ → 주기 바꾸기

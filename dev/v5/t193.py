@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500)
     menu=pg.evaluate("(()=>{const m=document.getElementById('m61');return m&&!m.hidden?m.innerText:''})()")
     ok('얼마마다' in menu or '며칠마다' in menu,'② 반복 없으면 주기 메뉴가 그 자리에서 뜸',menu[:40].replace('\n',' / '))
-    pg.evaluate("[...document.querySelectorAll('#m61 button')].find(b=>/^[●○] 7일마다/.test(b.textContent.trim())).click()");pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('#m61 [data-m232=\"af:7\"]').click()");pg.wait_for_timeout(400)
     r=pg.evaluate(f"({{c:!!TASKS['{B}'].care76,rep:TASKS['{B}'].rep}})")
     ok(r['c'] and r['rep'] and r['rep']['i']==7,'② 고른 주기로 관리가 됨',r)
     # ④ 이미 관리 → 하이라이트·변화 없음
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     # ③ 여러 개(반복 있는 것 + 없는 것) — 직접 호출(체크 모드 흐름은 msel을 씀)
     C1=mk(pg,'시험C',{'f':'d','i':3});D1=mk(pg,'시험D');E1=mk(pg,'시험E')
     pg.evaluate(f"ui.msel=new Set(['{C1}','{D1}','{E1}']);bulkDrop('{C1}',{{type:'tosmart',k:'care'}})");pg.wait_for_timeout(400)
-    pg.evaluate("[...document.querySelectorAll('#m61 button')].find(b=>/^[●○] 14일마다/.test(b.textContent.trim())).click()");pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('#m61 [data-m232=\"af:14\"]').click()");pg.wait_for_timeout(400)
     r=pg.evaluate(f"['{C1}','{D1}','{E1}'].map(i=>[!!TASKS[i].care76,TASKS[i].rep&&TASKS[i].rep.i])")
     ok(r==[[True,3],[True,14],[True,14]],'③ 여러 개: 반복 있던 건 그대로·없던 건 고른 주기',r)
     pg.evaluate("[...document.querySelectorAll('#toast button')].find(b=>b.textContent.includes('되돌리기')).click()");pg.wait_for_timeout(400)
