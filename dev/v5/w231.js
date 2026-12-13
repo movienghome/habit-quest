@@ -392,7 +392,7 @@ function panel(){
   const bm=Math.max(1,...bars);
   const exs=Object.values(A.ex).sort((a,b)=>b.c-a.c).slice(0,5);
   const link=linkLines(pk,pp);
-  return `<div class="panel" id="wk231"><div class="ptitle"><h2>💪 운동 기록</h2><span class="row" style="gap:4px"><button type="button" class="chipbtn" data-w231="mode" data-k="w" aria-pressed="${mode==='w'}">주간</button><button type="button" class="chipbtn" data-w231="mode" data-k="m" aria-pressed="${mode==='m'}">월간</button></span></div>
+  return `<div class="panel" id="wk231"><div class="ptitle"><h2>💪 운동 기록</h2><span class="row" style="gap:4px"><button type="button" class="chipbtn" data-w231="mode" data-k="w" aria-pressed="${mode==='w'}">주간</button><button type="button" class="chipbtn" data-w231="mode" data-k="m" aria-pressed="${mode==='m'}">월간</button></span></div>${window.note234?window.note234():''}
    <div class="mnav231"><button type="button" data-w231="mo" data-d="-1" aria-label="이전 달">‹</button><b>${ym.slice(0,4)}년 ${+ym.slice(5)}월</b><button type="button" data-w231="mo" data-d="1" aria-label="다음 달">›</button>${cur?'':'<button type="button" class="linkbtn" data-w231="mo" data-d="0">이번 달</button>'}<span class="mu" style="margin-left:auto">${agg(ks).days}일 · 눌러서 상세</span></div>
    <div class="wd231">${['월','화','수','목','금','토','일'].map(x=>`<i>${x}</i>`).join('')}</div><div class="cal231">${cells}</div>
    <div class="lbl231">${lab} <span>${pk[0].slice(5).replace('-','.')}~${pk[pk.length-1].slice(5).replace('-','.')}</span></div>

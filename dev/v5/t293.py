@@ -14,9 +14,7 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500)
     pg.evaluate("()=>{sheetCtx=null;completeTask(TASKS[window.__ex],{})}");pg.wait_for_timeout(400)
     # 카드 연결 안내 + 마음 덤
-    ok(pg.evaluate("()=>!!document.querySelector('.hint231')"),nm+' 카드에 이어지지 않은 운동 할 일 → 안내')
-    pg.click('[data-w231=linkcard]');pg.wait_for_timeout(300)
-    ok(pg.evaluate("()=>!document.querySelector('.hint231')&&!!sheetCtx.a")==True,nm+' 운동 카드로 기록 누르면 이어짐')
+    ok(pg.evaluate("()=>!document.querySelector('.hint231')&&!!sheetCtx.a")==True,nm+' 이어지지 않은 운동 할 일도 카드에 자동 연결(v13.159)')
     ok(pg.evaluate("()=>/마음/.test(document.getElementById('sxPrev').innerText)"),nm+' 미리보기에 마음 덤',pg.evaluate("()=>document.getElementById('sxPrev').innerText.replace(/\\n/g,' ')"))
     # 무게 직접 입력
     pg.click('[data-w231=ty][data-k=s]');pg.wait_for_timeout(100)
