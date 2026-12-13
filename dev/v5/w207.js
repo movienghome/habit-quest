@@ -231,8 +231,9 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
    - 오늘 이미 한 반복 할 일(`t.last===오늘`)의 줄 ○(`.tchk`)을 ✓로 채워 보임(`.dn207`) — 할 일은 N회가 안 찼으니 목록에 남음(글자 `✓ 오늘 함`도 그대로).
      채운 ○을 누르면 오늘 그 할 일 기록을 지움(= 체크 해제, 시간표 ✓ 블록의 `data-un129`와 같은 뜻 · 알림에 되돌리기 없음 → 다시 ○를 누르면 다시 기록).
    - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
-function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task], .d128r[data-d128r], .c76r').forEach(el=>{const tid=el.dataset.task||el.dataset.d128r||(el.querySelector('.tchk[data-tdone]')||{dataset:{}}).dataset.tdone;const t=TASKS[tid];
-  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)));el.classList.toggle('dn207',did);
+function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task], .d128r[data-d128r], .c76r, .c76c').forEach(el=>{const tid=el.dataset.task||el.dataset.d128r||(el.querySelector('.tchk[data-tdone]')||{dataset:{}}).dataset.tdone;const t=TASKS[tid];
+  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)||(el.matches('.c76c,.c76r,.d128r')&&typeof dn128==='function'&&dn128(t,g))));   // v13.161: 홈 관리 칩(.c76c)도 · 기록만 있고 t.last가 비어도(시간표 ✓ 블록 등) ✓
+  el.classList.toggle('dn207',did);
   // v13.99: 오늘 한 주 N회는 '끝냄'으로 — 열린 목록에서 빼고(끝냄 목록·시간표 ✓에 남음, 되돌리기는 끝냄 목록·방금 것 되돌리기)
   if(el.classList.contains('trow'))el.classList.toggle('x207',did&&t.rep.f==='x');
   const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}
@@ -241,7 +242,7 @@ function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[d
 render=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(render);
 renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(renderTasks);
 // v13.140: 관리 창(`#d128list`)·관리 칩 줄은 render 밖에서 따로 다시 그려서, 새로 그려지면 ○ 채움도 다시 맞춤
-{let q=0;new MutationObserver(ms=>{if(q||!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches&&(n.matches('.d128r,.c76r,#d128list,.bxk143,.c76l')||n.querySelector('.d128r,.c76r'))))))return;q=1;requestAnimationFrame(()=>{q=0;dn207()})}).observe(document.body,{childList:true,subtree:true})}
+{let q=0;new MutationObserver(ms=>{if(q||!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches&&(n.matches('.d128r,.c76r,.c76c,.care76,#d128list,.bxk143,.c76l')||n.querySelector('.d128r,.c76r,.c76c'))))))return;q=1;requestAnimationFrame(()=>{q=0;dn207()})}).observe(document.body,{childList:true,subtree:true})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dn207 .tchk[data-tdone]');if(!b)return;
   const t=TASKS[b.dataset.tdone];if(!t||!(t.rep&&t.rep.f))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=gk76(),d=DAYS[k],es=d?(d.entries||[]).filter(x=>x.tid===t.id||(t.aid&&x.aid===t.aid&&x.tid!=null)):[];
