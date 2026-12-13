@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.161</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.162</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13161a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13162a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -28294,6 +28294,30 @@ function agg(ks){const A={days:0,n:0,min:0,vol:0,sets:0,rs:[],rpe:[],ty:{s:0,c:0
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function dl(a,b,u,fmt){const d=a-b;if(!b&&!a)return '';fmt=fmt||(v=>String(Math.round(v)));return `<span class="${d>0?'g':d<0?'w':'mu'}">${d>0?'▲':d<0?'▼':'→'} ${d?(d>0?'+':'−')+fmt(Math.abs(d))+u:'그대로'}</span>`}
 function tyIcons(L){const t=new Set();L.forEach(s=>{if(!s.w)t.add('x');else(s.w.ty||[]).forEach(k=>t.add(k))});return [...new Set([...t].map(k=>k==='x'?'💪':TY[k][0]))].slice(0,3).join('')}
+/* v13.162: 🏃 러닝 페이스 추세 — 구간(seg)·워치 전체값(wt)에서 회차별 평균 페이스·거리를 뽑아 선 그래프(위=빠름) */
+function runPts231(){const o=[];sess231().forEach(s=>{let d=0,km=0,rd=0,rk=0,n=0;(s.w.ex||[]).forEach(x=>{
+    if(x.seg&&x.seg.length){const t=segTot(x);if(t.km>0&&t.d>0){d+=t.d;km+=t.km;rd+=t.rd;rk+=t.rk;n++}}
+    else if(x.wt&&+x.wt.km>0&&+x.wt.pc>0){d+=x.wt.km*x.wt.pc;km+=+x.wt.km;rd+=x.wt.km*x.wt.pc;rk+=+x.wt.km;n++}});
+  if(n&&km>0){const p=rk>0&&rd>0?rd/rk:d/km;if(p>0&&isFinite(p))o.push({k:s.k,p,km,d})}});
+  return o}
+function runTrend231(){const A=runPts231();if(A.length<2)return '';const R=A.slice(-12),W=320,H=130,L=40,Rt=10,T=12,pw=W-L-Rt,ph=68;
+  const ps=R.map(r=>r.p),mn=Math.min(...ps),mx=Math.max(...ps),sp=Math.max(20,mx-mn),lo=mn-sp*.12,hi=mx+sp*.12,kmx=Math.max(...R.map(r=>r.km),.1);
+  const X=i=>L+(R.length>1?pw*i/(R.length-1):pw/2),Y=p=>T+(p-lo)/(hi-lo)*ph;
+  const line=R.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(r.p).toFixed(1)).join(' ');
+  const bw=Math.max(5,Math.min(16,pw/R.length*.5));
+  const bars=R.map((r,i)=>{const h=Math.max(2,r.km/kmx*20);return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(112-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--line)"/>`}).join('');
+  const dots=R.map((r,i)=>{const last=i===R.length-1;return `<g data-w231="day" data-k="${r.k}" style="cursor:pointer"><title>${r.k.slice(5).replace('-','.')} · ${fmtP(r.p)} · ${f1(r.km)}km</title><circle cx="${X(i).toFixed(1)}" cy="${Y(r.p).toFixed(1)}" r="16" fill="transparent"/><circle cx="${X(i).toFixed(1)}" cy="${Y(r.p).toFixed(1)}" r="${last?5.5:3.8}" fill="${last?'var(--accent)':'var(--panel,#fff)'}" stroke="var(--accent)" stroke-width="2"/></g>`}).join('');
+  const f=R[0],l=R[R.length-1],df=f.p-l.p,best=R.reduce((a,b)=>b.p<a.p?b:a),md=r=>r.k.slice(5).replace('-','.');
+  const msg=Math.abs(df)<3?'처음과 비슷해요':`${R.length-1}회 전보다 <span class="${df>0?'g':'w'}">${df>0?'▲ 빨라졌어요':'▼ 느려졌어요'} ${mmss(Math.abs(df))}</span>`;
+  return `<div class="lbl231">🏃 러닝 페이스 <span>(최근 ${R.length}회 · 위쪽이 빨라요)</span></div>
+   <div class="rt231a"><div class="big231">${fmtP(l.p)}<small> /km</small></div><div class="mu">${msg}</div></div>
+   <svg class="rtg231" viewBox="0 0 ${W} ${H}" role="img" aria-label="러닝 회차별 평균 페이스 추세">
+    <line x1="${L}" y1="${Y(mn).toFixed(1)}" x2="${W-Rt}" y2="${Y(mn).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="${L}" y1="${Y(mx).toFixed(1)}" x2="${W-Rt}" y2="${Y(mx).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <text x="${L-6}" y="${(Y(mn)+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${fmtP(mn)}</text><text x="${L-6}" y="${(Y(mx)+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${fmtP(mx)}</text>
+    ${bars}<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${dots}
+    <text x="${L}" y="${H-3}" font-size="10.5" fill="var(--muted)">${md(f)}</text><text x="${W-Rt}" y="${H-3}" text-anchor="end" font-size="10.5" fill="var(--muted)">${md(l)}</text></svg>
+   <div class="chips231 sm"><span class="c231">🏁 최고 ${fmtP(best.p)} <small class="mu">${md(best)}</small></span><span class="c231">📏 최근 ${f1(l.km)}km</span><span class="c231">↔ 평균 ${f1(avg(R.map(r=>r.km)))}km</span></div>
+   <div class="mu" style="font-size:11px;margin-top:3px">아래 막대는 그날 거리 · 점을 누르면 그날 기록</div>`}
 function panel(){
   const today=dateKey();ui.wk231ym=ui.wk231ym||today.slice(0,7);const ym=ui.wk231ym,ks=monthKeys(ym),mode=ui.wk231m;
   const first=(new Date(toUTC(ks[0])).getUTCDay()+6)%7;
@@ -28317,6 +28341,7 @@ function panel(){
     <div class="bars231">${bars.map((v,i)=>`<i class="${i===bars.length-1?'cur':''}" style="height:${Math.max(8,v/bm*100)}%" title="${v}일"></i>`).join('')}</div></div>
    <div class="chips231 sm"><span class="c231">⏱ ${A.min?hmTxt(A.min):'—'} ${A.min||B.min?dl(A.min,B.min,'분'):''}</span>${A.vol?`<span class="c231">🏋 ${A.vol>=1000?f1(A.vol/1000)+'톤':Math.round(A.vol)+'kg'} ${B.vol?dl(A.vol,B.vol,'%',v=>Math.round(v/B.vol*100)):''}</span>`:''}${A.sets?`<span class="c231">세트 ${A.sets}</span>`:''}${A.rs.length?`<span class="c231">😮‍💨 휴식 평균 ${mmss(avg(A.rs))}</span>`:''}${A.rpe.length?`<span class="c231">${RPE7[Math.round(avg(A.rpe))][0]} 강도 ${f1(avg(A.rpe))}/7</span>`:''}</div>
    ${tot?`<div class="lbl231">종류 비율</div><div class="rb231">${['s','c','y','o'].filter(k=>A.ty[k]).map(k=>`<i style="flex:${A.ty[k]};background:${col[k]}"></i>`).join('')}</div><div class="mu" style="margin-top:3px">${['s','c','y','o'].filter(k=>A.ty[k]).map(k=>`${TY[k][0]} ${TY[k][1]} ${A.ty[k]}`).join(' · ')}</div>`:''}
+   ${runTrend231()}
    ${exs.length?`<div class="lbl231">내 종목 <span>(눌러서 자세히)</span></div>${exs.map(x=>`<div class="li231" data-w231="ex" data-n="${esc(x.n)}"><span>${esc(x.n)}</span>${prTag(x.n)}<div class="r"><b>${x.best?(x.best.km?x.best.km+'km':f1(x.best.w)+'kg × '+x.best.r):'—'}</b><small>${x.c}번 · 최고 ${x.best?x.best.k.slice(5).replace('-','.'):''}</small></div></div>`).join('')}`:`<div class="mu" style="margin-top:8px">${A.n?'종목·세트는 운동 기록 창에서 적으면 여기에 모여요':'운동하면 여기에 달력과 통계가 쌓여요'}</div>`}
    ${link?`<div class="lk231"><b>🔗 몸 기록과 이어서 보기</b>${link}</div>`:''}</div>`}
 const weeklyGoal=()=>{const t=Object.values(typeof TASKS!=='undefined'?TASKS:{}).find(x=>x&&isExTask(x)&&x.rep&&x.rep.f==='x'&&x.status!==2);return t?+t.rep.n||0:0};
@@ -28413,6 +28438,7 @@ const st=document.createElement('style');st.id='css231';st.textContent=`
 .d231 span{font-size:13px;line-height:1.1}.d231 small{font-size:10px;color:var(--muted)}.d231.has{background:var(--panel2,#eef);border-color:var(--accent)}.d231.td{box-shadow:inset 0 0 0 1.5px var(--ink)}.d231.fu{opacity:.45}
 .big231{font-size:26px;font-weight:800}.big231 small{font-size:14px;font-weight:600}.g{color:var(--good);font-weight:700}.w{color:var(--bad);font-weight:700}
 .bars231{display:flex;align-items:flex-end;gap:5px;height:46px;flex:1}.bars231 i{flex:1;background:var(--line);border-radius:4px 4px 0 0}.bars231 i.cur{background:var(--accent)}
+.rt231a .big231{line-height:1.1}.rt231a{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rtg231{display:block;width:100%;max-width:520px;height:auto;margin:4px 0 2px}.rtg231 text{font-family:inherit}
 .rb231{display:flex;height:10px;border-radius:6px;overflow:hidden}.rb231 i{display:block}
 .li231{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid var(--line);font-size:13.5px;cursor:pointer}.li231 .r{margin-left:auto;text-align:right}.li231 small{display:block;color:var(--muted);font-size:11.5px}
 .pr231{font-size:10.5px;background:#fff3dc;color:#b86e10;border-radius:999px;padding:1px 6px;font-weight:700}
