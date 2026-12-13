@@ -211,7 +211,7 @@ function barH(){if(!D.multi)return '';const td=tdK(),c=C128(),ids=[...D.sel].fil
 function doneH(){const g=gk76(),day=DAYS[g],es=(day&&day.entries)||[],seen=new Set(),out=[];
   es.forEach(e=>{const t=e.tid&&TASKS[e.tid];if(!t||seen.has(t.id)||!t.care76||t.rid||isStep62(t))return;if(!(isCare76(t)||(t.status===2&&t.doneAt===g)))return;seen.add(t.id);out.push({t,e:es.filter(x=>x.tid===t.id).pop()})});
   if(!out.length)return '<div class="dn129w"></div>';
-  return `<details class="dn129w dn235" data-dn235="1"${D.dn?' open':''}><summary class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· 눌러서 펼치기</small></summary><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
+  return `<details class="dn129w dn235" data-dn235="1"${C128().dn!==0?' open':''}><summary class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· 눌러서 접기</small></summary><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
     return `<div class="c76r dn129"><button type="button" class="tchk on129" data-un129="${esc(t.id)}|${g}" aria-label="${esc(t.title)} 체크 풀기">✓</button><span class="c76t" data-ctask="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>✓ ${esc(e.ct105||e.t||'')}${wkT(t)?' · '+wkT(t):''}${nx?' · 다음 '+esc(nx):''}</small></span></div>`}).join('')}</div></details>`}
 function questH(){if(kK()!==tdK())return '';const qs=questDue76();if(!qs.length)return '';
   return `<div class="c76g">☑ 일퀘 할 일 ${qs.length}개</div><div class="c76l">${qs.map(t=>`<div class="c76r"><button type="button" class="tchk" data-tdone="${t.id}" aria-label="${esc(t.title)} 했어요"></button><span class="c76t" data-ctask="${t.id}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>${esc(repLabel(t.rep))} · 일퀘</small></span></div>`).join('')}</div>`}
@@ -237,7 +237,7 @@ window.deck128=function(k){if(k!==undefined)D.k=k||null;const sc=$('sheetC'),kee
 /* 🧽 관리 창 = 이 창 (홈·할 일 관리 줄·캘린더 관리 블록·내일 짜기 → 모두 여기) */
 careSheet76=function(k){window.deck128(k||null)};
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-deck127]'))D.k=null},true);   // 캘린더 🧽 단추 = 오늘 기준으로
-addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]'))D.dn=d.open},true);
+addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]')){D.dn=d.open;C128().dn=d.open?1:0;save('config')}},true);
 function refresh(){const l=$('d128list'),b=$('d128bar');if(l)l.innerHTML=listH();if(b)b.innerHTML=barH()}
 /* 놓기 */
 function busy(k,skip){const out=[];try{tasksOn(k).forEach(t=>{if(!t||t.status!==0||skip.has(t.id)||!t.time||hm80(t.time)==null)return;const s=hm80(t.time);out.push([s,s+Math.max(10,+t.dur||30)])})}catch(e){console.error(e)}return out}

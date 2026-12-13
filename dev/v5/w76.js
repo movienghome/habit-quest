@@ -83,7 +83,7 @@ function chip76(t,k,q){const n=q?0:late76(t,k);
 function careRow76(){const k=midKey68(),all=careAll76(),due=careDue76(k),qs=questDue76(),c=cfg76();
   if(!all.length&&!qs.length){const n=careCand76().length;if(c.seen||!n||!tasksReady)return '';
     return `<div class="care76 hint"><span>🧽 반복 할 일 ${n}개 — 집안일·몸 돌봄 같은 <b>관리</b>는 따로 두면 목록·캘린더가 가벼워져요</span><button type="button" class="btn sm" data-c76pick="1">고르기</button><button type="button" class="x" data-c76x="1" aria-label="이 안내 닫기">×</button></div>`}
-  const MAX=innerWidth<600?5:8,chips=[...due.map(t=>chip76(t,k,0)),...qs.map(t=>chip76(t,k,1))],more=chips.length-MAX;
+  const MAX=99,chips=[...due.map(t=>chip76(t,k,0)),...qs.map(t=>chip76(t,k,1))],more=chips.length-MAX;
   let nx='';if(!due.length&&all.length){const t=all.filter(x=>x.due).sort((a,b)=>String(a.due).localeCompare(String(b.due)))[0];nx=t?` <small class="muted">· 다음 ${esc(t.title)} ${when76(t,k)}</small>`:''}
   return `<div class="care76"><button type="button" class="c76h" data-c76open="1" title="관리 자세히 · 옮기기 · 캘린더 블록">🧽 관리${due.length?` <b>${due.length}</b>`:all.length?' ✓':''}${nx}</button>${chips.slice(0,MAX).join('')}${more>0?`<button type="button" class="c76h" data-c76open="1">+${more}</button>`:''}</div>`}
 function careHome76(){const L=$('htList');if(!L)return;L.querySelectorAll('.care76').forEach(e=>e.remove());const h=careRow76();if(!h)return;

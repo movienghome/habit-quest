@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     i=g();print(i)
     ok(i['fold'],nm+' 접기 ▾ 단추 있음')
     ok('7' in (i['head'] or ''),nm+' 머리에 개수 7')
-    ok(i['chips']==(5 if W<600 else 7) ,nm+' 칩 개수 한도',i['chips'])
+    ok(i['chips']==7,nm+' 칩 전부(v13.146 +n 없음)',i['chips'])
     ok(i['qc']>=1,nm+' 일퀘 칩 줄 그대로')
     pg.screenshot(path=f'/tmp/t277-{nm}.png')
     pg.evaluate("()=>document.querySelector('#htList .care76.f230 .f106').click()");pg.wait_for_timeout(500)

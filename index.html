@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.146</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.147</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13146a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13147a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -13645,7 +13645,7 @@ function chip76(t,k,q){const n=q?0:late76(t,k);
 function careRow76(){const k=midKey68(),all=careAll76(),due=careDue76(k),qs=questDue76(),c=cfg76();
   if(!all.length&&!qs.length){const n=careCand76().length;if(c.seen||!n||!tasksReady)return '';
     return `<div class="care76 hint"><span>🧽 반복 할 일 ${n}개 — 집안일·몸 돌봄 같은 <b>관리</b>는 따로 두면 목록·캘린더가 가벼워져요</span><button type="button" class="btn sm" data-c76pick="1">고르기</button><button type="button" class="x" data-c76x="1" aria-label="이 안내 닫기">×</button></div>`}
-  const MAX=innerWidth<600?5:8,chips=[...due.map(t=>chip76(t,k,0)),...qs.map(t=>chip76(t,k,1))],more=chips.length-MAX;
+  const MAX=99,chips=[...due.map(t=>chip76(t,k,0)),...qs.map(t=>chip76(t,k,1))],more=chips.length-MAX;
   let nx='';if(!due.length&&all.length){const t=all.filter(x=>x.due).sort((a,b)=>String(a.due).localeCompare(String(b.due)))[0];nx=t?` <small class="muted">· 다음 ${esc(t.title)} ${when76(t,k)}</small>`:''}
   return `<div class="care76"><button type="button" class="c76h" data-c76open="1" title="관리 자세히 · 옮기기 · 캘린더 블록">🧽 관리${due.length?` <b>${due.length}</b>`:all.length?' ✓':''}${nx}</button>${chips.slice(0,MAX).join('')}${more>0?`<button type="button" class="c76h" data-c76open="1">+${more}</button>`:''}</div>`}
 function careHome76(){const L=$('htList');if(!L)return;L.querySelectorAll('.care76').forEach(e=>e.remove());const h=careRow76();if(!h)return;
@@ -16390,7 +16390,7 @@ function deco98s(){document.querySelectorAll('#sugg [data-sugbrave] .go').forEac
 
 /* ---- 4) D10 홈 '오늘 한 일' = 오늘 타임라인 ---- */
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&Array.isArray(raw.ft98))d.ft98=clone(raw.ft98)}catch(e){}return d}})(normDay);
-var LOGALL98=false,LOGCAP98=8;
+var LOGALL98=true,LOGCAP98=8;
 function ft98Watch(id,date,before){setTimeout(()=>{try{
   const day=dayOf(date),diff=(+((day.food||{})[id]||0))-before;if(!diff)return;
   if(!Array.isArray(day.ft98))day.ft98=[];
@@ -19500,7 +19500,7 @@ function barH(){if(!D.multi)return '';const td=tdK(),c=C128(),ids=[...D.sel].fil
 function doneH(){const g=gk76(),day=DAYS[g],es=(day&&day.entries)||[],seen=new Set(),out=[];
   es.forEach(e=>{const t=e.tid&&TASKS[e.tid];if(!t||seen.has(t.id)||!t.care76||t.rid||isStep62(t))return;if(!(isCare76(t)||(t.status===2&&t.doneAt===g)))return;seen.add(t.id);out.push({t,e:es.filter(x=>x.tid===t.id).pop()})});
   if(!out.length)return '<div class="dn129w"></div>';
-  return `<details class="dn129w dn235" data-dn235="1"${D.dn?' open':''}><summary class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· 눌러서 펼치기</small></summary><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
+  return `<details class="dn129w dn235" data-dn235="1"${C128().dn!==0?' open':''}><summary class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· 눌러서 접기</small></summary><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
     return `<div class="c76r dn129"><button type="button" class="tchk on129" data-un129="${esc(t.id)}|${g}" aria-label="${esc(t.title)} 체크 풀기">✓</button><span class="c76t" data-ctask="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>✓ ${esc(e.ct105||e.t||'')}${wkT(t)?' · '+wkT(t):''}${nx?' · 다음 '+esc(nx):''}</small></span></div>`}).join('')}</div></details>`}
 function questH(){if(kK()!==tdK())return '';const qs=questDue76();if(!qs.length)return '';
   return `<div class="c76g">☑ 일퀘 할 일 ${qs.length}개</div><div class="c76l">${qs.map(t=>`<div class="c76r"><button type="button" class="tchk" data-tdone="${t.id}" aria-label="${esc(t.title)} 했어요"></button><span class="c76t" data-ctask="${t.id}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>${esc(repLabel(t.rep))} · 일퀘</small></span></div>`).join('')}</div>`}
@@ -19526,7 +19526,7 @@ window.deck128=function(k){if(k!==undefined)D.k=k||null;const sc=$('sheetC'),kee
 /* 🧽 관리 창 = 이 창 (홈·할 일 관리 줄·캘린더 관리 블록·내일 짜기 → 모두 여기) */
 careSheet76=function(k){window.deck128(k||null)};
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-deck127]'))D.k=null},true);   // 캘린더 🧽 단추 = 오늘 기준으로
-addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]'))D.dn=d.open},true);
+addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]')){D.dn=d.open;C128().dn=d.open?1:0;save('config')}},true);
 function refresh(){const l=$('d128list'),b=$('d128bar');if(l)l.innerHTML=listH();if(b)b.innerHTML=barH()}
 /* 놓기 */
 function busy(k,skip){const out=[];try{tasksOn(k).forEach(t=>{if(!t||t.status!==0||skip.has(t.id)||!t.time||hm80(t.time)==null)return;const s=hm80(t.time);out.push([s,s+Math.max(10,+t.dur||30)])})}catch(e){console.error(e)}return out}
@@ -23902,7 +23902,7 @@ logRow=(function(prev){return function(date,e){let h=prev.apply(this,arguments);
   return h}})(logRow);
 
 /* ---------- 묶기 (DOM) ---------- */
-const OPEN=new Set();
+const CLOSED=new Set();
 function cardName(id){const a=C.actions.find(x=>x.id===id);return a?a.name:''}
 function group174(ul,showAll){
   if(!ul)return;
@@ -23913,7 +23913,7 @@ function group174(ul,showAll){
     L.forEach(li=>{if(li.dataset.c174==='1')care++;else card++;xp+=+li.dataset.x174||0;gold+=+li.dataset.o174||0});
     const parts=[];if(care)parts.push(`관리 ${care}개`);if(card)parts.push(care?`카드 ${card}번`:`${card}번`);
     const first=L[0],tm=(first.querySelector('.num')||{}).textContent||'';
-    const key=(ul.id||'u')+'|'+k,open=OPEN.has(key);
+    const key=(ul.id||'u')+'|'+k,open=!CLOSED.has(key);
     const w=document.createElement('li');w.className='g174w';w.dataset.g174w=key;
     const fx=[xp?'XP +'+xp:'',gold?(gold>0?'+':'−')+Math.abs(gold)+'G':''].filter(Boolean).join(' ');
     w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 어떤 것을 했는지 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">${care?'🧽':'▲'}</span><span><b>${esc(cardName(k))}</b> · ${esc(parts.join(' · '))} <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${esc(fx)}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
@@ -23924,7 +23924,7 @@ function group174(ul,showAll){
     ul.insertAdjacentHTML('beforeend',`<li class="more98"><button type="button" data-c98more="1">${showAll?'접기':'＋ '+(top.length-CAP())+'개 더 보기'}</button></li>`)}}
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g174t]');if(!b)return;
   e.preventDefault();e.stopPropagation();const key=b.dataset.g174t,w=b.parentElement,l=w&&w.querySelector('.g174l');if(!l)return;
-  const o=l.hidden;l.hidden=!o;if(o)OPEN.add(key);else OPEN.delete(key);b.setAttribute('aria-expanded',String(o));
+  const o=l.hidden;l.hidden=!o;if(o)CLOSED.delete(key);else CLOSED.add(key);b.setAttribute('aria-expanded',String(o));
   const s=b.querySelector('.g174s');if(s)s.textContent=o?'▾ 접기':'▸ 펼치기'},true);
 
 // 홈: 8개 자르기 전에 묶고 나서 자름(원래는 줄 수로 먼저 잘라서 묶음 개수가 모자랐음)
@@ -27861,7 +27861,7 @@ function paint230(){
   // 🧽 관리는 오늘 칸과 같은 모양: ▾/▸ 접기(오늘과 같은 설정 `cfg76().fold`) + `🧽 관리 n` 머리 + 칩(많으면 +n) — v13.143
   let care='';
   if(cs.length){
-    const fold=!!(typeof cfg76==='function'&&cfg76().fold),MAX=innerWidth<600?5:8,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
+    const fold=!!(typeof cfg76==='function'&&cfg76().fold),MAX=99,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
     care=`<div class="care76 f230"><button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!fold}" title="${fold?'관리 줄 펴기':'관리 줄 접기'}">${fold?'▸':'▾'}</button><button type="button" class="c76h" data-c230o="${d}" title="그날 차례인 관리 자세히">🧽 관리 <b>${cs.length}</b></button>${fold?'':cc.slice(0,MAX).join('')+(more>0?`<button type="button" class="c76h" data-c230o="${d}">+${more}</button>`:'')}</div>`}
   const el=document.createElement('div');el.className='f209 f230';el.innerHTML=(html?`<div class="q131">${html}</div>`:'')+care;
   const first=L.querySelector('.trow[data-task]');

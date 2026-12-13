@@ -122,7 +122,7 @@ function deco98s(){document.querySelectorAll('#sugg [data-sugbrave] .go').forEac
 
 /* ---- 4) D10 홈 '오늘 한 일' = 오늘 타임라인 ---- */
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&Array.isArray(raw.ft98))d.ft98=clone(raw.ft98)}catch(e){}return d}})(normDay);
-var LOGALL98=false,LOGCAP98=8;
+var LOGALL98=true,LOGCAP98=8;
 function ft98Watch(id,date,before){setTimeout(()=>{try{
   const day=dayOf(date),diff=(+((day.food||{})[id]||0))-before;if(!diff)return;
   if(!Array.isArray(day.ft98))day.ft98=[];

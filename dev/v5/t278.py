@@ -21,11 +21,11 @@ with sync_playwright() as pw:
     pg.evaluate("()=>{const t=Object.values(TASKS).find(x=>x.title==='먼지 털기');document.querySelector('[data-d128r=\"'+t.id+'\"] .tchk').click()}");pg.wait_for_timeout(600)
     J(pg,"careSheet76()");pg.wait_for_timeout(600)
     info=J(pg,"()=>{const d=document.querySelector('details.dn235');const q=[...document.querySelectorAll('#sheetC .c76g')].map(x=>x.textContent.trim().slice(0,8));return [!!d,d&&d.open,q]}")
-    ok(info[0] and info[1] is False,f'{nm}: 오늘 한 관리 기본 접힘',info)
+    ok(info[0] and info[1] is True,f'{nm}: 오늘 한 관리 기본 펼침(v13.146)',info)
     q=info[2];iq=[i for i,x in enumerate(q) if x.startswith('☑')];idn=[i for i,x in enumerate(q) if x.startswith('✓')]
     ok(iq and idn and iq[0]<idn[0],f'{nm}: 일퀘가 먼저',q)
     pg.evaluate("()=>document.querySelector('details.dn235>summary').click()");pg.wait_for_timeout(300)
-    ok(J(pg,"()=>document.querySelector('details.dn235').open"),f'{nm}: 눌러서 펼침')
+    ok(J(pg,"()=>document.querySelector('details.dn235').open===false"),f'{nm}: 눌러서 접음')
     pg.screenshot(path=f'/tmp/t278-{nm}.png')
     J(pg,"closeSheet()");J(pg,"()=>{location.hash='tasks'}");pg.wait_for_timeout(600);J(pg,"render()");pg.wait_for_timeout(400)
     r=J(pg,"()=>Object.fromEntries(['빨래','운동','책 읽기'].map(n=>{const t=Object.values(TASKS).find(x=>x.title===n&&x.rep&&x.rep.f==='x');return [n,taskRow(t).includes('data-trun')]}))")

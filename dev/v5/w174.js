@@ -33,7 +33,7 @@ logRow=(function(prev){return function(date,e){let h=prev.apply(this,arguments);
   return h}})(logRow);
 
 /* ---------- 묶기 (DOM) ---------- */
-const OPEN=new Set();
+const CLOSED=new Set();
 function cardName(id){const a=C.actions.find(x=>x.id===id);return a?a.name:''}
 function group174(ul,showAll){
   if(!ul)return;
@@ -44,7 +44,7 @@ function group174(ul,showAll){
     L.forEach(li=>{if(li.dataset.c174==='1')care++;else card++;xp+=+li.dataset.x174||0;gold+=+li.dataset.o174||0});
     const parts=[];if(care)parts.push(`관리 ${care}개`);if(card)parts.push(care?`카드 ${card}번`:`${card}번`);
     const first=L[0],tm=(first.querySelector('.num')||{}).textContent||'';
-    const key=(ul.id||'u')+'|'+k,open=OPEN.has(key);
+    const key=(ul.id||'u')+'|'+k,open=!CLOSED.has(key);
     const w=document.createElement('li');w.className='g174w';w.dataset.g174w=key;
     const fx=[xp?'XP +'+xp:'',gold?(gold>0?'+':'−')+Math.abs(gold)+'G':''].filter(Boolean).join(' ');
     w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 어떤 것을 했는지 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">${care?'🧽':'▲'}</span><span><b>${esc(cardName(k))}</b> · ${esc(parts.join(' · '))} <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${esc(fx)}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
@@ -55,7 +55,7 @@ function group174(ul,showAll){
     ul.insertAdjacentHTML('beforeend',`<li class="more98"><button type="button" data-c98more="1">${showAll?'접기':'＋ '+(top.length-CAP())+'개 더 보기'}</button></li>`)}}
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-g174t]');if(!b)return;
   e.preventDefault();e.stopPropagation();const key=b.dataset.g174t,w=b.parentElement,l=w&&w.querySelector('.g174l');if(!l)return;
-  const o=l.hidden;l.hidden=!o;if(o)OPEN.add(key);else OPEN.delete(key);b.setAttribute('aria-expanded',String(o));
+  const o=l.hidden;l.hidden=!o;if(o)CLOSED.delete(key);else CLOSED.add(key);b.setAttribute('aria-expanded',String(o));
   const s=b.querySelector('.g174s');if(s)s.textContent=o?'▾ 접기':'▸ 펼치기'},true);
 
 // 홈: 8개 자르기 전에 묶고 나서 자름(원래는 줄 수로 먼저 잘라서 묶음 개수가 모자랐음)
