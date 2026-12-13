@@ -158,7 +158,7 @@ const st232=(t,k)=>t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so
 function sh232(s,n,k){const o=SO232(),lb=s==='l'?'⏳ 때 지남':s==='t'?(k===tdK()?'● 오늘 차례':'● 이날 차례'):'○ 곧 · 나중';
   return `<div class="sh232 s${s}"${s==='s'?` data-so232="1" role="button" tabindex="0" aria-expanded="${o}" title="눌러서 ${o?'접기':'펴기'} — 오늘 할 일이 아니라서 접어 둬요"`:''}><span>${lb} ${n}${s==='s'?(o?' ▾':' ▸'):''}</span><span class="ln232"></span></div>`}
 function grp232(ks,c,k){const rf=x=>rowH(x,c,null);if(c.s!=='due'||D.q.trim())return ks.map(rf).join('');
-  const by={l:[],t:[],s:[]};ks.forEach(t=>by[st232(t,k)].push(t));G232=true;
+  const by={l:[],t:[],s:[]};ks.forEach(t=>by[(typeof plOn126==='function'&&plOn126(t))?'t':st232(t,k)].push(t));G232=true;
   try{return ['l','t','s'].map(s=>!by[s].length?'':sh232(s,by[s].length,k)+((s==='s'&&!SO232()&&!D.multi)?'':by[s].map(rf).join(''))).join('')}finally{G232=false}}
 function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id),dueNow=t.due&&t.due<=k,late=late76(t,k),id=esc(t.id);
   const head=c.s==='list'&&lname(t)!==prevL?`<div class="tgh66"><span>📂 ${esc(lname(t)||'목록 없음')}</span></div>`:'';
