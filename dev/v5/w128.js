@@ -152,12 +152,20 @@ const plTxt=t=>{const td=tdK();return (t.cs126.d===td?'오늘':t.cs126.d===addDa
 let inZ229=false;
 const zi229=n=>{if(n&&typeof n==='object'&&n.zi229)return n.zi229;n=n&&typeof n==='object'?n.title:n;n=String(n||'');return /어항|수족관/.test(n)?'🐠':/작은\s?방|침실|^방/.test(n)?'🛏':/거실/.test(n)?'🛋':/주방|부엌/.test(n)?'🍳':/욕실|화장실|샤워/.test(n)?'🚿':/현관|베란다|발코니/.test(n)?'🚪':/^집/.test(n)?'🏠':'🧹'};
 window.zi229=zi229;
+/* v13.148: 관리 항목 상태 — 때 지남(l)·오늘 차례(t)·곧·나중(s). 소제목 + 체크 원 모양(점선·굵은 실선·가는 실선) + 글자로 구분, 곧·나중은 기본 접힘(`C.care128.so=1`이면 펼침) */
+let G232=false;
+const st232=(t,k)=>t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so===1;
+function sh232(s,n,k){const o=SO232(),lb=s==='l'?'⏳ 때 지남':s==='t'?(k===tdK()?'● 오늘 차례':'● 이날 차례'):'○ 곧 · 나중';
+  return `<div class="sh232 s${s}"${s==='s'?` data-so232="1" role="button" tabindex="0" aria-expanded="${o}" title="눌러서 ${o?'접기':'펴기'} — 오늘 할 일이 아니라서 접어 둬요"`:''}><span>${lb} ${n}${s==='s'?(o?' ▾':' ▸'):''}</span><span class="ln232"></span></div>`}
+function grp232(ks,c,k){const rf=x=>rowH(x,c,null);if(c.s!=='due'||D.q.trim())return ks.map(rf).join('');
+  const by={l:[],t:[],s:[]};ks.forEach(t=>by[st232(t,k)].push(t));G232=true;
+  try{return ['l','t','s'].map(s=>!by[s].length?'':sh232(s,by[s].length,k)+((s==='s'&&!SO232()&&!D.multi)?'':by[s].map(rf).join(''))).join('')}finally{G232=false}}
 function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id),dueNow=t.due&&t.due<=k,late=late76(t,k),id=esc(t.id);
   const head=c.s==='list'&&lname(t)!==prevL?`<div class="tgh66"><span>📂 ${esc(lname(t)||'목록 없음')}</span></div>`:'';
-  const st=on?'놓음':late?'⏳ 때 지남 '+late+'일':dueNow?(k===td?'오늘 차례':dayName68(k)+' 차례'):(when76(t,td)||'날짜 없음');
+  const st=on?'놓음':late?(G232?late+'일 지남':'⏳ 때 지남 '+late+'일'):dueNow?(k===td?(G232?'':'오늘 차례'):dayName68(k)+' 차례'):(when76(t,td)||'날짜 없음'),s232=on?'':st232(t,k);
   const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?(inZ229?'':zi229(TASKS[t.parent])+' '+TASKS[t.parent].title):'';   // v13.4: 묶음 하위는 묶음 이름
   const sub=[pf,wkT(t),st,t.dur?'⏱'+dL(+t.dur):'',repLabel(t.rep)].filter(Boolean).join(' · ');
-  return head+`<div class="d128r dg129${sel?' sel':''}${dueNow&&!on?' due':''}${late?' late':''}" data-d128r="${id}" data-k129="1" data-drag="task:${id}" data-dragmode="hold">
+  return head+`<div class="d128r dg129${sel?' sel':''}${dueNow&&!on?' due':''}${late?' late':''}${s232?' s232'+s232:''}" data-d128r="${id}" data-k129="1" data-drag="task:${id}" data-dragmode="hold">
     <button type="button" class="tchk" data-tdone="${id}" aria-label="${esc(t.title)} 했어요"></button>
     ${D.multi?`<label class="d128c"><input type="checkbox" data-d128s="${id}"${sel?' checked':''} aria-label="${esc(t.title)} 고르기"></label>`:''}
     <div class="d128t" data-ctask="${id}" role="button" tabindex="0" title="눌러서 열기 · 꾹 눌러 시간표로 끌기"><b>${esc(t.title)}</b><small class="muted">${esc(sub)}</small></div>
@@ -171,7 +179,7 @@ function zoneH(zk,k,BX){const L=zk,seenB={};let pp=null;
     const nDue231=all.filter(x=>x.due&&x.due<=k).length;const sub=[`차례 ${nDue231}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
       const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}${nDue231?' zon231':' zoff231'}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P)}</span><div class="d128t"><b>${esc(P.title)}${zchip231(nDue231,k)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-z229e="${esc(P.id)}" aria-label="${esc(P.title)} 구역 편집" title="구역 이름·이모지 바꾸기, 지우기">✎</button><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
     if(!open)return head;
-    inZ229=true;let body='';try{body=ks.map(x=>{const r=rowH(x,C128(),pp);pp=lname(x);return r}).join('')}finally{inZ229=false}return head+`<div class="bxk143">${body}</div>`}).join('')}
+    inZ229=true;let body='';try{body=grp232(ks,C128(),k)}finally{inZ229=false}return head+`<div class="bxk143">${body}</div>`}).join('')}
 function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let pl=null;
   const BX=window.BX143||(window.BX143=new Set()),zOn=!qq&&!D.multi&&!!window.isFold132,isZ=t=>!!(t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])),
     nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=zm?all0.filter(t=>!isZ(t)):all0;
@@ -184,10 +192,10 @@ function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let
   const grpP=c.s==='due'&&(c.f==='all'||c.f==='due')&&!D.q.trim(),PL=grpP?L0.filter(plOn126).sort((a,b)=>((a.cs126.d===k?0:1)-(b.cs126.d===k?0:1))||String(a.cs126.d).localeCompare(String(b.cs126.d))||String(a.cs126.m||'').localeCompare(String(b.cs126.m||''))):[],RE=grpP?L0.filter(t=>!plOn126(t)):L0,L=PL.concat(RE),np=PL.length;
   const grp=c.s==='due'&&c.f==='all'&&!D.q.trim()||(grpP&&np>0),nd=RE.filter(t=>t.due&&t.due<=k).length,iN=grp?RE.findIndex(t=>!(t.due&&t.due<=k)):-1;
   const fold=false,seenB={};
+  const sub232=c.s==='due'&&!D.q.trim(),cn232={l:0,t:0,s:0};RE.forEach(x=>{cn232[st232(x,k)]++});G232=sub232;
   const rows=L.map((t,i)=>{let g='';
     if(grpP&&np&&i===0){const mk=PL.filter(x=>x.cs126.d===k).length,lb=k===td0?'오늘':dayName68(k);g=`<div class="tgh66 g130 pl173"><span>📅 ${esc(lb)} 하기로 놓은 ${mk}개${np>mk?` <small class="muted">· 다른 날 놓은 ${np-mk}개</small>`:''}</span></div>`}
-    if(grp&&i===np&&nd)g=`<div class="tgh66 g130"><span>🧽 차례 ${nd}개</span></div>`;
-    if(grp&&iN>=0&&i===np+iN)g=`<div class="tgh66 g130"><span>다음 차례 ${RE.length-nd}개 <small class="muted">· 미리 해도 돼요</small></span></div>`;
+    if(sub232&&i>=np){const s=st232(t,k),pv=i>np?st232(L[i-1],k):null;if(s!==pv)g+=sh232(s,cn232[s],k);if(s==='s'&&!SO232()&&!D.multi)return g}
     const P=fold&&t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])?TASKS[t.parent]:null;
     if(P){   // v13.17: 묶음(욕실 청소·집 청소)은 머리 한 줄 — 눌러야 하위가 펴짐. 첫 하위 자리에 한 번만
       if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
@@ -196,7 +204,7 @@ function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let
       const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}${nDue231?' zon231':' zoff231'}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P)}</span><div class="d128t"><b>${esc(P.title)}${zchip231(nDue231,k)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-z229e="${esc(P.id)}" aria-label="${esc(P.title)} 구역 편집" title="구역 이름·이모지 바꾸기, 지우기">✎</button><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
       if(!open){pl=lname(t);return g+head}
       let pp=null;const body=ks.map(x=>{const r=rowH(x,c,pp);pp=lname(x);return r}).join('');pl=lname(t);return g+head+`<div class="bxk143">${body}</div>`}
-    const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');
+    const h=g+rowH(t,c,pl);pl=lname(t);return h}).join('');G232=false;
   return zhtml+(rows||(zhtml&&zk.length?'':`<div class="empty tiny">${careAll76().length?(c.f==='due'&&!D.q.trim()?'차례인 관리가 없어요 ✓':'조건에 맞는 관리가 없어요.'):'아직 관리로 옮긴 할 일이 없어요.'}</div>`))}
 function barH(){if(!D.multi)return '';const td=tdK(),c=C128(),ids=[...D.sel].filter(id=>TASKS[id]&&isCare76(TASKS[id])),ts=ids.map(id=>TASKS[id]);
   const pick=`<span class="row" style="gap:4px;flex-wrap:wrap"><button type="button" class="chipbtn" data-d128all="due">차례인 것 모두</button><button type="button" class="chipbtn" data-d128all="vis">보이는 것 모두</button>${ts.length?'<button type="button" class="chipbtn" data-d128all="none">해제</button>':''}</span>`;
@@ -237,6 +245,8 @@ window.deck128=function(k){if(k!==undefined)D.k=k||null;const sc=$('sheetC'),kee
 /* 🧽 관리 창 = 이 창 (홈·할 일 관리 줄·캘린더 관리 블록·내일 짜기 → 모두 여기) */
 careSheet76=function(k){window.deck128(k||null)};
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-deck127]'))D.k=null},true);   // 캘린더 🧽 단추 = 오늘 기준으로
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-so232]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();C128().so=SO232()?0:1;save('config');if(typeof window.deck128==='function')window.deck128()},true);
+addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-so232]');if(!b||e.target!==b)return;e.preventDefault();b.click()},true);
 addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]')){D.dn=d.open;C128().dn=d.open?1:0;save('config')}},true);
 function refresh(){const l=$('d128list'),b=$('d128bar');if(l)l.innerHTML=listH();if(b)b.innerHTML=barH()}
 /* 놓기 */

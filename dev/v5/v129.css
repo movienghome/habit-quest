@@ -21,3 +21,14 @@ details.dn235>summary{cursor:pointer;list-style:none;display:flex;align-items:ce
 details.dn235>summary::-webkit-details-marker{display:none}
 details.dn235>summary::before{content:'▸';font-size:11px;color:var(--muted)}
 details.dn235[open]>summary::before{content:'▾'}
+
+/* v13.148 관리 창 상태 표시: 소제목 + 체크 원 모양(색 + 모양 + 글자) */
+.sh232{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;font-weight:800;color:var(--muted);background:color-mix(in srgb,var(--line) 40%,transparent);border-top:1px solid var(--line)}
+.sh232 .ln232{flex:1;border-top:1px solid currentColor;opacity:.5}
+.sh232.sl{color:#b4440e}.sh232.sl .ln232{border-top-style:dashed}
+.sh232.st{color:var(--accent)}
+.sh232.ss{cursor:pointer}.sh232.ss .ln232{border-top-style:dotted}
+.d128r.s232l .tchk{border:2px dashed #b4440e;color:#b4440e}
+.d128r.s232l .tchk::after{content:'⏳';font-size:11px}
+.d128r.s232t .tchk{border:3px solid var(--accent)}
+.d128r.s232s .tchk{border:2px solid var(--muted)}
