@@ -18,9 +18,13 @@ function paint230(){
   const byT=(a,b)=>String(a.time||'99:99').localeCompare(String(b.time||'99:99'))||(a.order||0)-(b.order||0);
   const seg=(lab,ttl,arr)=>arr.length?`<span class="c76h q131h" title="${ttl}">${lab}</span>${arr.join('')}`:'';
   const html=seg('⏱ 루틴','그날 할 루틴',heads.sort(byT).map(t=>chip(t,String(t.title||'루틴').replace(/^⏱\s*/,'').trim().split(' · ')[0],t.time||'')))
-    +seg('☑ 일퀘','그날 할 일퀘',qs.sort(byT).map(t=>chip(t,t.title,t.time||'')))
-    +seg('🧽 관리','그날 차례인 관리',cs.sort(byT).map(t=>chip(t,t.title,t.time||'')));
-  const el=document.createElement('div');el.className='q131 f209 f230';el.innerHTML=html;
+    +seg('☑ 일퀘','그날 할 일퀘',qs.sort(byT).map(t=>chip(t,t.title,t.time||'')));
+  // 🧽 관리는 오늘 칸과 같은 모양: ▾/▸ 접기(오늘과 같은 설정 `cfg76().fold`) + `🧽 관리 n` 머리 + 칩(많으면 +n) — v13.143
+  let care='';
+  if(cs.length){
+    const fold=!!(typeof cfg76==='function'&&cfg76().fold),MAX=innerWidth<600?5:8,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
+    care=`<div class="care76 f230"><button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!fold}" title="${fold?'관리 줄 펴기':'관리 줄 접기'}">${fold?'▸':'▾'}</button><button type="button" class="c76h" data-c230o="${d}" title="그날 차례인 관리 자세히">🧽 관리 <b>${cs.length}</b></button>${fold?'':cc.slice(0,MAX).join('')+(more>0?`<button type="button" class="c76h" data-c230o="${d}">+${more}</button>`:'')}</div>`}
+  const el=document.createElement('div');el.className='f209 f230';el.innerHTML=(html?`<div class="q131">${html}</div>`:'')+care;
   const first=L.querySelector('.trow[data-task]');
   // 오늘 칸과 같은 순서: 할 일 줄 → 칩 줄 (안내 글 `📅 … 할 일` 앞)
   const note=[...L.querySelectorAll(':scope > .tiny.muted')].pop();
@@ -28,5 +32,6 @@ function paint230(){
   L.querySelectorAll(':scope > .empty').forEach(x=>x.remove());
   const n=L.querySelectorAll('.trow[data-task]').length,c=$('htCount');if(c)c.textContent=n?n+'개':'';
 }
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c230o]');if(!b)return;e.preventDefault();e.stopPropagation();try{careSheet76(b.dataset.c230o)}catch(x){console.error(x)}},true);
 renderHomeV5=(function(prev){return function(){const r=prev.apply(this,arguments);try{paint230()}catch(e){console.error(e)}return r}})(renderHomeV5);
 })();
