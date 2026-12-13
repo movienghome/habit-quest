@@ -64,7 +64,7 @@ dateBucket=(function(prev){return function(t){const a=[...arguments];a[0]=asSlot
 dn75=function(){return ''};
 
 /* ---------- ⑥ 홈 끝냄 칩 ---------- */
-let HD144=true;
+let HD144=false;
 function homeDone144(){const L=$('htList');if(!L)return;const el=[...L.querySelectorAll(':scope > .tiny.muted')].find(x=>/^✓ 끝낸 것/.test(x.textContent.trim()));if(!el)return;
   const dn=doneOn(dateKey());if(!dn.length){el.remove();return}
   const d=document.createElement('details');d.className='hd144';if(HD144)d.open=true;

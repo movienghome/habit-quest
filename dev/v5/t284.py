@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     ok(J(pg,"()=>document.querySelectorAll('#htList [data-task]').length")>=12,f'{nm}: 오늘 칸 할 일 12개 전부 보임',J(pg,"()=>document.querySelectorAll('#htList [data-task]').length"))
     ok(not J(pg,"()=>!!document.querySelector('#htList [data-htmore]')"),f'{nm}: 오늘 칸 `n개 더 보기` 없음')
     ok(not J(pg,"()=>[...document.querySelectorAll('#homeGrid .care76 button')].some(x=>/\\+\\d+$/.test(x.textContent.trim()))"),f'{nm}: 관리 줄 `+n`·`📦 +n` 없음')
-    ok(J(pg,"()=>{const d=document.querySelector('#htList details.hd144');return !d||d.open}"),f'{nm}: ✓ 끝냄 기본 펼침')
+    ok(J(pg,"()=>{const d=document.querySelector('#htList details.hd144');return !!d&&!d.open}"),f'{nm}: ✓ 끝냄 기본 접힘(v13.151)')
     J(pg,"homeLog98()");pg.wait_for_timeout(300)
     g=J(pg,"()=>[...document.querySelectorAll('#homeLog .g174h')].map(b=>[b.getAttribute('aria-expanded'),b.parentElement.querySelector('.g174l').hidden])")
     ok(len(g)>0 and all(x[0]=='false' and x[1] for x in g),f'{nm}: 오늘 한 일 묶음 접힘',g)
