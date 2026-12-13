@@ -82,6 +82,7 @@ for W,H in((1400,900),(390,844)):
     pg.evaluate("()=>{const a=newAction('qrep1','빠른 답장','good','life','');C.actions.push(a);save('config');render()}")
     p=J(pg,"()=>JSON.stringify(pairs151(C.actions.find(a=>a.id==='b8')).map(b=>b.id))");ok('qrep1' in p,'연락·마감 회피 ↔ 빠른 답장 짝(같은 뜻 낱말)',p)
     pg.evaluate("()=>{ui.edit='actions';location.hash='#edit';renderEdit()}");pg.wait_for_timeout(400)
+    pg.evaluate("()=>{const n=document.querySelector('.nt235[data-e235note]');if(n&&!document.getElementById('editBody').classList.contains('cl235'))n.click()}");pg.wait_for_timeout(150)  # v13.163 w235: 정리 알림 한 줄을 눌러 펼침
     ok(pg.locator('#editBody > .sg152').count()==1,'편집 → 행동/습관 맨 위 ⇄ 합칠 만한 카드 줄')
     n0=int(pg.inner_text('#editBody > .sg152 summary .num'));print('pairs',n0)
     ok(not pg.evaluate("()=>document.querySelector('#editBody > .sg152').open"),'기본 접힘')
