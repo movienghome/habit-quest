@@ -73,7 +73,7 @@ addEventListener('click',e=>{const i=e.target;if(!i||i.tagName!=='INPUT'||i.type
 /* ---- 4) 같은 기록 두 번 (A5) ----
    ① 다른 기기에서 이미 체크한 반복 할 일을, 아직 안 바뀐 화면에서 또 누르면 '다음 회차'까지 끝내 버렸어요 → 막고 물어봐요.
    ② 겹친 기록 찾기: 같은 할 일이 같은 날 두 번, 또는 같은 카드가 3분 안에 두 번. */
-addEventListener('click',e=>{const b=e.target.closest('[data-tdone]');if(!b)return;const t=TASKS[b.dataset.tdone];if(!t)return;const td=dateKey(),row=b.closest('.trow');
+addEventListener('click',e=>{const b=e.target.closest('[data-tdone]');if(!b||b.closest('.dn207'))return;const t=TASKS[b.dataset.tdone];if(!t)return;const td=dateKey(),row=b.closest('.trow');
   if(t.status===2&&row&&!row.classList.contains('done')&&!b.textContent.includes('✓')){e.preventDefault();e.stopPropagation();render();toast('이미 끝낸 할 일이에요 (다른 화면에서 체크됨)');return}
   if(t.status===0&&t.rep&&t.rep.f&&t.due&&t.due>td&&((DAYS[td]||{}).entries||[]).some(x=>x.tid===t.id)&&!b.dataset.ok72){e.preventDefault();e.stopPropagation();render();
     toastAct(`'${t.title}' 오늘 이미 체크했어요`,'한 번 더 기록',()=>{ui.off=0;completeTask(t)},5200)}},true);

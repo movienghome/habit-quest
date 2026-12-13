@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.141</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.142</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13141a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13142a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3915,8 +3915,8 @@ body.fl88on .fab88{display:none}
 .rb207{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#dfe6dc;margin:6px 0}.rb207 i{display:block;height:100%}
 .p207w{display:flex;flex-direction:column;gap:4px;margin:8px 0}.p207w .c{flex:1;background:var(--panel,#fff);border-radius:12px;padding:8px 10px}.p207w .c small{display:block;color:var(--muted,#5a6b60);font-size:11px}.p207w .c b{font-size:20px}
 .fr207{display:inline-block;text-decoration:none;white-space:nowrap;background:#fde7a6;color:#3a2f00;border-radius:6px;padding:0 5px;font-size:11px;font-weight:600}   /* inline-block: ✓ 블록의 취소선이 안 걸림 */
-.trow.dn207 .tchk{background:var(--accent,#1d2a22);border-color:var(--accent,#1d2a22);position:relative}
-.trow.dn207 .tchk::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+.trow.dn207 .tchk,.d128r.dn207 .tchk,.c76r.dn207 .tchk{background:var(--accent,#1d2a22);border-color:var(--accent,#1d2a22);position:relative}
+.trow.dn207 .tchk::after,.d128r.dn207 .tchk::after,.c76r.dn207 .tchk::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
 .trow.x207,.tgroup.x207g{display:none}
 
 /* v13.117: 몸 화면 — 서버 확인 전엔 그래프·숫자 숨김 / 먹기·잠·움직임 막대 위 값 */
@@ -12972,7 +12972,7 @@ addEventListener('click',e=>{const i=e.target;if(!i||i.tagName!=='INPUT'||i.type
 /* ---- 4) 같은 기록 두 번 (A5) ----
    ① 다른 기기에서 이미 체크한 반복 할 일을, 아직 안 바뀐 화면에서 또 누르면 '다음 회차'까지 끝내 버렸어요 → 막고 물어봐요.
    ② 겹친 기록 찾기: 같은 할 일이 같은 날 두 번, 또는 같은 카드가 3분 안에 두 번. */
-addEventListener('click',e=>{const b=e.target.closest('[data-tdone]');if(!b)return;const t=TASKS[b.dataset.tdone];if(!t)return;const td=dateKey(),row=b.closest('.trow');
+addEventListener('click',e=>{const b=e.target.closest('[data-tdone]');if(!b||b.closest('.dn207'))return;const t=TASKS[b.dataset.tdone];if(!t)return;const td=dateKey(),row=b.closest('.trow');
   if(t.status===2&&row&&!row.classList.contains('done')&&!b.textContent.includes('✓')){e.preventDefault();e.stopPropagation();render();toast('이미 끝낸 할 일이에요 (다른 화면에서 체크됨)');return}
   if(t.status===0&&t.rep&&t.rep.f&&t.due&&t.due>td&&((DAYS[td]||{}).entries||[]).some(x=>x.tid===t.id)&&!b.dataset.ok72){e.preventDefault();e.stopPropagation();render();
     toastAct(`'${t.title}' 오늘 이미 체크했어요`,'한 번 더 기록',()=>{ui.off=0;completeTask(t)},5200)}},true);
@@ -26236,16 +26236,18 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
    - 오늘 이미 한 반복 할 일(`t.last===오늘`)의 줄 ○(`.tchk`)을 ✓로 채워 보임(`.dn207`) — 할 일은 N회가 안 찼으니 목록에 남음(글자 `✓ 오늘 함`도 그대로).
      채운 ○을 누르면 오늘 그 할 일 기록을 지움(= 체크 해제, 시간표 ✓ 블록의 `data-un129`와 같은 뜻 · 알림에 되돌리기 없음 → 다시 ○를 누르면 다시 기록).
    - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
-function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];
+function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task], .d128r[data-d128r], .c76r').forEach(el=>{const tid=el.dataset.task||el.dataset.d128r||(el.querySelector('.tchk[data-tdone]')||{dataset:{}}).dataset.tdone;const t=TASKS[tid];
   const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)));el.classList.toggle('dn207',did);
   // v13.99: 오늘 한 주 N회는 '끝냄'으로 — 열린 목록에서 빼고(끝냄 목록·시간표 ✓에 남음, 되돌리기는 끝냄 목록·방금 것 되돌리기)
-  el.classList.toggle('x207',did&&t.rep.f==='x');
+  if(el.classList.contains('trow'))el.classList.toggle('x207',did&&t.rep.f==='x');
   const b=el.querySelector('.tchk');if(b){if(did){b.setAttribute('aria-pressed','true');b.title='오늘 했어요 · 누르면 오늘 기록을 취소해요'}else if(b.getAttribute('aria-pressed')==='true'){b.removeAttribute('aria-pressed');b.removeAttribute('title')}}})}catch(e){console.error(e)}
   try{document.querySelectorAll('#tList .tgroup').forEach(g=>{const rows=g.querySelectorAll('.trow'),n=g.querySelectorAll('.trow:not(.x207)').length,c=g.querySelector('.ghead .c');
     if(c&&rows.length&&n!==rows.length)c.textContent=n;g.classList.toggle('x207g',rows.length>0&&n===0)})}catch(e){console.error(e)}}
 render=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(render);
 renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments);dn207();return r}})(renderTasks);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.trow.dn207 .tchk[data-tdone]');if(!b)return;
+// v13.140: 관리 창(`#d128list`)·관리 칩 줄은 render 밖에서 따로 다시 그려서, 새로 그려지면 ○ 채움도 다시 맞춤
+{let q=0;new MutationObserver(ms=>{if(q||!ms.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches&&(n.matches('.d128r,.c76r,#d128list,.bxk143,.c76l')||n.querySelector('.d128r,.c76r'))))))return;q=1;requestAnimationFrame(()=>{q=0;dn207()})}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dn207 .tchk[data-tdone]');if(!b)return;
   const t=TASKS[b.dataset.tdone];if(!t||!(t.rep&&t.rep.f))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=gk76(),d=DAYS[k],es=d?(d.entries||[]).filter(x=>x.tid===t.id||(t.aid&&x.aid===t.aid&&x.tid!=null)):[];
   if(!es.length){toast('오늘 기록이 없어요');return}
