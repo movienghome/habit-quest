@@ -197,11 +197,11 @@
   function mvPick93(t,x,y){if(!window.dayMenu130){W.dp=t.id;redo93();return}window.dayMenu130(x,y,{title:`📆 '${esc(t.title.slice(0,16))}' 이번 차례`,base:W.k,cur:W.k,min0:1,onPick:nd=>{if(nd===W.k){toast('같은 날이에요');return}if(isCP(t)&&t.cs126)delete t.cs126;moveTo93(t,nd)}})}
   function optCare93(t,x,y){const nd=nextDue(t.rep,t.due&&t.due>W.k?t.due:W.k);
     menu61(x,y,`🧽 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)}`,[
-      {l:`⏭ 이번 차례 건너뛰기 <small class="muted">${nd?'다음 '+esc(fmtD(nd)):''}</small>`,f:()=>skip93(t)},
-      {l:'📆 다른 날짜로 지정하기… <small class="muted">이 차례만</small>',keep:1,f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();mvPick93(t,r.left,r.top)}},
-      '-',
       {l:'✎ 상세 열기 (반복·점수)',f:()=>go93(t.id)},
-      {l:'🧽 관리 창 열기',f:()=>{const k=W.k;closeSheet();careSheet76(k)}}])}
+      {l:'🧽 관리 창 열기',f:()=>{const k=W.k;closeSheet();careSheet76(k)}},
+      '-',
+      {l:`⏭ 이번 차례 건너뛰기 <small class="muted">${nd?'다음 '+esc(fmtD(nd)):''}</small>`,f:()=>skip93(t)},
+      {l:'📆 이번 차례 날짜 변경… <small class="muted">이 차례만</small>',keep:1,f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();mvPick93(t,r.left,r.top)}}])}
   function opt93(t,x,y){if(isCP(t)){optCare93(t,x,y);return}const k=W.k,wk=isWk(t),rep=!!(t.rep&&t.rep.f)&&!wk,nx=addDays(k,1),mon=addDays(weekStart(k),7);
     menu61(x,y,`📋 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)}`,[
       {l:'📅 날짜 다시 정하기…',f:()=>{W.dp=t.id;redo93()}},

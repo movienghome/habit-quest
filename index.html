@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.158</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.159</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13158a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13159a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -15837,11 +15837,11 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   function mvPick93(t,x,y){if(!window.dayMenu130){W.dp=t.id;redo93();return}window.dayMenu130(x,y,{title:`📆 '${esc(t.title.slice(0,16))}' 이번 차례`,base:W.k,cur:W.k,min0:1,onPick:nd=>{if(nd===W.k){toast('같은 날이에요');return}if(isCP(t)&&t.cs126)delete t.cs126;moveTo93(t,nd)}})}
   function optCare93(t,x,y){const nd=nextDue(t.rep,t.due&&t.due>W.k?t.due:W.k);
     menu61(x,y,`🧽 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)}`,[
-      {l:`⏭ 이번 차례 건너뛰기 <small class="muted">${nd?'다음 '+esc(fmtD(nd)):''}</small>`,f:()=>skip93(t)},
-      {l:'📆 다른 날짜로 지정하기… <small class="muted">이 차례만</small>',keep:1,f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();mvPick93(t,r.left,r.top)}},
-      '-',
       {l:'✎ 상세 열기 (반복·점수)',f:()=>go93(t.id)},
-      {l:'🧽 관리 창 열기',f:()=>{const k=W.k;closeSheet();careSheet76(k)}}])}
+      {l:'🧽 관리 창 열기',f:()=>{const k=W.k;closeSheet();careSheet76(k)}},
+      '-',
+      {l:`⏭ 이번 차례 건너뛰기 <small class="muted">${nd?'다음 '+esc(fmtD(nd)):''}</small>`,f:()=>skip93(t)},
+      {l:'📆 이번 차례 날짜 변경… <small class="muted">이 차례만</small>',keep:1,f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();mvPick93(t,r.left,r.top)}}])}
   function opt93(t,x,y){if(isCP(t)){optCare93(t,x,y);return}const k=W.k,wk=isWk(t),rep=!!(t.rep&&t.rep.f)&&!wk,nx=addDays(k,1),mon=addDays(weekStart(k),7);
     menu61(x,y,`📋 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)}`,[
       {l:'📅 날짜 다시 정하기…',f:()=>{W.dp=t.id;redo93()}},
@@ -28533,6 +28533,36 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
 },true);
 document.addEventListener('change',e=>{const i=e.target;if(!S||!i||i.id!=='d232')return;e.stopPropagation();const v=i.value;if(/^\d{4}-\d\d-\d\d$/.test(v||'')){S.start=v<S.td?S.td:v;S.touched=true;draw()}},true);
 window.firstOn232=firstOn232;
+})();
+
+/* v13.159 (w233): 🧽 관리 ⋯ 메뉴 정리 (사용자 12/13 "열기가 메뉴 맨 위에 가야 인지적으로 맞다" · 안 B 수정판: 이번 차례 건너뛰기가 지난 날 했어요보다 위 · 시간표에 놓기는 열기 바로 밑)
+   기준: 가장 기본·자주 쓰는 동작이 위 · 같은 종류는 묶음 · 위험한 동작은 맨 아래 · 같은 동작은 할 일 ⋯ 메뉴와 같은 이름. 할 일 메뉴·블록 메뉴는 이미 `✎ 열기`가 맨 위였음.
+   순서: ✎ 열기 / 📅 시간표에 놓기…(놓은 자리가 있을 때만 ✕ 놓은 자리 빼기) · ↻ 주기 바꾸기 / 📊 언제 했나·통계 · ⏭ 이번 차례 건너뛰기 / ⏪ 지난 날 했어요… / 📆 이번 차례 날짜 변경… · 🧽 관리에서 빼기.
+   표시 순서·이름만 바꿈(동작·함수는 그대로). 관리 창 줄 ⋯(careMenu76)·할 일 줄·시간표 블록 우클릭(taskMenu61 → w130 careMenu130) 모두 menu61 한 곳에서 정리. 마법사(w93) 일퀘 메뉴는 w93에서 직접 `상세 열기` 맨 위로. */
+(function(){
+let CT=null;
+const L=it=>it&&typeof it==='object'?String(it.l||''):'';
+function reorder233(t,items){
+  items=items.slice();
+  const take=re=>{const i=items.findIndex(z=>re.test(L(z)));return i<0?null:items.splice(i,1)[0]};
+  const open=take(/^✎ 열기/),place=take(/^📅 (시간표에 놓기|놓은 자리 바꾸기)/),un=take(/^✕ 놓은 자리 빼기/),rep=take(/^↻ 주기/),stat=take(/^📊 언제 했나/),skip=take(/^⏭ 이번 차례/);
+  let past=take(/지난 날 했어요/);const move=take(/^📆 (다른 날짜로 지정하기|이번 차례 날짜)/),out=take(/관리에서 빼기/);
+  if(!past&&t&&t.status===0&&window.pastMenu159&&window.didDay133)past={k159:1,keep:1,l:'📅 지난 날 했어요… <small class="muted">어제·그저께·날짜</small>',
+    f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();pastMenu159(r.left,r.top,{title:`📅 '${esc(t.title.slice(0,16))}' 언제 했어요?`,onPick:k=>didDay133(t.id,k)})}};
+  if(past)past=Object.assign({},past,{l:L(past).replace(/^📅/,'⏪')});     // 📅는 '시간표에 놓기'와 겹쳐서
+  const mv=move&&Object.assign({},move,{l:'📆 이번 차례 날짜 변경… <small class="muted">이 차례만</small>'});   // 할 일 ⋯ 메뉴 '이번 차례 날짜 변경'과 같은 이름
+  const extra=items.filter(z=>z&&z!=='-');
+  const G=[[open,place,un&&!un.dis?un:null],[rep,stat],[skip,past,mv].concat(extra),[out]].map(g=>g.filter(Boolean)).filter(g=>g.length);
+  const r=[];G.forEach((g,i)=>{if(i)r.push('-');r.push(...g)});return r}
+careMenu76=(function(prev){return function(t){const old=CT;CT=(t&&t.status===0)?t:null;try{return prev.apply(this,arguments)}finally{CT=old}}})(careMenu76);
+window.careMenu76=careMenu76;
+taskMenu61=(function(prev){return function(t){const old=CT;CT=(t&&t.status===0&&typeof isCare76==='function'&&isCare76(t))?t:null;try{return prev.apply(this,arguments)}finally{CT=old}}})(taskMenu61);
+menu61=(function(prev){return function(x,y,title,items){
+  try{if(CT&&Array.isArray(items)&&/^🧽/.test(String(title||''))&&items.some(z=>/^✎ 열기/.test(L(z))))items=reorder233(CT,items)}catch(e){console.error(e)}
+  return prev.call(this,x,y,title,items)}})(menu61);
+window.reorder233=reorder233;
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🧽 관리 ⋯ 메뉴 순서','할 일 → 🧽 관리 → 관리 줄 ⋯ (또는 시간표 블록 우클릭·꾹)','맨 위 `✎ 열기` → `📅 시간표에 놓기` → `↻ 주기`·`📊 통계` → `⏭ 건너뛰기`·`⏪ 지난 날 했어요`·`📆 날짜 변경` → 맨 아래 `🧽 관리에서 빼기`. 놓은 자리가 없으면 `놓은 자리 빼기`는 안 보여요.']])}})(F67);
 })();
 
 route();boot();
