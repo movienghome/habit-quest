@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     pg.evaluate("(id)=>{sheetCtx=null;openDoneSheet({edit:{date:dateKey(),id}})}",e['id']);pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>!!document.querySelector('#sheetC .wk231')&&sheetCtx.wk.ex.length>0"),nm+' 고치기도 운동 창')
     pg.click('[data-w231=rpe][data-k="3"]');pg.click('[data-sheet=save]');pg.wait_for_timeout(500)
-    ok(pg.evaluate("()=>curDay().entries.find(x=>x.wk231).wk231.rpe===3"),nm+' 고친 강도 저장')
+    ok(pg.evaluate("()=>curDay().entries.find(x=>x.wk231).wk231.r7===3"),nm+' 고친 강도 저장')
     # 6) 지난 날 기록 추가 + 몸 화면 달력·통계
     pg.evaluate("""()=>{const k=addDays(dateKey(),-3);const d=dayOf(k);d.entries=d.entries||[];
       d.entries.push({id:'old231',kind:'act',type:'good',aid:'ex231',name:'운동 · 💪 근력',xp:30,t:'19:00',wk231:{ty:['s'],dur:50,rpe:2,ex:[{n:'스쿼트',s:[{w:60,r:10,d:40,rs:80},{w:60,r:10,d:42,rs:90}]},{n:'벤치프레스',s:[{w:40,r:10}]}]}});
