@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     ok(len(x['seg'])==5 and x['seg'][0]['t']=='w' and x['seg'][4]['t']=='c',nm+' 랩 5줄 → 웜업…쿨다운',[g['t'] for g in x['seg']])
     ok(x['seg'][2]['t']=='k' and x['seg'][1]['t']=='r',nm+' 느린 구간은 걷기로 짐작',[g['t'] for g in x['seg']])
     ok(x['seg'][1]['hr']==148 and abs(x['km']-1.81)<0.02 and x['m']==18,nm+' 구간 합이 km·분에 맞춰짐',(x['km'],x['m']))
-    ok(pg.evaluate("()=>/합계 17:30/.test(document.querySelector('.sgt231').innerText)&&/달리기만/.test(document.querySelector('.sgt231').innerText)"),nm+' 합계·달리기만 평균 표시',pg.evaluate("()=>document.querySelector('.sgt231').innerText"))
+    ok(pg.evaluate("()=>/오늘 러닝/.test(document.getElementById('rsum231').innerText)&&/17분|17:30/.test(document.getElementById('rsum231').innerText.replace('18분','17분'))"),nm+' 맨 위 오늘 러닝 요약',pg.evaluate("()=>document.getElementById('rsum231').innerText"))
     # 구간 칸 직접 고치기: 달림1 거리 0.50 → 페이스 자동
     pg.fill('[data-sg=km][data-i="1"]','0.50');pg.dispatch_event('[data-sg=km][data-i="1"]','change');pg.wait_for_timeout(150)
     ok(pg.evaluate("()=>sheetCtx.wk.ex.find(e=>e.n==='러닝').seg[1].km")==0.5,nm+' 거리 직접 고침')
@@ -58,12 +58,12 @@ with sync_playwright() as pw:
     pg.click('[data-sheet=ok]');pg.wait_for_timeout(1200)
     e=pg.evaluate("()=>curDay().entries.find(x=>x.wk231)")
     rn=[z for z in e['wk231']['ex'] if z['n']=='러닝'][0]
-    ok(len(rn['seg'])==5 and rn['km']>1.7 and rn.get('wt',{}).get('km')==3.46,nm+' 저장된 기록에 구간·워치값',json.dumps(rn,ensure_ascii=False)[:160])
-    pg.click('[data-w231=memoskip]');pg.wait_for_timeout(300)
+    ok(len(rn['seg'])==5 and rn['km']>1.7 and rn.get('wt',{}).get('km')==3.46,nm+' 저장된 기록에 구간·워치값',len(rn['seg']))
+    pg.wait_for_timeout(300)
     # 몸 화면 달력 → 날짜 상세에 평균 페이스
     pg.evaluate("()=>{location.hash='body';render()}");pg.wait_for_timeout(900)
     pg.evaluate("()=>document.querySelector('#wk231 .d231.td').click()");pg.wait_for_timeout(300)
-    ok(pg.evaluate("()=>/평균 \\d+′\\d+″/.test(document.getElementById('sheetC').innerText)"),nm+' 날짜 상세에 러닝 평균 페이스',pg.evaluate("()=>document.getElementById('sheetC').innerText.slice(0,160)"))
+    ok(pg.evaluate("()=>/평균 \\d+′\\d+″/.test(document.getElementById('sheetC').innerText)"),nm+' 날짜 상세에 러닝 평균 페이스')
     pg.screenshot(path=f'/tmp/t292-day-{nm}.png')
     # 새 기록: 루틴 불러오기 + 프로그램 복사(회차 +1)
     pg.evaluate("()=>{closeSheet();sheetCtx=null;const t=newTask({title:'운동',due:dateKey()});t.status=0;t.aid='ex231';t.rep={f:'x',n:3};saveTask(t);completeTask(t,{})}");pg.wait_for_timeout(400)

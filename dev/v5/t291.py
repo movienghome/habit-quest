@@ -69,17 +69,13 @@ with sync_playwright() as pw:
     pg.click('[data-w231=sel][data-si="0"]')
     for i in range(10):pg.click('[data-w231=adj][data-k=w][data-d="2.5"]')   # 워밍업 45 (볼륨 제외)
     pg.screenshot(path=f'/tmp/t291-sheet-{nm}.png')
-    # 6) 저장 → 끝난 요약 + PR + 메모
-    pg.click('[data-sheet=ok]');pg.wait_for_timeout(1200)
-    ok(pg.evaluate("()=>/운동 끝/.test(document.querySelector('#sheetC').innerText)"),nm+' 끝난 뒤 요약 창')
-    ok(pg.evaluate("()=>/PR/.test(document.querySelector('#sheetC').innerText)"),nm+' PR 칩',pg.evaluate("()=>document.querySelector('#sheetC').innerText.slice(0,200)"))
+    # 6) 저장(메모는 기록 창에서 한 번만) → 알림 + PR
+    pg.fill('#sxNote','무릎 약간 뻐근');pg.click('[data-w231=wmood][data-k="4"]');pg.wait_for_timeout(100)
+    pg.click('[data-sheet=ok]');pg.wait_for_timeout(900)
+    ok(pg.evaluate("()=>$('sheet').hidden"),nm+' 끝난 뒤 두 번째 창 없음(메모 한 번만)')
     e=pg.evaluate("()=>curDay().entries.find(x=>x.wk231&&x.id!=='old291')")
-    ex=[x for x in e['wk231']['ex'] if x['n']=='바벨스쿼트'][0]
-    ok(e['wk231']['r7']==6 and e['wk231']['dur']==37,nm+' 저장: 강도 7단계·37분')
+    ok(e['wk231']['r7']==6 and e['wk231']['dur']==37 and e['note']=='무릎 약간 뻐근' and e['wk231']['mood']==4 and e['wk231'].get('pr'),nm+' 저장: 강도·시간·메모·컨디션·PR',json.dumps(e['wk231'].get('pr'),ensure_ascii=False))
     pg.screenshot(path=f'/tmp/t291-sum-{nm}.png')
-    pg.click('[data-w231=mood][data-k="4"]');pg.fill('#wk231memo','무릎 약간 뻐근');pg.click('[data-w231=memosave]');pg.wait_for_timeout(400)
-    m=pg.evaluate("()=>curDay().wkm231")
-    ok(m and m['t']=='무릎 약간 뻐근' and m['c']==4,nm+' 그날 메모·컨디션 저장',m)
     # 7) 몸 화면 달력 📝 + 날짜 상세에 메모
     pg.evaluate("()=>{location.hash='body';render()}");pg.wait_for_timeout(900)
     ok(pg.evaluate("()=>/📝/.test(document.querySelector('#wk231 .d231.td').innerText)"),nm+' 달력 날짜에 📝')
