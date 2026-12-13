@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.154</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.155</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13154a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13155a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -13658,8 +13658,9 @@ function careRow76(){const k=midKey68(),all=careAll76(),due=careDue76(k),qs=ques
   if(!all.length&&!qs.length){const n=careCand76().length;if(c.seen||!n||!tasksReady)return '';
     return `<div class="care76 hint"><span>🧽 반복 할 일 ${n}개 — 집안일·몸 돌봄 같은 <b>관리</b>는 따로 두면 목록·캘린더가 가벼워져요</span><button type="button" class="btn sm" data-c76pick="1">고르기</button><button type="button" class="x" data-c76x="1" aria-label="이 안내 닫기">×</button></div>`}
   const MAX=99,chips=[...due.map(t=>chip76(t,k,0)),...qs.map(t=>chip76(t,k,1))],more=chips.length-MAX;
+  const nDue128=due.filter(t=>!(typeof dn128==='function'&&dn128(t,k))).length;   // v13.155: 오늘 끝낸 건 빼고 셈(관리 창 차례 n개와 같은 기준)
   let nx='';if(!due.length&&all.length){const t=all.filter(x=>x.due).sort((a,b)=>String(a.due).localeCompare(String(b.due)))[0];nx=t?` <small class="muted">· 다음 ${esc(t.title)} ${when76(t,k)}</small>`:''}
-  return `<div class="care76"><button type="button" class="c76h" data-c76open="1" title="관리 자세히 · 옮기기 · 캘린더 블록">🧽 관리${due.length?` <b>${due.length}</b>`:all.length?' ✓':''}${nx}</button>${chips.slice(0,MAX).join('')}${more>0?`<button type="button" class="c76h" data-c76open="1">+${more}</button>`:''}</div>`}
+  return `<div class="care76"><button type="button" class="c76h" data-c76open="1" title="관리 자세히 · 옮기기 · 캘린더 블록">🧽 관리${nDue128?` <b>${nDue128}</b>`:all.length?' ✓':''}${nx}</button>${chips.slice(0,MAX).join('')}${more>0?`<button type="button" class="c76h" data-c76open="1">+${more}</button>`:''}</div>`}
 function careHome76(){const L=$('htList');if(!L)return;L.querySelectorAll('.care76').forEach(e=>e.remove());const h=careRow76();if(!h)return;
   const em=L.querySelector('.empty');if(em&&(careDue76().length||questDue76().length))em.remove();
   L.insertAdjacentHTML('beforeend',h)}
@@ -19455,7 +19456,7 @@ const zi229=n=>{if(n&&typeof n==='object'&&n.zi229)return n.zi229;n=n&&typeof n=
 window.zi229=zi229;
 /* v13.148: 관리 항목 상태 — 때 지남(l)·오늘 차례(t)·곧·나중(s). 소제목 + 체크 원 모양(점선·굵은 실선·가는 실선) + 글자로 구분, 곧·나중은 기본 접힘(`C.care128.so=1`이면 펼침) */
 let G232=false;
-const DN128=()=>{const day=DAYS[gk76()],S=new Set();((day&&day.entries)||[]).forEach(e=>{if(e&&e.tid)S.add(e.tid)});return S},dn128=(t,k,S)=>!!(t&&t.status===0&&k===tdK()&&(S||DN128()).has(t.id));
+const DN128=()=>{const day=DAYS[gk76()],S=new Set();((day&&day.entries)||[]).forEach(e=>{if(e&&e.tid)S.add(e.tid)});return S},dn128=(t,k,S)=>!!(t&&t.status===0&&k===tdK()&&(S||DN128()).has(t.id));window.dn128=dn128;
 const st232=(t,k)=>(typeof plOn126==='function'&&plOn126(t))?(t.cs126.d===k?'t':'s'):t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so===1;
 function sh232(s,n,k){const o=SO232(),lb=s==='l'?'⏳ 때 지남':s==='t'?(k===tdK()?'● 오늘 차례':'● 이날 차례'):'○ 곧 · 나중';
   return `<div class="sh232 s${s}"${s==='s'?` data-so232="1" role="button" tabindex="0" aria-expanded="${o}" title="눌러서 ${o?'접기':'펴기'} — 오늘 할 일이 아니라서 접어 둬요"`:''}><span>${lb} ${n}${s==='s'?(o?' ▾':' ▸'):''}</span><span class="ln232"></span></div>`}

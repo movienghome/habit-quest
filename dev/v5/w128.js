@@ -154,7 +154,7 @@ const zi229=n=>{if(n&&typeof n==='object'&&n.zi229)return n.zi229;n=n&&typeof n=
 window.zi229=zi229;
 /* v13.148: 관리 항목 상태 — 때 지남(l)·오늘 차례(t)·곧·나중(s). 소제목 + 체크 원 모양(점선·굵은 실선·가는 실선) + 글자로 구분, 곧·나중은 기본 접힘(`C.care128.so=1`이면 펼침) */
 let G232=false;
-const DN128=()=>{const day=DAYS[gk76()],S=new Set();((day&&day.entries)||[]).forEach(e=>{if(e&&e.tid)S.add(e.tid)});return S},dn128=(t,k,S)=>!!(t&&t.status===0&&k===tdK()&&(S||DN128()).has(t.id));
+const DN128=()=>{const day=DAYS[gk76()],S=new Set();((day&&day.entries)||[]).forEach(e=>{if(e&&e.tid)S.add(e.tid)});return S},dn128=(t,k,S)=>!!(t&&t.status===0&&k===tdK()&&(S||DN128()).has(t.id));window.dn128=dn128;
 const st232=(t,k)=>(typeof plOn126==='function'&&plOn126(t))?(t.cs126.d===k?'t':'s'):t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so===1;
 function sh232(s,n,k){const o=SO232(),lb=s==='l'?'⏳ 때 지남':s==='t'?(k===tdK()?'● 오늘 차례':'● 이날 차례'):'○ 곧 · 나중';
   return `<div class="sh232 s${s}"${s==='s'?` data-so232="1" role="button" tabindex="0" aria-expanded="${o}" title="눌러서 ${o?'접기':'펴기'} — 오늘 할 일이 아니라서 접어 둬요"`:''}><span>${lb} ${n}${s==='s'?(o?' ▾':' ▸'):''}</span><span class="ln232"></span></div>`}
