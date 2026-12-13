@@ -16,3 +16,8 @@ body.fl129 #sheetC>.grab{cursor:grab;touch-action:none}
 body.fl129{overflow:auto}
 body.dragging.dg129 .sheet{pointer-events:none;background:transparent}
 body.dragging.dg129 .sheet>.sc{opacity:.22;pointer-events:none;transition:opacity .12s}
+/* v13.143: 오늘 한 관리 접기 */
+details.dn235>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+details.dn235>summary::-webkit-details-marker{display:none}
+details.dn235>summary::before{content:'▸';font-size:11px;color:var(--muted)}
+details.dn235[open]>summary::before{content:'▾'}

@@ -91,7 +91,7 @@ function taskRow(t,{showList=true,compact=false}={}){
     <button class="tchk" data-tdone="${t.id}" aria-label="${esc(t.title)} 완료">${t.status===2?'✓':''}</button>
     <span class="tb"><span class="tt">${pmark(t.prio)} ${t.brave?'⚡ ':''}${esc(t.title)}</span>${meta.length?`<span class="tm">${meta.join('')}</span>`:''}</span>
     <span class="tx">${t.status===2?'':(t.brave?'⚡':'')+'+'+b.xp+(b.gold?` <span class="g">🪙${b.gold}</span>`:'')}</span>
-    ${t.status===0?`<button class="trun" data-trun="${t.id}" aria-label="${esc(t.title)} 타이머로 하기" title="타이머로 하기">⏱</button>`:'<span></span>'}
+    ${t.status===0&&!(t.nt235===1||(t.nt235===undefined&&t.rep&&t.rep.f==='x'&&/^(빨래|운동)/.test(String(t.title||'').trim())))?`<button class="trun" data-trun="${t.id}" aria-label="${esc(t.title)} 타이머로 하기" title="타이머로 하기">⏱</button>`:'<span></span>'}
   </div>`;
 }
 function renderTasks(){

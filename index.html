@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.143</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.144</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13143a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-13-v13144a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -2747,6 +2747,11 @@ body.fl129 #sheetC>.grab{cursor:grab;touch-action:none}
 body.fl129{overflow:auto}
 body.dragging.dg129 .sheet{pointer-events:none;background:transparent}
 body.dragging.dg129 .sheet>.sc{opacity:.22;pointer-events:none;transition:opacity .12s}
+/* v13.143: 오늘 한 관리 접기 */
+details.dn235>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+details.dn235>summary::-webkit-details-marker{display:none}
+details.dn235>summary::before{content:'▸';font-size:11px;color:var(--muted)}
+details.dn235[open]>summary::before{content:'▾'}
 
 /* v13.2 (w130): 관리 창 하나로 · 시간표 ○ 크기 · 주 N회 칩 끌어 순서 */
 /* 시간표 블록 ○/✓ — PC: 지금의 절반(12px), 마우스를 올릴 때만 · 폰: 작게(18px) 늘 보임. 누르는 자리는 둘레로 조금 넓힘 */
@@ -6279,7 +6284,7 @@ function taskRow(t,{showList=true,compact=false}={}){
     <button class="tchk" data-tdone="${t.id}" aria-label="${esc(t.title)} 완료">${t.status===2?'✓':''}</button>
     <span class="tb"><span class="tt">${pmark(t.prio)} ${t.brave?'⚔️ ':''}${esc(t.title)}</span>${meta.length?`<span class="tm">${meta.join('')}</span>`:''}</span>
     <span class="tx">${t.status===2?'':(t.brave?'⚔️':'')+'+'+b.xp+(b.gold?` <span class="g">💰${b.gold}</span>`:'')}</span>
-    ${t.status===0?`<button class="trun" data-trun="${t.id}" aria-label="${esc(t.title)} 타이머로 하기" title="타이머로 하기">⏱</button>`:'<span></span>'}
+    ${t.status===0&&!(t.nt235===1||(t.nt235===undefined&&t.rep&&t.rep.f==='x'&&/^(빨래|운동)/.test(String(t.title||'').trim())))?`<button class="trun" data-trun="${t.id}" aria-label="${esc(t.title)} 타이머로 하기" title="타이머로 하기">⏱</button>`:'<span></span>'}
   </div>`;
 }
 function renderTasks(){
@@ -19465,8 +19470,8 @@ function barH(){if(!D.multi)return '';const td=tdK(),c=C128(),ids=[...D.sel].fil
 function doneH(){const g=gk76(),day=DAYS[g],es=(day&&day.entries)||[],seen=new Set(),out=[];
   es.forEach(e=>{const t=e.tid&&TASKS[e.tid];if(!t||seen.has(t.id)||!t.care76||t.rid||isStep62(t))return;if(!(isCare76(t)||(t.status===2&&t.doneAt===g)))return;seen.add(t.id);out.push({t,e:es.filter(x=>x.tid===t.id).pop()})});
   if(!out.length)return '<div class="dn129w"></div>';
-  return `<div class="dn129w"><div class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· ✓를 누르면 체크가 풀려요</small></div><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
-    return `<div class="c76r dn129"><button type="button" class="tchk on129" data-un129="${esc(t.id)}|${g}" aria-label="${esc(t.title)} 체크 풀기">✓</button><span class="c76t" data-ctask="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>✓ ${esc(e.ct105||e.t||'')}${wkT(t)?' · '+wkT(t):''}${nx?' · 다음 '+esc(nx):''}</small></span></div>`}).join('')}</div></div>`}
+  return `<details class="dn129w dn235" data-dn235="1"${D.dn?' open':''}><summary class="c76g">✓ 오늘 한 관리 ${out.length}개 <small class="muted">· 눌러서 펼치기</small></summary><div class="c76l">${out.map(({t,e})=>{const nx=t.status===0?when76(t,tdK()):'';
+    return `<div class="c76r dn129"><button type="button" class="tchk on129" data-un129="${esc(t.id)}|${g}" aria-label="${esc(t.title)} 체크 풀기">✓</button><span class="c76t" data-ctask="${esc(t.id)}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>✓ ${esc(e.ct105||e.t||'')}${wkT(t)?' · '+wkT(t):''}${nx?' · 다음 '+esc(nx):''}</small></span></div>`}).join('')}</div></details>`}
 function questH(){if(kK()!==tdK())return '';const qs=questDue76();if(!qs.length)return '';
   return `<div class="c76g">☑ 일퀘 할 일 ${qs.length}개</div><div class="c76l">${qs.map(t=>`<div class="c76r"><button type="button" class="tchk" data-tdone="${t.id}" aria-label="${esc(t.title)} 했어요"></button><span class="c76t" data-ctask="${t.id}" role="button" tabindex="0"><b>${esc(t.title)}</b><small>${esc(repLabel(t.rep))} · 일퀘</small></span></div>`).join('')}</div>`}
 function wkH(){if(typeof wkSection127!=='function')return '';const n=openTasks().filter(t=>wx91(t)).length;if(!n)return '';
@@ -19485,13 +19490,13 @@ function sheetH(){const c=C128(),td=tdK(),k=kK(),all=careAll76(),pl=all.filter(p
     <div class="row d128f" style="gap:6px;align-items:center;margin-top:6px"><input type="search" id="d128q" placeholder="관리 찾기 · 전체 ${all.length}개${pl?' · 놓음 '+pl+'개':''}" value="${esc(D.q)}" aria-label="관리 찾기" style="flex:1;min-width:0"><button type="button" class="chipbtn" data-d130m="1" aria-pressed="${D.multi}" title="여러 개 골라 한꺼번에 놓기·빼기·끝내기">☑ 여러 개</button></div>
     <div id="d128bar">${barH()}</div>
     <div id="d128list">${listH()}</div>
-    ${doneH()}${questH()}${wkH()}${setH()}`}
+    ${questH()}${doneH()}${wkH()}${setH()}`}
 function open128(){sheetCtx={deck127:1,d128:1,c76:kK()};D.sel=new Set([...D.sel].filter(id=>TASKS[id]&&isCare76(TASKS[id])));if(D.sel.size)D.multi=true;openSheet(sheetH())}
 window.deck128=function(k){if(k!==undefined)D.k=k||null;const sc=$('sheetC'),keep=sheetCtx&&sheetCtx.d128&&!$('sheet').hidden&&sc?sc.scrollTop:0;open128();const s2=$('sheetC');if(s2&&keep)s2.scrollTop=keep};
 /* 🧽 관리 창 = 이 창 (홈·할 일 관리 줄·캘린더 관리 블록·내일 짜기 → 모두 여기) */
 careSheet76=function(k){window.deck128(k||null)};
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-deck127]'))D.k=null},true);   // 캘린더 🧽 단추 = 오늘 기준으로
-addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open},true);
+addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches)return;if(d.matches('details[data-d130w]')){C128().wk=d.open?1:0;save('config')}else if(d.matches('details[data-d130s]'))D.set=d.open;else if(d.matches('details[data-dn235]'))D.dn=d.open},true);
 function refresh(){const l=$('d128list'),b=$('d128bar');if(l)l.innerHTML=listH();if(b)b.innerHTML=barH()}
 /* 놓기 */
 function busy(k,skip){const out=[];try{tasksOn(k).forEach(t=>{if(!t||t.status!==0||skip.has(t.id)||!t.time||hm80(t.time)==null)return;const s=hm80(t.time);out.push([s,s+Math.max(10,+t.dur||30)])})}catch(e){console.error(e)}return out}
