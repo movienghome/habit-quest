@@ -23,7 +23,7 @@ addEventListener('pointermove',e=>{if(LP133.t&&(Math.abs(e.clientX-LP133.x)>8||M
 addEventListener('contextmenu',e=>{const b=e.target.closest&&e.target.closest('[data-lt132]');if(!b)return;e.preventDefault();clearTimeout(LP133.t);LP133.fired=1;const r=b.getBoundingClientRect();ltMenu133(r.left,r.bottom+4)},true);
 
 /* ---------- ② 관리 묶음(집 청소처럼 쪼갠 관리)은 오늘 차례 중 가장 오래 밀린 1~2개만 관리 칩 줄에 · 나머지는 📦 +n ---------- */
-var FOLDMAX133=2,CR133=0,HID133=0;
+var FOLDMAX133=99,CR133=0,HID133=0;
 careDue76=(function(prev){return function(){const a=prev.apply(this,arguments);if(!CR133)return a;
   try{const S=folds132();if(!S.size)return a;const seen={};return a.filter(t=>{if(!t.parent||!S.has(t.parent))return true;seen[t.parent]=(seen[t.parent]||0)+1;if(seen[t.parent]>FOLDMAX133){HID133++;return false}return true})}catch(e){return a}}})(careDue76);
 careRow76=(function(prev){return function(){CR133=1;HID133=0;let h;try{h=prev.apply(this,arguments)}finally{CR133=0}

@@ -6,9 +6,9 @@ function renderHomeV5(){
   const dn=doneOn(td);
   $('htCount').textContent=list.length||dn.length?`${dn.length} / ${list.length+dn.length}`:'';
   $('hQuest').innerHTML=questBarHTML();
-  const shown=list.slice(0,ui.htMore?99:8);
+  const shown=list.slice(0,99);
   $('htList').innerHTML=(shown.map(t=>taskRow(t,{compact:true})).join('')||`<div class="empty">${tasksReady||mode==='local'?'오늘 할 일이 없어요. 🎲 뽑기로 하나 골라도 좋아요.':'불러오는 중…'}</div>`)
-    +(list.length>8&&!ui.htMore?`<button class="btn ghost sm" data-htmore="1" style="margin-top:6px">${list.length-8}개 더 보기</button>`:'')
+    
     +(dn.length?`<div class="tiny muted" style="margin-top:6px">✓ 끝낸 것: ${dn.slice(0,6).map(e=>esc(e.name)).join(', ')}${dn.length>6?' 외 '+(dn.length-6):''}</div>`:'')+todayHabitsHTML();
   const g=C.gacha||{};const rs=(C.routines||[]).slice(0,2);
   $('hGacha').innerHTML=(g.quest?'':g.pending?`<a class="btn" href="#gacha">🎲 뽑은 카드 고르기</a>`:`<button class="btn" data-gquick="3">🎲 3장 뽑기</button><button class="btn ghost" data-gquick="5">🎲 5장</button>`)

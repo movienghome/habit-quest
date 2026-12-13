@@ -29,7 +29,7 @@ with sync_playwright() as pw:
       J(pg,"closeSheet()")
     J(pg,"()=>{location.hash='home'}");pg.wait_for_timeout(500);J(pg,"homeLog98()");pg.wait_for_timeout(300)
     g=J(pg,"()=>[...document.querySelectorAll('#homeLog .g174h')].map(b=>[b.getAttribute('aria-expanded'),!b.parentElement.querySelector('.g174l').hidden])")
-    ok(len(g)>0 and all(x[0]=='true' and x[1] for x in g),f'{nm}: 오늘 한 일 묶음 기본 펼침',g)
+    ok(len(g)>0 and all(x[0]=='false' and not x[1] for x in g),f'{nm}: 오늘 한 일 묶음 기본 접힘(v13.150)',g)
     ok(J(pg,"()=>!document.querySelector('#homeLog .more98 button')||/접기/.test(document.querySelector('#homeLog .more98 button').textContent)"),f'{nm}: 오늘 한 일 전부 보임(더 보기 없음)')
     # 관리 창 오늘 한 관리
     J(pg,"careSheet76()");pg.wait_for_timeout(600)
