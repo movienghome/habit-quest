@@ -22,12 +22,13 @@ with sync_playwright() as pw:
     ok(info[1]==info[2],f'{nm}: 누르면 오늘 기록됨',info)
     J(pg,"()=>{renderCare128&&0}") if False else None
     J(pg,"careSheet76()");pg.wait_for_timeout(700)
-    c=J(pg,row);ok(c is not None and 'dn207' in c,f'{nm}: 오늘 한 빨래 ○가 ✓로 채워짐',c)
+    c=J(pg,row);ok(c is None,f'{nm}: 오늘 한 빨래는 구역·목록에서 빠짐(v13.154)',c)
+    d=J(pg,"()=>{const t=Object.values(TASKS).find(x=>x.title==='빨래');return !!document.querySelector('.dn235 [data-un129^=\"'+t.id+'|\"]')}")
+    ok(d,f'{nm}: ✓ 오늘 한 관리에 있음')
     pg.screenshot(path=f'/tmp/t276-{nm}.png')
-    # 누르면 오늘 기록 취소
-    pg.evaluate("()=>{const t=Object.values(TASKS).find(x=>x.title==='빨래');document.querySelector('[data-d128r=\"'+t.id+'\"] .tchk').click()}");pg.wait_for_timeout(600)
+    pg.evaluate("()=>{const t=Object.values(TASKS).find(x=>x.title==='빨래');document.querySelector('.dn235 [data-un129^=\"'+t.id+'|\"]').click()}");pg.wait_for_timeout(600)
     J(pg,"careSheet76()");pg.wait_for_timeout(600)
-    c=J(pg,row);ok(c is not None and 'dn207' not in c,f'{nm}: 누르면 기록 취소 → ○ 복귀',c)
+    c=J(pg,row);ok(c is not None and 'dn207' not in c,f'{nm}: ✓를 눌러 체크 풀면 목록에 ○로 복귀',c)
     b.close()
 errs2=[e for e in errs if 'favicon' not in e]
 ok(not errs2,'콘솔 오류 없음',errs2[:3])

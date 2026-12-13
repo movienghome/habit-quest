@@ -17,6 +17,6 @@ with sync_playwright() as pw:
     pg.evaluate("careSheet76()");pg.wait_for_timeout(600)
     pg.evaluate("()=>document.querySelector('[data-bx143]').click()");pg.wait_for_timeout(400)
     n=pg.evaluate(INFO)
-    ok('이불' in n and '키보드' not in n and '옷장' not in n and '베개' in n and '오늘것' in n,f'{nm}: 놓음은 보이고 곧·나중은 접힘',n)
+    ok('이불' not in n and '키보드' not in n and '옷장' not in n and '베개' in n and '오늘것' in n,f'{nm}: 내일 놓음·곧·나중은 접힘, 베개·오늘것은 보임',n)
     b.close()
 print('FAILS',len(FAILS),FAILS)

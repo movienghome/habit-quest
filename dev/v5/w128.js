@@ -154,7 +154,8 @@ const zi229=n=>{if(n&&typeof n==='object'&&n.zi229)return n.zi229;n=n&&typeof n=
 window.zi229=zi229;
 /* v13.148: 관리 항목 상태 — 때 지남(l)·오늘 차례(t)·곧·나중(s). 소제목 + 체크 원 모양(점선·굵은 실선·가는 실선) + 글자로 구분, 곧·나중은 기본 접힘(`C.care128.so=1`이면 펼침) */
 let G232=false;
-const st232=(t,k)=>(typeof plOn126==='function'&&plOn126(t))?'t':t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so===1;
+const DN128=()=>{const day=DAYS[gk76()],S=new Set();((day&&day.entries)||[]).forEach(e=>{if(e&&e.tid)S.add(e.tid)});return S},dn128=(t,k,S)=>!!(t&&t.status===0&&k===tdK()&&(S||DN128()).has(t.id));
+const st232=(t,k)=>(typeof plOn126==='function'&&plOn126(t))?(t.cs126.d===k?'t':'s'):t.due&&t.due<=k?(late76(t,k)?'l':'t'):'s',SO232=()=>C128().so===1;
 function sh232(s,n,k){const o=SO232(),lb=s==='l'?'⏳ 때 지남':s==='t'?(k===tdK()?'● 오늘 차례':'● 이날 차례'):'○ 곧 · 나중';
   return `<div class="sh232 s${s}"${s==='s'?` data-so232="1" role="button" tabindex="0" aria-expanded="${o}" title="눌러서 ${o?'접기':'펴기'} — 오늘 할 일이 아니라서 접어 둬요"`:''}><span>${lb} ${n}${s==='s'?(o?' ▾':' ▸'):''}</span><span class="ln232"></span></div>`}
 function grp232(ks,c,k){const rf=x=>rowH(x,c,null);
@@ -173,19 +174,19 @@ function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id)
 /* v13.128: 구역 묶음 — 청소 구역(묶음 머리)은 맨 위 한 칸에 모으고, 낱개 관리는 아래서 정렬대로. '한 목록으로'(C.care128.flat)면 묶음을 풀어 모든 항목을 한 목록에 */
 /* v13.141: 구역 머리줄 — 오늘 차례가 있으면 이름 옆 `오늘 n` 알약+왼쪽 막대(.zon231), 없으면 `✓ 없음`+흐리게(.zoff231). 글자·모양으로도 구분 */
 function zchip231(n,k,all){const lb=k===midKey68()?'오늘':'이날',lt=all?all.filter(x=>x.due&&x.due<=k&&late76(x,k)>0).length:0;return n?` <span class="zc231" title="${lb} 차례 + 때 지난 것 합계${lt?' (때 지남 '+lt+'개 포함)':''}">${lb} ${n}${lt?` <small>⏳${lt} 포함</small>`:''}</span>`:' <span class="zc231 off">✓ 없음</span>'}
-function zoneH(zk,k,BX){const L=zk,seenB={};let pp=null;
-  return L.map(t=>{const P=TASKS[t.parent];if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id),all=window.foldKids132(P),open=BX.has(P.id);
+function zoneH(zk,k,BX){const L=zk,seenB={},DS=DN128();let pp=null;
+  return L.map(t=>{const P=TASKS[t.parent];if(seenB[P.id])return '';seenB[P.id]=1;const ks=L.filter(x=>x.parent===P.id&&!dn128(x,k,DS)),all=window.foldKids132(P),open=BX.has(P.id);
     const due=ks.filter(x=>x.due&&x.due<=k),first=ks[0],lt=first?late76(first,k):0;
-    const nDue231=all.filter(x=>x.due&&x.due<=k).length;const sub=[`차례 ${nDue231}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
+    const nDue231=all.filter(x=>x.due&&x.due<=k&&!dn128(x,k,DS)).length;const sub=[`차례 ${nDue231}/${all.length}`,first?`먼저: ${first.title}${lt?' ⏳ '+lt+'일 지남':''}`:''].filter(Boolean).join(' · ');
       const head=`<div class="d128r bx143${due.length?' due':''}${lt?' late':''}${nDue231?' zon231':' zoff231'}" data-bx143="${esc(P.id)}" role="button" tabindex="0" aria-expanded="${open}" title="눌러서 ${open?'접기':'펴기'} — 들어가서 하나만 해도 돼요"><span class="bxi143" aria-hidden="true">${zi229(P)}</span><div class="d128t"><b>${esc(P.title)}${zchip231(nDue231,k,all)}</b><small class="muted">${esc(sub)}</small></div><div class="d128b"><button type="button" class="chipbtn" data-z229e="${esc(P.id)}" aria-label="${esc(P.title)} 구역 편집" title="구역 이름·이모지 바꾸기, 지우기">✎</button><button type="button" class="chipbtn" data-b219="${esc(P.id)}" aria-label="${esc(P.title)}에 여러 개 추가" title="${esc(P.title)}에 항목 여러 개 한 번에 추가">＋</button><span class="chipbtn" aria-hidden="true">${open?'▾':'▸'}</span></div></div>`;
     if(!open)return head;
     inZ229=true;let body='';try{body=grp232(ks,C128(),k)}finally{inZ229=false}return head+`<div class="bxk143">${body}</div>`}).join('')}
 function listH(){const c=C128(),all0=listOf(),k=kK(),td0=tdK(),qq=D.q.trim();let pl=null;
   const BX=window.BX143||(window.BX143=new Set()),zOn=!qq&&!D.multi&&!!window.isFold132,isZ=t=>!!(t.parent&&TASKS[t.parent]&&window.isFold132(TASKS[t.parent])),
-    nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=zm?all0.filter(t=>!isZ(t)):all0;
+    nHead=zOn?Object.values(TASKS).filter(t=>window.isFold132(t)).length:0,zm=zOn&&!c.flat&&nHead>0,zk=zm?all0.filter(isZ):[],L0=(zm?all0.filter(t=>!isZ(t)):all0).filter(t=>qq||!dn128(t,k));
   let zhtml='';
   if(nHead===0&&zOn&&!c.flat)zhtml=`<div class="tgh66 g130 z223"><span>🧹 청소 구역 없음</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1">🗂 구역 만들기</button></div>`;
-  if(nHead>0&&zOn){const nz=new Set(zk.map(t=>t.parent)).size,nd2=zk.filter(t=>t.due&&t.due<=k).length;
+  if(nHead>0&&zOn){const nz=new Set(zk.map(t=>t.parent)).size,nd2=zk.filter(t=>t.due&&t.due<=k&&!dn128(t,k)).length;
     zhtml=zm?`<div class="tgh66 g130 z223"><span>🧹 청소 구역 ${nz}개${nd2?` <small class="muted">· 차례 ${nd2}개</small>`:''}</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="구역 묶음을 풀어서 모든 항목을 한 목록에 섞어 봐요">한 목록으로</button></div>`+(zk.length?zoneH(zk,k,BX):'<div class="empty tiny">조건에 맞는 구역 관리가 없어요.</div>')+`<div class="tgh66 g130"><span>🧽 그 밖의 관리 ${L0.length}개</span></div>`
       :`<div class="tgh66 g130 z223"><span>📦 구역을 풀어서 보는 중</span><button type="button" class="chipbtn" style="white-space:nowrap" data-z229="1" title="할 일을 방별 구역으로 나누기·옮기기">🗂 방별로 나누기</button><button type="button" class="chipbtn" style="white-space:nowrap" data-zf223="1" title="청소 구역을 묶음 한 줄로 되돌려요">묶음으로</button></div>`}
   // v13.60: 정렬 '차례순'(전체·차례 거르기)에선 시간표에 놓은 관리를 맨 위 한 묶음으로(그날 놓은 것 먼저) — 사용자 12/3 '놓은 것을 구분해서'
@@ -232,7 +233,7 @@ function setH(){const c=cfg76(),cand=careCand76().length,hs=(C.careHist105||[]).
     <div class="row c76o"><span class="small">🗓 캘린더 관리 블록</span><span class="seg3 sm">${[[0,'없음'],[30,'30분'],[60,'1시간']].map(([v,l])=>`<button type="button" data-c76blk="${v}" aria-pressed="${(+c.blk||0)===v}">${l}</button>`).join('')}</span></div>
     <label class="row small c76o"><input type="checkbox" data-c76q="1" ${c.q!==0?'checked':''} style="width:auto"> ☑ 일퀘 할 일도 목록·종일 칸에서 빼고 관리 줄에 칩으로</label>
     <p class="help" style="margin:6px 0 0">관리 = 반복 할 일 중 🧽 표시한 것. 할 일 목록·캘린더 종일 칸에 안 뜨고, 늦어도 ☠ 없이 '때 지남'으로만 보여요. 'n일마다'는 한 날부터 다시 세요. ○ = 했어요 · <b>오늘·내일·📅</b> = 이 차례만 시간표에 놓기 · <b>⋯</b> = 이번 차례 건너뛰기·다른 날짜로·주기 바꾸기. 줄을 꾹 눌러(PC는 그냥) 시간표로 끌어도 놓여요.</p></details>`}
-function sheetH(){const c=C128(),td=tdK(),k=kK(),all=careAll76(),pl=all.filter(plOn126).length,dn=all.filter(t=>t.due&&t.due<=k).length;
+function sheetH(){const c=C128(),td=tdK(),k=kK(),all=careAll76(),pl=all.filter(plOn126).length,dn=all.filter(t=>t.due&&t.due<=k&&!dn128(t,k)).length;
   return `<div class="sh"><h3>🧽 관리${k!==td?' · '+esc(dayName68(k)):''} · 차례 ${dn}개</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
     <div class="row d128f" style="gap:6px;flex-wrap:wrap;align-items:center"><select data-d128sort="1" aria-label="정렬">${SORTS.map(([s,l])=>`<option value="${s}"${c.s===s?' selected':''}>↕ ${l}</option>`).join('')}</select>
       ${FILT.map(([f,l])=>`<button type="button" class="chipbtn" data-d128f="${f}" aria-pressed="${c.f===f}">${l}</button>`).join('')}</div>
