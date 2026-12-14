@@ -93,10 +93,11 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 .pk190 .fold190{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px;border-top:1px solid var(--line)}
 .pk190 .fold190 .drop{outline:2px dashed var(--accent);background:var(--panel2)}
 /* v13.170: 메뉴 수량 ×2 · 칩 안 − ＋ · 코스 꼬리표 편집 */
-.pk190 .c .nm{cursor:pointer}.pk190 .c.q{background:var(--panel2);border-color:var(--accent)}
+.pk190 .c .nm{cursor:pointer}.pk190 .c.qo{background:var(--panel2);border-color:var(--accent)}
 .pk190 .c .qx{color:var(--accent);font-weight:800}
 .pk190 .st190{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden}
 .pk190 .st190 button{color:var(--accent);font-weight:800;font-size:15px;padding:1px 9px;min-width:26px}
+.pk190 .st190 button[data-qd]{border-left:1px solid var(--accent);border-radius:0;font-size:13px}
 .pk190 .st190 em{font-style:normal;min-width:16px;text-align:center;font-weight:800}
 .pk190 .tg190{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:5px 7px;background:var(--panel2)}
 .pk190 .tg190 b{font-size:12.5px;margin-right:2px}

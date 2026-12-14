@@ -192,13 +192,13 @@ function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.ite
   if(!C.ms190||typeof C.ms190!=='object')C.ms190={};if(Object.keys(mp).length)C.ms190[key]=mp;else delete C.ms190[key];
   const ks=Object.keys(C.ms190);if(ks.length>240)ks.sort().slice(0,ks.length-200).forEach(k=>delete C.ms190[k]);
   return [...new Set(secs.flatMap(s=>s.items))].join(' / ')}
-function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0}
+function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0;PK.qe=null;PK.tg=null}
   const secs=secsOf(key,val),C0=mc(),open=PK.cat,q=PK.q.trim().toLowerCase(),esb=s=>esc(s);
   /* v13.120: 메인만 보이고 식전·사이드·식후(메뉴 안 적은 구역)는 한 줄 `＋ 식전 ＋ 사이드 ＋ 식후` 칩으로 접음 — 누르면 그 구역만 펼쳐 바로 입력(`data-pkc`), 적은 구역은 늘 펼침 */
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
   const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
   const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
-    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}</span>${op?`<span class="st190"><button type="button" data-qm="1" aria-label="${esb(b)} 하나 줄이기">−</button><em>${q}</em><button type="button" data-qp="1" aria-label="${esb(b)} 하나 늘리기">＋</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
+    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}</span>${op?`<span class="st190"><button type="button" data-qm="1" aria-label="${esb(b)} 하나 줄이기">−</button><em>${q}</em><button type="button" data-qp="1" aria-label="${esb(b)} 하나 늘리기">＋</button><button type="button" data-qd="1" aria-label="수량 정하기 끝">✓</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
     return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
   const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.some(y=>qb190(y)===x))};
@@ -207,15 +207,15 @@ function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat
     const chip=(x,sid,note)=>`<button type="button" class="${inMeal(sid,x)?'on':''}${PK.ed?' ed':''}" data-pki="${esb(x)}" data-sec="${sid}" aria-pressed="${inMeal(sid,x)}">${inMeal(sid,x)?'✓ ':''}${PK.ed?'🗑 ':''}${esb(x)}${note?` <small>${esb(note)}</small>`:''}</button>`;
     const U=usage190(),tagOf=x=>C0.filter(c=>c.id!==open&&c.items.includes(x)).map(c=>c.n).join('·');
     const sorted=oc.items.map((x,i)=>[x,i]).sort((a,b)=>(U[b[0]]||0)-(U[a[0]]||0)||a[1]-b[1]).map(z=>z[0]);
-    let items=sorted.filter(x=>!q||x.toLowerCase().includes(q)).map(x=>PK.ed&&PK.tg===x?'':chip(x,open,PK.ed?tagOf(x):''));
-    if(PK.ed&&PK.tg&&oc.items.includes(PK.tg))items.unshift(`<span class="tg190" data-tg190="${esb(PK.tg)}"><b>${esb(PK.tg)}</b>${C0.map(c=>`<button type="button" data-tgc="${c.id}" aria-pressed="${c.items.includes(PK.tg)}">${c.items.includes(PK.tg)?'✓ ':''}${esb(c.n)}</button>`).join('')}<button type="button" class="del" data-tgd="1">🗑 모두에서 지우기</button><button type="button" data-tgx="1" aria-label="닫기">✓</button></span>`);
+    let items=sorted.filter(x=>!q||x.toLowerCase().includes(q)).map(x=>PK.tg===x?'':chip(x,open,tagOf(x)));
+    if(PK.tg&&oc.items.includes(PK.tg))items.unshift(`<span class="tg190" data-tg190="${esb(PK.tg)}"><b>${esb(PK.tg)}</b>${C0.map(c=>`<button type="button" data-tgc="${c.id}" aria-pressed="${c.items.includes(PK.tg)}">${c.items.includes(PK.tg)?'✓ ':''}${esb(c.n)}</button>`).join('')}<button type="button" class="del" data-tgd="1">🗑 모두에서 지우기</button><button type="button" data-tgx="1" aria-label="닫기">✓</button></span>`);
     if(q){const names=[];C0.forEach(c=>{if(c.id===open)return;c.items.forEach(x=>{if(x.toLowerCase().includes(q)&&!oc.items.includes(x)&&!names.find(z=>z[0]===x))names.push([x,c.n])})});
       recent().forEach(x=>{if(x.toLowerCase().includes(q)&&!names.find(z=>z[0]===x))names.push([x,'최근'])});
       names.forEach(([x,cn])=>items.push(`<button type="button" class="add" data-pkn="${esb(x)}">＋ ${esb(x)} <small>${esb(cn)}에 있음 · ${esb(oc.n)}에도 등록</small></button>`));
       const exact=C0.some(c=>c.items.some(x=>x.toLowerCase()===q))||recent().some(x=>x.toLowerCase()===q);
       if(!exact)items.push(`<button type="button" class="add" data-pka="1">＋ '${esb(PK.q.trim())}' 새로 등록 → ${esb(oc.n)}</button>`)}
     else recent().slice(0,8).forEach(x=>items.push(chip(x,open,'최근')));
-    pi=`<div class="pil"><span class="tiny muted">${esb(oc.n)}에 등록된 메뉴</span><button type="button" data-pke="1" aria-pressed="${!!PK.ed}" title="이 구역 목록에서 메뉴 빼기">✎</button></div><div class="pi">${items.join('')||'<span class="tiny muted">비었어요 · 위 칸에 이름을 적어 등록해요</span>'}</div>`}
+    pi=`<div class="pil"><span class="tiny muted">${esb(oc.n)} 메뉴 · 자주 먹는 순 · 작은 글씨 = 같이 쓰는 코스</span><button type="button" data-pke="1" aria-pressed="${!!PK.ed}" title="이 구역 목록에서 메뉴 빼기">✎</button></div><div class="pi">${items.join('')||'<span class="tiny muted">비었어요 · 위 칸에 이름을 적어 등록해요</span>'}</div>`}
   else if(!secs.some(s=>s.items.length)){const f=[];C0.forEach(c=>c.items.forEach(x=>{if(!f.find(z=>z[0]===x))f.push([x,c.id])}));
     pi=`<div class="pil"><span class="tiny muted">자주 먹는 메뉴</span></div><div class="pi">${f.slice(0,8).map(([x,sid])=>`<button type="button" data-pki="${esb(x)}" data-sec="${sid}" aria-pressed="false">${esb(x)}</button>`).join('')}</div>`}
   return `<div class="pk190${PK.ed?' ed':''}" data-pk190="${id}">${rows}${pi?`<div class="pif">${pi}</div>`:''}</div>`}
@@ -226,6 +226,8 @@ function pkRepaint(w,i){const h=picker190(w.dataset.pk190,i?i.value:'');const t=
 function pkSet(i,v){if(!i)return;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));if(i.id==='m80mi')i.dispatchEvent(new Event('change',{bubbles:true}))}
 function pkSave(w,i,secs){const flat=mpCommit190(w.dataset.pk190,secs);pkSet(i,flat);try{save('config')}catch(e){}return pkRepaint(w,i)}
 function pkCat(c){return (mc().find(z=>z.id===c)||{}).n||c}
+function closeQ190(){if(!PK.qe)return;PK.qe=null;document.querySelectorAll('.pk190').forEach(w=>{try{pkRepaint(w,document.getElementById(w.dataset.pk190))}catch(x){}})}
+addEventListener('click',e=>{if(!PK.qe)return;const T=e.target;if(T&&T.closest&&T.closest('.pk190 .c.qo'))return;closeQ190()},true);   // 수량 칸은 칩 밖을 누르면 닫힘(다른 칩·단추를 누른 그 동작은 그대로 이어짐)
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk190'))return;if(window.__pkdrag190){e.preventDefault();e.stopPropagation();return}
   const qo=T.closest('[data-qo]');if(qo&&!T.closest('button')){const c=qo.closest('[data-pkr]'),{w,i}=pkTarget(qo);if(c&&w){e.preventDefault();e.stopPropagation();const k=c.dataset.pkr+'|'+c.dataset.pkv;PK.qe=PK.qe===k?null:k;pkRepaint(w,i);return}}
   const b=T.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
@@ -234,19 +236,20 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.pke){PK.ed=PK.ed?0:1;PK.tg=null;pkRepaint(w,i);return}
   if(b.dataset.tgc){const c=mc().find(z=>z.id===b.dataset.tgc),x=PK.tg;if(c&&x){const j=c.items.indexOf(x);if(j>=0)c.items.splice(j,1);else c.items.push(x);save('config')}pkRepaint(w,i);return}
   if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
+  if(b.dataset.qd){PK.qe=null;pkRepaint(w,i);return}
   if(b.dataset.tgx){PK.tg=null;pkRepaint(w,i);return}
   if(b.dataset.qm||b.dataset.qp){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
     if(s){const j=s.items.indexOf(old);if(j>=0){const q=Math.min(99,Math.max(1,qn190(old)+(b.dataset.qp?1:-1))),nv=qj190(qb190(old),q);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
     if(PK.ed&&PK.cat){PK.tg=x;pkRepaint(w,i);return}
-    const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);
+    PK.tg=null;const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);
     if(s){const j=s.items.findIndex(y=>qb190(y)===x);if(j>=0)s.items.splice(j,1);else s.items.push(x)}
     else{const c=mc().find(z=>z.id===sid);if(c)secs.push({id:sid,n:c.n,items:[x]})}
     pkSave(w,i,secs);return}
   if(b.dataset.pkn!=null||b.dataset.pka){const x=(b.dataset.pkn!=null?b.dataset.pkn:PK.q.trim()).slice(0,30);if(!x||!PK.cat)return;const c=mc().find(z=>z.id===PK.cat);if(c&&!c.items.includes(x))c.items.push(x);
     const secs=secsOf(mkey(w.dataset.pk190),val);let s=secs.find(z=>z.id===PK.cat);if(!s){s={id:PK.cat,n:pkCat(PK.cat),items:[]};secs.push(s)}if(!s.items.includes(x))s.items.push(x);
-    PK.q='';PK.focus=1;pkSave(w,i,secs);toast(`'${x}' → ${pkCat(PK.cat)}`);return}
+    PK.q='';PK.focus=1;PK.tg=x;pkSave(w,i,secs);toast(`'${x}' → ${pkCat(PK.cat)} · 다른 코스에도 쓰려면 아래 꼬리표를 켜요`);return}
 },true);
 // 칩을 끌어 다른 구역에 놓기(마우스는 칩 아무 데나·터치는 ⠿ 손잡이) — 이 끼니만 바뀜
 let DR=null;

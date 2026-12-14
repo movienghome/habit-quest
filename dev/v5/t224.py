@@ -46,8 +46,8 @@ with sync_playwright() as pw:
     ck(pg,'#meal141 .m190.rec');pg.wait_for_timeout(200);ck(pg,'#meal141 [data-m190x]');pg.wait_for_timeout(500)
     ok(pg.evaluate("()=>TASKS['ml80_'+dateKey()+'_l'].status")==0,tag+' 끼니 지우면 블록 ✓ 되돌림')
     # ✎ 정리: 옮기기
-    ck(pg,'#meal141 [data-m190a=d]');pg.wait_for_timeout(200);ck(pg,'#meal141 .pk190 [data-pkc=main]');ck(pg,'#meal141 .pk190 [data-pke]');ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');pg.wait_for_timeout(200)
-    ok(pg.evaluate("()=>!C.mc190.find(c=>c.id==='main').items.includes('잡곡밥')"),tag+' ✎ 정리로 메인 목록에서 빼기')
+    ck(pg,'#meal141 [data-m190a=d]');pg.wait_for_timeout(200);ck(pg,'#meal141 .pk190 [data-pkc=main]');ck(pg,'#meal141 .pk190 [data-pke]');ck(pg,'#meal141 .pk190 [data-pki="잡곡밥"]');pg.wait_for_timeout(200);ck(pg,'#meal141 .pk190 [data-tgc=main]');pg.wait_for_timeout(200)
+    ok(pg.evaluate("()=>!C.mc190.find(c=>c.id==='main').items.includes('잡곡밥')"),tag+' ✎ 정리로 메인 목록에서 빼기(v13.171: 메뉴 누르면 꼬리표 줄 → 메인 끄기)')
     ck(pg,'#meal141 [data-m190c]');pg.wait_for_timeout(200)
     # 캘린더 끼니 창도 같은 고르기
     pg.evaluate("()=>mealItem80(TASKS['ml80_'+dateKey()+'_l'])");pg.wait_for_timeout(400)
