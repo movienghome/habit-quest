@@ -15,12 +15,12 @@ SET="""()=>{const td=midKey68();
 with sync_playwright() as pw:
   for W,H,nm in ((1400,900,'PC'),(390,800,'폰')):
     b,pg=run(pw,W,H);closepops(pg)
-    J(pg,SET);pg.wait_for_timeout(500)
+    J(pg,"()=>{{const c=cfg76();c.m165=1;c.fold=0}}");J(pg,SET);pg.wait_for_timeout(500)
     J(pg,"()=>{location.hash='home'}");pg.wait_for_timeout(600);J(pg,"render()");pg.wait_for_timeout(400)
     n=J(pg,"()=>document.querySelectorAll('#homeGrid .care76:not(.f230) .c76c').length")
     plus=J(pg,"()=>[...document.querySelectorAll('#homeGrid .care76 button')].some(x=>/^\\+\\d+$/.test(x.textContent.trim()))")
     ok(n>=9 and not plus,f'{nm}: 홈 오늘 🧽 관리 칩 줄 +n 없이 전부',[n,plus])
-    ok(J(pg,"()=>!!document.querySelector('#homeGrid .care76 .c76h.f106[aria-expanded=\"true\"]')"),f'{nm}: 관리 줄 기본 펼침')
+    ok(J(pg,"()=>!!document.querySelector('#homeGrid .care76 .c76h.f106[aria-expanded=\"true\"]')"),f'{nm}: 관리 줄 펴면 펼침(v13.165부터 기본은 접힘)')
     # 오늘 한 일 묶음: 같은 카드 관리 둘 끝냄
     J(pg,"""()=>{const id=(C.actions.find(x=>!(x.opts&&x.opts.length)&&!x.brave)||C.actions[0]).id;Object.values(TASKS).filter(t=>/^관리[0-2]$/.test(t.title)).forEach(t=>{t.aid=id;saveTask(t)});render()}""")
     for nme in ('관리0','관리1'):

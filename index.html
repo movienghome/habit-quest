@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.164</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.165</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13164a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13165a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -28964,6 +28964,35 @@ function watch235(){const b=$('editBody');if(!b||b.dataset.w235)return;b.dataset
   new MutationObserver(()=>{if(busy235||H235)return;cancelAnimationFrame(raf235);raf235=requestAnimationFrame(()=>{if(viewIsEdit())try{deco235()}catch(e){console.error('w235',e)}})}).observe(b,{childList:true,subtree:true})}
 try{watch235()}catch(x){}
 window.addEventListener('resize',()=>{if(viewIsEdit()&&ui.edit==='actions')try{fold235()}catch(x){}});
+})();
+
+/* ================= w236 (v13.165): 관리 줄 기본 접힘 · 루틴을 끝냈는데 홈에 미체크로 남는 것 스스로 고침 =================
+   ① 관리 줄(홈 오늘·할 일 오늘·캘린더 줄)은 처음부터 접힌 ▸ 상태(사용자 12/14). 한 번만 접힘으로 맞추고(C.care76.m165) 그 뒤 ▸/▾는 사용자가 정한 대로.
+   ② 루틴(Eos 등)을 타이머로 끝냈는데(건너뛰기 섞음) 홈에 ○로 남는 문제: 끝낸 기록(kind:'routine')은 있는데 머리 할 일이 오늘 차례로 남은 걸 발견하면
+      다음 차례로 넘김(heal165). 머리 저장이 다른 기기에 안 넘어갔거나 되돌려진 경우도 어느 기기에서 열든 고쳐짐. 기록은 건드리지 않음.
+   ③ 루틴 끝낸 직후 홈이 바로 다시 그려지게(칩이 한 번 더 남던 것). */
+(function(){
+const cf=cfg76;
+cfg76=function(){const c=cf.apply(this,arguments);
+  try{if(c&&!c.m165&&typeof ready72==='function'&&ready72()){c.m165=1;c.fold=1;save('config')}}catch(e){}
+  return c};
+window.cfg76=cfg76;
+
+function heal165(){
+  try{if(!ready72()||typeof tasksReady==='undefined'||!tasksReady)return;
+    const D=dateKey(),es=(DAYS[D]&&DAYS[D].entries)||[];if(!es.length)return;
+    (C.routines||[]).forEach(r=>{try{
+      if(RUN&&RUN.kind==='routine'&&RUN.id===r.id)return;
+      if(!es.some(e=>e.kind==='routine'&&e.rid===r.id))return;
+      const h=rtH62(r,false);if(!h||h.status!==0||!h.due||h.due>D)return;
+      if(h.rep&&h.rep.f){let nx=nextDue(h.rep,h.due);while(nx&&nx<=D)nx=nextDue(h.rep,nx);if(!nx)return;h.due=nx}
+      else{h.status=2;h.doneAt=D}
+      if(D>=(h.last||''))h.last=D;delete h.skull;saveTask(h);
+      setTimeout(()=>{try{render()}catch(e){}},50)}catch(e){console.error(e)}})}catch(e){console.error(e)}}
+render=(function(prev){return function(){try{heal165()}catch(e){}return prev.apply(this,arguments)}})(render);
+window.heal165=heal165;
+
+finishRoutine=(function(prev){return function(){const x=prev.apply(this,arguments);setTimeout(()=>{try{render()}catch(e){}},400);return x}})(finishRoutine);
 })();
 
 route();boot();

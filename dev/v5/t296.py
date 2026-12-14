@@ -16,7 +16,7 @@ CH="""(n)=>{const c=[...document.querySelectorAll('#homeGrid .c76c')].find(x=>x.
 with sync_playwright() as pw:
   for W,H,nm in ((1400,900,'PC'),(390,800,'폰')):
     b,pg=run(pw,W,H);closepops(pg)
-    J(pg,SET);pg.wait_for_timeout(600)
+    J(pg,"()=>{{const c=cfg76();c.m165=1;c.fold=0}}");J(pg,SET);pg.wait_for_timeout(600)
     c=pg.evaluate(CH,'빨래');ok(c and not c['fill'],f'{nm}: 안 한 빨래 칩은 ○',c)
     pg.evaluate("()=>{const t=Object.values(TASKS).find(x=>x.title==='빨래');document.querySelector('#homeGrid .c76c [data-tdone=\"'+t.id+'\"]').click()}");pg.wait_for_timeout(800)
     c=pg.evaluate(CH,'빨래');ok(c and c['fill'],f'{nm}: 오늘 한 빨래 칩은 ✓ 채움(주 N회)',c)
