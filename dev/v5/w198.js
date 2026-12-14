@@ -104,7 +104,7 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-r
 // 전엔 오늘 목록만 칩이고, 내일·다음 7일엔 루틴이 큰 줄로 나오고 일퀘·관리(반복)는 아예 안 보였음(hid76) → 날짜 묶음마다 `⏱ 루틴 ☑ 일퀘 🧽 관리` 한 줄 칩. 미리 시작·끝내기는 안 되게 ○ 없이 이름(눌러서 열기)만.
 function futKey209(k,td){return k==='d0'?[null,addDays(td,-1)]:k==='d1'?[td,td]:k==='d2'?[addDays(td,1),addDays(td,1)]:k==='d3'?[addDays(td,2),addDays(td,7)]:null}
 function dow209(k){const m=String(dayName68(k)).match(/\((.)\)/);return m?m[1]:''}
-function chipsFut209(L){if(!L||L.querySelector('.f209'))return;
+function chipsFut209(L){if(!L||L.querySelector('.f209,.f209b'))return;
   const sel=(C.ui.tasks||{}).sel;if(sel!=='tomorrow'&&sel!=='week')return;
   const td=dateKey(),chip=(t,nm,when,ic)=>`<span class="c76c q" data-f209="${esc(t.id)}"><span class="c76n" data-ctask="${esc(t.id)}" role="button" tabindex="0" title="${esc(nm)}${when?' · '+esc(when):''} (눌러서 열기)" data-a131="1">${ic}${esc(nm)}${when?` <small>${esc(when)}</small>`:''}</span></span>`;
   const hidden=Object.values(TASKS).filter(t=>t&&t.status===0&&t.due&&(qHide76(t)||isCare76(t)));
@@ -121,13 +121,17 @@ function chipsFut209(L){if(!L||L.querySelector('.f209'))return;
     const rts=heads.map(({t})=>{const nm=String(t.title||'루틴').replace(/^⏱\s*/,'').trim().split(' · ')[0];return chip(t,nm,whenOf(t),'')});
     const html=sel==='week'?'':seg('🧽 관리','그날 차례인 관리',cs.map(t=>chip(t,t.title,whenOf(t),'')));
     const d=document.createElement('div');d.className='q131 f209';d.innerHTML=html;
-    return {d,heads}};
+    return {d,heads,cs}};
   (sel==='week'?['d0','d1','d2','d3']:['d2']).forEach(k=>{
     const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);let g=h?h.parentElement:null;
     if(g&&h.classList.contains('shut'))return;
     const r=mk(k,g);if(!r)return;
     r.heads.forEach(x=>x.row.remove());
-    if(!r.d.children.length){const n0=g?g.querySelectorAll('.trow[data-task]').length:0,c0=g&&g.querySelector(':scope>.ghead .c');if(c0)c0.textContent=n0;if(g&&!n0)g.style.display='none';return}
+    if(sel==='tomorrow'&&r.cs.length){const c=TC131(),on=!!c.fcare,bar=document.createElement('div');bar.className='tc131 f209b';bar.setAttribute('role','group');
+      bar.innerHTML=`<button type="button" class="chipbtn tc131b${on?' on':''}" data-tc131="fcare" aria-pressed="${on}" aria-expanded="${on}" title="내일 차례인 관리 · 눌러서 ${on?'접기':'펼치기'}">🧽 관리 ${r.cs.length}<span class="ar131" aria-hidden="true">${on?'▾':'▸'}</span></button>`;
+      if(g)g.after(bar);else{const em=L.querySelector(':scope > .empty');if(em)em.remove();L.append(bar)}
+      if(on)bar.after(r.d)}
+    if(sel==='tomorrow'||!r.d.children.length){const n0=g?g.querySelectorAll('.trow[data-task]').length:0,c0=g&&g.querySelector(':scope>.ghead .c');if(c0)c0.textContent=n0;if(g&&!n0)g.style.display='none';return}
     if(!g){ // 그 날짜 묶음이 비어 있었다면 칩만 있는 묶음을 순서에 맞게 만듦
       g=document.createElement('div');g.className='tgroup';
       g.innerHTML=`<button class="ghead" data-tgcollapse="${k}">${ic('chev')}${{d0:'지난 할 일',d1:'오늘',d2:'내일',d3:'다음 7일'}[k]} <span class="c">0</span></button>`;

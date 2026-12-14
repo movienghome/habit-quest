@@ -232,7 +232,7 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p207
      채운 ○을 누르면 오늘 그 할 일 기록을 지움(= 체크 해제, 시간표 ✓ 블록의 `data-un129`와 같은 뜻 · 알림에 되돌리기 없음 → 다시 ○를 누르면 다시 기록).
    - 시간표 ✓ 블록이 안 떴던 v13.91 전 뽀모도로(구슬 기록에 시작 시각 없음)가 있으면 앱을 연 뒤 하루 한 번 `맞출까요?` 알림(누를 때만 `retro207`). */
 function dn207(){try{const g=gk76();document.querySelectorAll('#homeGrid .trow[data-task], #tList .trow[data-task], .d128r[data-d128r], .c76r, .c76c').forEach(el=>{const tid=el.dataset.task||el.dataset.d128r||(el.querySelector('.tchk[data-tdone]')||{dataset:{}}).dataset.tdone;const t=TASKS[tid];
-  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&(t.last===g||(t.pd73&&t.pd73.d===g)||(el.matches('.c76c,.c76r,.d128r')&&typeof dn128==='function'&&dn128(t,g))));   // v13.161: 홈 관리 칩(.c76c)도 · 기록만 있고 t.last가 비어도(시간표 ✓ 블록 등) ✓
+  const did=!!(t&&t.status===0&&t.rep&&t.rep.f&&!(el.classList.contains('trow')&&fut173(el))&&(t.last===g||(t.pd73&&t.pd73.d===g)||(el.matches('.c76c,.c76r,.d128r')&&typeof dn128==='function'&&dn128(t,g))));   // v13.161: 홈 관리 칩(.c76c)도 · 기록만 있고 t.last가 비어도(시간표 ✓ 블록 등) ✓
   el.classList.toggle('dn207',did);
   // v13.99: 오늘 한 주 N회는 '끝냄'으로 — 열린 목록에서 빼고(끝냄 목록·시간표 ✓에 남음, 되돌리기는 끝냄 목록·방금 것 되돌리기)
   if(el.classList.contains('trow'))el.classList.toggle('x207',did&&t.rep.f==='x');

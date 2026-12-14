@@ -56,9 +56,11 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.c106b'
   i.dispatchEvent(new Event('input',{bubbles:true}));i.focus();b.setAttribute('aria-pressed',String(!on))},true);
 
 /* ---- 오늘 한 반복 할 일: 목록에 ✓ 오늘 함 ---- */
+// v13.173: 내일·다음 7일 묶음의 줄은 '다음 차례'라 ✓·오늘 함을 안 달음(오늘 한 반복이 다음 차례 칸에 체크로 떠 이상했음)
+function fut173(el){const h=el.closest&&el.closest('.tgroup');const k=h&&h.querySelector(':scope>.ghead[data-tgcollapse]');return !!k&&(k.dataset.tgcollapse==='d2'||k.dataset.tgcollapse==='d3')}
 function doneMark106(){if(curView()!=='tasks')return;const L=$('tList');if(!L)return;const g=gk76();
   L.querySelectorAll('.trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task];if(!t||t.status!==0||!(t.rep&&t.rep.f))return;
-    const did=t.last===g||(t.pd73&&t.pd73.d===g);if(!did||el.classList.contains('dtd106'))return;el.classList.add('dtd106');
+    const did=(t.last===g||(t.pd73&&t.pd73.d===g))&&!fut173(el);if(!did||el.classList.contains('dtd106'))return;el.classList.add('dtd106');
     const m=el.querySelector('.tm')||el.querySelector('.tb');if(m&&!el.querySelector('.c106ok'))m.insertAdjacentHTML('beforeend','<span class="c106ok" title="오늘 이미 했어요 · 줄에 보이는 날짜는 다음 차례예요">✓ 오늘 함</span>')})}
 renderTasks=(function(prev){return function(){const x=prev.apply(this,arguments);try{doneMark106();addBtn106()}catch(e){console.error(e)}return x}})(renderTasks);
 
