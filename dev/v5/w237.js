@@ -17,12 +17,12 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.
 let M237=null,T237=0;   // T237=1: 시각 입력 열림(v13.169, 기본은 `시각 없이 이 날` 칩만)
 const mAdd=(mk,n)=>{const [y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 function sum237(t){try{const td=gk76(),dd=window.did144,ds=[];if(dd)for(let i=0;i<=365;i++){const k=addDays(td,-i);if(dd(t,k))ds.push(k)}
-  const L=ds[0]||(t.last&&t.last<=dateKey()?t.last:null);if(!L)return '📊 아직 한 기록이 없어요';
+  const L=ds[0]||(t.last&&t.last<=dateKey()?t.last:null);if(!L)return '<span class="ls237a">📊 아직 한 기록이 없어요</span>';
   const n=diffDays(td,L),n30=ds.filter(k=>k>addDays(td,-30)).length,d90=ds.filter(k=>k>addDays(td,-90));let gap='';
   if(d90.length>=2){const g=[];for(let i=0;i<d90.length-1;i++)g.push(diffDays(d90[i],d90[i+1]));gap=` · 평균 ${Math.round(g.reduce((a,b)=>a+b,0)/g.length*10)/10}일`}
-  return `📊 마지막 <b>${long(L)}</b> (${n<=0?'오늘':n===1?'어제':n+'일 전'}) · 30일 ${n30}번${gap}`}catch(e){return ''}}
+  return `<span class="ls237a">📊 마지막 <b>${long(L)}</b> <em>(${n<=0?'오늘':n===1?'어제':n+'일 전'})</em></span><span class="ls237b">30일 ${n30}번${gap}</span>`}catch(e){return ''}}
 function cal237(){const P=PL126,t=TASKS[P.id],td=tdK126(),mk=M237||P.d.slice(0,7),first=mk+'-01',ws=weekStartD(first),nm=mAdd(mk,1)+'-01',dd=window.did144;let cells='';
-  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,past=k<=addDays(td,-1)&&k<td,on=k===P.d,did=!!(dd&&t&&k<=dateKey()&&dd(t,k)),cls=`rc132d pc237d${inm?'':' o'}${on?' on237':''}${k===td?' td':''}${did?' dn237':''}`,txt=`${+k.slice(8)}${did?'<i class="dt237" aria-hidden="true">✓</i>':''}`;
+  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,past=k<=addDays(td,-1)&&k<td,on=k===P.d,did=!!(dd&&t&&k<=dateKey()&&dd(t,k)),cls=`rc132d pc237d${inm?'':' o'}${on?' on237':''}${k===td?' td':''}${did?' dn237':''}`,txt=`${+k.slice(8)}${did?'':''}`;
     cells+=past?`<span class="${cls} pst237" title="${did?esc(fmtD(k))+' · 한 날':''}">${txt}</span>`:`<button type="button" class="${cls}" data-pl237d="${k}" aria-pressed="${on}" aria-label="${esc(fmtD(k))}${did?' 한 날':''} (${WD[new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)).getDay()]})">${txt}</button>`}
   const [yy,mm]=mk.split('-'),sel=P.d,wd=WD[new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).getDay()];
   return `<div class="pc237"><div class="pc237t small">${sum237(t)}</div><div class="pc237h"><button type="button" class="ib" data-pl237m="-1" aria-label="이전 달"${mk<=mAdd(td.slice(0,7),-12)?' disabled':''}>‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-pl237m="1" aria-label="다음 달">›</button><span class="pc237s">${long(sel)} (${wd})</span></div>
