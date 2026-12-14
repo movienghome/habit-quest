@@ -115,11 +115,11 @@ function chipsFut209(L){if(!L||L.querySelector('.f209'))return;
     // 오늘(d1)엔 밀린 일퀘·관리도 같이(오늘 목록과 같은 기준)
     const hd=hidden.filter(t=>k==='d1'?t.due<=td:k==='d0'?false:inR(t)).sort((a,b)=>String(a.due).localeCompare(String(b.due))||(a.order||0)-(b.order||0));
     const qs=hd.filter(t=>qHide76(t)),cs=hd.filter(t=>isCare76(t));
-    if(!heads.length&&!qs.length&&!cs.length)return null;
+    if(!heads.length&&!(sel!=='week'&&cs.length))return null;
     heads.sort((a,b)=>String(a.t.due).localeCompare(String(b.t.due))||String(a.t.time||'99:99').localeCompare(String(b.t.time||'99:99')));
     const seg=(lab,ttl,arr)=>arr.length?`<span class="c76h q131h" title="${ttl}">${lab}</span>${arr.join('')}`:'';
     const rts=heads.map(({t})=>{const nm=String(t.title||'루틴').replace(/^⏱\s*/,'').trim().split(' · ')[0];return chip(t,nm,whenOf(t),'')});
-    const html=seg('⏱ 루틴','그날 할 루틴',rts)+seg('☑ 일퀘','그날 할 일퀘',qs.map(t=>chip(t,t.title,whenOf(t),'')))+seg('🧽 관리','그날 차례인 관리',cs.map(t=>chip(t,t.title,whenOf(t),'')));
+    const html=sel==='week'?'':seg('🧽 관리','그날 차례인 관리',cs.map(t=>chip(t,t.title,whenOf(t),'')));
     const d=document.createElement('div');d.className='q131 f209';d.innerHTML=html;
     return {d,heads}};
   (sel==='week'?['d0','d1','d2','d3']:['d2']).forEach(k=>{
@@ -127,6 +127,7 @@ function chipsFut209(L){if(!L||L.querySelector('.f209'))return;
     if(g&&h.classList.contains('shut'))return;
     const r=mk(k,g);if(!r)return;
     r.heads.forEach(x=>x.row.remove());
+    if(!r.d.children.length){const n0=g?g.querySelectorAll('.trow[data-task]').length:0,c0=g&&g.querySelector(':scope>.ghead .c');if(c0)c0.textContent=n0;if(g&&!n0)g.style.display='none';return}
     if(!g){ // 그 날짜 묶음이 비어 있었다면 칩만 있는 묶음을 순서에 맞게 만듦
       g=document.createElement('div');g.className='tgroup';
       g.innerHTML=`<button class="ghead" data-tgcollapse="${k}">${ic('chev')}${{d0:'지난 할 일',d1:'오늘',d2:'내일',d3:'다음 7일'}[k]} <span class="c">0</span></button>`;
