@@ -18,8 +18,8 @@ with sync_playwright() as pw:
     sel='[data-pl126="%s"]'%id
     ok(J(pg,"!!document.querySelector('%s')"%sel),f'[{W}] 관리 줄 📅 있음')
     pg.click(sel);pg.wait_for_timeout(400)
-    ok(J(pg,"!!document.querySelector('[data-pl126dv]')"),f'[{W}] 날짜 시트 열림')
-    ok(J(pg,"window.__sp")==1,f'[{W}] 📅만 눌렀는데 달력이 바로 뜸',J(pg,"window.__sp"))
+    ok(J(pg,"!!document.querySelector('#sheetC .pc237')"),f'[{W}] 날짜 시트 열림 · 달력이 시트 안에 바로 보임(v13.166, 별도 달력 호출 없음)')
+    ok(J(pg,"window.__sp")==1,f'[{W}] showPicker 안 씀(시험 준비 때 1번 불린 것만)',J(pg,"window.__sp"))
     pg.click('[data-pl126d]:nth-of-type(2)');pg.wait_for_timeout(400)
     ok(J(pg,"window.__sp")==1,f'[{W}] 내일 칩을 눌러 시트가 다시 그려져도 달력이 또 뜨지 않음',J(pg,"window.__sp"))
     ok(not J(pg,"window.__err||0"),f'[{W}] 오류 없음')

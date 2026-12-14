@@ -166,10 +166,11 @@ function rowH(t,c,prevL){const td=tdK(),k=kK(),on=plOn126(t),sel=D.sel.has(t.id)
   const st=on?'놓음':late?(G232?late+'일 지남':'⏳ 때 지남 '+late+'일'):dueNow?(k===td?(G232?'':'오늘 차례'):dayName68(k)+' 차례'):(when76(t,td)||'날짜 없음'),s232=on?'':st232(t,k);
   const pf=t.parent&&TASKS[t.parent]&&window.isFold132&&window.isFold132(TASKS[t.parent])?(inZ229?'':zi229(TASKS[t.parent])+' '+TASKS[t.parent].title):'';   // v13.4: 묶음 하위는 묶음 이름
   const sub=[pf,wkT(t),st,t.dur?'⏱'+dL(+t.dur):'',repLabel(t.rep)].filter(Boolean).join(' · ');
+  const ls237=window.lastHtml237?window.lastHtml237(t):'';   // v13.166: 마지막으로 한 날 (n일 전) — 눌러서 기록 달력·통계
   return head+`<div class="d128r dg129${sel?' sel':''}${dueNow&&!on?' due':''}${late?' late':''}${s232?' s232'+s232:''}" data-d128r="${id}" data-k129="1" data-drag="task:${id}" data-dragmode="hold">
     <button type="button" class="tchk" data-tdone="${id}" aria-label="${esc(t.title)} 했어요"></button>
     ${D.multi?`<label class="d128c"><input type="checkbox" data-d128s="${id}"${sel?' checked':''} aria-label="${esc(t.title)} 고르기"></label>`:''}
-    <div class="d128t" data-ctask="${id}" role="button" tabindex="0" title="눌러서 열기 · 꾹 눌러 시간표로 끌기"><b>${esc(t.title)}</b><small class="muted">${esc(sub)}</small></div>
+    <div class="d128t" data-ctask="${id}" role="button" tabindex="0" title="눌러서 열기 · 꾹 눌러 시간표로 끌기"><b>${esc(t.title)}</b><small class="muted">${esc(sub)}${ls237}</small></div>
     <div class="d128b">${on?`<button type="button" class="chipbtn on" data-pl126="${id}" aria-label="${esc(t.title)} 놓은 자리 바꾸기" title="놓은 자리 바꾸기·빼기">📅 ${esc(plTxt(t))}</button><button type="button" class="chipbtn" data-d127u="${id}" aria-label="${esc(t.title)} 놓은 자리 빼기" title="놓은 자리 빼기 (원래 차례로)">✕</button>`:`<button type="button" class="chipbtn" data-d128q="${id}|0" aria-label="${esc(t.title)} 오늘로 놓기">오늘</button><button type="button" class="chipbtn" data-d128q="${id}|1" aria-label="${esc(t.title)} 내일로 놓기">내일</button><button type="button" class="chipbtn" data-pl126="${id}" aria-label="${esc(t.title)} 날짜·시각 정해 놓기" title="날짜·시각 정해 시간표에 놓기 (이 차례만)">📅</button>`}<button type="button" class="ib" data-c76m="${id}" aria-label="${esc(t.title)} 더 보기" title="건너뛰기 · 다른 날짜로 · 열기 · 주기 · 관리에서 빼기">⋯</button></div></div>`}
 /* v13.128: 구역 묶음 — 청소 구역(묶음 머리)은 맨 위 한 칸에 모으고, 낱개 관리는 아래서 정렬대로. '한 목록으로'(C.care128.flat)면 묶음을 풀어 모든 항목을 한 목록에 */
 /* v13.141: 구역 머리줄 — 오늘 차례가 있으면 이름 옆 `오늘 n` 알약+왼쪽 막대(.zon231), 없으면 `✓ 없음`+흐리게(.zoff231). 글자·모양으로도 구분 */

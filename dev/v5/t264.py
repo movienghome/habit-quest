@@ -23,9 +23,7 @@ with sync_playwright() as pw:
     # 날짜 칸
     J(pg,"window.__sp=0;HTMLInputElement.prototype.showPicker=function(){window.__sp++}")
     J(pg,"plSheet126('%s',{})"%ids['k']);pg.wait_for_timeout(400)
-    ok(J(pg,"/^\\(.\\)$/.test((document.querySelector('[data-pl126dv]').nextElementSibling||{}).textContent||'')"),f'[{W}] 날짜 칸 옆 요일',J(pg,"(document.querySelector('[data-pl126dv]').nextElementSibling||{}).outerHTML"))
-    pg.click('[data-pl126dv]');pg.wait_for_timeout(200)
-    ok(J(pg,"window.__sp")>=1,f'[{W}] 날짜 칸을 한 번 누르면 달력 호출')
+    ok(J(pg,"/\\(.\\)$/.test((document.querySelector('#sheetC .pc237s')||{}).textContent||'')"),f'[{W}] 고른 날 요일 (v13.166: 인라인 달력 머리)',J(pg,"(document.querySelector('#sheetC .pc237s')||{}).textContent"))
     ok(not J(pg,"window.__err||0"),f'[{W}] 오류 없음')
     b.close()
 print('FAILS',len(FAILS),FAILS)

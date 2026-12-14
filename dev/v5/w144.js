@@ -122,7 +122,7 @@ recCal132=function(id,x,y,mk){const t=TASKS[id];if(!t)return;const w=watch132(t)
   const al=w?(()=>{const dd=+w.days||0;if(!last)return `⚠ 방치 경보 ${dd}일 — 아직 한 기록이 없어요.`;const s=diffDays(td,last);return `⚠ 방치 경보 ${dd}일 — 이 할 일을 마지막으로 한 날부터 ${s}일(${s>dd?(s-dd)+'일 넘김':s===dd?'오늘이 기한':'여유 있음'}).`})():'';
   const html=`<div class="rc132"><div class="rc132h"><button type="button" class="ib" data-rc132="-1" aria-label="이전 달">‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-rc132="1" aria-label="다음 달"${mk>=td.slice(0,7)?' disabled':''}>›</button></div>
     <div class="rc132g">${WKH71().map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div>
-    <div class="small rc132s">${last?`마지막: <b>${esc(fmtD(last))}</b>${last===td?' (오늘)':` (${diffDays(td,last)}일 전)`}`:'아직 한 기록이 없어요'} · 최근 30일 <b>${n30}</b>번${gap}${per} · 1년 ${ds.length}번</div>
+    <div class="small rc132s">${last?`마지막: <b>${esc((window.fmtL237||fmtD)(last))}</b>${last===td?' (오늘)':` (${diffDays(td,last)}일 전)`}`:'아직 한 기록이 없어요'} · 최근 30일 <b>${n30}</b>번${gap}${per} · 1년 ${ds.length}번</div>
     ${al?`<div class="tiny rc132s">${esc(al)}</div>`:''}
     ${oth.length?`<div class="tiny muted rc132s">이 할 일 기록만 세요 — 같은 카드를 쓰는 ${esc(oth.slice(0,3).map(z=>z.title).join('·'))}${oth.length>3?' 외 '+(oth.length-3)+'개':''}로 한 날은 빼요.</div>`:''}
     <div class="tiny muted rc132s">✓ = 한 날 · 안 한 날(테두리 칸)을 누르면 <b>그날 했어요</b>로 적어요(되돌리기 있음)</div></div>`;
