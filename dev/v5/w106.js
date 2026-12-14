@@ -64,12 +64,12 @@ renderTasks=(function(prev){return function(){const x=prev.apply(this,arguments)
 
 /* ---- 관리 줄 접기 (홈 오늘·할 일 오늘) ---- */
 careRow76=(function(prev){return function(){const h=prev.apply(this,arguments);if(!h||h.indexOf('<div class="care76">')!==0)return h;
-  try{const f=!!cfg76().fold,tp=document.createElement('template');tp.innerHTML=h;const box=tp.content.firstElementChild;if(!box)return h;
+  try{const f=!!fold165(),tp=document.createElement('template');tp.innerHTML=h;const box=tp.content.firstElementChild;if(!box)return h;
     const head=box.querySelector('.c76h');if(f)[...box.children].forEach(x=>{if(x!==head)x.remove()});
     box.insertAdjacentHTML('afterbegin',`<button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!f}" title="${f?'관리 줄 펴기':'관리 줄 접기'}">${f?'▸':'▾'}</button>`);
     return box.outerHTML}catch(e){return h}}})(careRow76);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c106f]');if(!b)return;e.preventDefault();e.stopPropagation();
-  const c=cfg76();c.fold=c.fold?0:1;save('config');render()},true);
+  setFold165(fold165()?0:1);render()},true);
 
 /* ---- ② 상세 '이어진 곳' 접기 ---- */
 drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{

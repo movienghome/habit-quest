@@ -39,11 +39,15 @@ with sync_playwright() as pw:
     # 관리 줄 기본 접힘
     b,pg=run(pw,W,H);closepops(pg)
     pg.evaluate("()=>{location.hash='home';render()}");pg.wait_for_timeout(800)
-    r=pg.evaluate("()=>({fold:cfg76().fold,open:!!document.querySelector('#htList .care76 .c76h.f106[aria-expanded=true]'),chips:document.querySelectorAll('#htList .care76 .c76c').length,row:!!document.querySelector('#htList .care76')})")
+    r=pg.evaluate("()=>({fold:fold165(),open:!!document.querySelector('#htList .care76 .c76h.f106[aria-expanded=true]'),chips:document.querySelectorAll('#htList .care76 .c76c').length,row:!!document.querySelector('#htList .care76')})")
     ok(r['row'] and r['fold']==1 and not r['open'] and r['chips']==0,nm+' 관리 줄 기본 접힘',r)
     pg.evaluate("()=>{document.querySelector('#htList [data-c106f]').click()}");pg.wait_for_timeout(500)
-    ok(pg.evaluate("()=>cfg76().fold")==0,nm+' 펴면 펴진 채로')
+    ok(pg.evaluate("()=>fold165()")==0,nm+' 펴면 펴진 채로')
     pg.evaluate("()=>{render()}");pg.wait_for_timeout(400)
-    ok(pg.evaluate("()=>cfg76().fold")==0,nm+' 다시 그려도 사용자 선택 유지')
+    ok(pg.evaluate("()=>fold165()")==0,nm+' 다시 그려도 사용자 선택 유지')
+    # 접고 나서 낡은 기기가 설정을 덮어써도(care76.fold=0) 접힌 채
+    pg.evaluate("()=>document.querySelector('#htList [data-c106f]').click()");pg.wait_for_timeout(400)
+    pg.evaluate("()=>{const c=cfg76();c.fold=0;c.m165=0;save('config');render()}");pg.wait_for_timeout(600)
+    ok(pg.evaluate("()=>!document.querySelector('#htList .care76 .c76h.f106[aria-expanded=true]')"),nm+' 설정이 덮어써져도 접힘 유지')
     b.close()
 print('FAILS',len(FAILS),FAILS)

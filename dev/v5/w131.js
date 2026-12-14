@@ -50,9 +50,9 @@ function tcOn131(){const T=(C.ui&&C.ui.tasks)||{};return curView()==='tasks'&&(T
 renderTasks=(function(prev){return function(){
   if(!tcOn131())return prev.apply(this,arguments);
   // 칩 속으로 들어갈 묶음은 접힘과 상관없이 줄을 다 그려 둠(접힘은 칩이 맡음) — 끝나면 원래 값으로
-  const cl=C.ui.collapsed||(C.ui.collapsed={}),K=['tgd0','tgd9','tcompl','twont'],keep={};K.forEach(k=>keep[k]=cl[k]);const cf=cfg76(),fk=cf.fold;
-  K.forEach(k=>cl[k]=false);cf.fold=0;let x;
-  try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});if(fk===undefined)delete cf.fold;else cf.fold=fk}
+  const cl=C.ui.collapsed||(C.ui.collapsed={}),K=['tgd0','tgd9','tcompl','twont'],keep={};K.forEach(k=>keep[k]=cl[k]);
+  K.forEach(k=>cl[k]=false);window.FORCE131=1;let x;
+  try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});window.FORCE131=0}
   try{tcBuild131(keep)}catch(e){console.error(e)}return x}})(renderTasks);
 function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
   const grp=k=>{const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);return h?h.parentElement:null};

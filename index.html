@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.171</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.172</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13171a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13172a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -17642,12 +17642,12 @@ renderTasks=(function(prev){return function(){const x=prev.apply(this,arguments)
 
 /* ---- 관리 줄 접기 (홈 오늘·할 일 오늘) ---- */
 careRow76=(function(prev){return function(){const h=prev.apply(this,arguments);if(!h||h.indexOf('<div class="care76">')!==0)return h;
-  try{const f=!!cfg76().fold,tp=document.createElement('template');tp.innerHTML=h;const box=tp.content.firstElementChild;if(!box)return h;
+  try{const f=!!fold165(),tp=document.createElement('template');tp.innerHTML=h;const box=tp.content.firstElementChild;if(!box)return h;
     const head=box.querySelector('.c76h');if(f)[...box.children].forEach(x=>{if(x!==head)x.remove()});
     box.insertAdjacentHTML('afterbegin',`<button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!f}" title="${f?'관리 줄 펴기':'관리 줄 접기'}">${f?'▸':'▾'}</button>`);
     return box.outerHTML}catch(e){return h}}})(careRow76);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-c106f]');if(!b)return;e.preventDefault();e.stopPropagation();
-  const c=cfg76();c.fold=c.fold?0:1;save('config');render()},true);
+  setFold165(fold165()?0:1);render()},true);
 
 /* ---- ② 상세 '이어진 곳' 접기 ---- */
 drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,arguments);try{
@@ -20117,9 +20117,9 @@ function tcOn131(){const T=(C.ui&&C.ui.tasks)||{};return curView()==='tasks'&&(T
 renderTasks=(function(prev){return function(){
   if(!tcOn131())return prev.apply(this,arguments);
   // 칩 속으로 들어갈 묶음은 접힘과 상관없이 줄을 다 그려 둠(접힘은 칩이 맡음) — 끝나면 원래 값으로
-  const cl=C.ui.collapsed||(C.ui.collapsed={}),K=['tgd0','tgd9','tcompl','twont'],keep={};K.forEach(k=>keep[k]=cl[k]);const cf=cfg76(),fk=cf.fold;
-  K.forEach(k=>cl[k]=false);cf.fold=0;let x;
-  try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});if(fk===undefined)delete cf.fold;else cf.fold=fk}
+  const cl=C.ui.collapsed||(C.ui.collapsed={}),K=['tgd0','tgd9','tcompl','twont'],keep={};K.forEach(k=>keep[k]=cl[k]);
+  K.forEach(k=>cl[k]=false);window.FORCE131=1;let x;
+  try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});window.FORCE131=0}
   try{tcBuild131(keep)}catch(e){console.error(e)}return x}})(renderTasks);
 function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
   const grp=k=>{const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);return h?h.parentElement:null};
@@ -28116,7 +28116,7 @@ function paint230(){
   // 🧽 관리는 오늘 칸과 같은 모양: ▾/▸ 접기(오늘과 같은 설정 `cfg76().fold`) + `🧽 관리 n` 머리 + 칩(많으면 +n) — v13.143
   let care='';
   if(cs.length){
-    const fold=!!(typeof cfg76==='function'&&cfg76().fold),MAX=99,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
+    const fold=!!(typeof fold165==='function'&&fold165()),MAX=99,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
     care=`<div class="care76 f230"><button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!fold}" title="${fold?'관리 줄 펴기':'관리 줄 접기'}">${fold?'▸':'▾'}</button><button type="button" class="c76h" data-c230o="${d}" title="그날 차례인 관리 자세히">🧽 관리 <b>${cs.length}</b></button>${fold?'':cc.slice(0,MAX).join('')+(more>0?`<button type="button" class="c76h" data-c230o="${d}">+${more}</button>`:'')}</div>`}
   const el=document.createElement('div');el.className='f209 f230';el.innerHTML=(html?`<div class="q131">${html}</div>`:'')+care;
   const first=L.querySelector('.trow[data-task]');
@@ -29063,17 +29063,14 @@ window.addEventListener('resize',()=>{if(viewIsEdit()&&ui.edit==='actions')try{f
 })();
 
 /* ================= w236 (v13.165): 관리 줄 기본 접힘 · 루틴을 끝냈는데 홈에 미체크로 남는 것 스스로 고침 =================
-   ① 관리 줄(홈 오늘·할 일 오늘·캘린더 줄)은 처음부터 접힌 ▸ 상태(사용자 12/14). 한 번만 접힘으로 맞추고(C.care76.m165) 그 뒤 ▸/▾는 사용자가 정한 대로.
+   ① 관리 줄(홈 오늘·할 일 오늘·캘린더 줄)은 처음부터 접힌 ▸ 상태(사용자 12/14). 접힘은 기기별 localStorage `hq-cf165`(기본 접힘, 설정 동기화에서 뺌 — v13.170).
    ② 루틴(Eos 등)을 타이머로 끝냈는데(건너뛰기 섞음) 홈에 ○로 남는 문제: 끝낸 기록(kind:'routine')은 있는데 머리 할 일이 오늘 차례로 남은 걸 발견하면
       다음 차례로 넘김(heal165). 머리 저장이 다른 기기에 안 넘어갔거나 되돌려진 경우도 어느 기기에서 열든 고쳐짐. 기록은 건드리지 않음.
    ③ 루틴 끝낸 직후 홈이 바로 다시 그려지게(칩이 한 번 더 남던 것). */
 (function(){
-const cf=cfg76;
-cfg76=function(){const c=cf.apply(this,arguments);
-  try{if(c&&!c.m165&&typeof ready72==='function'&&ready72()){c.m165=1;c.fold=1;save('config')}}catch(e){}
-  return c};
-window.cfg76=cfg76;
-
+// 접힘은 기기별(localStorage hq-cf165, 기본 접힘) — 설정(C.care76.fold)에 두면 낡은 기기가 설정을 덮어써 새로고침마다 펴졌음
+window.fold165=function(){if(window.FORCE131)return 0;try{return localStorage.getItem('hq-cf165')==='0'?0:1}catch(e){return 1}};
+window.setFold165=function(v){try{localStorage.setItem('hq-cf165',v?'1':'0')}catch(e){}};
 function heal165(){
   try{if(!ready72()||typeof tasksReady==='undefined'||!tasksReady)return;
     const D=dateKey(),es=(DAYS[D]&&DAYS[D].entries)||[];if(!es.length)return;

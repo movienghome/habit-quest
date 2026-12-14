@@ -22,7 +22,7 @@ function paint230(){
   // 🧽 관리는 오늘 칸과 같은 모양: ▾/▸ 접기(오늘과 같은 설정 `cfg76().fold`) + `🧽 관리 n` 머리 + 칩(많으면 +n) — v13.143
   let care='';
   if(cs.length){
-    const fold=!!(typeof cfg76==='function'&&cfg76().fold),MAX=99,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
+    const fold=!!(typeof fold165==='function'&&fold165()),MAX=99,cc=cs.sort(byT).map(t=>chip(t,t.title,t.time||'')),more=cc.length-MAX;
     care=`<div class="care76 f230"><button type="button" class="c76h f106" data-c106f="1" aria-expanded="${!fold}" title="${fold?'관리 줄 펴기':'관리 줄 접기'}">${fold?'▸':'▾'}</button><button type="button" class="c76h" data-c230o="${d}" title="그날 차례인 관리 자세히">🧽 관리 <b>${cs.length}</b></button>${fold?'':cc.slice(0,MAX).join('')+(more>0?`<button type="button" class="c76h" data-c230o="${d}">+${more}</button>`:'')}</div>`}
   const el=document.createElement('div');el.className='f209 f230';el.innerHTML=(html?`<div class="q131">${html}</div>`:'')+care;
   const first=L.querySelector('.trow[data-task]');

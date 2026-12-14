@@ -15,7 +15,7 @@ SET="""()=>{const td=midKey68();
 with sync_playwright() as pw:
   for W,H,nm in ((1400,900,'PC'),(390,800,'폰')):
     b,pg=run(pw,W,H);closepops(pg)
-    J(pg,"()=>{{const c=cfg76();c.m165=1;c.fold=0}}");J(pg,SET);pg.wait_for_timeout(500)
+    J(pg,"()=>{setFold165(0)}");J(pg,SET);pg.wait_for_timeout(500)
     J(pg,"()=>{location.hash='home'}");pg.wait_for_timeout(600);J(pg,"render()");pg.wait_for_timeout(400)
     n=J(pg,"()=>document.querySelectorAll('#homeGrid .care76:not(.f230) .c76c').length")
     plus=J(pg,"()=>[...document.querySelectorAll('#homeGrid .care76 button')].some(x=>/^\\+\\d+$/.test(x.textContent.trim()))")
