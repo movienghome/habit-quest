@@ -19,3 +19,15 @@ button.pc237d:hover,button.pc237d:focus-visible{border-color:var(--ink)}
 .pc237d.on237 .dt237{color:var(--panel)}
 .pc237l{margin-top:2px;text-align:right}
 button.pc237d{display:flex;align-items:center;justify-content:center;flex-direction:column}
+/* v13.168: 달력 작고 단정하게 */
+.pc237{max-width:288px;margin-top:6px}
+.pc237t{font-size:12px;margin-bottom:4px}
+.pc237h{gap:4px;margin-bottom:2px}
+.pc237h b{font-size:13px}
+.pc237h .ib{min-width:26px;height:26px;width:26px;padding:0;font-size:14px;line-height:1}
+.pc237s{font-size:12px}
+.pc237 .rc132g{gap:1px}
+.pc237 .rc132w{font-size:11px;color:var(--muted);padding:1px 0}
+.pc237d{min-height:26px;font-size:12px;padding:2px 0;border-radius:6px}
+.dt237{font-size:6px;line-height:4px}
+.pc237l{font-size:11px}

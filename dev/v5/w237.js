@@ -8,10 +8,7 @@ window.fmtL237=long;
 function lastOf237(t){try{const td=gk76(),dd=window.did144;let L=null;
   if(dd){for(let i=0;i<=400;i++){const k=addDays(td,-i);if(dd(t,k)){L=k;break}}}
   if(!L&&t.last&&t.last<=dateKey())L=t.last;return L}catch(e){return null}}
-window.lastHtml237=function(t){try{const td=gk76(),L=lastOf237(t);
-  if(!L)return ` · <span class="ls237 no" data-st237="${esc(t.id)}" role="button" tabindex="0" title="기록 달력·통계 보기">📊 기록 없음</span>`;
-  const n=diffDays(td,L),rel=n<=0?'오늘':n===1?'어제':n+'일 전';
-  return ` · <span class="ls237" data-st237="${esc(t.id)}" role="button" tabindex="0" title="눌러서 기록 달력·통계 보기">📊 마지막 ${long(L)} (${rel})</span>`}catch(e){return ''}};
+window.lastHtml237=function(){return ''};   // v13.168: 줄에는 안 보임(사용자 요청) — 마지막 한 날은 📅 시트 안에서만
 function open237(b,e){const id=b.dataset.st237;if(!TASKS[id]||typeof recCal132!=='function')return;const r=b.getBoundingClientRect();recCal132(id,e&&e.clientX?e.clientX:r.left,e&&e.clientY?e.clientY:r.bottom)}
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-st237]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();open237(b,e)},true);
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target&&e.target.closest&&e.target.closest('[data-st237]');if(!b)return;e.preventDefault();e.stopPropagation();open237(b,null)},true);
@@ -22,8 +19,8 @@ const mAdd=(mk,n)=>{const [y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);
 function sum237(t){try{const td=gk76(),dd=window.did144,ds=[];if(dd)for(let i=0;i<=365;i++){const k=addDays(td,-i);if(dd(t,k))ds.push(k)}
   const L=ds[0]||(t.last&&t.last<=dateKey()?t.last:null);if(!L)return '📊 아직 한 기록이 없어요';
   const n=diffDays(td,L),n30=ds.filter(k=>k>addDays(td,-30)).length,d90=ds.filter(k=>k>addDays(td,-90));let gap='';
-  if(d90.length>=2){const g=[];for(let i=0;i<d90.length-1;i++)g.push(diffDays(d90[i],d90[i+1]));gap=` · 평균 ${Math.round(g.reduce((a,b)=>a+b,0)/g.length*10)/10}일마다`}
-  return `📊 마지막 <b>${long(L)}</b> (${n<=0?'오늘':n===1?'어제':n+'일 전'}) · 최근 30일 ${n30}번${gap}`}catch(e){return ''}}
+  if(d90.length>=2){const g=[];for(let i=0;i<d90.length-1;i++)g.push(diffDays(d90[i],d90[i+1]));gap=` · 평균 ${Math.round(g.reduce((a,b)=>a+b,0)/g.length*10)/10}일`}
+  return `📊 마지막 <b>${long(L)}</b> (${n<=0?'오늘':n===1?'어제':n+'일 전'}) · 30일 ${n30}번${gap}`}catch(e){return ''}}
 function cal237(){const P=PL126,t=TASKS[P.id],td=tdK126(),mk=M237||P.d.slice(0,7),first=mk+'-01',ws=weekStartD(first),nm=mAdd(mk,1)+'-01',dd=window.did144;let cells='';
   for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,past=k<=addDays(td,-1)&&k<td,on=k===P.d,did=!!(dd&&t&&k<=dateKey()&&dd(t,k)),cls=`rc132d pc237d${inm?'':' o'}${on?' on237':''}${k===td?' td':''}${did?' dn237':''}`,txt=`${+k.slice(8)}${did?'<i class="dt237" aria-hidden="true">●</i>':''}`;
     cells+=past?`<span class="${cls} pst237" title="${did?esc(fmtD(k))+' · 한 날':''}">${txt}</span>`:`<button type="button" class="${cls}" data-pl237d="${k}" aria-pressed="${on}" aria-label="${esc(fmtD(k))}${did?' 한 날':''} (${WD[new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)).getDay()]})">${txt}</button>`}
