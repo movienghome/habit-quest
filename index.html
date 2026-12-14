@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.166</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.167</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13166a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13167a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4273,6 +4273,14 @@ button.pc237d:hover,button.pc237d:focus-visible{border-color:var(--ink)}
 .pc237d.pst237{opacity:.3;display:flex;align-items:center;justify-content:center}
 .pc237d.on237{background:var(--ink);color:var(--panel);font-weight:700}
 .pc237d.td:not(.on237){border-color:var(--ink);border-width:2px}
+.pc237t{font-size:13px;margin-bottom:6px;color:var(--ink)}
+.pc237d.pst237{opacity:1;color:var(--muted);flex-direction:column;gap:0;line-height:1.1}
+.pc237d.pst237:not(.dn237){opacity:.35}
+.pc237d.dn237{flex-direction:column}
+.dt237{display:block;font-style:normal;font-size:8px;line-height:6px;color:var(--ink)}
+.pc237d.on237 .dt237{color:var(--panel)}
+.pc237l{margin-top:2px;text-align:right}
+button.pc237d{display:flex;align-items:center;justify-content:center;flex-direction:column}
 </style>
 
 <header class="hud" id="hud">
@@ -29031,12 +29039,17 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.
 /* ② 놓기 시트 인라인 달력 */
 let M237=null;
 const mAdd=(mk,n)=>{const [y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
-function cal237(){const P=PL126,td=tdK126(),mk=M237||P.d.slice(0,7),first=mk+'-01',ws=weekStartD(first),nm=mAdd(mk,1)+'-01';let cells='';
-  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,past=k<td,on=k===P.d,cls=`rc132d pc237d${inm?'':' o'}${on?' on237':''}${k===td?' td':''}`,txt=`${+k.slice(8)}`;
-    cells+=past?`<span class="${cls} pst237" aria-hidden="true">${txt}</span>`:`<button type="button" class="${cls}" data-pl237d="${k}" aria-pressed="${on}" aria-label="${esc(fmtD(k))} (${WD[new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)).getDay()]})">${txt}</button>`}
+function sum237(t){try{const td=gk76(),dd=window.did144,ds=[];if(dd)for(let i=0;i<=365;i++){const k=addDays(td,-i);if(dd(t,k))ds.push(k)}
+  const L=ds[0]||(t.last&&t.last<=dateKey()?t.last:null);if(!L)return '📊 아직 한 기록이 없어요';
+  const n=diffDays(td,L),n30=ds.filter(k=>k>addDays(td,-30)).length,d90=ds.filter(k=>k>addDays(td,-90));let gap='';
+  if(d90.length>=2){const g=[];for(let i=0;i<d90.length-1;i++)g.push(diffDays(d90[i],d90[i+1]));gap=` · 평균 ${Math.round(g.reduce((a,b)=>a+b,0)/g.length*10)/10}일마다`}
+  return `📊 마지막 <b>${long(L)}</b> (${n<=0?'오늘':n===1?'어제':n+'일 전'}) · 최근 30일 ${n30}번${gap}`}catch(e){return ''}}
+function cal237(){const P=PL126,t=TASKS[P.id],td=tdK126(),mk=M237||P.d.slice(0,7),first=mk+'-01',ws=weekStartD(first),nm=mAdd(mk,1)+'-01',dd=window.did144;let cells='';
+  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,past=k<=addDays(td,-1)&&k<td,on=k===P.d,did=!!(dd&&t&&k<=dateKey()&&dd(t,k)),cls=`rc132d pc237d${inm?'':' o'}${on?' on237':''}${k===td?' td':''}${did?' dn237':''}`,txt=`${+k.slice(8)}${did?'<i class="dt237" aria-hidden="true">●</i>':''}`;
+    cells+=past?`<span class="${cls} pst237" title="${did?esc(fmtD(k))+' · 한 날':''}">${txt}</span>`:`<button type="button" class="${cls}" data-pl237d="${k}" aria-pressed="${on}" aria-label="${esc(fmtD(k))}${did?' 한 날':''} (${WD[new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)).getDay()]})">${txt}</button>`}
   const [yy,mm]=mk.split('-'),sel=P.d,wd=WD[new Date(+sel.slice(0,4),+sel.slice(5,7)-1,+sel.slice(8)).getDay()];
-  return `<div class="pc237"><div class="pc237h"><button type="button" class="ib" data-pl237m="-1" aria-label="이전 달"${mk<=td.slice(0,7)?' disabled':''}>‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-pl237m="1" aria-label="다음 달">›</button><span class="pc237s">${long(sel)} (${wd})</span></div>
-    <div class="rc132g">${WKH71().map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div></div>`}
+  return `<div class="pc237"><div class="pc237t small">${sum237(t)}</div><div class="pc237h"><button type="button" class="ib" data-pl237m="-1" aria-label="이전 달"${mk<=mAdd(td.slice(0,7),-12)?' disabled':''}>‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-pl237m="1" aria-label="다음 달">›</button><span class="pc237s">${long(sel)} (${wd})</span></div>
+    <div class="rc132g">${WKH71().map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div><div class="tiny muted pc237l">● = 한 날</div></div>`}
 plSheet126=(function(prev){return function(id,o){if(!(o&&o.keep))M237=null;const r=prev.apply(this,arguments);
   try{if(!PL126)return r;if(!M237)M237=PL126.d.slice(0,7);
     const sc=document.getElementById('sheetC'),inp=sc&&sc.querySelector('input[data-pl126dv]');if(!inp)return r;

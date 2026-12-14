@@ -11,3 +11,11 @@ button.pc237d:hover,button.pc237d:focus-visible{border-color:var(--ink)}
 .pc237d.pst237{opacity:.3;display:flex;align-items:center;justify-content:center}
 .pc237d.on237{background:var(--ink);color:var(--panel);font-weight:700}
 .pc237d.td:not(.on237){border-color:var(--ink);border-width:2px}
+.pc237t{font-size:13px;margin-bottom:6px;color:var(--ink)}
+.pc237d.pst237{opacity:1;color:var(--muted);flex-direction:column;gap:0;line-height:1.1}
+.pc237d.pst237:not(.dn237){opacity:.35}
+.pc237d.dn237{flex-direction:column}
+.dt237{display:block;font-style:normal;font-size:8px;line-height:6px;color:var(--ink)}
+.pc237d.on237 .dt237{color:var(--panel)}
+.pc237l{margin-top:2px;text-align:right}
+button.pc237d{display:flex;align-items:center;justify-content:center;flex-direction:column}
