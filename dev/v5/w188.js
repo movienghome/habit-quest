@@ -7,7 +7,7 @@
 (function(){
 const SPL=/\s*[\/,·]\s*/;
 function favs(n){const c=ml80cfg(),cnt={},last={};
-  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim()).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
+  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim().replace(/\s*×\s*\d{1,2}$/,'')).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
   return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(last[b]>last[a]?1:last[b]<last[a]?-1:0)).slice(0,n||12)}
 window.favs188=favs;
 window.dl188=function(){return `<datalist id="m188dl">${favs(40).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`};

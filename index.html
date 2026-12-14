@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.170</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.171</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13170a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-14-v13171a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3726,6 +3726,29 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 .te190 .f button.ok{background:var(--ink);color:var(--bg);border:0;font-weight:800}
 .pk190 .fold190{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px;border-top:1px solid var(--line)}
 .pk190 .fold190 .drop{outline:2px dashed var(--accent);background:var(--panel2)}
+/* v13.170: 메뉴 수량 ×2 · 칩 안 − ＋ · 코스 꼬리표 편집 */
+.pk190 .c .nm{cursor:pointer}.pk190 .c.q{background:var(--panel2);border-color:var(--accent)}
+.pk190 .c .qx{color:var(--accent);font-weight:800}
+.pk190 .st190{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden}
+.pk190 .st190 button{color:var(--accent);font-weight:800;font-size:15px;padding:1px 9px;min-width:26px}
+.pk190 .st190 em{font-style:normal;min-width:16px;text-align:center;font-weight:800}
+.pk190 .tg190{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:5px 7px;background:var(--panel2)}
+.pk190 .tg190 b{font-size:12.5px;margin-right:2px}
+.pk190 .tg190 button{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pk190 .tg190 button[aria-pressed="true"]{border:2px solid var(--ink);font-weight:700}
+.pk190 .tg190 .del{color:var(--muted)}
+/* v13.170 (w238): 🍴 메뉴별 통계 */
+#mn238 .q238{width:100%;box-sizing:border-box;margin:2px 0 6px;font-size:13px;padding:6px 9px}
+#mn238 .r238{border-top:1px solid var(--line)}#mn238 .r238:first-child{border-top:0}
+#mn238 .rb238{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;padding:8px 2px;color:var(--ink);font-size:13.5px;text-align:left;cursor:pointer}
+#mn238 .rb238 b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mn238 .mu238{font-size:11.5px;color:var(--muted);white-space:nowrap}#mn238 .nu238{font-weight:700;white-space:nowrap}#mn238 .nu238 small{font-weight:400;color:var(--muted)}
+#mn238 .dt238{padding:2px 4px 10px;display:grid;gap:5px}
+#mn238 .bs238{display:flex;gap:5px;align-items:flex-end;height:54px}
+#mn238 .bs238 span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;height:100%}
+#mn238 .bs238 i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:0}
+#mn238 .bs238 em{font-style:normal;font-size:10.5px;color:var(--muted)}
+#mn238 .l238{max-height:420px;overflow:auto}
 
 /* v13.72 (w191) 🎯 이번 주 몸 목표판 */
 .gc190{padding:2px 0 6px}
@@ -25057,7 +25080,7 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 (function(){
 const SPL=/\s*[\/,·]\s*/;
 function favs(n){const c=ml80cfg(),cnt={},last={};
-  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim()).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
+  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim().replace(/\s*×\s*\d{1,2}$/,'')).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
   return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(last[b]>last[a]?1:last[b]<last[a]?-1:0)).slice(0,n||12)}
 window.favs188=favs;
 window.dl188=function(){return `<datalist id="m188dl">${favs(40).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`};
@@ -25317,14 +25340,18 @@ const MC0=[{id:'pre',n:'식전',items:['냉동채소','두유','낫또순두부'
 function mc(){if(!Array.isArray(C.mc190)||!C.mc190.length){C.mc190=JSON.parse(JSON.stringify(MC0))}return C.mc190}
 const PK={cat:null,q:'',ed:0,key:''};
 const SPL=/\s*[\/,·]\s*/,parts=v=>String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean);
+/* v13.170: 수량 — 메뉴 글자 뒤에 ' ×2'를 붙여 저장(기록용, 점수와 무관). 1은 표시 안 함. 메뉴 이름을 비교·세는 코드는 qb190(이름)을 쓸 것 */
+const QRE=/\s*×\s*(\d{1,2})$/,qb190=x=>String(x||'').replace(QRE,'').trim(),qn190=x=>{const m=QRE.exec(String(x||''));return m?Math.max(1,+m[1]):1},qj190=(b,q)=>q>1?b+' ×'+q:b;
+window.qb190=qb190;window.qn190=qn190;
+let UC={t:0,m:{}};function usage190(){const n=Date.now();if(n-UC.t<4000)return UC.m;const m={};Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{const b=qb190(y);m[b]=(m[b]||0)+1})));UC={t:n,m};return m}
 function recent(){const all=new Set(mc().flatMap(c=>c.items));let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
-  Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
+  Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{y=qb190(y);if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
 /* v13.99: 끼니 메뉴를 구역(식전·메인·사이드·식후)별로 — 끼니마다 `C.ms190[날짜_끼니]={구역id:[메뉴…]}`(이 끼니만의 자리, 같은 메뉴를 두 구역에 둘 수 있음). 메뉴 글자 칸(m80mi·m188in·mn190i)은 숨기고 '식전 / 메뉴 / …' 한 줄 글로 계속 맞춰 둠 → 캘린더 📝·식단표·기록은 옛 그대로 */
 function mkey(id){try{if(id==='mn190i')return (E190.k||'')+'_'+(E190.m||'');if(id==='m80mi'){const t=TASKS[(sheetCtx||{}).m80i];if(t)return (t.md80||t.due)+'_'+(t.ms80||'l')}
   if(id==='m188in'){const x=(sheetCtx||{}).m188;if(x)return x.k+'_'+x.s}}catch(e){}return 'tmp'}
 function secsOf(key,val){const cat=mc(),have=parts(val),out=cat.map(c=>({id:c.id,n:c.n,items:[]})),etc={id:'etc',n:'기타',items:[]},mp=(C.ms190||{})[key],seen=new Set();
   if(mp&&typeof mp==='object')out.concat([etc]).forEach(s=>{(Array.isArray(mp[s.id])?mp[s.id]:[]).forEach(x=>{if(have.includes(x)&&!s.items.includes(x)){s.items.push(x);seen.add(x)}})});
-  have.forEach(x=>{if(seen.has(x))return;const ci=cat.findIndex(c=>c.items.includes(x));(ci>=0?out[ci]:etc).items.push(x)});
+  have.forEach(x=>{if(seen.has(x))return;const ci=cat.findIndex(c=>c.items.includes(qb190(x)));(ci>=0?out[ci]:etc).items.push(x)});
   return etc.items.length?out.concat([etc]):out}
 function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.items.length)mp[s.id]=s.items.slice()});
   if(!C.ms190||typeof C.ms190!=='object')C.ms190={};if(Object.keys(mp).length)C.ms190[key]=mp;else delete C.ms190[key];
@@ -25336,14 +25363,17 @@ function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
   const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
   const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
-    const cs=s.items.map(x=>`<span class="c" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i>${esb(x)}<button type="button" data-pkd="1" aria-label="${esb(x)} 빼기">×</button></span>`).join('');
+    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}</span>${op?`<span class="st190"><button type="button" data-qm="1" aria-label="${esb(b)} 하나 줄이기">−</button><em>${q}</em><button type="button" data-qp="1" aria-label="${esb(b)} 하나 늘리기">＋</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
     return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
-  const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.includes(x))};
+  const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.some(y=>qb190(y)===x))};
   let pi='';
   if(open&&open!=='etc'){const oc=C0.find(c=>c.id===open)||{items:[],n:''};
     const chip=(x,sid,note)=>`<button type="button" class="${inMeal(sid,x)?'on':''}${PK.ed?' ed':''}" data-pki="${esb(x)}" data-sec="${sid}" aria-pressed="${inMeal(sid,x)}">${inMeal(sid,x)?'✓ ':''}${PK.ed?'🗑 ':''}${esb(x)}${note?` <small>${esb(note)}</small>`:''}</button>`;
-    let items=oc.items.filter(x=>!q||x.toLowerCase().includes(q)).map(x=>chip(x,open,''));
+    const U=usage190(),tagOf=x=>C0.filter(c=>c.id!==open&&c.items.includes(x)).map(c=>c.n).join('·');
+    const sorted=oc.items.map((x,i)=>[x,i]).sort((a,b)=>(U[b[0]]||0)-(U[a[0]]||0)||a[1]-b[1]).map(z=>z[0]);
+    let items=sorted.filter(x=>!q||x.toLowerCase().includes(q)).map(x=>PK.ed&&PK.tg===x?'':chip(x,open,PK.ed?tagOf(x):''));
+    if(PK.ed&&PK.tg&&oc.items.includes(PK.tg))items.unshift(`<span class="tg190" data-tg190="${esb(PK.tg)}"><b>${esb(PK.tg)}</b>${C0.map(c=>`<button type="button" data-tgc="${c.id}" aria-pressed="${c.items.includes(PK.tg)}">${c.items.includes(PK.tg)?'✓ ':''}${esb(c.n)}</button>`).join('')}<button type="button" class="del" data-tgd="1">🗑 모두에서 지우기</button><button type="button" data-tgx="1" aria-label="닫기">✓</button></span>`);
     if(q){const names=[];C0.forEach(c=>{if(c.id===open)return;c.items.forEach(x=>{if(x.toLowerCase().includes(q)&&!oc.items.includes(x)&&!names.find(z=>z[0]===x))names.push([x,c.n])})});
       recent().forEach(x=>{if(x.toLowerCase().includes(q)&&!names.find(z=>z[0]===x))names.push([x,'최근'])});
       names.forEach(([x,cn])=>items.push(`<button type="button" class="add" data-pkn="${esb(x)}">＋ ${esb(x)} <small>${esb(cn)}에 있음 · ${esb(oc.n)}에도 등록</small></button>`));
@@ -25361,15 +25391,22 @@ function pkRepaint(w,i){const h=picker190(w.dataset.pk190,i?i.value:'');const t=
 function pkSet(i,v){if(!i)return;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));if(i.id==='m80mi')i.dispatchEvent(new Event('change',{bubbles:true}))}
 function pkSave(w,i,secs){const flat=mpCommit190(w.dataset.pk190,secs);pkSet(i,flat);try{save('config')}catch(e){}return pkRepaint(w,i)}
 function pkCat(c){return (mc().find(z=>z.id===c)||{}).n||c}
-addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk190'))return;if(window.__pkdrag190){e.preventDefault();e.stopPropagation();return}const b=T.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk190'))return;if(window.__pkdrag190){e.preventDefault();e.stopPropagation();return}
+  const qo=T.closest('[data-qo]');if(qo&&!T.closest('button')){const c=qo.closest('[data-pkr]'),{w,i}=pkTarget(qo);if(c&&w){e.preventDefault();e.stopPropagation();const k=c.dataset.pkr+'|'+c.dataset.pkv;PK.qe=PK.qe===k?null:k;pkRepaint(w,i);return}}
+  const b=T.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
   const {w,i}=pkTarget(b);if(!w)return;const val=i?i.value:'';
-  if(b.dataset.pkc!=null){PK.cat=b.dataset.pkc||null;PK.q='';PK.ed=0;PK.focus=1;pkRepaint(w,i);return}
-  if(b.dataset.pke){PK.ed=PK.ed?0:1;pkRepaint(w,i);return}
+  if(b.dataset.pkc!=null){PK.cat=b.dataset.pkc||null;PK.tg=null;PK.q='';PK.ed=0;PK.focus=1;pkRepaint(w,i);return}
+  if(b.dataset.pke){PK.ed=PK.ed?0:1;PK.tg=null;pkRepaint(w,i);return}
+  if(b.dataset.tgc){const c=mc().find(z=>z.id===b.dataset.tgc),x=PK.tg;if(c&&x){const j=c.items.indexOf(x);if(j>=0)c.items.splice(j,1);else c.items.push(x);save('config')}pkRepaint(w,i);return}
+  if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
+  if(b.dataset.tgx){PK.tg=null;pkRepaint(w,i);return}
+  if(b.dataset.qm||b.dataset.qp){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
+    if(s){const j=s.items.indexOf(old);if(j>=0){const q=Math.min(99,Math.max(1,qn190(old)+(b.dataset.qp?1:-1))),nv=qj190(qb190(old),q);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
-    if(PK.ed&&PK.cat){const c=mc().find(z=>z.id===PK.cat);if(c)c.items=c.items.filter(y=>y!==x);save('config');pkRepaint(w,i);toast(`'${x}'를 ${pkCat(PK.cat)} 목록에서 뺐어요`);return}
+    if(PK.ed&&PK.cat){PK.tg=x;pkRepaint(w,i);return}
     const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);
-    if(s){const j=s.items.indexOf(x);if(j>=0)s.items.splice(j,1);else s.items.push(x)}
+    if(s){const j=s.items.findIndex(y=>qb190(y)===x);if(j>=0)s.items.splice(j,1);else s.items.push(x)}
     else{const c=mc().find(z=>z.id===sid);if(c)secs.push({id:sid,n:c.n,items:[x]})}
     pkSave(w,i,secs);return}
   if(b.dataset.pkn!=null||b.dataset.pka){const x=(b.dataset.pkn!=null?b.dataset.pkn:PK.q.trim()).slice(0,30);if(!x||!PK.cat)return;const c=mc().find(z=>z.id===PK.cat);if(c&&!c.items.includes(x))c.items.push(x);
@@ -29098,6 +29135,46 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!(sheetCtx&&she
   if((b=T.closest('[data-pl237d]'))){e.preventDefault();e.stopPropagation();const tv=document.querySelector('#sheetC [data-pl126t]');if(tv)PL126.m=tv.value;PL126.d=b.dataset.pl237d;M237=PL126.d.slice(0,7);plSheet126(PL126.id,{keep:1});return}
   if((b=T.closest('[data-pl237m]'))){e.preventDefault();e.stopPropagation();if(b.disabled)return;const tv=document.querySelector('#sheetC [data-pl126t]');if(tv)PL126.m=tv.value;M237=mAdd(M237||PL126.d.slice(0,7),+b.dataset.pl237m);plSheet126(PL126.id,{keep:1});return}
 },true);
+})();
+
+/* ================= v13.170 (w238): 🍴 메뉴별 통계 — 돌아보기 → ⚖ 몸 기록 → `📈 먹기·잠·움직임` 바로 밑 `#mn238`
+   끼니 기록(`DAYS[k].ml190[]` — x.m 끼니 · x.t 시각 · x.mn 메뉴 글자 `a ×2 / b`)을 메뉴 이름(수량 ×n 뺀 `qb190`)으로 세어 보여 줌.
+   기간 칩(4주·12주·전체) · 많이 먹은 순 줄(주당 횟수·총 횟수·끼니 분포 이모지) · 줄을 누르면 최근 8주 막대·잘 먹는 시간대·수량 합계. 읽기만 함(점수·저장 없음). */
+(function(){
+const SI={b:'🥚',l:'🥗',s:'🧃',d:'🍛'},SN={b:'아침',l:'점심',s:'간식',d:'저녁'},SPL=/\s*[\/,·]\s*/;
+let PER=12,OPEN=null,Q='';
+const base=x=>typeof qb190==='function'?qb190(x):String(x).replace(/\s*×\s*\d{1,2}$/,'').trim();
+const qty=x=>{const m=/×\s*(\d{1,2})$/.exec(String(x||'').trim());return m?Math.max(1,+m[1]):1};
+const wk=k=>{const d=new Date(k+'T12:00:00');return d.getTime()};
+function collect(){const today=dateKey(),keys=Object.keys(DAYS).filter(k=>Array.isArray(DAYS[k].ml190)&&DAYS[k].ml190.length).sort();
+  const first=keys[0]||today,all=PER===0,from=all?first:addDays(today,-PER*7+1),M={};
+  keys.forEach(k=>{if(k<from||k>today)return;DAYS[k].ml190.forEach(x=>{String(x.mn||'').split(SPL).map(s=>s.trim()).filter(Boolean).forEach(raw=>{
+    const b=base(raw),q=qty(raw),m=M[b]||(M[b]={n:b,c:0,qs:0,ml:{b:0,l:0,s:0,d:0},hr:{},days:{},last:''});
+    m.c++;m.qs+=q;if(m.ml[x.m]!=null)m.ml[x.m]++;const h=/^(\d{1,2}):/.exec(x.t||'');if(h)m.hr[+h[1]]=(m.hr[+h[1]]||0)+1;m.days[k]=(m.days[k]||0)+1;if(k>m.last)m.last=k})})});
+  const days=Math.max(7,Math.round((wk(today)-wk(from))/864e5)+1);return{M,from,today,weeks:days/7}}
+const f1=v=>(Math.round(v*10)/10).toString();
+function hourTxt(hr){const e=Object.entries(hr);if(!e.length)return '';e.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);const h=+e[0][0];return `${h<12?'오전':'오후'} ${h%12||12}시대`}
+function detail(m,st){const t=st.today,bars=[];for(let i=7;i>=0;i--){const e=addDays(t,-i*7),s=addDays(e,-6);let n=0;Object.keys(m.days).forEach(k=>{if(k>=s&&k<=e)n+=m.days[k]});bars.push(n)}
+  const mx=Math.max(1,...bars);
+  return `<div class="dt238"><div class="tiny muted">최근 8주 · 주마다 먹은 횟수</div><div class="bs238">${bars.map((n,i)=>`<span title="${n}회"><i style="height:${Math.round(n/mx*34)+(n?3:0)}px"></i><em>${n}</em></span>`).join('')}</div>
+  <div class="tiny">${Object.keys(m.ml).filter(s=>m.ml[s]).map(s=>`${SI[s]} ${SN[s]} ${m.ml[s]}회`).join(' · ')}${hourTxt(m.hr)?` · 주로 ${hourTxt(m.hr)}`:''}</div>
+  <div class="tiny muted">${m.qs>m.c?`수량 합계 ${m.qs}개 · `:''}마지막 ${m.last.slice(5).replace('-','월 ')}일</div></div>`}
+function panel(){const st=collect(),list=Object.values(st.M).sort((a,b)=>b.c-a.c||(b.last>a.last?1:-1)),q=Q.trim().toLowerCase();
+  const rows=list.filter(m=>!q||m.n.toLowerCase().includes(q)).map(m=>{const on=OPEN===m.n;
+    return `<div class="r238${on?' on':''}"><button type="button" class="rb238" data-mn238="${esc(m.n)}" aria-expanded="${on}"><b>${esc(m.n)}</b><span class="mu238">${Object.keys(m.ml).filter(s=>m.ml[s]).map(s=>`${SI[s]}${m.ml[s]}`).join(' ')}</span><span class="nu238">주 ${f1(m.c/st.weeks)}회<small> · 총 ${m.c}</small></span></button>${on?detail(m,st):''}</div>`}).join('');
+  return `<div class="panel" id="mn238"><div class="ptitle"><h2>🍴 메뉴별 통계</h2><span class="row" style="gap:4px">${[[4,'4주'],[12,'12주'],[0,'전체']].map(([v,t])=>`<button type="button" class="chipbtn" data-mp238="${v}" aria-pressed="${PER===v}">${t}</button>`).join('')}</span></div>
+  ${list.length?`<input type="search" class="q238" data-mq238="1" placeholder="🔍 메뉴 찾기 (예: 두유)" value="${esc(Q)}" autocomplete="off" enterkeyhint="search"><div class="l238">${rows||'<div class="tiny muted">그런 메뉴가 없어요</div>'}</div>`:'<div class="tiny muted">끼니 메뉴를 적으면 어떤 메뉴를 얼마나 자주 먹는지 여기 쌓여요.</div>'}</div>`}
+function render(){const v=document.querySelector('[data-view="body"]');if(!v||curView()!=='body')return;const h=panel();let el=$('mn238');
+  if(!el){const a=$('tr192');if(a)a.insertAdjacentHTML('afterend',h);else{const b=$('bg191')||($('wStats')&&$('wStats').closest('.panel'));if(b)b.insertAdjacentHTML('afterend',h);else return}}
+  else if(el.dataset.h!==h){const qi=el.querySelector('[data-mq238]'),keep=qi&&document.activeElement===qi;
+    if(keep){const l=el.querySelector('.l238'),nl=new DOMParser().parseFromString(h,'text/html').querySelector('.l238');if(l&&nl)l.replaceWith(nl);else el.outerHTML=h}else el.outerHTML=h}
+  el=$('mn238');if(el)el.dataset.h=h}
+renderBody67=(function(prev){return function(){const r=prev.apply(this,arguments);try{render()}catch(e){console.error(e)}return r}})(renderBody67);
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+  const p=T.closest('[data-mp238]');if(p){e.preventDefault();e.stopPropagation();PER=+p.dataset.mp238;OPEN=null;render();return}
+  const r=T.closest('[data-mn238]');if(r){e.preventDefault();e.stopPropagation();OPEN=OPEN===r.dataset.mn238?null:r.dataset.mn238;render();return}},true);
+addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('[data-mq238]'))return;e.stopPropagation();Q=T.value;if(!(e.isComposing))render()},true);
+addEventListener('compositionend',e=>{const T=e.target;if(T&&T.matches&&T.matches('[data-mq238]')){Q=T.value;render()}},true);
 })();
 
 route();boot();
