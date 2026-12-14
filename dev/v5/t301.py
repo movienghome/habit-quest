@@ -1,4 +1,4 @@
-# v13.167 시험 (시트 통계·점 · v13.168 줄 글자 없음) — 관리 줄 `📊 마지막 n일 전` · 날짜·시각 시트 인라인 달력(w237)
+# v13.169 시험(시각 칩·한 날 ✓)  v13.167 시험 (시트 통계·점 · v13.168 줄 글자 없음) — 관리 줄 `📊 마지막 n일 전` · 날짜·시각 시트 인라인 달력(w237)
 import os,json
 os.environ.setdefault('HQURL','file:///home/claude/habit-quest/beta/index.html')
 exec(open('/home/claude/habit-quest/dev/v5/h61.py').read())
@@ -19,6 +19,11 @@ with sync_playwright() as pw:
     ok(J(pg,"!document.querySelector('[data-st237]')"),f'[{W}] 줄에는 마지막 글자 없음(v13.168)')
     if SHOT:pg.screenshot(path=SHOT+'-row-%d.png'%W)
     pg.click('[data-pl126="%s"]'%ids['a']);pg.wait_for_timeout(500)
+    ok(J(pg,"!document.querySelector('#sheetC [data-pl126t]')") and J(pg,"!!document.querySelector('#sheetC [data-pl237tm]')"),f'[{W}] 시각 입력은 닫혀 있고 `시각 정하기` 칩만')
+    pg.click('[data-pl237tm]');pg.wait_for_timeout(300)
+    ok(J(pg,"!!document.querySelector('#sheetC [data-pl126t]')"),f'[{W}] 시각 정하기를 누르면 입력 열림')
+    pg.click('[data-pl126t0]');pg.wait_for_timeout(400)
+    ok(J(pg,"!document.querySelector('#sheetC [data-pl126t]')"),f'[{W}] 시각 없이 이 날을 누르면 다시 닫힘')
     ok('마지막' in J(pg,"(document.querySelector('#sheetC .pc237t')||{}).textContent||''") and '17일 전' in J(pg,"(document.querySelector('#sheetC .pc237t')||{}).textContent||''"),f'[{W}] 시트에 마지막 한 날 (17일 전)',J(pg,"(document.querySelector('#sheetC .pc237t')||{}).textContent"))
     pg.click('[data-pl237m="-1"]');pg.wait_for_timeout(400)
     ok(J(pg,"document.querySelectorAll('#sheetC .dn237').length")==1,f'[{W}] 지난 달로 가면 한 날 점 1개',J(pg,"document.querySelectorAll('#sheetC .dn237').length"))

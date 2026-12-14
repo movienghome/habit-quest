@@ -31,3 +31,14 @@ button.pc237d{display:flex;align-items:center;justify-content:center;flex-direct
 .pc237d{min-height:26px;font-size:12px;padding:2px 0;border-radius:6px}
 .dt237{font-size:6px;line-height:4px}
 .pc237l{font-size:11px}
+/* v13.169: 달력 중간 크기(칸 30px·글자 13px) */
+.pc237{max-width:320px}
+.pc237d{min-height:30px;font-size:13px}
+.pc237t{font-size:12px}
+.pc237 .rc132w{font-size:11px}
+.dt237{font-size:7px;line-height:5px}
+/* v13.169: 한 날 = 옅게 채운 알약 + ✓ (오늘 = 네모 테두리, 고른 날 = 진한 면과 구별) */
+.pc237d.dn237{background:color-mix(in srgb,var(--ink) 14%,var(--panel));border-radius:999px;font-weight:700}
+.pc237d.dn237.on237{background:var(--ink)}
+.dt237{font-size:9px;line-height:7px;font-weight:700}
+.lg237{display:inline-block;min-width:26px;text-align:center;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,var(--panel));font-weight:700;font-size:10px;padding:0 4px}
