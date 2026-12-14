@@ -1,0 +1,4 @@
+/* v13.164 (v236.css): 장비 칸 아바타를 홈 전투 카드(폰 64) 크기 이상으로 — 그림은 그대로, 크기만 */
+.gp60{width:72px}
+.glist60{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.am68p{width:72px;height:72px}
