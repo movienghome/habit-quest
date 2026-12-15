@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.183</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.184</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13183a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13184a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -29792,6 +29792,34 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a
     if(!m.goal)m.goal=g.goal;if(!m.days)m.days=g.days;C.mk242=m;save('config');sheet();deco()}},true);
 addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('.a242[data-a242]')){e.preventDefault();sheet()}},true);
 render=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}})(render);
+})();
+
+/* ================= v13.184 (w244): 📌 빠른 기록·카드 기록이 🧽 관리·☑ 일퀘 할 일도 같이 끝냄 (사용자 12/15 '가계부 기록을 빠른 기록에서 체크하니까 관리-일퀘에서 체크 표시가 안 된 채로 남아있어') =================
+   원인: `habAuto`(v5n)는 카드를 직접 기록하면 그 카드의 '🔁 습관' 할 일(`t.hab`) **하나**만 끝냈음. 관리(`t.care76`)·일퀘(`t.quest`)로 따로 만든 반복 할 일(같은 카드 `t.aid`, `hab` 없음)은
+   기록이 있어도 '오늘 함'이 안 됐음(`didToday106`은 기록의 tid가 있어야 함). 고침: 습관 할 일이 없을 때 같은 카드의 관리·일퀘 반복 할 일을 찾아 같은 길(e.tid·prevDue — 기록을 지우면 되돌아감)로 끝냄.
+   후보 = 열린 반복 할 일(루틴 머리·관리 블록·단계 제외) 중 `t.aid`가 같고 관리·일퀘이며 차례(due)가 오늘 이하. 둘 이상이면 제목이 카드 이름과 같은 것, 그래도 여럿이면 건드리지 않음(엉뚱한 걸 끝내지 않게).
+   관리는 '한 날'부터 다시 셈(completeTask w76과 같음). 점수는 카드 기록 그대로(할 일 쪽 점수 없음). */
+(function(){
+function cand244(a,day){
+  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&t.aid===a.id&&(t.care76||t.quest)&&t.rep&&t.rep.f&&t.rep.f!=='x'&&!t.rid&&!t.cb76&&t.due&&t.due<=day.date&&!(typeof isStep62==='function'&&isStep62(t)));
+  if(L.length<=1)return L[0]||null;
+  const M=L.filter(t=>String(t.title||'').trim()===String(a.name||'').trim());
+  return M.length===1?M[0]:null}
+const prev=habAuto;
+habAuto=function(day,e){
+  prev.apply(this,arguments);
+  try{
+    if(e.tid||!C.mig57||!day||day.date!==dateKey())return;
+    if(!(e.kind==='act'&&e.aid&&e.type==='good'))return;
+    const a=C.actions.find(x=>x.id===e.aid);if(!a)return;
+    const t=cand244(a,day);if(!t)return;
+    e.tid=t.id;e.prevDue=t.due;e.prevStatus=0;e.prevCnt=t.cnt||0;
+    t.cnt=(t.cnt||0)+1;t.last=day.date;
+    const fromDone=t.care76||t.rep.after;
+    let nx=nextDue(t.rep,fromDone?day.date:t.due),g=0;while(nx&&nx<=day.date&&g++<60)nx=nextDue(t.rep,nx);
+    if(nx)t.due=nx;else{t.status=2;t.doneAt=day.date}
+    saveTask(t);
+  }catch(x){console.error(x)}};
 })();
 
 route();boot();
