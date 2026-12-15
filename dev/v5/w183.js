@@ -62,6 +62,20 @@ addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a
   const L=list(a),i=+t.dataset.ad183x,x=L[i];if(!x)return;L.splice(i,1);if(L.length)a.ar2s=L;else delete a.ar2s;save('config');draw();
   try{toastAct(`${an(x.a)} 덤을 뺐어요`,'되돌리기',()=>{a.ar2s=list(a).concat([x]);save('config');draw()})}catch(_){toast(`${an(x.a)} 덤을 뺐어요`)}},true);
 
+
+/* v13.180: '오늘 한 일' 줄에 보조 영역 점수도 작은 칩으로 — 점수(spDay103)엔 들어가는데 줄(logRow)은 주 영역 컨디션만 적어 덤이 안 보였음.
+   덤(e.ar2s, 모든 카드) + 옛 나눔(e.ar2·sp103: 주 영역은 나눈 뒤 값으로 고쳐 적음) 둘 다. */
+function side183(e){const P=pieces(e).map(x=>({a:x.a,c:x.c})),out={P,main:null};
+  try{if(typeof sp103==='function'&&e&&e.ar2&&e.ar2!==e.area){const c2=sp103(e);if(c2&&C.areas.some(a=>a.id===e.ar2)){P.push({a:e.ar2,c:c2});out.main=e.cond-c2}}}catch(x){}
+  return out}
+logRow=(function(prev){return function(date,e){let h=prev.apply(this,arguments);
+  try{const S=side183(e);if(S.P.length&&typeof h==='string'){const nm=id=>{const ar=C.areas.find(z=>z.id===id);return ar?ar.name:id};
+    const t=S.P.map(x=>`<span class="d183" title="보조 영역 점수(덤)">${esc(nm(x.a))} ${x.c>0?'+':'−'}${Math.abs(x.c)}</span>`).join('');
+    const k='<span class="num muted tiny">',i=h.lastIndexOf(k);if(i>=0){const j=h.indexOf('</span>',i+k.length),inner=h.slice(i+k.length,j);
+      const main=e.cond?nm(e.area)+' '+(e.cond>0?'+':'−')+Math.abs(e.cond):'',m=main?inner.indexOf(main):-1;
+      if(m>=0){let mt=main;if(S.main!=null)mt=nm(e.area)+' '+(S.main>0?'+':'−')+Math.abs(S.main);const a0=i+k.length+m;h=h.slice(0,a0)+mt+t+h.slice(a0+main.length)}
+      else h=h.slice(0,i+k.length)+t+' '+h.slice(i+k.length)}}}catch(x){console.error(x)}return h}})(logRow);
+{const st=document.createElement('style');st.textContent='.d183{display:inline-block;margin-left:3px;font-size:10px;line-height:1.35;padding:0 5px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;vertical-align:1px}.d183::before{content:"＋";opacity:.6;margin-right:1px}';document.head.appendChild(st)}
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['＋ 보조 영역 여러 개(덤)','편집 → 행동/습관 → 카드 이름 → 칩 줄 `＋ 보조 영역`','한 카드가 여러 영역에 걸칠 때: 주 영역 점수는 그대로 두고, 고른 영역마다 컨디션의 몇 %를 덤으로 더 줘요(예: 마음 카드인데 몸 70% · 생활 30%). 몸 덤은 몸 최대에 걸려요. 경제 영역은 못 골라요. 옛 ⇆ 나눔(점수를 나눠 갖던 방식)은 이미 정한 카드에만 남아 있어요.',()=>{location.hash='#edit'},'보조 영역 여러 개 덤 더하기 몸 마음 생활']])}})(F67);
 })();

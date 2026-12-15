@@ -220,7 +220,7 @@ function exLine(x){const ty=tyOf(x);
   return (wu?'🔥'+wu+' ':'')+t}
 function prefill(x){if(!isStr(x)||(x.s||[]).length)return;const l=lastEx(x.n);
   if(l&&l.s&&l.s.length)x.s=l.s.map(s=>({w:s.w||0,r:s.r||0,...(s.u?{u:1}:{}),...(+s.a?{a:+s.a}:{})}));
-  else x.s=[0,1,2].map(()=>isBw(x)?{w:0,r:10}:{w:20,r:10})}
+  else x.s=[0,1,2].map(()=>isBw(x)?{w:0,r:10}:{w:5,r:10})}
 const hd=(t,back)=>`<div class="sh">${back?`<button type="button" class="bk241" data-w231="v" data-k="${back}" aria-label="뒤로">‹</button>`:''}<h3>${t}</h3><button type="button" class="stat231" data-w231="stats" aria-label="지난 운동·통계 보기" title="지난 운동·통계">📊</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div>`;
 function steps(S,v){const L=[['pick','종목'],['plan','계획'],...(S.e?[]:[['run','운동']]),['fin','마무리']];
   return `<div class="sp241">${L.map(([k,t],i)=>`<span class="${k===v?'on':''}" data-w231="v" data-k="${k}">${i+1} ${t}</span>`).join('<i>›</i>')}</div>`}
@@ -267,7 +267,7 @@ function setTable(S,x,xi,run){const bw=isBw(x),ci=run?curSet(x):-1,rt=x.rt||catR
   let h=`<div class="stb241${run?' run':''}${nk?' nokg':''}${ps?' ps':''}"><div class="sr241 hd"><span>세트</span><span>${bw?'＋추가 kg':'kg'}</span><span>회</span>${ps?'<span>휴식</span>':''}<span>${run?'완료':''}</span></div>`;
   h+=(x.s||[]).map((s,si)=>`<div class="sr241${si===ci?' cur':''}${s.ok?' ok':''}${s.u?' wu':''}"><button type="button" class="n241" data-w231="wu2" data-xi="${xi}" data-si="${si}" title="눌러서 워밍업 세트로 바꾸기" aria-label="${si+1}세트 워밍업 켜기·끄기">${s.u?'🔥':si+1}</button><span class="in241">${bw?`<input data-sv241="a" data-xi="${xi}" data-si="${si}" type="number" inputmode="decimal" step="any" min="0" value="${+s.a?f1(s.a):''}" placeholder="0" aria-label="${si+1}세트 추가 중량 kg">`:`<input data-sv241="w" data-xi="${xi}" data-si="${si}" type="number" inputmode="decimal" step="any" min="0" value="${f1(s.w||0)}" aria-label="${si+1}세트 무게 kg">`}</span><span class="in241"><input data-sv241="r" data-xi="${xi}" data-si="${si}" type="number" inputmode="numeric" min="0" value="${s.r||0}" aria-label="${si+1}세트 횟수"></span>${ps?`<button type="button" class="rt2241${s.rt?' on':''}" data-w231="srt2" data-xi="${xi}" data-si="${si}" aria-label="${si+1}세트 쉬는 시간 바꾸기">${mmss(restFor(x,si))}</button>`:''}${run?`<button type="button" class="ck241${s.ok?' on':''}" data-w231="sok" data-xi="${xi}" data-si="${si}" aria-label="${si+1}세트 완료">✓</button>`:`<button type="button" class="rm241" data-w231="rms2" data-xi="${xi}" data-si="${si}" aria-label="${si+1}세트 지우기">✕</button>`}</div>`).join('');
   h+=`<div class="sa241" data-w231="addset" data-xi="${xi}">＋ 세트 추가</div>${bwNote(S,x)}`;
-  if(!run)h+=`<div class="row231 rr241"><span class="mu">⏱ 쉬는 시간</span>${RTCH.map(v=>`<span class="c231${rt===v?' on':''}" data-w231="xrt" data-xi="${xi}" data-v="${v}">${mmss(v)}</span>`).join('')}<span class="c231 add${ps?' on':''}" data-w231="rsx" data-xi="${xi}">세트마다 다르게</span></div>`;
+  if(!run)h+=`<div class="row231 rr241"><span class="mu">⏱ 쉬는 시간</span>${RTCH.map(v=>`<span class="c231${rt===v?' on':''}" data-w231="xrt" data-xi="${xi}" data-v="${v}">${mmss(v)}</span>`).join('')}${RTCH.includes(rt)?'':`<span class="c231 on" data-w231="rti" data-xi="${xi}">${mmss(rt)}</span>`}${S.rti241===xi?`<span class="rti241"><input data-rti241="${xi}" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="45" aria-label="쉬는 시간 직접(초)">초 <button type="button" class="btn sm" data-w231="rtiok" data-xi="${xi}">확인</button></span>`:`<span class="c231 add" data-w231="rti" data-xi="${xi}">✎ 직접</span>`}<span class="c231 add${ps?' on':''}" data-w231="rsx" data-xi="${xi}">세트마다 다르게</span></div>`;
   return h+'</div>'}
 function planHTML(S,w){const e0=S.e,sm=sumWk(w),ps=[...new Set(w.ex.map(x=>partOf(x.n)).filter(Boolean))];
   let h=hd(`💪 ${e0?'✎ 기록 고치기':'오늘 운동'}${S.t&&!e0&&S.t.rep&&S.t.rep.f==='x'?` <small class="mu">주 ${+S.t.rep.n||2}회</small>`:''}`,'')+`<div class="wk231">${steps(S,'plan')}`;
@@ -289,7 +289,7 @@ function runHTML(S,w){if(!RUN.cx||!w.ex.some(x=>x.n===RUN.cx))RUN.cx=(w.ex.find(
   const str=isStr(x),reps=(x.s||[]).filter(s=>!s.u).reduce((a,s)=>a+(+s.r||0),0),vx=vol({ex:[x]});
   h+=`<div class="rt241"><b class="no241">${ci+1}</b> <b>${esc(x.n)}</b>${partOf(x.n)?` <i class="pt241">${esc(partOf(x.n))}</i>`:''}${isBw(x)?' <i class="bw241">맨몸</i>':''}</div>`;
   if(str)h+=`<div class="mu">종목 횟수 ${reps}회${vx?' · 볼륨 '+Math.round(vx).toLocaleString()+'kg':''}</div>`;
-  h+=`<div class="chips231 rc241">${str?`<span class="c231" data-w231="rrt" data-xi="${ci}">⏱ 휴식 ${mmss(x.rt||catRt(x.n)||restTarget())}</span>`:''}${str&&lastEx(x.n)?`<span class="c231" data-w231="same" data-xi="${ci}">↩ 지난번</span>`:''}<span class="c231" data-w231="ex" data-n="${esc(x.n)}">📊 분석</span>${ci>0?`<span class="c231" data-w231="rgo" data-xi="${ci-1}">‹ 이전</span>`:''}${ci<w.ex.length-1?`<span class="c231" data-w231="rgo" data-xi="${ci+1}">다음 ›</span>`:''}</div>`;
+  h+=`<div class="chips231 rc241">${str?`<span class="c231" data-w231="rrt" data-xi="${ci}">⏱ 휴식 ${mmss(x.rt||catRt(x.n)||restTarget())}</span>${S.rti241===ci?`<span class="rti241"><input data-rti241="${ci}" type="number" inputmode="numeric" min="5" max="900" step="5" placeholder="45" aria-label="쉬는 시간 직접(초)">초 <button type="button" class="btn sm" data-w231="rtiok" data-xi="${ci}">확인</button></span>`:`<span class="c231 add" data-w231="rti" data-xi="${ci}">✎</span>`}`:''}${str&&lastEx(x.n)?`<span class="c231" data-w231="same" data-xi="${ci}">↩ 지난번</span>`:''}<span class="c231" data-w231="ex" data-n="${esc(x.n)}">📊 분석</span>${ci>0?`<span class="c231" data-w231="rgo" data-xi="${ci-1}">‹ 이전</span>`:''}${ci<w.ex.length-1?`<span class="c231" data-w231="rgo" data-xi="${ci+1}">다음 ›</span>`:''}</div>`;
   if(RUN.ph==='rest'&&RUN.rt)h+=`<div class="rs241"><span>휴식</span><b data-t231="rest">${mmss(Math.max(0,RUN.rt-(Date.now()-RUN.pt)/1000))}</b><span class="mu">/ ${mmss(RUN.rt)}</span><button type="button" class="btn ghost sm" data-w231="rskip">건너뛰기 ›</button></div>`;
   h+=str?setTable(S,x,ci,true):`<div class="dt241">${exBlock(S,x,ci)}</div>`;
   h+=`<div class="row231" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn ghost sm" data-w231="drop">타이머 취소</button><button type="button" class="btn ghost sm" data-w231="end">■ 운동 끝</button></div>`;
@@ -317,6 +317,7 @@ function finHTML(S,w){const e0=S.e,sm=sumWk(w),pv=sheetPreview()||{};
   if(S.t&&!S.a&&!e0){const cd=cardOf231();if(cd)h+=`<div class="hint231">🃏 이 할 일은 <b>${esc(cd.name)} 카드</b>에 이어져 있지 않아 점수가 할 일 기본이고 <b>보조 영역(마음 덤)이 안 붙어요</b>. <button type="button" class="btn sm" data-w231="linkcard">🃏 ${esc(cd.name)} 카드로 기록</button></div>`}
   h+=`</div><div class="bar241">`+(e0?`<button class="btn ghost sm" data-sheet="rm">되돌리기(지우기)</button><span style="flex:1"></span><button class="btn big" data-sheet="save">저장</button>`:`<button class="btn big" data-sheet="ok">✓ 운동 기록</button>`);
   return h+'</div>'}
+function setRt241(x,v){x.rt=v;(x.s||[]).forEach(s=>delete s.rt);const ty=tyOf(x),it=catW(ty).find(z=>z.n===x.n);if(it)it.rt=v;else catW(ty).push({n:x.n,rt:v});save('config')}
 function endRest(rs){const [a,b]=RUN.rsi||[];const x=RUN.wk.ex[a],s=x&&x.s&&x.s[b];if(s)s.rs=Math.round(rs);RUN.ph='set';RUN.pt=Date.now();RUN.al=0;delete RUN.rt;persist()}
 function live(S,xi){const x=S.wk.ex[xi];if(!x)return;const c=document.querySelector(`#sheetC .pc241[data-rowid="x${xi}"] .nm241 small`);if(c)c.textContent=exLine(x);
   const sm=sumWk(S.wk),v=$('vol241');if(v)v.innerHTML=Math.round(sm.vol).toLocaleString()+'<small> kg</small>';const t=$('sct241');if(t)t.textContent=sm.st?'세트 '+sm.st+'개':''}
@@ -352,12 +353,13 @@ function cmd(b){
   else if(c==='cp241'){const s=sess231().slice(-8).reverse()[+b.dataset.i];if(s){w.ex=cl(s.w.ex||[]).map(z=>{(z.s||[]).forEach(t=>{delete t.ok;delete t.d;delete t.rs});delete z.ok;if(z.seg)z.seg.forEach(g=>{g.km=0;delete g.pc;delete g.pm;delete g.hr});delete z.wt;return z});S.v241='plan';toast('↩ '+(+s.k.slice(5,7))+'월 '+(+s.k.slice(8))+'일 운동을 불러왔어요')}}
   else if(c==='op'){S.op241=S.op241===xi?null:xi;S.xm241=null}
   else if(c==='xm'){S.xm241=S.xm241===xi?null:xi}
-  else if(c==='bw'){if(x){const on=!isBw(x);if(on){x.bw=1;(x.s||[]).forEach(s=>{s.a=0})}else{delete x.bw;delete x.bwk;(x.s||[]).forEach(s=>{s.w=+s.a||0;delete s.a})}
+  else if(c==='bw'){if(x){const on=!isBw(x);if(on){x.bw=1;(x.s||[]).forEach(s=>{s.a=0})}else{delete x.bw;delete x.bwk;(x.s||[]).forEach(s=>{s.w=+s.a||5;delete s.a})}
       const ty=tyOf(x),it=catW(ty).find(z=>z.n===x.n);if(it)it.bw=on?1:0;else catW(ty).push({n:x.n,bw:on?1:0});save('config');toast(on?'🏋 맨몸 운동 — 그날 체중이 중량으로 들어가요':'맨몸 운동을 껐어요');S.xm241=null}}
   else if(c==='wu2'){const z=x&&x.s[+b.dataset.si];if(z){if(z.u)delete z.u;else z.u=1}}
   else if(c==='rms2'){if(x)x.s.splice(+b.dataset.si,1)}
-  else if(c==='xrt'||c==='rrt'){if(x){let v=+b.dataset.v;if(c==='rrt'){const cur=x.rt||catRt(x.n)||restTarget(),i=RTCH.indexOf(cur);v=RTCH[(i+1)%RTCH.length]}
-      x.rt=v;(x.s||[]).forEach(s=>delete s.rt);const ty=tyOf(x),it=catW(ty).find(z=>z.n===x.n);if(it)it.rt=v;else catW(ty).push({n:x.n,rt:v});save('config')}}
+  else if(c==='xrt'||c==='rrt'){if(x){let v=+b.dataset.v;if(c==='rrt'){const cur=x.rt||catRt(x.n)||restTarget(),L=[...new Set([...RTCH,cur])].sort((a,b)=>a-b),i=L.indexOf(cur);v=L[(i+1)%L.length]}setRt241(x,v)}}
+  else if(c==='rti'){S.rti241=S.rti241===xi?null:xi;setTimeout(()=>{const i=document.querySelector('[data-rti241]');if(i)i.focus()},30)}
+  else if(c==='rtiok'){const i=document.querySelector(`[data-rti241="${xi}"]`),v=Math.round(+(i&&i.value));if(x&&v>=5&&v<=900){setRt241(x,v);S.rti241=null}else if(i&&i.value)toast('5초~900초 사이로 적어 주세요');else S.rti241=null}
   else if(c==='rsx'){if(S.rsx241===xi||(x&&(x.s||[]).some(s=>s.rt))){S.rsx241=null;if(x)(x.s||[]).forEach(s=>delete s.rt)}else S.rsx241=xi}
   else if(c==='srt2'){const si=+b.dataset.si,z=x&&x.s[si];if(z){const cur=restFor(x,si),i=RTCH.indexOf(cur);z.rt=RTCH[(i+1)%RTCH.length];if(z.rt===(x.rt||catRt(x.n)||restTarget()))delete z.rt}}
   else if(c==='sok'){const z=x&&x.s[+b.dataset.si];if(z){if(z.ok)delete z.ok;else z.ok=1}}
@@ -376,7 +378,7 @@ function cmd(b){
   else if(c==='newok'){const n=(($('wk231n')||{}).value||'').trim(),ty=b.dataset.k;if(n){if(!catItem(ty,n)){catW(ty).push({n});save('config')}prefill(ensureEx(w,n,ty))}S.newex=null}
   else if(c==='rmx'){const n=x&&x.n;w.ex.splice(xi,1);if(RUN&&RUN.cx===n)RUN.cx=(w.ex[0]||{}).n||'';S.sel=null;S.op241=null;S.xm241=null}
   else if(c==='sel'){S.sel=[xi,+b.dataset.si];if(RUN&&x)RUN.cx=x.n}
-  else if(c==='addset'){const p=x.s[x.s.length-1]||(lastEx(x.n)||{s:[]}).s[0]||{w:20,r:10};x.s.push({w:p.w||0,r:p.r||0,...(+p.a?{a:+p.a}:{})});S.sel=[xi,x.s.length-1]}
+  else if(c==='addset'){const p=x.s[x.s.length-1]||(lastEx(x.n)||{s:[]}).s[0]||{w:isBw(x)?0:5,r:10};x.s.push({w:p.w||0,r:p.r||0,...(+p.a?{a:+p.a}:{})});S.sel=[xi,x.s.length-1]}
   else if(c==='same'){const l=lastEx(x.n);if(l)x.s=l.s.map(s=>({w:s.w,r:s.r,...(s.u?{u:1}:{}),...(+s.a?{a:+s.a}:{})}))}
   else if(c==='rmset'&&S.sel){const xx=w.ex[S.sel[0]];if(xx){xx.s.splice(S.sel[1],1)}S.sel=null}
   else if(c==='adj'){const k=b.dataset.k,d=+b.dataset.d;
@@ -391,7 +393,7 @@ function cmd(b){
   else if(c==='start'){RUN={t0:Date.now(),ph:'idle',pt:Date.now(),cx:(w.ex[0]||{}).n||'',wk:w,tid:S.t&&S.t.id||null,aid:S.a&&S.a.id||null}}
   else if(c==='setgo'){if(!RUN)return;if(!RUN.cx){const n=(w.ex[0]||{}).n||'운동';ensureEx(w,n);RUN.cx=n}
     if(RUN.ph==='rest'){const l=lastSet();if(l)l.rs=Math.round((Date.now()-RUN.pt)/1000)}RUN.ph='set';RUN.pt=Date.now();RUN.al=0}
-  else if(c==='setend'){if(!RUN)return;const x2=ensureEx(w,RUN.cx||'운동'),p=x2.s[x2.s.length-1]||(lastEx(x2.n)||{s:[]}).s[0]||{w:20,r:10};
+  else if(c==='setend'){if(!RUN)return;const x2=ensureEx(w,RUN.cx||'운동'),p=x2.s[x2.s.length-1]||(lastEx(x2.n)||{s:[]}).s[0]||{w:5,r:10};
     x2.s.push({w:p.w||0,r:p.r||0,d:Math.round((Date.now()-RUN.pt)/1000)});S.sel=[w.ex.indexOf(x2),x2.s.length-1];RUN.ph='rest';RUN.pt=Date.now();RUN.al=0}
   else if(c==='end'){if(!RUN)return;if(RUN.ph==='rest'){const l=lastSet();if(l)l.rs=Math.round((Date.now()-RUN.pt)/1000)}
     w.dur=Math.max(1,Math.round((Date.now()-RUN.t0)/60000));w.dm=1;const d=new Date(RUN.t0);w.st=pad(d.getHours())+':'+pad(d.getMinutes());RUN=null;S.v241='fin';toast('⏱ 운동 끝 · '+w.dur+'분')}
@@ -631,7 +633,7 @@ addEventListener('input',ev=>{const t=ev.target;if(!t)return;const S=sheetCtx;
   else if(t.id==='wk231dur'){const v=Math.round(+t.value);if(v>=1){S.wk.dur=Math.min(600,v);S.wk.dm=1}}
   else if(t.id!=='sxNote')return;
   draftSave(S)},true);
-document.addEventListener('keydown',ev=>{const t=ev.target;if(ev.key==='Enter'&&t&&t.id==='q241'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();const a=[...document.querySelectorAll('#sheetC .pk241[data-q]')].find(r=>getComputedStyle(r).display!=='none')||document.querySelector('#sheetC .qa241:not([hidden])');if(a)a.click()}},true);
+document.addEventListener('keydown',ev=>{const t=ev.target;if(ev.key==='Enter'&&t&&t.dataset&&t.dataset.rti241!=null&&!ev.isComposing){ev.preventDefault();ev.stopPropagation();const b=document.querySelector(`[data-w231=rtiok][data-xi="${t.dataset.rti241}"]`);if(b)b.click();return}if(ev.key==='Enter'&&t&&t.id==='q241'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();const a=[...document.querySelectorAll('#sheetC .pk241[data-q]')].find(r=>getComputedStyle(r).display!=='none')||document.querySelector('#sheetC .qa241:not([hidden])');if(a)a.click()}},true);
 dndEnd=(function(prev){return function(x,y){
   const d=DND&&DND.drop;
   if(d&&d.type==='reorder'&&d.col==='wk241'){const id=String(DND.id||'');dndAbort();const S=sheetCtx;if(!S||!S.wk)return;const L=S.wk.ex,i0=+id.slice(1);if(!L[i0])return;
@@ -721,6 +723,7 @@ st.textContent+=`
 .stb241.run .sr241{padding:6px 0}.stb241.run .in241 input{font-size:19px;border-color:transparent;background:transparent}.sr241.cur{background:rgba(91,99,214,.09);box-shadow:inset 3px 0 0 var(--accent)}.sr241.cur .in241 input{color:var(--accent);font-size:24px}.sr241.ok .in241 input{opacity:.55}
 .stb241.nokg .sr241{grid-template-columns:44px 1fr 40px}.stb241.nokg .sr241>span:nth-child(2){display:none}
 .stb241.ps .sr241{grid-template-columns:40px 1fr 1fr 52px 30px}.rt2241{border:1px solid var(--line);background:transparent;border-radius:8px;font-size:11.5px;padding:6px 0;color:var(--muted);cursor:pointer;font-variant-numeric:tabular-nums}.rt2241.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.rti241{display:inline-flex;align-items:center;gap:4px;font-size:12.5px}.rti241 input{width:58px;border:1.5px solid var(--accent);border-radius:9px;padding:5px 4px;text-align:center;font:inherit;font-weight:700;background:transparent;color:inherit}
 .sa241{margin-top:6px;border:1.5px dashed var(--line);border-radius:10px;text-align:center;padding:9px;color:var(--accent);font-weight:700;cursor:pointer;font-size:13.5px}.bwn241{margin-top:6px}.rr241 .c231{font-size:12px;padding:4px 9px}
 .tm241{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--accent);cursor:pointer;margin-bottom:6px}.tm241 b{font-size:18px;font-variant-numeric:tabular-nums}.tm241 .mu{margin-left:auto}
 .rh241{font-size:22px!important;font-variant-numeric:tabular-nums;flex:1;text-align:center}.pb241{display:flex;gap:5px;margin:2px 0 12px}.pb241 i{flex:1;height:5px;border-radius:3px;background:var(--line);cursor:pointer}.pb241 i.ok{background:color-mix(in srgb,var(--accent) 45%,transparent)}.pb241 i.on{background:var(--accent);height:7px}
