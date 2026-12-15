@@ -33,6 +33,7 @@ with sync_playwright() as pw:
     pg.evaluate("""()=>{sheetCtx=null;const t=newTask({title:'운동',due:dateKey()});t.status=0;t.rep={f:'x',n:3};saveTask(t);window.__t=t.id;location.hash='home';render()}""");pg.wait_for_timeout(600)
     pg.evaluate("()=>completeTask(TASKS[__t],{})");pg.wait_for_timeout(500)
     ok(pg.evaluate("()=>!!TASKS[__t].aid")==True,nm+' 운동 할 일이 운동 카드에 자동으로 이어짐')
+    pg.evaluate("()=>{sheetCtx.v241='fin';__wk231.draw231()}");pg.wait_for_timeout(100)   # v13.178: 미리보기는 마무리 화면
     ok(pg.evaluate("()=>/마음/.test(document.getElementById('sxPrev').innerText)"),nm+' 기록 창 미리보기에 마음 덤')
     closepops(pg);pg.evaluate("()=>document.querySelector('[data-sheet=ok]').click()");pg.wait_for_timeout(900)
     ok(pg.evaluate("()=>{const e=curDay().entries.find(x=>x.tid===__t);return e&&e.area==='body'&&e.cond>0&&Array.isArray(e.ar2s)&&e.ar2s[0].a==='mind'}"),nm+' 새 기록에 몸 점수+마음 덤')

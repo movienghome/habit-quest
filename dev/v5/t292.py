@@ -10,6 +10,10 @@ LAPS="""5:00 0.40 12'30 98
 1:30 0.12 12'30 128
 3:00 0.45 6'40 152
 5:00 0.38 13'10 105"""
+def V(pg,v,ty=None,src=None):
+    pg.evaluate("([v,ty,src])=>{sheetCtx.v241=v;if(ty)sheetCtx.pty241=ty;if(src)sheetCtx.src241=src;sheetCtx.op241=null;__wk231.draw231()}",[v,ty,src]);pg.wait_for_timeout(100)
+def OP(pg,n):
+    pg.evaluate("(n)=>{sheetCtx.v241='plan';sheetCtx.op241=sheetCtx.wk.ex.findIndex(x=>x.n===n);__wk231.draw231()}",n);pg.wait_for_timeout(100)
 with sync_playwright() as pw:
   for W,H,nm in ((390,800,'폰'),(1400,900,'PC')):
     b,pg=run(pw,W,H);closepops(pg)
@@ -18,8 +22,8 @@ with sync_playwright() as pw:
       const t=newTask({title:'운동',due:dateKey()});t.status=0;t.aid=a.id;t.rep={f:'x',n:3};saveTask(t);window.__ex=t.id;location.hash='home';render()}""")
     pg.wait_for_timeout(500)
     pg.evaluate("()=>{sheetCtx=null;completeTask(TASKS[window.__ex],{})}");pg.wait_for_timeout(400)
-    pg.click('[data-w231=ty][data-k=s]');pg.click('[data-w231=ty][data-k=c]');pg.wait_for_timeout(100)
-    pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(150)
+    V(pg,'pick','c')
+    pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(150);OP(pg,'러닝')
     ok(pg.evaluate("()=>!!document.querySelector('[data-w231=sgon]')"),nm+' 러닝에 `구간으로 기록` 단추')
     pg.click('[data-w231=sgon]');pg.wait_for_timeout(150)
     # 붙여넣기
@@ -50,12 +54,12 @@ with sync_playwright() as pw:
     ok(pg.evaluate("()=>{const w=sheetCtx.wk.ex.find(e=>e.n==='러닝').wt;return w&&w.km===3.46&&w.pc===520}"),nm+' 워치 전체값(거리·평균 페이스)')
     # 구간 되돌려 저장 — 붙여넣기 다시
     pg.click('[data-w231=sgpaste]');pg.fill('#wk231paste',LAPS);pg.click('[data-w231=sgpok]');pg.wait_for_timeout(150)
-    pg.click('[data-w231=exn][data-n=스쿼트]');pg.click('[data-w231=addset]');pg.wait_for_timeout(100)
+    V(pg,'pick','s');pg.click('[data-w231=exn][data-n=스쿼트]');pg.wait_for_timeout(100);V(pg,'plan')
     # 루틴 저장
     pg.click('[data-w231=rtnew]');pg.fill('#wk231rn','하체+러닝');pg.click('[data-w231=rtsave]');pg.wait_for_timeout(200)
     ok(pg.evaluate("()=>C.wk231r&&C.wk231r[0].n==='하체+러닝'&&C.wk231r[0].ex.length===2")==True,nm+' 루틴 저장')
     pg.screenshot(path=f'/tmp/t292-run-{nm}.png')
-    pg.click('[data-sheet=ok]');pg.wait_for_timeout(1200)
+    V(pg,'fin');pg.click('[data-sheet=ok]');pg.wait_for_timeout(1200)
     e=pg.evaluate("()=>curDay().entries.find(x=>x.wk231)")
     rn=[z for z in e['wk231']['ex'] if z['n']=='러닝'][0]
     ok(len(rn['seg'])==5 and rn['km']>1.7 and rn.get('wt',{}).get('km')==3.46,nm+' 저장된 기록에 구간·워치값',len(rn['seg']))
@@ -67,7 +71,8 @@ with sync_playwright() as pw:
     pg.screenshot(path=f'/tmp/t292-day-{nm}.png')
     # 새 기록: 루틴 불러오기 + 프로그램 복사(회차 +1)
     pg.evaluate("()=>{closeSheet();sheetCtx=null;const t=newTask({title:'운동',due:dateKey()});t.status=0;t.aid='ex231';t.rep={f:'x',n:3};saveTask(t);completeTask(t,{})}");pg.wait_for_timeout(400)
-    ok(pg.evaluate("()=>!!document.querySelector('[data-w231=rtload]')"),nm+' 새 기록 창에 내 루틴 칩')
+    V(pg,'pick',None,'rt')
+    ok(pg.evaluate("()=>!!document.querySelector('[data-w231=rtload]')"),nm+' 새 기록 창 → 📋 내 루틴 탭')
     pg.click('[data-w231=rtload]');pg.wait_for_timeout(200)
     w=pg.evaluate("()=>sheetCtx.wk")
     ok([z['n'] for z in w['ex']]==['러닝','스쿼트'] or sorted(z['n'] for z in w['ex'])==['러닝','스쿼트'],nm+' 루틴 불러오기(종목·세트)',[z['n'] for z in w['ex']])

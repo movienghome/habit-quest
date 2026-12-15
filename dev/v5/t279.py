@@ -1,10 +1,14 @@
-# v13.145 시험 — 운동 기록 창(종류·시간·강도·종목·세트·타이머)·저장·달력·통계 (w231)
+# v13.145 시험 (v13.178 새 흐름: 고르기→계획→진행→마무리에 맞춤) — 운동 기록 창(종류·시간·강도·종목·세트·타이머)·저장·달력·통계 (w231)
 exec(open('h61.py').read())
 URL=os.environ.get('HQURL',URL)
 FAILS=[]
 def ok(c,msg,extra=''):
     print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
     if not c:FAILS.append(msg)
+def V(pg,v,ty=None):
+    pg.evaluate("([v,ty])=>{sheetCtx.v241=v;if(ty)sheetCtx.pty241=ty;sheetCtx.op241=null;__wk231.draw231()}",[v,ty]);pg.wait_for_timeout(100)
+def OP(pg,n):
+    pg.evaluate("(n)=>{sheetCtx.v241='plan';sheetCtx.op241=sheetCtx.wk.ex.findIndex(x=>x.n===n);__wk231.draw231()}",n);pg.wait_for_timeout(100)
 with sync_playwright() as pw:
   for W,H,nm in ((390,800,'폰'),(1400,900,'PC')):
     b,pg=run(pw,W,H);closepops(pg)
@@ -16,28 +20,21 @@ with sync_playwright() as pw:
     # 1) ○ → 운동 기록 창
     pg.evaluate("()=>{sheetCtx=null;completeTask(TASKS[window.__ex],{})}");pg.wait_for_timeout(400)
     ok(pg.evaluate("()=>!!document.querySelector('#sheetC .wk231')"),nm+' 운동 기록 창이 뜸')
-    ok(pg.evaluate("()=>!/타이머로 하기<\\/button>/.test(document.querySelector('#sheetC').innerHTML.replace(/<small[^>]*>.*?<\\/small>/g,''))||!!document.querySelector('[data-w231=start]')"),nm+' 기본 타이머 단추 대신 새 타이머')
-    # 2) 종류·종목·세트
-    pg.click('[data-w231=ty][data-k=c]');pg.click('[data-w231=exn][data-n=스쿼트]');pg.wait_for_timeout(150)
-    pg.click('[data-w231=addset]');pg.wait_for_timeout(150)
-    pg.click('[data-w231=adj][data-k=w][data-d="2.5"]');pg.click('[data-w231=adj][data-k=r][data-d="1"]');pg.wait_for_timeout(150)
-    pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(150)
-    pg.click('[data-w231=adj][data-k=km][data-d="1"]');pg.wait_for_timeout(150)
-    ok(pg.evaluate("()=>sheetCtx.wk.ex.length===2&&sheetCtx.wk.ex[0].s.length===1&&sheetCtx.wk.ex[1].km>0"),nm+' 종목·세트·거리 담김',pg.evaluate("()=>JSON.stringify(sheetCtx.wk)"))
-    # 3) 타이머: 시작→세트 시작→끝→휴식→다음
-    pg.click('[data-w231=start]');pg.wait_for_timeout(200)
-    pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(100)   # 러닝 빼기(현재 종목 변경)
-    pg.click('[data-w231=exn][data-n=스쿼트]') if False else None
-    pg.click('[data-w231=exn][data-n=스쿼트]');pg.wait_for_timeout(100);pg.click('[data-w231=exn][data-n=스쿼트]');pg.wait_for_timeout(100)
-    pg.click('[data-w231=setgo]');pg.wait_for_timeout(1300)
-    pg.click('[data-w231=setend]');pg.wait_for_timeout(1200)
-    pg.click('[data-w231=setgo]');pg.wait_for_timeout(300)
-    pg.click('[data-w231=setend]');pg.wait_for_timeout(300)
-    pg.click('[data-w231=end]');pg.wait_for_timeout(300)
-    w=pg.evaluate("()=>sheetCtx.wk");print(w)
+    # 2) 종목 고르기 → 계획(세트·거리)
+    V(pg,'pick','s');pg.click('[data-w231=exn][data-n=스쿼트]');pg.wait_for_timeout(150)
+    V(pg,'pick','c');pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(150)
+    OP(pg,'러닝');pg.click('[data-w231=adj][data-k=km][data-d="1"]');pg.wait_for_timeout(150)
+    ok(pg.evaluate("()=>sheetCtx.wk.ex.length===2&&sheetCtx.wk.ex[0].s.length===3&&sheetCtx.wk.ex[1].km>0"),nm+' 종목·세트(미리 3세트)·거리 담김',pg.evaluate("()=>JSON.stringify(sheetCtx.wk)"))
+    # 3) 타이머: 운동 시작 → 1세트 완료 → 휴식 → 건너뛰기 → 2세트 완료 → 운동 끝
+    V(pg,'plan');pg.click('.bar241 [data-w231=v][data-k=run]');pg.wait_for_timeout(1300)
+    pg.click('[data-w231=sdone]');pg.wait_for_timeout(1200)
+    pg.click('[data-w231=rskip]');pg.wait_for_timeout(300)
+    pg.click('[data-w231=sdone]');pg.wait_for_timeout(300)
+    pg.click('.row231 [data-w231=end]');pg.wait_for_timeout(300)
+    w=pg.evaluate("()=>sheetCtx.wk")
     ex=[x for x in w['ex'] if x['n']=='스쿼트'][0]
     ok(len(ex['s'])>=2 and any(s.get('d') for s in ex['s']) and any(s.get('rs') for s in ex['s']),nm+' 세트 시간·휴식 기록',ex)
-    ok(w.get('dur',0)>=1 and w.get('st'),nm+' 총 시간·시작 시각',w.get('dur'))
+    ok(w.get('dur',0)>=1 and w.get('st') and pg.evaluate("()=>sheetCtx.v241")=='fin',nm+' 총 시간·시작 시각 · 마무리 화면',w.get('dur'))
     pg.screenshot(path=f'/tmp/t279-sheet-{nm}.png')
     # 4) 저장
     pg.click('[data-sheet=ok]');pg.wait_for_timeout(600)
@@ -46,7 +43,7 @@ with sync_playwright() as pw:
     # 5) 고치기
     pg.evaluate("(id)=>{sheetCtx=null;openDoneSheet({edit:{date:dateKey(),id}})}",e['id']);pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>!!document.querySelector('#sheetC .wk231')&&sheetCtx.wk.ex.length>0"),nm+' 고치기도 운동 창')
-    pg.click('[data-w231=rpe][data-k="3"]');pg.click('[data-sheet=save]');pg.wait_for_timeout(500)
+    V(pg,'fin');pg.click('[data-w231=rpe][data-k="3"]');pg.click('[data-sheet=save]');pg.wait_for_timeout(500)
     ok(pg.evaluate("()=>curDay().entries.find(x=>x.wk231).wk231.r7===3"),nm+' 고친 강도 저장')
     # 6) 지난 날 기록 추가 + 몸 화면 달력·통계
     pg.evaluate("""()=>{const k=addDays(dateKey(),-3);const d=dayOf(k);d.entries=d.entries||[];
