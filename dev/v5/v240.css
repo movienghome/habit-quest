@@ -1,0 +1,7 @@
+details.bn240{margin:6px 0;font-size:13px}
+details.bn240>summary{cursor:pointer;list-style:none;padding:4px 2px;color:var(--muted,#6b7280)}
+details.bn240>summary::-webkit-details-marker{display:none}
+details.bn240 .s240{margin:0 4px;font-size:12px;opacity:.85}
+details.bn240 .g240{padding:4px 2px 6px}
+details.bn240 .r240{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}
+details.bn240 .r240 input{width:54px;padding:4px 6px;border:1px solid var(--line,#d9dde3);border-radius:8px;font:inherit;background:transparent;color:inherit}
