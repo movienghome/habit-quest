@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.178</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.179</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13178a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13179a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3732,6 +3732,10 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 .pk190 .st190{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden}
 .pk190 .st190 button{color:var(--accent);font-weight:800;font-size:15px;padding:1px 9px;min-width:26px}
 .pk190 .st190 button[data-qd]{border-left:1px solid var(--accent);border-radius:0;font-size:13px}
+.pk190 .st190 .un{border-right:1px solid var(--accent);border-radius:0;font-size:12px;min-width:30px;background:var(--panel)}
+.pk190 .st190 .gi190{width:54px;border:0;background:transparent;text-align:center;font-weight:800;font-size:14px;color:var(--ink);padding:1px 0;-moz-appearance:textfield}
+.pk190 .st190 .gi190::-webkit-outer-spin-button,.pk190 .st190 .gi190::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pk190 .st190 .gu{font-weight:800;font-size:12px;margin-right:2px}
 .pk190 .st190 em{font-style:normal;min-width:16px;text-align:center;font-weight:800}
 .pk190 .tg190{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:5px 7px;background:var(--panel2)}
 .pk190 .tg190 b{font-size:12.5px;margin-right:2px}
@@ -3748,6 +3752,7 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 #mn238 .bs238{display:flex;gap:5px;align-items:flex-end;height:54px}
 #mn238 .bs238 span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;height:100%}
 #mn238 .bs238 i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:0}
+#mn238 .gs238 i{background:var(--ink);opacity:.55}
 #mn238 .bs238 em{font-style:normal;font-size:10.5px;color:var(--muted)}
 #mn238 .l238{max-height:420px;overflow:auto}
 
@@ -25091,7 +25096,7 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 (function(){
 const SPL=/\s*[\/,·]\s*/;
 function favs(n){const c=ml80cfg(),cnt={},last={};
-  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim().replace(/\s*×\s*\d{1,2}$/,'')).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
+  Object.keys(c.menu).sort().forEach(k=>{const m=c.menu[k]||{};Object.keys(m).forEach(s=>String(m[s]||'').split(SPL).map(x=>x.trim().replace(/\s*×\s*(?:\d{1,4}(?:\.\d)?\s*g|\d{1,2})$/i,'')).filter(Boolean).forEach(x=>{cnt[x]=(cnt[x]||0)+1;last[x]=k}))});
   return Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||(last[b]>last[a]?1:last[b]<last[a]?-1:0)).slice(0,n||12)}
 window.favs188=favs;
 window.dl188=function(){return `<datalist id="m188dl">${favs(40).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`};
@@ -25352,8 +25357,10 @@ function mc(){if(!Array.isArray(C.mc190)||!C.mc190.length){C.mc190=JSON.parse(JS
 const PK={cat:null,q:'',ed:0,key:''};
 const SPL=/\s*[\/,·]\s*/,parts=v=>String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean);
 /* v13.170: 수량 — 메뉴 글자 뒤에 ' ×2'를 붙여 저장(기록용, 점수와 무관). 1은 표시 안 함. 메뉴 이름을 비교·세는 코드는 qb190(이름)을 쓸 것 */
-const QRE=/\s*×\s*(\d{1,2})$/,qb190=x=>String(x||'').replace(QRE,'').trim(),qn190=x=>{const m=QRE.exec(String(x||''));return m?Math.max(1,+m[1]):1},qj190=(b,q)=>q>1?b+' ×'+q:b;
-window.qb190=qb190;window.qn190=qn190;
+const QRE=/\s*×\s*(\d{1,2})$/,GRE=/\s*×\s*(\d{1,4}(?:\.\d)?)\s*g$/i,qb190=x=>String(x||'').replace(GRE,'').replace(QRE,'').trim(),qn190=x=>{const m=QRE.exec(String(x||''));return m?Math.max(1,+m[1]):1},qj190=(b,q)=>q>1?b+' ×'+q:b;
+/* v13.179: 중량 — 같은 자리에 ' ×50g'(개수 ×n과 둘 중 하나). qg190(x)=그램(없으면 0) · qjg190(이름,g) · 이름만 필요하면 qb190(수량·중량 둘 다 뺌) */
+const qg190=x=>{const m=GRE.exec(String(x||''));return m?Math.max(0,+m[1]):0},qjg190=(b,g)=>g>0?b+' ×'+(Math.round(g*10)/10)+'g':b,gfmt190=g=>g>=1000?(Math.round(g/100)/10)+'kg':(Math.round(g*10)/10)+'g';
+window.qb190=qb190;window.qn190=qn190;window.qg190=qg190;window.gfmt190=gfmt190;
 let UC={t:0,m:{}};function usage190(){const n=Date.now();if(n-UC.t<4000)return UC.m;const m={};Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{const b=qb190(y);m[b]=(m[b]||0)+1})));UC={t:n,m};return m}
 function recent(){const all=new Set(mc().flatMap(c=>c.items));let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
   Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{y=qb190(y);if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
@@ -25374,7 +25381,7 @@ function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
   const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
   const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
-    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}</span>${op?`<span class="st190"><button type="button" data-qm="1" aria-label="${esb(b)} 하나 줄이기">−</button><em>${q}</em><button type="button" data-qp="1" aria-label="${esb(b)} 하나 늘리기">＋</button><button type="button" data-qd="1" aria-label="수량 정하기 끝">✓</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
+    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),g=qg190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1||g?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}${g&&!op?` <b class="qx">×${esb(gfmt190(g))}</b>`:''}</span>${op?`<span class="st190${g?' g':''}"><button type="button" data-qu="1" class="un" aria-label="${g?'개수로 바꾸기':'중량(g)으로 바꾸기'}" title="${g?'개수로':'g(중량)으로'}">${g?'g':'개'}</button><button type="button" data-qm="1" aria-label="${esb(b)} 줄이기">−</button>${g?`<input type="number" class="gi190" data-gi="1" inputmode="decimal" min="1" max="9999" step="1" value="${g}" aria-label="${esb(b)} 중량(그램)"><span class="gu">g</span>`:`<em>${q}</em>`}<button type="button" data-qp="1" aria-label="${esb(b)} 늘리기">＋</button><button type="button" data-qd="1" aria-label="수량 정하기 끝">✓</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
     return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
   const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.some(y=>qb190(y)===x))};
@@ -25414,7 +25421,10 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
   if(b.dataset.qd){PK.qe=null;pkRepaint(w,i);return}
   if(b.dataset.tgx){PK.tg=null;pkRepaint(w,i);return}
+  if(b.dataset.qu){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;   // 개 ↔ g 바꾸기(g로 바꾸면 100g에서 시작)
+    if(s){const j=s.items.indexOf(old);if(j>=0){const nv=qg190(old)?qb190(old):qjg190(qb190(old),100);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.qm||b.dataset.qp){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
+    if(s&&qg190(old)){const j=s.items.indexOf(old);if(j>=0){const g=Math.min(9999,Math.max(1,qg190(old)+(b.dataset.qp?10:-10))),nv=qjg190(qb190(old),g);s.items[j]=nv;PK.qe=s.id+'|'+nv}pkSave(w,i,secs);return}
     if(s){const j=s.items.indexOf(old);if(j>=0){const q=Math.min(99,Math.max(1,qn190(old)+(b.dataset.qp?1:-1))),nv=qj190(qb190(old),q);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
@@ -25427,6 +25437,10 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
     const secs=secsOf(mkey(w.dataset.pk190),val);let s=secs.find(z=>z.id===PK.cat);if(!s){s={id:PK.cat,n:pkCat(PK.cat),items:[]};secs.push(s)}if(!s.items.includes(x))s.items.push(x);
     PK.q='';PK.focus=1;PK.tg=x;pkSave(w,i,secs);toast(`'${x}' → ${pkCat(PK.cat)} · 다른 코스에도 쓰려면 아래 꼬리표를 켜요`);return}
 },true);
+addEventListener('change',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-gi]'))return;e.stopPropagation();   // g 직접 입력 — 칸을 벗어나면(또는 Enter) 저장
+  const sp=T.closest('[data-pkr]'),{w,i}=pkTarget(T);if(!sp||!w)return;const secs=secsOf(mkey(w.dataset.pk190),i?i.value:''),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
+  if(s){const j=s.items.indexOf(old);if(j>=0){const g=Math.min(9999,Math.max(1,Math.round((parseFloat(T.value)||0)*10)/10||qg190(old)||100)),nv=qjg190(qb190(old),g);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs)},true);
+addEventListener('keydown',e=>{const T=e.target;if(e.key==='Enter'&&T&&T.matches&&T.matches('.pk190 [data-gi]')){e.preventDefault();T.blur()}},true);
 // 칩을 끌어 다른 구역에 놓기(마우스는 칩 아무 데나·터치는 ⠿ 손잡이) — 이 끼니만 바뀜
 let DR=null;
 function drOff(){document.querySelectorAll('.pk190 .sec190.drop,.pk190 .fold190 .drop').forEach(r=>r.classList.remove('drop'))}
@@ -29331,27 +29345,31 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!(sheetCtx&&she
 })();
 
 /* ================= v13.170 (w238): 🍴 메뉴별 통계 — 돌아보기 → ⚖ 몸 기록 → `📈 먹기·잠·움직임` 바로 밑 `#mn238`
-   끼니 기록(`DAYS[k].ml190[]` — x.m 끼니 · x.t 시각 · x.mn 메뉴 글자 `a ×2 / b`)을 메뉴 이름(수량 ×n 뺀 `qb190`)으로 세어 보여 줌.
+   끼니 기록(`DAYS[k].ml190[]` — x.m 끼니 · x.t 시각 · x.mn 메뉴 글자 `a ×2 / b ×50g`)을 메뉴 이름(수량 ×n·중량 ×50g 뺀 `qb190`)으로 세어 보여 줌.
    기간 칩(4주·12주·전체) · 많이 먹은 순 줄(주당 횟수·총 횟수·끼니 분포 이모지) · 줄을 누르면 최근 8주 막대·잘 먹는 시간대·수량 합계. 읽기만 함(점수·저장 없음). */
 (function(){
 const SI={b:'🥚',l:'🥗',s:'🧃',d:'🍛'},SN={b:'아침',l:'점심',s:'간식',d:'저녁'},SPL=/\s*[\/,·]\s*/;
 let PER=12,OPEN=null,Q='';
-const base=x=>typeof qb190==='function'?qb190(x):String(x).replace(/\s*×\s*\d{1,2}$/,'').trim();
+const base=x=>typeof qb190==='function'?qb190(x):String(x).replace(/\s*×\s*(?:\d{1,4}(?:\.\d)?\s*g|\d{1,2})$/i,'').trim();
+const gram=x=>typeof qg190==='function'?qg190(x):0;   // v13.179: 중량 ×50g
 const qty=x=>{const m=/×\s*(\d{1,2})$/.exec(String(x||'').trim());return m?Math.max(1,+m[1]):1};
 const wk=k=>{const d=new Date(k+'T12:00:00');return d.getTime()};
 function collect(){const today=dateKey(),keys=Object.keys(DAYS).filter(k=>Array.isArray(DAYS[k].ml190)&&DAYS[k].ml190.length).sort();
   const first=keys[0]||today,all=PER===0,from=all?first:addDays(today,-PER*7+1),M={};
   keys.forEach(k=>{if(k<from||k>today)return;DAYS[k].ml190.forEach(x=>{String(x.mn||'').split(SPL).map(s=>s.trim()).filter(Boolean).forEach(raw=>{
-    const b=base(raw),q=qty(raw),m=M[b]||(M[b]={n:b,c:0,qs:0,ml:{b:0,l:0,s:0,d:0},hr:{},days:{},last:''});
-    m.c++;m.qs+=q;if(m.ml[x.m]!=null)m.ml[x.m]++;const h=/^(\d{1,2}):/.exec(x.t||'');if(h)m.hr[+h[1]]=(m.hr[+h[1]]||0)+1;m.days[k]=(m.days[k]||0)+1;if(k>m.last)m.last=k})})});
+    const b=base(raw),q=qty(raw),m=M[b]||(M[b]={n:b,c:0,qs:0,g:0,gn:0,gd:{},ml:{b:0,l:0,s:0,d:0},hr:{},days:{},last:''});
+    const g=gram(raw);m.c++;m.qs+=q;if(g>0){m.g+=g;m.gn++;m.gd[k]=(m.gd[k]||0)+g}if(m.ml[x.m]!=null)m.ml[x.m]++;const h=/^(\d{1,2}):/.exec(x.t||'');if(h)m.hr[+h[1]]=(m.hr[+h[1]]||0)+1;m.days[k]=(m.days[k]||0)+1;if(k>m.last)m.last=k})})});
   const days=Math.max(7,Math.round((wk(today)-wk(from))/864e5)+1);return{M,from,today,weeks:days/7}}
 const f1=v=>(Math.round(v*10)/10).toString();
 function hourTxt(hr){const e=Object.entries(hr);if(!e.length)return '';e.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);const h=+e[0][0];return `${h<12?'오전':'오후'} ${h%12||12}시대`}
 function detail(m,st){const t=st.today,bars=[];for(let i=7;i>=0;i--){const e=addDays(t,-i*7),s=addDays(e,-6);let n=0;Object.keys(m.days).forEach(k=>{if(k>=s&&k<=e)n+=m.days[k]});bars.push(n)}
   const mx=Math.max(1,...bars);
+  const gb=[];if(m.gn){for(let i=7;i>=0;i--){const e=addDays(t,-i*7),s0=addDays(e,-6);let n=0;Object.keys(m.gd).forEach(k=>{if(k>=s0&&k<=e)n+=m.gd[k]});gb.push(n)}}
+  const gmx=Math.max(1,...gb),GF=typeof gfmt190==='function'?gfmt190:(v=>Math.round(v)+'g');
   return `<div class="dt238"><div class="tiny muted">최근 8주 · 주마다 먹은 횟수</div><div class="bs238">${bars.map((n,i)=>`<span title="${n}회"><i style="height:${Math.round(n/mx*34)+(n?3:0)}px"></i><em>${n}</em></span>`).join('')}</div>
+  ${m.gn?`<div class="tiny muted">최근 8주 · 주마다 먹은 양(중량 적은 것만)</div><div class="bs238 gs238">${gb.map(n=>`<span title="${GF(n)}"><i style="height:${Math.round(n/gmx*34)+(n?3:0)}px"></i><em>${n?GF(n).replace('kg','k'):0}</em></span>`).join('')}</div>`:''}
   <div class="tiny">${Object.keys(m.ml).filter(s=>m.ml[s]).map(s=>`${SI[s]} ${SN[s]} ${m.ml[s]}회`).join(' · ')}${hourTxt(m.hr)?` · 주로 ${hourTxt(m.hr)}`:''}</div>
-  <div class="tiny muted">${m.qs>m.c?`수량 합계 ${m.qs}개 · `:''}마지막 ${m.last.slice(5).replace('-','월 ')}일</div></div>`}
+  <div class="tiny muted">${m.gn?`⚖ 한 번에 평균 ${GF(m.g/m.gn)} · 합계 ${GF(m.g)}${m.gn<m.c?` (전체 ${m.c}회 중 ${m.gn}회에 적음)`:''} · `:''}${m.qs>m.c?`수량 합계 ${m.qs}개 · `:''}마지막 ${m.last.slice(5).replace('-','월 ')}일</div></div>`}
 function panel(){const st=collect(),list=Object.values(st.M).sort((a,b)=>b.c-a.c||(b.last>a.last?1:-1)),q=Q.trim().toLowerCase();
   const rows=list.filter(m=>!q||m.n.toLowerCase().includes(q)).map(m=>{const on=OPEN===m.n;
     return `<div class="r238${on?' on':''}"><button type="button" class="rb238" data-mn238="${esc(m.n)}" aria-expanded="${on}"><b>${esc(m.n)}</b><span class="mu238">${Object.keys(m.ml).filter(s=>m.ml[s]).map(s=>`${SI[s]}${m.ml[s]}`).join(' ')}</span><span class="nu238">주 ${f1(m.c/st.weeks)}회<small> · 총 ${m.c}</small></span></button>${on?detail(m,st):''}</div>`}).join('');

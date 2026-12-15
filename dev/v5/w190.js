@@ -176,8 +176,10 @@ function mc(){if(!Array.isArray(C.mc190)||!C.mc190.length){C.mc190=JSON.parse(JS
 const PK={cat:null,q:'',ed:0,key:''};
 const SPL=/\s*[\/,·]\s*/,parts=v=>String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean);
 /* v13.170: 수량 — 메뉴 글자 뒤에 ' ×2'를 붙여 저장(기록용, 점수와 무관). 1은 표시 안 함. 메뉴 이름을 비교·세는 코드는 qb190(이름)을 쓸 것 */
-const QRE=/\s*×\s*(\d{1,2})$/,qb190=x=>String(x||'').replace(QRE,'').trim(),qn190=x=>{const m=QRE.exec(String(x||''));return m?Math.max(1,+m[1]):1},qj190=(b,q)=>q>1?b+' ×'+q:b;
-window.qb190=qb190;window.qn190=qn190;
+const QRE=/\s*×\s*(\d{1,2})$/,GRE=/\s*×\s*(\d{1,4}(?:\.\d)?)\s*g$/i,qb190=x=>String(x||'').replace(GRE,'').replace(QRE,'').trim(),qn190=x=>{const m=QRE.exec(String(x||''));return m?Math.max(1,+m[1]):1},qj190=(b,q)=>q>1?b+' ×'+q:b;
+/* v13.179: 중량 — 같은 자리에 ' ×50g'(개수 ×n과 둘 중 하나). qg190(x)=그램(없으면 0) · qjg190(이름,g) · 이름만 필요하면 qb190(수량·중량 둘 다 뺌) */
+const qg190=x=>{const m=GRE.exec(String(x||''));return m?Math.max(0,+m[1]):0},qjg190=(b,g)=>g>0?b+' ×'+(Math.round(g*10)/10)+'g':b,gfmt190=g=>g>=1000?(Math.round(g/100)/10)+'kg':(Math.round(g*10)/10)+'g';
+window.qb190=qb190;window.qn190=qn190;window.qg190=qg190;window.gfmt190=gfmt190;
 let UC={t:0,m:{}};function usage190(){const n=Date.now();if(n-UC.t<4000)return UC.m;const m={};Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{const b=qb190(y);m[b]=(m[b]||0)+1})));UC={t:n,m};return m}
 function recent(){const all=new Set(mc().flatMap(c=>c.items));let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
   Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{y=qb190(y);if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
@@ -198,7 +200,7 @@ function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
   const foldRow=fold.length?`<div class="fold190">${fold.map(z=>`<button type="button" class="add" data-pkc="${z.id}" data-pks="${z.id}">＋ ${esb(z.n)}</button>`).join('')}</div>`:'';
   const rows=secs.filter(z=>!fold.includes(z)).map(s=>{const o=open===s.id;
-    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}</span>${op?`<span class="st190"><button type="button" data-qm="1" aria-label="${esb(b)} 하나 줄이기">−</button><em>${q}</em><button type="button" data-qp="1" aria-label="${esb(b)} 하나 늘리기">＋</button><button type="button" data-qd="1" aria-label="수량 정하기 끝">✓</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
+    const cs=s.items.map(x=>{const b=qb190(x),q=qn190(x),g=qg190(x),op=PK.qe===s.id+'|'+x;return `<span class="c${q>1||g?' q':''}${op?' qo':''}" data-pkr="${s.id}" data-pkv="${esb(x)}"><i class="h" aria-hidden="true">⠿</i><span class="nm" data-qo="1">${esb(b)}${q>1&&!op?` <b class="qx">×${q}</b>`:''}${g&&!op?` <b class="qx">×${esb(gfmt190(g))}</b>`:''}</span>${op?`<span class="st190${g?' g':''}"><button type="button" data-qu="1" class="un" aria-label="${g?'개수로 바꾸기':'중량(g)으로 바꾸기'}" title="${g?'개수로':'g(중량)으로'}">${g?'g':'개'}</button><button type="button" data-qm="1" aria-label="${esb(b)} 줄이기">−</button>${g?`<input type="number" class="gi190" data-gi="1" inputmode="decimal" min="1" max="9999" step="1" value="${g}" aria-label="${esb(b)} 중량(그램)"><span class="gu">g</span>`:`<em>${q}</em>`}<button type="button" data-qp="1" aria-label="${esb(b)} 늘리기">＋</button><button type="button" data-qd="1" aria-label="수량 정하기 끝">✓</button></span>`:''}<button type="button" data-pkd="1" aria-label="${esb(b)} 빼기">×</button></span>`}).join('');
     const tail=s.id==='etc'?'':o?`<span class="in190"><input type="search" data-pkq="1" value="${esb(PK.q)}" placeholder="🔍 이름 · 새로 등록" autocomplete="off" enterkeyhint="done"><button type="button" data-pkc="" aria-label="입력 닫기">✓</button></span>`:`<button type="button" class="add" data-pkc="${s.id}">＋ 추가</button>`;
     return `<div class="sec190${o?' open':''}" data-pks="${s.id}"><div class="sn">${esb(s.n)}</div><div class="cs">${cs}${tail}</div></div>`}).join('')+foldRow;
   const inMeal=(sid,x)=>{const s=secs.find(z=>z.id===sid);return !!(s&&s.items.some(y=>qb190(y)===x))};
@@ -238,7 +240,10 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
   if(b.dataset.qd){PK.qe=null;pkRepaint(w,i);return}
   if(b.dataset.tgx){PK.tg=null;pkRepaint(w,i);return}
+  if(b.dataset.qu){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;   // 개 ↔ g 바꾸기(g로 바꾸면 100g에서 시작)
+    if(s){const j=s.items.indexOf(old);if(j>=0){const nv=qg190(old)?qb190(old):qjg190(qb190(old),100);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.qm||b.dataset.qp){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
+    if(s&&qg190(old)){const j=s.items.indexOf(old);if(j>=0){const g=Math.min(9999,Math.max(1,qg190(old)+(b.dataset.qp?10:-10))),nv=qjg190(qb190(old),g);s.items[j]=nv;PK.qe=s.id+'|'+nv}pkSave(w,i,secs);return}
     if(s){const j=s.items.indexOf(old);if(j>=0){const q=Math.min(99,Math.max(1,qn190(old)+(b.dataset.qp?1:-1))),nv=qj190(qb190(old),q);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
@@ -251,6 +256,10 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
     const secs=secsOf(mkey(w.dataset.pk190),val);let s=secs.find(z=>z.id===PK.cat);if(!s){s={id:PK.cat,n:pkCat(PK.cat),items:[]};secs.push(s)}if(!s.items.includes(x))s.items.push(x);
     PK.q='';PK.focus=1;PK.tg=x;pkSave(w,i,secs);toast(`'${x}' → ${pkCat(PK.cat)} · 다른 코스에도 쓰려면 아래 꼬리표를 켜요`);return}
 },true);
+addEventListener('change',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-gi]'))return;e.stopPropagation();   // g 직접 입력 — 칸을 벗어나면(또는 Enter) 저장
+  const sp=T.closest('[data-pkr]'),{w,i}=pkTarget(T);if(!sp||!w)return;const secs=secsOf(mkey(w.dataset.pk190),i?i.value:''),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;
+  if(s){const j=s.items.indexOf(old);if(j>=0){const g=Math.min(9999,Math.max(1,Math.round((parseFloat(T.value)||0)*10)/10||qg190(old)||100)),nv=qjg190(qb190(old),g);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs)},true);
+addEventListener('keydown',e=>{const T=e.target;if(e.key==='Enter'&&T&&T.matches&&T.matches('.pk190 [data-gi]')){e.preventDefault();T.blur()}},true);
 // 칩을 끌어 다른 구역에 놓기(마우스는 칩 아무 데나·터치는 ⠿ 손잡이) — 이 끼니만 바뀜
 let DR=null;
 function drOff(){document.querySelectorAll('.pk190 .sec190.drop,.pk190 .fold190 .drop').forEach(r=>r.classList.remove('drop'))}
