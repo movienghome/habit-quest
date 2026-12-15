@@ -12,7 +12,7 @@ function html179(){const x=calCtx132(),i=x&&$(x.id);if(!i)return '';const v=i.va
   let pre='';try{if(p)pre=String(parseChips(p)).replace(/<span\b[^>]*>([^<]*)<\/span>/g,(m,tx)=>/^\s*(📂|🧭|🧽|!)/.test(tx)?'':m)}catch(e){}
   const L=p&&p.list?C.lists.find(l=>l.id===p.list):defL179(),A=p&&p.area?C.areas.find(a=>a.id===p.area):null,P=p&&p.prio;
   const care=p&&p.care77,cl=care?(typeof care==='number'?care+'일마다':'관리'):'';
-  return pre+chip('list','📂 '+(L?esc(L.name):'목록'),!!L)+chip('care','🧽 '+(care?'✓ '+cl:'관리'),!!care)+chip('prio','❗ '+(P?(P>=5?'!!! 높음':P>=3?'!! 중간':'! 낮음'):'중요도'),!!P)+chip('area','🧭 '+(A?esc(A.name):'영역'),!!A)}
+  return pre+(p&&p.listName&&!p.list?chip('list','📂 ＋새 목록 '+esc(p.listName),true):chip('list','📂 '+(L?esc(L.name):'목록'),!!L))+chip('care','🧽 '+(care?'✓ '+cl:'관리'),!!care)+chip('prio','❗ '+(P?(P>=5?'!!! 높음':P>=3?'!! 중간':'! 낮음'):'중요도'),!!P)+chip('area','🧭 '+(A?esc(A.name):'영역'),!!A)}
 function defL179(){try{const f=fixId122();return C.lists.find(l=>l.id===f)||null}catch(e){return null}}
 function refresh179(){const o=$('c132p');if(!o||!calCtx132())return;o.innerHTML=html179()}
 addEventListener('input',e=>{const x=calCtx132();if(!x||!e.target||e.target.id!==x.id)return;refresh179()},true);
