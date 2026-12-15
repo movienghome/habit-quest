@@ -53,6 +53,9 @@ pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
 /* v13.185: 할 일에 이은 타임이라도 시작 시각이 그 할 일 ✓ 블록(`ct105`~`cdur205`, 쉬는 시간 30분 이음) 밖이면 따로 블록 — 오후 2타임·밤 2타임을 한 블록 `🍅 4`로 뭉개던 것(사용자 12/15) */
 function outside210(k,x){try{if(!x||!x.tid||!x.a)return false;const d=DAYS[k],e=d&&(d.entries||[]).find(y=>y&&y.tid===x.tid&&y.pm205&&y.ct105);if(!e)return false;
   const s0=toMin(e.ct105),e0=s0+Math.max(1,+e.cdur205||1),s=toMin(x.a);return !(s>=s0-2&&s<=e0+2)}catch(e){return false}}
+function list210(g){try{const tk=g.rows[0].tid&&TASKS[g.rows[0].tid];if(tk&&tk.list&&tk.list!=='inbox')return tk.list;
+  const a=(C.actions||[]).find(x=>x.id===g.cid)||cardOf207(g.rows[0].k);if(a&&a.area==='make')return 'atelier';
+  const nm=(a&&a.name)||g.rows[0].k,sm=Object.values(TASKS||{}).find(t=>t&&t.list&&t.list!=='inbox'&&t.title===nm);if(sm)return sm.list}catch(e){}return 'inbox'}
 function groups210(k){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1&&x.a);if(!L.length)return[];
   const withTask=new Set(L.filter(x=>x.tid).map(x=>x.k)),by={};
   L.filter(x=>x.cid&&!x.tid&&!withTask.has(x.k)).forEach(x=>{(by[x.cid]=by[x.cid]||[]).push(x)});
@@ -66,7 +69,7 @@ function groups210(k){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1&&x.a);i
     const tk=g.rows[0].tid&&TASKS[g.rows[0].tid];
     return {id:'pm210:'+g.cid+':'+a0,title:(tk&&tk.title)||(a&&a.name)||g.rows[0].k,time:a0,end:hmOf(g.end),dur:g.end-g.start,rows:g.rows}})}
 doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments);
-  try{groups210(k).forEach(g=>{out.push({t:{id:g.id,title:g.title,time:g.time,dur:g.dur,list:'inbox',status:2,doneAt:k,syn210:1},e:{t:g.end,ct105:g.time,cdur205:g.dur},once:true})})}catch(e){console.error(e)}
+  try{groups210(k).forEach(g=>{out.push({t:{id:g.id,title:g.title,time:g.time,dur:g.dur,list:list210(g),status:2,doneAt:k,syn210:1},e:{t:g.end,ct105:g.time,cdur205:g.dur},once:true})})}catch(e){console.error(e)}
   return out}})(doneBlk77);
 /* ⑤ 집중 칩 */
 function rowsOf210(k,id){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1);

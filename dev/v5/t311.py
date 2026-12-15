@@ -19,7 +19,7 @@ def go(pg,tag):
         if J(pg,"!!document.querySelector('#levelup')&&!document.querySelector('#levelup').hidden&&document.querySelector('#levelup').offsetParent!==null"):J(pg,"document.getElementById('luOk').click()");pg.wait_for_timeout(150)
     J(pg,"location.hash='home';render()");pg.wait_for_timeout(800)
     t=J(pg,"document.querySelector('#areaBars .a242 .num').innerText"),J(pg,"document.querySelector('#areaBars .s242').innerText")
-    ok(t[0]=='4/4' and '오늘 1시간 40분' in t[1],f'[{tag}] 오늘 4타임(뽀모 2 + 직접 2번)=4/4 · 100분',t)
+    ok(t[0]=='4/4 ✓' and '오늘 1시간 40분' in t[1],f'[{tag}] 오늘 4타임(뽀모 2 + 직접 2번)=4/4 · 100분',t)
     ok(J(pg,"parseFloat(document.querySelector('#areaBars .a242 .fill').style.width)")==100,f'[{tag}] 막대 100%')
     J(pg,"document.querySelector('#areaBars .a242').click()");pg.wait_for_timeout(300)
     s=J(pg,"document.querySelector('#sheetC').innerText.replace(/\\s+/g,' ')")

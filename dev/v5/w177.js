@@ -22,7 +22,7 @@ function rebuild177(r,id){
   const neg=rows.filter(x=>/^방치/.test(x[0]));
   // 오늘 실제 기록(영역 몫)
   const D=typeof spDay103==='function'?spDay103(day):day,m=new Map();let sum=0;
-  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const k=(e.name||'기록')+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:e.name||'기록',v:0,c:0};o.v+=+e.cond;o.c+=(+e.n||1);m.set(k,o);sum+=+e.cond});
+  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const ca=e.aid&&e.kind==='act'?(C.actions||[]).find(x=>x.id===e.aid):null,nm=ca?ca.name:(e.name||'기록'),k=nm+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:nm,v:0,c:0};o.v+=+e.cond;o.c+=(e.tm240?(+e.tm240.cnt||1):(+e.n||1));m.set(k,o);sum+=+e.cond});
   const actsV=acts?num(acts[1]):sum,diff=actsV-sum,items=[...m.values()];
   if(diff)items.push({n:'기타',v:diff,c:1});
   if(meal&&num(meal[1]))items.push({n:'식사',v:num(meal[1]),c:1});

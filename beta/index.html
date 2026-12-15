@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.185</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.186</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13185a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13186a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -24344,7 +24344,7 @@ function rebuild177(r,id){
   const neg=rows.filter(x=>/^방치/.test(x[0]));
   // 오늘 실제 기록(영역 몫)
   const D=typeof spDay103==='function'?spDay103(day):day,m=new Map();let sum=0;
-  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const k=(e.name||'기록')+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:e.name||'기록',v:0,c:0};o.v+=+e.cond;o.c+=(+e.n||1);m.set(k,o);sum+=+e.cond});
+  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const ca=e.aid&&e.kind==='act'?(C.actions||[]).find(x=>x.id===e.aid):null,nm=ca?ca.name:(e.name||'기록'),k=nm+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:nm,v:0,c:0};o.v+=+e.cond;o.c+=(e.tm240?(+e.tm240.cnt||1):(+e.n||1));m.set(k,o);sum+=+e.cond});
   const actsV=acts?num(acts[1]):sum,diff=actsV-sum,items=[...m.values()];
   if(diff)items.push({n:'기타',v:diff,c:1});
   if(meal&&num(meal[1]))items.push({n:'식사',v:num(meal[1]),c:1});
@@ -26790,6 +26790,9 @@ pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
 /* v13.185: 할 일에 이은 타임이라도 시작 시각이 그 할 일 ✓ 블록(`ct105`~`cdur205`, 쉬는 시간 30분 이음) 밖이면 따로 블록 — 오후 2타임·밤 2타임을 한 블록 `🍅 4`로 뭉개던 것(사용자 12/15) */
 function outside210(k,x){try{if(!x||!x.tid||!x.a)return false;const d=DAYS[k],e=d&&(d.entries||[]).find(y=>y&&y.tid===x.tid&&y.pm205&&y.ct105);if(!e)return false;
   const s0=toMin(e.ct105),e0=s0+Math.max(1,+e.cdur205||1),s=toMin(x.a);return !(s>=s0-2&&s<=e0+2)}catch(e){return false}}
+function list210(g){try{const tk=g.rows[0].tid&&TASKS[g.rows[0].tid];if(tk&&tk.list&&tk.list!=='inbox')return tk.list;
+  const a=(C.actions||[]).find(x=>x.id===g.cid)||cardOf207(g.rows[0].k);if(a&&a.area==='make')return 'atelier';
+  const nm=(a&&a.name)||g.rows[0].k,sm=Object.values(TASKS||{}).find(t=>t&&t.list&&t.list!=='inbox'&&t.title===nm);if(sm)return sm.list}catch(e){}return 'inbox'}
 function groups210(k){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1&&x.a);if(!L.length)return[];
   const withTask=new Set(L.filter(x=>x.tid).map(x=>x.k)),by={};
   L.filter(x=>x.cid&&!x.tid&&!withTask.has(x.k)).forEach(x=>{(by[x.cid]=by[x.cid]||[]).push(x)});
@@ -26803,7 +26806,7 @@ function groups210(k){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1&&x.a);i
     const tk=g.rows[0].tid&&TASKS[g.rows[0].tid];
     return {id:'pm210:'+g.cid+':'+a0,title:(tk&&tk.title)||(a&&a.name)||g.rows[0].k,time:a0,end:hmOf(g.end),dur:g.end-g.start,rows:g.rows}})}
 doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments);
-  try{groups210(k).forEach(g=>{out.push({t:{id:g.id,title:g.title,time:g.time,dur:g.dur,list:'inbox',status:2,doneAt:k,syn210:1},e:{t:g.end,ct105:g.time,cdur205:g.dur},once:true})})}catch(e){console.error(e)}
+  try{groups210(k).forEach(g=>{out.push({t:{id:g.id,title:g.title,time:g.time,dur:g.dur,list:list210(g),status:2,doneAt:k,syn210:1},e:{t:g.end,ct105:g.time,cdur205:g.dur},once:true})})}catch(e){console.error(e)}
   return out}})(doneBlk77);
 /* ⑤ 집중 칩 */
 function rowsOf210(k,id){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1);
@@ -29779,6 +29782,7 @@ function scanNow(){return scan()}
 pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const d=sc.querySelector('details.p88d');
   if(!d||sc.querySelector('.b242'))return r;
+  const rp=sc.querySelector('.p219p[data-tab="rec"]');if(rp){const c=document.createElement('div');c.className='b242';c.style.marginTop='8px';c.innerHTML='<button type="button" class="btn ghost sm" data-p242="open">📓 작업일지로 구슬·통계 맞추기</button>';rp.appendChild(c)}
   d.insertAdjacentHTML('beforeend','<div class="b242" style="margin-top:8px"><button type="button" class="btn ghost sm" data-p242="open">📓 작업일지로 구슬·통계 맞추기</button></div>')}catch(e){console.error(e)}return r}})(pOpen88);
 addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.p242t!=null)TXT=t.value},true);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p242]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.p242;
@@ -29803,30 +29807,32 @@ window.parse242=parse;
 (function(){
 const G=()=>{const m=C.mk242||{};return {goal:Math.max(1,Math.min(20,Math.round(+m.goal)||4)),days:Math.max(1,Math.min(7,Math.round(+m.days)||5))}};
 const isMake=k=>{try{const c=cardOf207(k);return !!(c&&c.area==='make')||/시나리오|작업일지|집필/.test(String(k||''))}catch(e){return false}};
+const isJ=k=>/작업일지/.test(String(k||''));
+function jmap(){const m={};try{(pget88('-').log||[]).forEach(r=>{if(r&&r.f===1&&r.d&&isMake(r.k)&&isJ(r.k))m[r.d]=(m[r.d]||0)+1})}catch(e){}return m}
 function logMap(){const m={};try{(pget88('-').log||[]).forEach(r=>{if(r&&r.f===1&&r.d&&isMake(r.k))m[r.d]=(m[r.d]||0)+1})}catch(e){}return m}
 const entCnt=d=>((d&&d.entries)||[]).reduce((s,e)=>s+((e&&e.tm240&&e.area==='make'&&e.type==='good')?(+e.tm240.cnt||1):0),0);
-function stats(){const lm=logMap(),td=dateKey(),per=m=>Math.max(entCnt(DAYS[m]),lm[m]||0),ws=weekStart(td),week=[0,1,2,3,4,5,6].map(i=>{const k=addDays(ws,i);return {k,n:per(k)}});
-  let total=0;const days=new Set([...Object.keys(DAYS),...Object.keys(lm)]);days.forEach(k=>{total+=per(k)});
+function stats(){const lm=logMap(),jm=jmap(),td=dateKey(),per=m=>Math.max(entCnt(DAYS[m]),lm[m]||0),jn=m=>Math.min(per(m),jm[m]||0),ws=weekStart(td),week=[0,1,2,3,4,5,6].map(i=>{const k=addDays(ws,i);return {k,n:per(k),j:jn(k)}});
+  let total=0,totJ=0;const days=new Set([...Object.keys(DAYS),...Object.keys(lm)]);days.forEach(k=>{total+=per(k);totJ+=jn(k)});
   let streak=0,k=td;if(!per(k))k=addDays(k,-1);while(per(k)>0){streak++;k=addDays(k,-1)}
   const w=Math.max(10,(pget88('-').w||25));
-  return {today:per(td),week,wkTot:week.reduce((s,x)=>s+x.n,0),wkDays:week.filter(x=>x.n>0).length,total,streak,w,td}}
+  return {today:per(td),todayJ:jn(td),totJ,wkJ:week.reduce((s,x)=>s+x.j,0),week,wkTot:week.reduce((s,x)=>s+x.n,0),wkDays:week.filter(x=>x.n>0).length,total,streak,w,td}}
 const hm=min=>{min=Math.round(min);return min>=60?Math.floor(min/60)+'시간'+(min%60?' '+(min%60)+'분':''):min+'분'};
 function jarPct(){try{const K=(pget88('-').kinds||[]).find(k=>/시나리오|집필/.test(k.name));const m=K&&pJar88(K);const j=m&&C.jars.find(x=>x.id===m.jar);if(!j)return null;const L=jarLayout(j);return {n:j.name,p:Math.round(Math.min(1,L.acc/L.cap)*100),full:L.full}}catch(e){return null}}
 function deco(){try{const box=document.getElementById('areaBars');if(!box||curView()!=='home')return;const chip=box.querySelector('.pc101[data-aj67="make"]');if(chip)chip.style.display='none';
   const S=stats(),g=G(),pct=Math.min(100,Math.round(S.today/g.goal*100));
-  const sub=`오늘 ${hm(S.today*S.w)} · 이번 주 ${S.wkDays}일째 · 누적 ${hm(S.total*S.w)} ›`;
-  const html=`<div class="area a242" data-a242="open" role="button" tabindex="0" aria-label="작품 투자 자세히 · ${esc(sub)}" title="작품 · 오늘 한 타임 ÷ 하루 목표 (HP에 안 들어가요) · 누르면 이번 주·누적"><b>작품</b><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="num">${S.today}/${g.goal}</span></div><div class="s242" data-a242="open">${esc(sub)}</div>`;
+  const sub=`오늘 ${S.todayJ?'집필 '+hm((S.today-S.todayJ)*S.w)+' · 일지 '+hm(S.todayJ*S.w):hm(S.today*S.w)} · 이번 주 ${S.wkDays}일째 · 누적 ${hm(S.total*S.w)} ›`;
+  const html=`<div class="area a242" data-a242="open" role="button" tabindex="0" aria-label="작품 투자 자세히 · ${esc(sub)}" title="작품 · 오늘 한 타임 ÷ 하루 목표 (HP에 안 들어가요) · 누르면 이번 주·누적"><b>작품</b><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="num" title="오늘 한 타임 ${S.today} · 하루 목표 ${g.goal}">${Math.min(S.today,g.goal)}/${g.goal}${S.today>=g.goal?' ✓':''}${S.today>g.goal?' +'+(S.today-g.goal):''}</span></div><div class="s242" data-a242="open">${esc(sub)}</div>`;
   let row=box.querySelector('.a242');
   if(!row){const anchor=box.querySelector('.pg101');const t=document.createElement('div');t.innerHTML=html;const kids=[...t.children];if(anchor)kids.forEach(x=>box.insertBefore(x,anchor));else kids.forEach(x=>box.appendChild(x))}
   else{const t=document.createElement('div');t.innerHTML=html;row.replaceWith(t.children[0]);const s=box.querySelector('.s242');if(s)s.replaceWith(t.children[0])}}catch(e){console.error(e)}}
 function sheet(){const S=stats(),g=G(),jp=jarPct(),mx=Math.max(g.goal,...S.week.map(x=>x.n),1),dn=['월','화','수','목','금','토','일'];
-  const bars=S.week.map((x,i)=>{const h=Math.round(x.n/mx*56),is=x.k===S.td;return `<div style="flex:1;text-align:center;font-size:11px;color:var(--muted,#6b7280)"><div style="height:60px;display:flex;align-items:flex-end"><i style="display:block;width:100%;height:${Math.max(x.n?4:2,h)}px;border-radius:5px 5px 2px 2px;background:${x.n?(is?'var(--accent,#c98a3b)':'#cfd8f3'):'#e3e6ee'}"></i></div>${x.n||'·'}<br>${is?'<b>오늘</b>':dn[i]}</div>`}).join('');
+  const bars=S.week.map((x,i)=>{const h=Math.round(x.n/mx*56),hj=Math.round(x.j/mx*56),is=x.k===S.td;return `<div style="flex:1;text-align:center;font-size:11px;color:var(--muted,#6b7280)"><div style="height:60px;display:flex;align-items:flex-end"><span style="display:flex;flex-direction:column;width:100%;height:${Math.max(x.n?4:2,h)}px;border-radius:5px 5px 2px 2px;overflow:hidden;background:${x.n?(is?'var(--accent,#c98a3b)':'#cfd8f3'):'#e3e6ee'}">${x.j?`<i style="display:block;height:${Math.max(3,hj)}px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.65) 0 3px,transparent 3px 6px)"></i>`:''}</span></div>${x.n?(x.j?(x.n-x.j)+'+'+x.j:x.n):'·'}<br>${is?'<b>오늘</b>':dn[i]}</div>`}).join('');
   const st=(lab,key,v)=>`<span class="tiny muted">${lab}</span> <button type="button" class="btn ghost sm" data-a242="${key}-" aria-label="${lab} 줄이기">−</button> <b>${v}</b> <button type="button" class="btn ghost sm" data-a242="${key}+" aria-label="${lab} 늘리기">＋</button>`;
   openSheet(`<div class="sh"><h3>🎬 작품 — 얼마나 투자했나</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-  <div style="display:grid;gap:10px"><div><div style="font-size:22px;font-weight:700">이번 주 ${hm(S.wkTot*S.w)} <span class="tiny muted">· ${S.wkTot}타임</span></div>
+  <div style="display:grid;gap:10px"><div><div style="font-size:22px;font-weight:700">이번 주 ${hm(S.wkTot*S.w)} <span class="tiny muted">· ${S.wkTot}타임 (✍ 집필 ${S.wkTot-S.wkJ} + 📋 작업일지 ${S.wkJ})</span></div>
   <div style="display:flex;gap:6px;margin-top:6px">${bars}</div></div>
-  <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip">🔥 연속 ${S.streak}일</span><span class="chip">📅 주 ${g.days}일 목표 ${S.wkDays}/${g.days}${S.wkDays>=g.days?' ✓':''}</span><span class="chip">누적 ${hm(S.total*S.w)} · ${S.total}타임</span>${jp?`<span class="chip">🔮 ${esc(jp.n)} 병 ${jp.p}%${jp.full?' · 가득 '+jp.full+'번':''}</span>`:''}</div>
-  <p class="tiny muted" style="margin:0">타임 = 뽀모도로 한 번(집필·작업일지) 또는 카드로 적은 횟수예요. 시간은 타임 × ${S.w}분으로 셈해요. 점수·HP에는 영향이 없어요.</p>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip">🔥 연속 ${S.streak}일</span><span class="chip">📅 주 ${g.days}일 목표 ${S.wkDays}/${g.days}${S.wkDays>=g.days?' ✓':''}</span><span class="chip">누적 ${hm(S.total*S.w)} · ${S.total}타임</span><span class="chip">✍ 집필 ${hm((S.total-S.totJ)*S.w)} · 📋 일지 ${hm(S.totJ*S.w)}</span>${jp?`<span class="chip">🔮 ${esc(jp.n)} 병 ${jp.p}%${jp.full?' · 가득 '+jp.full+'번':''}</span>`:''}</div>
+  <p class="tiny muted" style="margin:0">막대 숫자 ‘집필+일지’, 빗금 부분이 작업일지예요. 홈 막대 ‘4/4 ✓ +1’은 하루 목표 4타임을 채웠고 1타임 더 했다는 뜻이에요. 타임 = 뽀모도로 한 번(집필·작업일지) 또는 카드로 적은 횟수예요. 시간은 타임 × ${S.w}분으로 셈해요. 점수·HP에는 영향이 없어요.</p>
   <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">${st('하루 목표(타임)','goal',g.goal)} ${st('주 목표(일)','days',g.days)}</div>
   <button type="button" class="btn ghost sm" data-a242="journey" style="justify-self:start">영역 여정(레벨) ›</button></div>`)}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a242]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a242;

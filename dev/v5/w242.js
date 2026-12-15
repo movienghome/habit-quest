@@ -108,6 +108,7 @@ function scanNow(){return scan()}
 pOpen88=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const sc=$('sheetC');if(!sc||!sheetCtx||!sheetCtx.pomo88)return r;const d=sc.querySelector('details.p88d');
   if(!d||sc.querySelector('.b242'))return r;
+  const rp=sc.querySelector('.p219p[data-tab="rec"]');if(rp){const c=document.createElement('div');c.className='b242';c.style.marginTop='8px';c.innerHTML='<button type="button" class="btn ghost sm" data-p242="open">📓 작업일지로 구슬·통계 맞추기</button>';rp.appendChild(c)}
   d.insertAdjacentHTML('beforeend','<div class="b242" style="margin-top:8px"><button type="button" class="btn ghost sm" data-p242="open">📓 작업일지로 구슬·통계 맞추기</button></div>')}catch(e){console.error(e)}return r}})(pOpen88);
 addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.p242t!=null)TXT=t.value},true);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p242]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.p242;
