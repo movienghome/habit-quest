@@ -19,7 +19,7 @@ def go(pg,tag):
     timer(pg,'작업일지 쓰기')
     J(pg,"(()=>{C.mk242={goal:4,days:5};save('config');})()");J(pg,"location.hash='home';render()");pg.wait_for_timeout(900)
     t=J(pg,"(document.querySelector('#areaBars .a242')||{innerText:''}).innerText.replace(/\\s+/g,' ')")
-    ok('4/4 ✓ +1' in t,f'[{tag}] 작품 막대 글: 4/4 ✓ +1 (5/4 아님)',t)
+    ok('/' not in t and '+' not in t and '일' in t,f'[{tag}] 작품 막대 글: 하루 목표·n/4 없음',t)
     s=J(pg,"(document.querySelector('#areaBars .s242')||{innerText:''}).innerText")
     ok('집필' in s and '일지' in s,f'[{tag}] 작품 줄에 집필/일지 구분',s)
     J(pg,"document.querySelector('#areaBars .a242').click()");pg.wait_for_timeout(400)
