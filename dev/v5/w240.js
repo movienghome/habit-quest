@@ -38,12 +38,12 @@ pLink106=(function(prev){return function(row){NOJAR=(row&&row.m)?1:0;try{return 
 
 /* ---- 카드 편집: 🎁 보너스 접힘 칸 ---- */
 const num=v=>{const n=Math.round(+v);return n>0?n:''};
-function sum(a){const R=rules(a),t=[];R.pm.forEach(r=>t.push(r.n+'타임'));R.wk.forEach(r=>t.push('주 '+r.d+'일'));return t.length?t.join(' · '):'꺼짐'}
+function sum(a){const R=rules(a),t=[];if(a.tm240)t.push('타임별 점수');R.pm.forEach(r=>t.push(r.n+'타임'));R.wk.forEach(r=>t.push('주 '+r.d+'일'));return t.length?t.join(' · '):'꺼짐'}
 function html(a){const b=a.bn240||{},pm=b.pm||[],wk=b.wk||[],g=(arr,i,f)=>{const r=arr[i];return r&&r[f]?r[f]:''};
   const row=(kind,i,lab1,lab2,f)=>`<div class="r240">${lab1}<input type="number" inputmode="numeric" min="1" max="${kind==='pm'?20:7}" placeholder="${kind==='pm'?DEF.pm[i].n:DEF.wk[i].d}" data-bn240="${kind}.${i}.${f}" value="${g(kind==='pm'?pm:wk,i,f)}" aria-label="${lab2}"> ${lab2}<span class="s240">✨</span><input type="number" inputmode="numeric" min="0" max="1000" placeholder="${kind==='pm'?DEF.pm[i].xp:DEF.wk[i].xp}" data-bn240="${kind}.${i}.xp" value="${g(kind==='pm'?pm:wk,i,'xp')}" aria-label="보너스 XP"><span class="s240">💰</span><input type="number" inputmode="numeric" min="0" max="1000" placeholder="${kind==='pm'?DEF.pm[i].gold:DEF.wk[i].gold}" data-bn240="${kind}.${i}.gold" value="${g(kind==='pm'?pm:wk,i,'gold')}" aria-label="보너스 골드"></div>`;
   return `<summary>🎁 보너스 <span class="s240" id="bs240">${sum(a)}</span></summary><div class="g240"><p class="tiny muted">조건을 처음 채운 순간 한 번 더 줘요. 칸을 비우면 꺼요.</p>
    ${row('pm',0,'하루 ','타임 이상','n')}${row('pm',1,'하루 ','타임 이상','n')}${row('wk',0,'한 주 ','일 이상','d')}${row('wk',1,'한 주 ','일 이상','d')}
-   <button type="button" class="linkbtn" data-bn240fill="1">추천값 채우기 (하루 4·6타임 · 주 3·5일)</button> <button type="button" class="linkbtn" data-bn240off="1">모두 끄기</button></div>`}
+   <button type="button" class="linkbtn" data-bn240fill="1">추천값 채우기 (하루 4·6타임 · 주 3·5일)</button> <button type="button" class="linkbtn" data-bn240off="1">모두 끄기</button>${window.tm240Html?window.tm240Html(a):''}</div>`}
 function curA(){const S=sheetCtx;return S&&S.aedit&&(C.actions||[]).find(x=>x.id===S.aedit)}
 function draw(){const sc=$('sheetC'),a=curA();if(!sc||!a||a.type!=='good')return;const row=sc.querySelector('.r95');if(!row)return;
   let d=sc.querySelector('details.bn240');if(!d){d=document.createElement('details');d.className='bn240';row.after(d)}

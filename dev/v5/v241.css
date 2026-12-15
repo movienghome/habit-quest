@@ -1,0 +1,7 @@
+details.bn240 .tm240{margin:8px 0 4px;padding-top:6px;border-top:1px dashed var(--line,#d9dde3)}
+details.bn240 table.t240{border-collapse:collapse;margin-top:4px;font-size:12px}
+details.bn240 table.t240 th{font-weight:500;padding:2px 3px;text-align:center;color:var(--muted,#6b7280);white-space:nowrap}
+details.bn240 table.t240 tbody th{text-align:left;padding-right:6px}
+details.bn240 table.t240 td{padding:1px 2px}
+details.bn240 table.t240 input{width:42px;padding:3px 2px;text-align:center;border:1px solid var(--line,#d9dde3);border-radius:6px;font:inherit;background:transparent;color:inherit}
+details.bn240 table.t240 input:disabled{opacity:.45}
