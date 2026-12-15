@@ -1,0 +1,40 @@
+# v13.183 시험 — 작품 영역 홈 오늘 투자 막대 · 이번 주·누적 창
+exec(open('h61.py').read())
+URL=os.environ.get('HQURL',URL)
+FAILS=[]
+def ok(c,msg,extra=''):
+    print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
+    if not c:FAILS.append(msg)
+def J(pg,s):return pg.evaluate(s)
+def go(pg,tag):
+    J(pg,"location.hash='home';render()");pg.wait_for_timeout(800)
+    ok(J(pg,"!!document.querySelector('#areaBars .a242')") and J(pg,"document.querySelector('#areaBars .a242 .num').innerText")=='0/4',f'[{tag}] 홈에 작품 막대 0/4',J(pg,"document.querySelector('#areaBars .a242 .num').innerText"))
+    ok(J(pg,"getComputedStyle(document.querySelector('#areaBars .pc101[data-aj67=make]')).display")=='none',f'[{tag}] 옛 작품 글자 칩은 숨김')
+    # 뽀모도로 2타임 + 직접 기록 2번(타임표 카드)
+    J(pg,"""()=>{const a=C.actions.find(a=>a.id==='g9');a.tm240=JSON.parse(JSON.stringify(TM240_DEF));const k=pget88().kinds.find(z=>z.name==='시나리오 집필');for(let i=0;i<2;i++){pStart88(k,'work');PM88.t0=Date.now()-25*60000;pTick88(true);if(PM88&&PM88.phase==='break')pStop88(false)}}""");pg.wait_for_timeout(600)
+    J(pg,"commit(()=>{applyEntry(curDay(),actEntry(C.actions.find(a=>a.id==='g9'),{n:2}))})")
+    # 어제 한 것(통계 줄 3)
+    J(pg,"(()=>{const y=addDays(dateKey(),-1);for(let i=0;i<3;i++)pset88().log.push({id:'t'+i,k:'시나리오 집필',s:1500,f:1,m:0,d:y})})()")
+    for i in range(6):
+        if J(pg,"!!document.querySelector('#levelup')&&!document.querySelector('#levelup').hidden&&document.querySelector('#levelup').offsetParent!==null"):J(pg,"document.getElementById('luOk').click()");pg.wait_for_timeout(150)
+    J(pg,"location.hash='home';render()");pg.wait_for_timeout(800)
+    t=J(pg,"document.querySelector('#areaBars .a242 .num').innerText"),J(pg,"document.querySelector('#areaBars .s242').innerText")
+    ok(t[0]=='4/4' and '오늘 1시간 40분' in t[1],f'[{tag}] 오늘 4타임(뽀모 2 + 직접 2번)=4/4 · 100분',t)
+    ok(J(pg,"parseFloat(document.querySelector('#areaBars .a242 .fill').style.width)")==100,f'[{tag}] 막대 100%')
+    J(pg,"document.querySelector('#areaBars .a242').click()");pg.wait_for_timeout(300)
+    s=J(pg,"document.querySelector('#sheetC').innerText.replace(/\\s+/g,' ')")
+    ok('이번 주' in s and '연속' in s and '누적' in s and '7타임' in s,f'[{tag}] 시트: 이번 주·연속·누적(오늘 4+어제 3=7타임)',s[:160])
+    J(pg,"document.querySelector('#sheetC [data-a242=\"goal+\"]').click()");pg.wait_for_timeout(200)
+    ok(J(pg,"C.mk242.goal")==5,f'[{tag}] 하루 목표 ＋')
+    pg.screenshot(path=f'/tmp/t311-{tag}.png')
+    J(pg,"closeSheet()");pg.wait_for_timeout(300)
+    ok(J(pg,"document.querySelector('#areaBars .a242 .num').innerText")=='4/5',f'[{tag}] 목표 바꾸면 막대 4/5')
+with sync_playwright() as pw:
+    for W,H,tag in [(1400,900,'PC'),(390,844,'폰')]:
+        b,pg=run(pw,W,H)
+        try:go(pg,tag)
+        except Exception as e:ok(False,'예외',repr(e)[:300])
+        b.close()
+    print('ERRS',[x for x in errs if 'PAGEERR' in x][:5])
+    print('FAILS',len(FAILS),FAILS)
+sys.exit(1 if FAILS else 0)
