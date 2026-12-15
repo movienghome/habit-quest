@@ -50,23 +50,28 @@ pLog88=(function(prev){return function(row){const r=prev.apply(this,arguments);
   try{if(row&&row.f===1&&row.k&&!row.tid){const t=pTask106(row.k);if(t&&(didToday106(t)||t.status===2)){row.tid=t.id;save('config')}}}catch(e){console.error(e)}
   return r}})(pLog88);
 /* ④ 같은 일 할 일이 없는 종류의 ✓ 블록(작업일지) */
+/* v13.185: 할 일에 이은 타임이라도 시작 시각이 그 할 일 ✓ 블록(`ct105`~`cdur205`, 쉬는 시간 30분 이음) 밖이면 따로 블록 — 오후 2타임·밤 2타임을 한 블록 `🍅 4`로 뭉개던 것(사용자 12/15) */
+function outside210(k,x){try{if(!x||!x.tid||!x.a)return false;const d=DAYS[k],e=d&&(d.entries||[]).find(y=>y&&y.tid===x.tid&&y.pm205&&y.ct105);if(!e)return false;
+  const s0=toMin(e.ct105),e0=s0+Math.max(1,+e.cdur205||1),s=toMin(x.a);return !(s>=s0-2&&s<=e0+2)}catch(e){return false}}
 function groups210(k){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1&&x.a);if(!L.length)return[];
   const withTask=new Set(L.filter(x=>x.tid).map(x=>x.k)),by={};
   L.filter(x=>x.cid&&!x.tid&&!withTask.has(x.k)).forEach(x=>{(by[x.cid]=by[x.cid]||[]).push(x)});
+  L.filter(x=>outside210(k,x)).forEach(x=>{const key=x.cid||('t:'+x.tid);(by[key]=by[key]||[]).push(x)});
   const out=[];Object.keys(by).forEach(cid=>{const rs=by[cid].sort((a,b)=>toMin(a.a)-toMin(b.a));let cur=null;
     rs.forEach(x=>{const s=toMin(x.a),e=s+Math.max(1,Math.round((x.s||0)/60));
       if(cur&&s-cur.end>=-2&&s-cur.end<=30){cur.end=Math.max(cur.end,e);cur.rows.push(x)}
       else{cur={cid,start:s,end:e,rows:[x]};out.push(cur)}});});
   const A=C.actions||[];
   return out.map(g=>{const a=A.find(x=>x.id===g.cid),a0=hmOf(g.start);
-    return {id:'pm210:'+g.cid+':'+a0,title:(a&&a.name)||g.rows[0].k,time:a0,end:hmOf(g.end),dur:g.end-g.start,rows:g.rows}})}
+    const tk=g.rows[0].tid&&TASKS[g.rows[0].tid];
+    return {id:'pm210:'+g.cid+':'+a0,title:(tk&&tk.title)||(a&&a.name)||g.rows[0].k,time:a0,end:hmOf(g.end),dur:g.end-g.start,rows:g.rows}})}
 doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments);
   try{groups210(k).forEach(g=>{out.push({t:{id:g.id,title:g.title,time:g.time,dur:g.dur,list:'inbox',status:2,doneAt:k,syn210:1},e:{t:g.end,ct105:g.time,cdur205:g.dur},once:true})})}catch(e){console.error(e)}
   return out}})(doneBlk77);
 /* ⑤ 집중 칩 */
 function rowsOf210(k,id){const L=pget88('-').log.filter(x=>x.d===k&&x.f===1);
   if(id.startsWith('pm210:')){const g=groups210(k).find(z=>z.id===id);return g?g.rows:[]}
-  return L.filter(x=>x.tid===id||(!x.tid&&(pTask106(x.k)||{}).id===id))}
+  return L.filter(x=>(x.tid===id&&!outside210(k,x))||(!x.tid&&(pTask106(x.k)||{}).id===id))}
 {const _f=calAfter77;calAfter77=function(){const r=_f.apply(this,arguments);try{
   const pane=$('calPane');if(!pane)return r;
   pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);

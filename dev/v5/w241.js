@@ -73,6 +73,7 @@ addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.tm24
   const [k,i]=t.dataset.tm240.split('.');a.tm240[k]=a.tm240[k]||cl(TDEF[k]);const v=Math.max(0,Math.min(500,Math.round(+t.value)));a.tm240[k][+i]=isNaN(v)?100:v;t.value=isNaN(v)?100:v;save('config')},true);
 addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-tm240on],[data-tm240off]');if(!t)return;e.preventDefault();e.stopPropagation();const a=curA();if(!a)return;
   if(t.dataset.tm240on)a.tm240=cl(TDEF);else delete a.tm240;save('config');redraw()},true);
+window.tm240Api={tbl,scaleE,dayCnt};
 /* 한 번짜리: 시나리오 25분 집필 카드에 추천값(사용자 12/15 '첫 타임 10 · 둘째 5 · 4·3·2·1') */
 function seed(){if(!C||C.mig241||typeof ready72!=='function'||!ready72()||!Array.isArray(C.actions))return;
   C.mig241=1;const a=C.actions.find(x=>x&&x.type==='good'&&!x.hid&&(x.id==='g9'||String(x.name||'').replace(/\s/g,'')==='시나리오25분집필'));

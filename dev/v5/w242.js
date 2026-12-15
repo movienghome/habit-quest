@@ -38,7 +38,8 @@ function tbl(){const S=SCAN;if(S.err)return `<p class="tiny" style="color:var(--
 function ui(){return `<div class="sh"><h3>📓 작업일지로 구슬·통계 맞추기</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   <div style="display:grid;gap:8px"><p class="tiny muted" style="margin:0">작업일지 표를 붙여 넣으면(또는 <code>26.12.08 4</code> 같은 줄) 날짜마다 🍅 개수 = 그날 시나리오 집필 구슬·통계 타임 수, 작업일지는 날짜마다 구슬 1개로 맞춰요. 지난 일이라 XP·골드는 안 줘요.</p>
   <textarea data-p242t="1" rows="5" placeholder="26.12.08 4&#10;26.12.07 5&#10;…" style="width:100%;font-size:13px">${esc2(TXT)}</textarea>
-  <div class="row" style="gap:6px"><button type="button" class="btn sm" data-p242="scan">미리보기</button></div>
+  <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sm" data-p242="scan">미리보기</button><span class="tiny muted">오늘 한 타임</span><input type="number" min="0" max="20" value="4" data-p242n="1" style="width:52px"><button type="button" class="btn ghost sm" data-p242="addtoday">＋ 오늘 줄 넣기</button><button type="button" class="btn ghost sm" data-p242="rescore">오늘 점수 다시 매기기</button></div>
+  <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><span class="tiny muted">모자란·시각 없는 타임 시작</span><input type="time" value="21:00" data-p242st="1"><button type="button" class="btn ghost sm" data-p242="settime">시각 없는 타임에 시각 주기</button></div>
   ${NOTE?`<p class="tiny" style="margin:0;color:var(--good)">${esc2(NOTE)}</p>`:''}
   ${SCAN?tbl()+`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sm" data-p242="fill">부족한 것 채우기</button>${(SCAN.tot&&(SCAN.tot.extra-SCAN.tot.stuck>0||SCAN.tot.exL>0||SCAN.tot.exJ>0))?'<button type="button" class="btn ghost sm" data-p242="trim">넘치는 것 지우기</button>':''}</div>`:''}
   ${(pset88().fix242||[]).length?`<div class="row" style="gap:6px;margin-top:8px"><button type="button" class="btn ghost sm" data-p242="undo">↩ 방금 한 것 되돌리기</button></div>`:''}
@@ -49,12 +50,42 @@ function addMarble(date,jar,mt,note,bk){const day=DAYS[date]||(DAYS[date]={date,
   const keep=ui.off,jf=C.jarFull66;ui.off=Math.max(0,diffDays(dateKey(),date));C.jarFull66={xp:0,gold:0};
   try{commit(()=>{applyEntry(day,e)},[date])}finally{ui.off=keep;if(jf===undefined)delete C.jarFull66;else C.jarFull66=jf}
   bk.add.push({d:date,id:e.id});return e}
-function fill(){const S=SCAN,c=pset88(),K=S.K,bk={t:stampT(),add:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0;
+/* ---- 오늘(실제로 한 날): 점수 다시 매기기 + 모자란 타임은 정상 점수로 기록 ---- */
+const isToday=d=>d===dateKey();
+function cardInfo(){const K=kinds();if(!K.sc)return null;const a=cardOf207(K.sc.name);return a&&window.tm240Api&&window.tm240Api.tbl(a)?{a,K}:null}
+function cardEnts(date,a){const day=DAYS[date];if(!day)return[];return (day.entries||[]).map((e,i)=>({e,i})).filter(x=>x.e&&x.e.aid===a.id&&x.e.kind==='act'&&x.e.type==='good').sort((p,q)=>String(p.e.t||'').localeCompare(String(q.e.t||''))||(q.i-p.i)).map(x=>x.e)}
+const cntOf=e=>e.tm240?(+e.tm240.cnt||1):Math.max(1,+e.n||1);
+function rescore(date,bk){const ci=cardInfo();if(!ci)return {n:0,dx:0,dm:0};const {a}=ci,A=window.tm240Api,t=A.tbl(a);let k0=0,n=0,dx=0,dg=0,dm=0;
+  cardEnts(date,a).forEach(e=>{const cnt=cntOf(e),po=!!(e.pk240||/^🍅/.test(e.note||'')||e.pm205),neu=clone(e);delete neu.tm240;delete neu.ar2s;
+    neu.cond=(+a.cond||0)*cnt;neu.xp=(+a.xp||0)*cnt;neu.gold=(+a.gold||0)*cnt;
+    A.scaleE(neu,a,t,k0,cnt);if(po&&neu.jar){delete neu.jar;delete neu.mt;delete neu.mn;delete neu.mn67}
+    k0+=cnt;
+    if(Math.abs((neu.xp||0)-(e.xp||0))||Math.abs((neu.gold||0)-(e.gold||0))||(neu.cond||0)!==(e.cond||0)||JSON.stringify(neu.tm240)!==JSON.stringify(e.tm240)||!!neu.jar!==!!e.jar||(neu.mn||1)!==(e.mn||1)){
+      bk.res.push({d:date,old:clone(e)});dx+=(neu.xp||0)-(e.xp||0);dg+=(neu.gold||0)-(e.gold||0);dm+=(neu.tm240.mc||0);n++;replaceEntry(date,e,neu)}});
+  return {n,dx,dg,dm,k0}}
+function haveToday(date){const ci=cardInfo();if(!ci)return 0;const c=pset88(),k=ci.K.sc.name;const ent=cardEnts(date,ci.a).reduce((s,e)=>s+cntOf(e),0),lg=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===k).length;return Math.max(ent,lg)}
+const hmS=m=>('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2);
+function stHm(){const i=document.querySelector('#sheetC [data-p242st]');const v=i&&i.value;return /^\d{1,2}:\d{2}$/.test(v||'')?v:null}
+function linkRow(row,date,K,a){const mine=(pset88().log||[]).find(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&r.tid);if(mine)row.tid=mine.tid;else row.cid=a.id}
+function settime(date,startHm,bk){const c=pset88(),K=kinds(),ci=cardInfo();if(!K.sc||!startHm)return 0;let t=toMin(startHm),n=0;
+  (c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).forEach(r=>{r.a=hmS(t);t+=Math.round((r.s||0)/60)+5;if(!r.tid&&!r.cid&&ci){linkRow(r,date,K,ci.a)}bk.setA.push(r.id);n++});return n}
+function fillToday(date,n,bk,startHm){const ci=cardInfo();if(!ci)return {add:0,rows:0};const {a,K}=ci,c=pset88();
+  rescore(date,bk);const have=haveToday(date),miss=n-have;let add=0,rows=0;
+  if(miss>0){const e=actEntry(a,{n:miss});e.t=e.t||'12:00';e.note='📓 오늘 타임 맞춤';const w0=Math.round((pget88(K.sc.id).w||25));if(startHm){const sp=miss*w0+(miss-1)*5;e.st=startHm;e.dur=sp;e.t=hmS(toMin(startHm)+sp)}const keep=ui.off;ui.off=0;try{commit(()=>{applyEntry(DAYS[date],e)},[date])}finally{ui.off=keep}bk.add.push({d:date,id:e.id});add=miss}
+  const lg=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name).length,w=(pget88(K.sc.id).w||25)*60;
+  let tt=startHm?toMin(startHm):null;const noA=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).length;
+  for(let i=0;i<n-lg;i++){const row={id:'f242'+date+'_t'+i+'_'+Date.now().toString(36),k:K.sc.name,s:w,f:1,m:0,d:date,fw:w,ed218:1,fx242:1};if(tt!=null){row.a=hmS(tt);tt+=w/60+5}linkRow(row,date,K,a);c.log.push(row);bk.add.push({row:row.id});rows++}
+  if(startHm&&noA){settime(date,tt!=null?hmS(tt):startHm,bk)}
+  try{if(a.bn240&&window.bn240Check){const before=new Set(((DAYS[date]&&DAYS[date].entries)||[]).map(e=>e.id));commit(()=>{window.bn240Check(DAYS[date],a)});
+    ((DAYS[date]&&DAYS[date].entries)||[]).forEach(e=>{if(e.bk240&&!before.has(e.id))bk.add.push({d:date,id:e.id})})}}catch(x){console.error(x)}
+  return {add,rows}}
+function fill(){let S=SCAN;const c=pset88(),K=S.K,bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0,nt=0;
+  S.rows.filter(r=>isToday(r.d)).forEach(r=>{const o=fillToday(r.d,r.n,bk,stHm());nt+=o.add});if(S.rows.some(r=>isToday(r.d)))S=scan();
   S.rows.forEach(r=>{for(let i=0;i<r.n-r.mC;i++){if(addMarble(r.d,K.scm.jar,K.scm.mt,'📓 작업일지 맞춤',bk))n1++}
     for(let i=0;i<r.n-r.L.length;i++){const row={id:'f242'+r.d+'_'+(r.L.length+i)+'_'+Date.now().toString(36),k:K.sc.name,s:(pget88(K.sc.id).w||25)*60,f:1,m:0,d:r.d,fw:(pget88(K.sc.id).w||25)*60,ed218:1,fx242:1};c.log.push(row);bk.add.push({row:row.id});n2++}
     if(K.jnm&&K.jnm.jar&&r.jC!=null&&r.jC<1){for(let i=0;i<1-r.jC;i++){if(addMarble(r.d,K.jnm.jar,K.jnm.mt,'📓 작업일지 맞춤',bk))n3++}}});
   c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config');
-  NOTE=`✅ 집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}SCAN=scanNow();open242()}
+  NOTE=`✅ ${nt?'오늘 모자란 '+nt+'타임은 점수 그대로 기록하고 · ':''}집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}SCAN=scanNow();open242()}
 function trim(){const S=SCAN,c=pset88(),K=S.K,bk={t:stampT(),add:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0;
   const dropM=(r,jar,mt,over)=>{const es=((DAYS[r.d]&&DAYS[r.d].entries)||[]).filter(e=>e.kind==='jar'&&e.jar===jar&&(e.mt||'')===mt&&!e.an66&&(+e.mn||1)===1);let k=0;
     es.forEach(e=>{if(k<over){bk.rem.ents.push({d:r.d,e:clone(e)});k++}});return k};
@@ -67,6 +98,8 @@ function trim(){const S=SCAN,c=pset88(),K=S.K,bk={t:stampT(),add:[],rem:{ents:[]
   NOTE=`✅ 집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 지웠어요(되돌리기 가능).`;try{render()}catch(e){}SCAN=scanNow();open242()}
 function undo(){const c=pset88(),f=c.fix242||[],bk=f[f.length-1];if(!bk)return;
   bk.add.forEach(a=>{try{if(a.id)removeEntry(a.d,a.id);else if(a.row)c.log=c.log.filter(r=>r.id!==a.row)}catch(x){console.error(x)}});
+  (bk.setA||[]).forEach(id=>{const r=(c.log||[]).find(x=>x.id===id);if(r){delete r.a}});
+  (bk.res||[]).slice().reverse().forEach(o=>{try{const cur=((DAYS[o.d]&&DAYS[o.d].entries)||[]).find(x=>x.id===o.old.id);if(cur)replaceEntry(o.d,cur,clone(o.old))}catch(x){console.error(x)}});
   const have=new Set((c.log||[]).map(r=>r.id));bk.rem.rows.forEach(r=>{if(!have.has(r.id))c.log.push(clone(r))});
   bk.rem.ents.forEach(o=>{try{const day=DAYS[o.d];if(day&&!(day.entries||[]).some(x=>x.id===o.e.id)){const keep=ui.off;ui.off=Math.max(0,diffDays(dateKey(),o.d));try{commit(()=>{applyEntry(day,clone(o.e))},[o.d])}finally{ui.off=keep}}}catch(x){console.error(x)}});
   c.fix242=f.slice(0,-1);save('config');NOTE=`↩ ${bk.t}에 한 것을 되돌렸어요.`;try{render()}catch(e){}SCAN=DOC?scanNow():null;open242()}
@@ -80,6 +113,10 @@ addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.p242t!=
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p242]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.p242;
   if(a==='open'){NOTE='';open242()}
   else if(a==='scan'){const ta=document.querySelector('#sheetC [data-p242t]');if(ta)TXT=ta.value;DOC=parse(TXT);if(!Object.keys(DOC).length){NOTE='날짜 줄을 못 찾았어요 (예: 26.12.08 4)';SCAN=null}else{NOTE=`날짜 ${Object.keys(DOC).length}일 · 🍅 ${Object.values(DOC).reduce((s,x)=>s+x,0)}개를 읽었어요.`;SCAN=scan()}open242()}
+  else if(a==='addtoday'){const ta=document.querySelector('#sheetC [data-p242t]'),ni=document.querySelector('#sheetC [data-p242n]');if(ta){TXT=ta.value.split(/\r?\n/).filter(l=>l.trim()&&!l.trim().startsWith(dateKey().slice(2).replace(/-/g,'.')+' ')).join('\n')+'\n'+dateKey().slice(2).replace(/-/g,'.')+' '+(+(ni&&ni.value)||0)+'\n';DOC=parse(TXT);SCAN=scan();NOTE='오늘 줄을 넣었어요. 아래 표에서 확인하고 `부족한 것 채우기`를 눌러요.';open242()}}
+  else if(a==='rescore'){const bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};const r=rescore(dateKey(),bk);if(r.n){const c=pset88();c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config')}
+    NOTE=r.n?`✅ 오늘 시나리오 카드 기록 ${r.n}건의 점수를 타임별 표대로 다시 매겼어요 (XP ${r.dx>=0?'+':''}${r.dx} · 골드 ${r.dg>=0?'+':''}${r.dg} · 마음 합 +${r.dm}).`:'오늘 카드 기록은 이미 표대로예요.';try{render()}catch(e){}if(DOC)SCAN=scan();open242()}
+  else if(a==='settime'){const bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};const st=stHm(),n=settime(dateKey(),st,bk);if(n){const c=pset88();c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config')}NOTE=n?`✅ 오늘 시각 없는 ${n}타임에 ${st}부터 시각을 줬어요 (시간표 ✓ 블록이 그 시각에 따로 놓여요).`:'시각이 없는 오늘 타임이 없어요.';try{render()}catch(e){}if(DOC)SCAN=scan();open242()}
   else if(a==='fill'){if(SCAN&&!SCAN.err)fill()}
   else if(a==='trim'){if(SCAN&&!SCAN.err)trim()}
   else if(a==='undo')undo();

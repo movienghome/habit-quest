@@ -23,6 +23,7 @@ function check(day,a,only){if(busy||!a||!a.bn240||!day||!day.date)return;busy=1;
   if(only!=='wk')R.pm.forEach(r=>{const key=a.id+'|pm'+r.n+'|'+date;if(pmCount(a,date)>=r.n&&!hasKey([date],key))give(day,a,key,`하루 ${r.n}타임`,r)});
   if(only!=='pm'&&R.wk.length){const w=wkDays(a,date);R.wk.forEach(r=>{const key=a.id+'|wk'+r.d+'|'+w.ws;if(w.n>=r.d&&!hasKey(w.ks,key))give(day,a,key,`주 ${r.d}일`,r)})}
   }catch(e){console.error(e)}finally{busy=0}}
+window.bn240Check=(day,a)=>check(day,a);
 /* 기록할 때마다(카드 기록 → 주 며칠, 이미 쌓인 뽀모도로 → 하루 타임) */
 applyEntry=(function(prev){return function(day,e){const r=prev.apply(this,arguments);
   try{if(e&&e.aid&&e.type==='good'&&e.kind!=='badge'&&!e.bk240){const a=(C.actions||[]).find(x=>x.id===e.aid);if(a&&a.bn240)check(day,a)}}catch(x){console.error(x)}
