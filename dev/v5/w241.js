@@ -2,8 +2,8 @@
    ① 카드 `a.tm240={m:[],w:[],x:[],g:[]}` — n번째 타임(그날 그 카드로 이어진 뽀모도로 종류의 꽉 채운 타임, 6번째부턴 마지막 칸)의 비율(%):
       m=마음 덤(카드 덤 몫에 곱함: 10·5·4·3·2·1점이면 100·50·40·30·20·10) · w=작품 등 주 영역 점수 · x=XP · g=골드. 기본 m 100·50·40·30·20·10, w 100 고정, x·g 120·100·90·80·70·60.
       근거: 마음은 몇 타임에 금방 차므로 첫 타임을 크게(오늘 시도·관성), 작품은 투자한 시간 그대로, XP·골드는 첫 타임을 조금 크게 하고 천천히 줄임(6타임은 지치니 더 몰아가지 않음).
-      적용은 뽀모도로 타임이 만든 카드 기록(`applyEntry` 바깥 감쌈, `TIMER241`)만 — 기록엔 `e.tm240={n,m,mc,x,g}`(몇 타임째·마음 몫·마음 점수·XP%·골드%). 카드 덤(`ar2s`)은 기록할 때 이미 줄인 값을 `e.ar2s`로 찍어 w183이 그대로 씀.
-      카드 직접 기록·할 일 기록은 안 줄임(타임이 아니라서). 타임표가 있는 카드의 구슬은 기록 한 번에 하나(`mn`=1).
+      적용은 뽀모도로 타임이 만든 카드 기록 + 카드 직접 기록(`n번`은 n타임, 그날 이미 센 타임 다음부터 — `dayCnt`)(`applyEntry` 바깥 감쌈, `TIMER241`) — 기록엔 `e.tm240={n,m,mc,x,g}`(몇 타임째·마음 몫·마음 점수·XP%·골드%). 카드 덤(`ar2s`)은 기록할 때 이미 줄인 값을 `e.ar2s`로 찍어 w183이 그대로 씀.
+      타임표가 있는 카드의 구슬은 타임마다 하나(`mn`=타임 수).
    ② 한 타임 = 두 줄(카드 기록 + 구슬 기록)이던 것을 `e.pk240`(타임 번호)로 짝지어 보여줄 때만 한 줄로(`logRow` 바깥 감쌈): 구슬 줄은 숨기고 카드 줄에 XP 합계·구슬 기호·`n타임째 · 마음 +n`. 점수 계산·기록은 그대로. 지울 때(`removeEntry`)는 짝도 같이.
    편집: 카드 편집 → `🎁 보너스` 칸 안 `🍅 타임별 점수`(`data-tm240`). */
 (function(){
@@ -12,24 +12,27 @@ window.TM240_DEF=TDEF;
 const cl=o=>JSON.parse(JSON.stringify(o));
 const tbl=a=>{const t=a&&a.tm240;return t&&typeof t==='object'?t:null};
 const at=(t,k,i)=>{const arr=(t&&t[k])||[];const v=arr[Math.min(i,5)];return v===''||v==null||isNaN(+v)?100:Math.max(0,+v)};
-function pmCount(a,date){try{return (pget88('-').log||[]).filter(x=>x.d===date&&x.f===1).filter(x=>{const c=cardOf207(x.k);return c&&c.id===a.id}).length}catch(e){return 0}}
-let T=null;   // 지금 끝나는 타임 {a,n}
-/* ① 타임별 점수 — 뽀모도로가 만든 카드 기록에 */
+let T=null;   // 지금 끝나는 뽀모도로 타임 {a}
+/* ① 타임별 점수 — 뽀모도로가 만든 카드 기록 + 카드 직접 기록(`n번`도 n타임으로 침, 사용자 12/15 '타이머 없이 집필해도 뽀모도로 기준으로 횟수 입력') */
+const dayCnt=(day,a)=>((day&&day.entries)||[]).reduce((s,x)=>s+((x&&x.aid===a.id&&x.tm240)?(+x.tm240.cnt||1):0),0);
+function scaleE(e,a,t,k0,cnt){const c0=(+e.cond||0)/cnt,x0=(+e.xp||0)/cnt,g0=(+e.gold||0)/cnt,L=(window.ar2sOf183?ar2sOf183(a):[]).filter(z=>z.a!==e.area);
+  let sc=0,sw=0,sx=0,sg=0,mc=0;
+  for(let i=0;i<cnt;i++){const w=at(t,'w',k0+i),x=at(t,'x',k0+i),g=at(t,'g',k0+i),m=at(t,'m',k0+i);sw+=w/100;sx+=x/100;sg+=g/100;L.forEach(z=>{mc+=c0*z.p/100*m/100})}
+  e.cond=Math.round(c0*sw);e.xp=Math.round(x0*sx);e.gold=Math.round(g0*sg);
+  const L2=[];L.forEach(z=>{let c=0;for(let i=0;i<cnt;i++)c+=c0*z.p/100*at(t,'m',k0+i)/100;if(e.cond>0&&c>0)L2.push({a:z.a,p:Math.min(100,c/e.cond*100)})});
+  e.ar2s=L2;e.tm240={n:k0+cnt,f:k0+1,cnt,m:Math.round(cnt?(at(t,'m',k0)):100),mc:Math.round(mc),x:Math.round(sx/cnt*100),g:Math.round(sg/cnt*100)};
+  if(e.jar){e.mn=cnt;e.mn67=1}}
 applyEntry=(function(prev){return function(day,e){
-  try{if(T&&e&&e.aid===T.a.id&&e.kind==='act'&&e.type==='good'&&!e.tm240){const t=tbl(T.a),i=T.n-1;
-    if(t){const m=at(t,'m',i),w=at(t,'w',i),x=at(t,'x',i),g=at(t,'g',i),c0=+e.cond||0,L=(window.ar2sOf183?ar2sOf183(T.a):[]).filter(z=>z.a!==e.area);
-      e.cond=Math.round(c0*w/100);e.xp=Math.round((+e.xp||0)*x/100);e.gold=Math.round((+e.gold||0)*g/100);
-      let mc=0;const L2=[];L.forEach(z=>{const c=c0*z.p/100*m/100;mc+=c;if(e.cond>0&&c>0)L2.push({a:z.a,p:Math.min(100,c/e.cond*100)})});
-      e.ar2s=L2;e.tm240={n:T.n,m,mc:Math.round(mc),x,g}}}
-    else if(e&&e.aid&&e.jar&&e.type==='good'&&e.kind==='act'&&tbl((C.actions||[]).find(z=>z.id===e.aid))&&!e.mn67){e.mn=1;e.mn67=1}}catch(x){console.error(x)}
+  try{if(e&&e.kind==='act'&&e.type==='good'&&e.aid&&!e.tm240&&!e.pk240){const a=(T&&T.a.id===e.aid)?T.a:(C.actions||[]).find(z=>z.id===e.aid),t=tbl(a);
+    if(t)scaleE(e,a,t,dayCnt(day,a),T?1:Math.max(1,Math.min(20,+e.n||1)))}}catch(x){console.error(x)}
   return prev.apply(this,arguments)}})(applyEntry);
 /* 타임 번호 매기기 + 카드·구슬 기록 짝짓기 */
 pLog88=(function(prev){return function(row){
-  let a=null,n=0,k=null;
-  try{if(row&&row.f===1&&row.k){a=cardOf207(row.k);k=row.d||gk76();if(a&&tbl(a)){n=pmCount(a,k)+1;T={a,n}}else a=null}}catch(x){console.error(x)}
+  let a=null,k=null;
+  try{if(row&&row.f===1&&row.k){a=cardOf207(row.k);k=row.d||gk76();if(a&&tbl(a))T={a};else a=null}}catch(x){console.error(x)}
   let r;try{r=prev.apply(this,arguments)}finally{T=null}
   try{if(row&&row.f===1&&row.k&&row.id){const day=DAYS[k||gk76()],pk='pk'+row.id;if(day){
-    const w=Math.round((row.s||0)/60),mk=(day.entries||[]).find(e=>e.kind==='jar'&&/🍅/.test(e.note||'')&&!e.pk240&&e.note.indexOf(row.k)>=0);
+    const mk=(day.entries||[]).find(e=>e.kind==='jar'&&/🍅/.test(e.note||'')&&!e.pk240&&e.note.indexOf(row.k)>=0);
     const cd=mk&&(day.entries||[]).find(e=>e!==mk&&e.kind==='act'&&e.type==='good'&&!e.pk240&&e.aid&&((e.note||'').indexOf('🍅 '+row.k)===0||e.pm205));
     if(mk&&cd){const stamp=(e,extra)=>{const nn=clone(e);nn.pk240=pk;Object.assign(nn,extra||{});replaceEntry(day.date,e,nn)};stamp(mk);stamp(cd)}}}}catch(x){console.error(x)}
   return r}})(pLog88);
@@ -45,7 +48,7 @@ logRow=(function(prev){return function(date,e){
     const tot=(+e.xp||0)+(+p.xp||0),re=new RegExp('XP \\+'+(+e.xp||0)+'(?![0-9])','g'),ms=[...h.matchAll(re)];   // 제목(title) 말풍선에도 같은 글자가 있어서 마지막(보이는 칸)만
     if(ms.length){const m=ms[ms.length-1];h=h.slice(0,m.index)+'XP +'+tot+h.slice(m.index+m[0].length);}
     const j=C.jars.find(x=>x.id===p.jar),g=j?' '+mGlyph(typeOf(j,p.mt)):'',gt=g.replace(/<[^>]*>/g,'');
-    const tm=e.tm240,info=tm?`${tm.n}타임째${tm.mc&&!/class="d183"/.test(h)?' · 마음 +'+tm.mc:''}${tm.m!==100?' ('+tm.m+'%)':''}${tm.x!==100?' · XP '+tm.x+'%':''}`:'';
+    const tm=e.tm240,info=tm?`${tm.cnt>1?tm.f+'~'+tm.n:tm.n}타임째${tm.mc&&!/class="d183"/.test(h)?' · 마음 +'+tm.mc:''}${tm.m!==100?' ('+tm.m+'%)':''}${tm.x!==100?' · XP '+tm.x+'%':''}`:'';
     const add=g+(info?`<span class="tiny muted"> · ${esc(info)}</span>`:'');
     if(/<span class="note">/.test(h))h=h.replace(/(<span class="note">[^<]*)(<\/span>)/,`$1${gt?esc(gt):''}${info?esc(' · '+info):''}$2`);
     else h=h.replace(esc(e.name),esc(e.name)+add)}}catch(x){console.error(x)}
