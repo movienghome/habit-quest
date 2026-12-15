@@ -114,7 +114,7 @@ function renderTasks(){
   $('tGroup').innerHTML=[['auto','묶기: 자동'],['date','날짜별'],['list','목록별'],['prio','중요도별'],['sec','칸(섹션)별'],['none','안 묶음']].map(([v,l])=>`<option value="${v}" ${T.group===v?'selected':''}>${l}</option>`).join('');
   $('tSort').innerHTML=[['due','정렬: 날짜'],['prio','중요도'],['manual','직접(끌기)'],['title','이름'],['created','최근 추가']].map(([v,l])=>`<option value="${v}" ${T.sort===v?'selected':''}>${l}</option>`).join('');
   let list=all.filter(t=>taskMatches(t,sel));
-  if(sel==='done'){const ds=Object.values(DAYS).flatMap(d=>(d.entries||[]).filter(e=>e.tid).map(e=>({e,d:d.date}))).sort((a,b)=>(b.d+b.e.t).localeCompare(a.d+a.e.t)).slice(0,120);
+  if(sel==='done'){const ds=Object.values(DAYS).flatMap(d=>(d.entries||[]).filter(e=>e.tid).map(e=>({e,d:d.date}))).sort((a,b)=>(b.d+tk68(b.e)).localeCompare(a.d+tk68(a.e))).slice(0,120);
     $('tCount').textContent=ds.length+'개';
     $('tList').innerHTML=ds.length?`<ul class="log">${ds.map(x=>logRow(x.d,x.e)).join('')}</ul><p class="small muted">완료한 할 일 기록이에요. 되돌리면 할 일이 다시 열려요.</p>`:'<div class="empty">아직 완료한 할 일이 없어요.</div>';return}
   list.sort(taskSorter(T.sort));

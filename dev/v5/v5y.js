@@ -21,6 +21,7 @@ function wT68(fn,pick){if(typeof fn!=='function'||fn.__w68)return fn;const w=fun
 // 자정이 지나면 할 일·캘린더 다시 그림
 var MK68=null;setInterval(()=>{try{if(!ready)return;const k=midKey68();if(MK68&&k!==MK68){ui.calAnchor=k;render()}MK68=k;const b=$('dawn68');if(b||dawn68())dawnBar68()}catch(e){}},30000);
 // 새벽(0시~하루 시작)에 적은 기록 = 🌙 표시
+function tk68(e){if(!e||!e.t)return '';const m=/^(\d+):(\d+)/.exec(String(e.t));if(!m)return String(e.t);let h=+m[1];if(h<((C&&C.dayStart)||0))h+=24;return String(h).padStart(2,'0')+':'+m[2]}   /* v13.188: 하루 경계(dayStart) 앞 새벽 시각은 그날의 맨 끝(밤 뒤)으로 정렬 */
 function dawnE68(e){if(!e||!e.t)return false;const h=+String(e.t).split(':')[0];return h<((C&&C.dayStart)||0)}
 logRow=(function(prev){return function(date,e){let r=prev.apply(this,arguments);try{if(dawnE68(e)&&e.kind!=='jar')r=r.replace(/(<span class="num muted">[^<]*)(<\/span>)/,`$1<span class="dawn68" title="새벽에 적음 — 하루는 ${C.dayStart}시에 바뀌어서 전날 몫이에요"> 🌙</span>$2`)}catch(x){}return r}})(logRow);
 function dayName68(k){const d=new Date(k+'T12:00:00');return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`}
@@ -141,7 +142,7 @@ function killFx68(bs,done){ui.kill68=1;const red=matchMedia('(prefers-reduced-mo
   d.addEventListener('click',fin,{once:true})}
 
 /* ---- 6) 우클릭(폰 꾹) 메뉴 더: 홈 칸 · 캘린더 날짜 · 캘린더 빈 시간 · 보스 ---- */
-addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#pk61,.trow,[data-ctask],.act,.quest,.x60c,.ditem'))return;
+addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#pk61,.trow,[data-ctask],.act,.quest,.x60c,.ditem,#pin141 [data-p141]'))return;   /* v13.188: 📌 빠른 기록 카드는 w172가 카드 메뉴로 */
   const x=e.clientX,y=e.clientY,touch=typeof lastPT61!=='undefined'&&lastPT61==='touch';const go=f=>{e.preventDefault();e.stopPropagation();lastPt={x,y};f()};
   const md=e.target.closest('.mc[data-calday]');if(md){go(()=>dayMenu68(md.dataset.calday,x,y));return}
   const col=e.target.closest('.tgcol[data-drop^="col:"]');if(col&&!touch&&!e.target.closest('.blk')){const r=col.getBoundingClientRect(),m=clamp(Math.floor(mOf(y-r.top)/15)*15,0,1425);go(()=>slotMenu68(col.dataset.drop.slice(4),m,x,y));return}

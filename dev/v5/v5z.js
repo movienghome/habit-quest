@@ -288,7 +288,7 @@ function moveEntry69(from,id,to){
     const d1=dayOf(to);
     if(e.kind==='weigh'){const w=d0.weight;d0.weight=null;const old=d1.entries.find(x=>x.kind==='weigh');if(old)unapplyEntry(d1,old);d1.weight=w}
     if(to!==dateKey())e.late=true;else delete e.late;e.moved69=from;
-    d1.entries.unshift(e);d1.entries.sort((a,b)=>String(b.t||'').localeCompare(String(a.t||'')));
+    d1.entries.unshift(e);d1.entries.sort((a,b)=>tk68(b).localeCompare(tk68(a)));
     try{syncQuests(d0)}catch(x){}
     if(e.tid){const t=TASKS[e.tid];if(t){if(t.doneAt===from)t.doneAt=to;if(t.last===from&&!d0.entries.some(x=>x.tid===t.id))t.last=to>(t.last||'')?to:t.last;saveTask(t)}}
   },[from,to]));

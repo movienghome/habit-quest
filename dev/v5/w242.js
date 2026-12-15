@@ -53,7 +53,7 @@ function addMarble(date,jar,mt,note,bk){const day=DAYS[date]||(DAYS[date]={date,
 /* ---- 오늘(실제로 한 날): 점수 다시 매기기 + 모자란 타임은 정상 점수로 기록 ---- */
 const isToday=d=>d===dateKey();
 function cardInfo(){const K=kinds();if(!K.sc)return null;const a=cardOf207(K.sc.name);return a&&window.tm240Api&&window.tm240Api.tbl(a)?{a,K}:null}
-function cardEnts(date,a){const day=DAYS[date];if(!day)return[];return (day.entries||[]).map((e,i)=>({e,i})).filter(x=>x.e&&x.e.aid===a.id&&x.e.kind==='act'&&x.e.type==='good').sort((p,q)=>String(p.e.t||'').localeCompare(String(q.e.t||''))||(q.i-p.i)).map(x=>x.e)}
+function cardEnts(date,a){const day=DAYS[date];if(!day)return[];return (day.entries||[]).map((e,i)=>({e,i})).filter(x=>x.e&&x.e.aid===a.id&&x.e.kind==='act'&&x.e.type==='good').sort((p,q)=>tk68(p.e).localeCompare(tk68(q.e))||(q.i-p.i)).map(x=>x.e)}
 const cntOf=e=>e.tm240?(+e.tm240.cnt||1):Math.max(1,+e.n||1);
 function rescore(date,bk){const ci=cardInfo();if(!ci)return {n:0,dx:0,dm:0};const {a}=ci,A=window.tm240Api,t=A.tbl(a);let k0=0,n=0,dx=0,dg=0,dm=0;
   cardEnts(date,a).forEach(e=>{const cnt=cntOf(e),po=!!(e.pk240||/^🍅/.test(e.note||'')||e.pm205),neu=clone(e);delete neu.tm240;delete neu.ar2s;

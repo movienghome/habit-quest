@@ -6,7 +6,7 @@
 const FROM100={rest:'😴 쉼',low:'🥀 힘든 날',gap:'📭 비운 날'};
 function brv100(e){return !!(e&&e.type==='good'&&(e.kind==='courage'||e.brave))}
 function ev100(ws){const out=[];for(let i=0;i<7;i++){const k=addDays(ws,i),d=DAYS[k];(d&&d.entries||[]).forEach(e=>{if(brv100(e))out.push([k,e])})}
-  out.sort((a,b)=>a[0]===b[0]?String(b[1].t||'').localeCompare(String(a[1].t||'')):(a[0]<b[0]?1:-1));return out}
+  out.sort((a,b)=>a[0]===b[0]?tk68(b[1]).localeCompare(tk68(a[1])):(a[0]<b[0]?1:-1));return out}
 function brvAll100(){let n=0;for(const k in DAYS){const d=DAYS[k];(d&&d.entries||[]).forEach(e=>{if(brv100(e))n++})}return n}
 function proof100(){
   const off=ui.rv59||0,td=dateKey(),ws=addDays(weekStart(td),-7*off),we=addDays(ws,6);

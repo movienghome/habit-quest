@@ -116,7 +116,7 @@ homeLog98=(function(prev){return function(){const r=prev.apply(this,arguments);t
   const lis=L.map(x=>{const g=x.g||[],sc=g.reduce((s,t)=>s+pts(m,t),0),nm=(MEALS.find(z=>z[0]===x.m)||[])[1];
     return {t:x.t||'',h:`<li class="ft98 ml190l"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${isBad(x)?'bad':'good'}">${isBad(x)?'▼':'🍽'}</span><span>${esc(nm)} ${TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]+' '+t[2]).join(' · ')||'기록'}</span><span class="num muted tiny">몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span><span class="tiny muted" style="text-align:center">식사</span></li>`}});
   if(!ul.querySelector('li')||ul.querySelector('.empty'))ul.innerHTML='';
-  lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&t<x.t});
+  lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&tk68({t})<tk68({t:x.t})});
     if(at)at.insertAdjacentHTML('beforebegin',x.h);else{const mo=ul.querySelector(':scope>li.more98');if(mo)mo.insertAdjacentHTML('beforebegin',x.h);else ul.insertAdjacentHTML('beforeend',x.h)}})
   }catch(e){console.error(e)}return r}})(homeLog98);
 

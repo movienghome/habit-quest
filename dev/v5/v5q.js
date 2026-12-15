@@ -228,7 +228,7 @@ function blogHTML(){
     <button class="chipbtn" data-x59calc="1" aria-pressed="${!!B.calc}">${B.calc?'☑':'☐'} 계산 보기</button></div>
     <p class="small" style="margin:4px 0 2px"><b>합계</b> · ${sc59(tx,tg,tc)} · 보너스 ${tb}번(⭐${bx}) <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
     <p class="tiny muted" style="margin:0 0 8px">계산은 <b>원점수</b>(카드·할 일 크기에서 정한 점수) <b>→ 더한 것</b>(제때·여러 번·속도·뽑기·일퀘) <b>→ 받음</b> 순서예요. 원점수는 지금 카드 기준이라, 그 뒤 점수를 바꿨으면 표시해 둬요.</p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
+    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
     ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
     <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '행동/습관' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
 }

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.187</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.188</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13187a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-15-v13188a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -6577,7 +6577,7 @@ function renderTasks(){
   $('tGroup').innerHTML=[['auto','묶기: 자동'],['date','날짜별'],['list','목록별'],['prio','중요도별'],...(Object.values(TASKS).some(t=>t.sec&&t.status===0)?[['sec','칸(섹션)별']]:[]),['none','안 묶음']].map(([v,l])=>`<option value="${v}" ${T.group===v?'selected':''}>${l}</option>`).join('');
   $('tSort').innerHTML=[['due','정렬: 날짜'],['prio','중요도'],['manual','직접(끌기)'],['title','이름'],['created','최근 추가']].map(([v,l])=>`<option value="${v}" ${T.sort===v?'selected':''}>${l}</option>`).join('');
   let list=all.filter(t=>taskMatches(t,sel));
-  if(sel==='done'){const ds=Object.values(DAYS).flatMap(d=>(d.entries||[]).filter(e=>e.tid).map(e=>({e,d:d.date}))).sort((a,b)=>(b.d+b.e.t).localeCompare(a.d+a.e.t)).slice(0,120);
+  if(sel==='done'){const ds=Object.values(DAYS).flatMap(d=>(d.entries||[]).filter(e=>e.tid).map(e=>({e,d:d.date}))).sort((a,b)=>(b.d+tk68(b.e)).localeCompare(a.d+tk68(a.e))).slice(0,120);
     $('tCount').textContent=ds.length+'개';
     $('tList').innerHTML=ds.length?`<ul class="log">${ds.map(x=>logRow(x.d,x.e)).join('')}</ul><p class="small muted">완료한 할 일 기록이에요. 되돌리면 할 일이 다시 열려요.</p>`:'<div class="empty">아직 완료한 할 일이 없어요.</div>';return}
   list.sort(taskSorter(T.sort));
@@ -7280,7 +7280,7 @@ document.addEventListener('click',e=>{
   if(d.q5act){const a=C.actions.find(x=>x.id===d.q5act);closeSheet();if(a)startFive({aid:a.id,name:a.name});return}
   if(d.rfgo){closeSheet();const q=ui.rfRef;if(q&&q.tid&&TASKS[q.tid])startFive({tid:q.tid,name:TASKS[q.tid].title});else if(q&&q.aid){const a=C.actions.find(x=>x.id===q.aid);if(a)startFive({aid:a.id,name:a.name})}return}
   // 할 일
-  if(d.tdone){e.stopPropagation();const t=TASKS[d.tdone];if(!t)return;if(t.status===2){const ent=Object.values(DAYS).flatMap(dd=>(dd.entries||[]).filter(x=>x.tid===t.id).map(x=>({x,dd}))).sort((a,b)=>(b.dd.date+b.x.t).localeCompare(a.dd.date+a.x.t))[0];if(ent)removeEntry(ent.dd.date,ent.x.id);else{t.status=0;delete t.doneAt;saveTask(t);render()}return}ui.off=0;completeTask(t);return}
+  if(d.tdone){e.stopPropagation();const t=TASKS[d.tdone];if(!t)return;if(t.status===2){const ent=Object.values(DAYS).flatMap(dd=>(dd.entries||[]).filter(x=>x.tid===t.id).map(x=>({x,dd}))).sort((a,b)=>(b.dd.date+tk68(b.x)).localeCompare(a.dd.date+tk68(a.x)))[0];if(ent)removeEntry(ent.dd.date,ent.x.id);else{t.status=0;delete t.doneAt;saveTask(t);render()}return}ui.off=0;completeTask(t);return}
   if(d.trun){const t=TASKS[d.trun];const r=t&&t.rid&&(C.routines||[]).find(x=>x.id===t.rid);if(r)startRun({routine:r});else if(t)startRun({task:t});return}
   if(d.treframe){const t=TASKS[d.treframe];if(t){ui.rfRef={tid:t.id};reframeSheet(t.reframe,t.title)}return}
   if(d.tsel){C.ui.tasks.sel=d.tsel;save('config');if(curView()!=='tasks')location.hash='tasks';else renderTasks();return}
@@ -8925,7 +8925,7 @@ function blogHTML(){
   return `<div class="toolbar"><span class="seg3">${BLOG_KIND.map(([v,l])=>`<button data-x58bk="${v}" aria-pressed="${B.k===v}">${l}</button>`).join('')}</span>
     <span class="seg3">${[[7,'7일'],[30,'30일'],['all','전체']].map(([v,l])=>`<button data-x58br="${v}" aria-pressed="${String(B.r)===String(v)}">${l}</button>`).join('')}</span></div>
     <p class="small" style="margin:4px 0 8px"><b>합계</b> · XP +${tx} · ${gtx(tg)} · 컨디션 ${tc>=0?'+':'−'}${Math.abs(tc)} · 보너스 붙은 기록 ${tb}개 <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
+    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
     ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
     <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '기록' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
 }
@@ -9104,7 +9104,7 @@ function blogHTML(){
     <button class="chipbtn" data-x59calc="1" aria-pressed="${!!B.calc}">${B.calc?'☑':'☐'} 계산 보기</button></div>
     <p class="small" style="margin:4px 0 2px"><b>합계</b> · ${sc59(tx,tg,tc)} · 보너스 ${tb}번(✨${bx}) <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
     <p class="tiny muted" style="margin:0 0 8px">✨ XP = 성장(레벨) · 💰 골드 = 현실의 돈·자원 · 🔋 컨디션 = 지금의 몸과 마음. 계산은 <b>지금 카드·규칙</b>으로 다시 풀어 쓴 거라, 그 뒤 점수를 바꿨으면 표시해 둬요.</p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
+    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
     ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
     <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '기록하기' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
 }
@@ -9484,7 +9484,7 @@ function blogHTML(){
     <button class="chipbtn" data-x59calc="1" aria-pressed="${!!B.calc}">${B.calc?'☑':'☐'} 계산 보기</button></div>
     <p class="small" style="margin:4px 0 2px"><b>합계</b> · ${sc59(tx,tg,tc)} · 보너스 ${tb}번(✨${bx}) <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
     <p class="tiny muted" style="margin:0 0 8px">계산은 <b>원점수</b>(카드·할 일 크기에서 정한 점수) <b>→ 더한 것</b>(제때·여러 번·속도·뽑기·일퀘) <b>→ 받음</b> 순서예요. 원점수는 지금 카드 기준이라, 그 뒤 점수를 바꿨으면 표시해 둬요.</p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||'')).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
+    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
     ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
     <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '기록하기' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
 }
@@ -11731,7 +11731,7 @@ renderJars=(function(prev){return function(){const r=prev.apply(this,arguments);
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&Array.isArray(raw.j67))d.j67=clone(raw.j67)}catch(e){}return d}})(normDay);
 function jRow65(){return ''}
 function jAll67(k){const d=DAYS[k]||{},out=[];Object.entries(d.j65||{}).forEach(([s,v])=>{if(v&&(v.txt||v.m))out.push({id:'s:'+s,t:v.t||((J65.find(x=>x[0]===s)||[])[2]||''),m:v.m||'',txt:v.txt||'',old:1})});
-  (d.j67||[]).forEach(v=>out.push(v));return out.sort((a,b)=>String(a.t).localeCompare(String(b.t)))}
+  (d.j67||[]).forEach(v=>out.push(v));return out.sort((a,b)=>tk68(a).localeCompare(tk68(b)))}
 function jForm67(){const m=ui.jm67||'';return `<form class="j67f" id="j67F"><input id="j67T" maxlength="200" placeholder="💬 한 줄 남기기 — 적고 싶을 때만 (Enter)" autocomplete="off" enterkeyhint="done"><span class="j67m">${JM65.map(([k,ic,n])=>`<button type="button" data-jm67="${k}" aria-pressed="${m===k}" title="${n}" aria-label="기분 ${n}">${ic}</button>`).join('')}</span><button class="btn sm" type="submit">남기기</button></form>`}
 function jSave67(){const i=$('j67T'),txt=((i&&i.value)||'').trim(),m=ui.jm67||'';if(!txt&&!m){i&&i.focus();return}if(!guard())return;
   commit(()=>{const d=today();d.j67=Array.isArray(d.j67)?d.j67:[];d.j67.push({id:uid(),t:stamp(),m,txt})});ui.jm67='';if(i)i.value='';toast('💬 남겼어요');try{render();renderReview59()}catch(e){}}
@@ -11933,6 +11933,7 @@ function wT68(fn,pick){if(typeof fn!=='function'||fn.__w68)return fn;const w=fun
 // 자정이 지나면 할 일·캘린더 다시 그림
 var MK68=null;setInterval(()=>{try{if(!ready)return;const k=midKey68();if(MK68&&k!==MK68){ui.calAnchor=k;render()}MK68=k;const b=$('dawn68');if(b||dawn68())dawnBar68()}catch(e){}},30000);
 // 새벽(0시~하루 시작)에 적은 기록 = 🌙 표시
+function tk68(e){if(!e||!e.t)return '';const m=/^(\d+):(\d+)/.exec(String(e.t));if(!m)return String(e.t);let h=+m[1];if(h<((C&&C.dayStart)||0))h+=24;return String(h).padStart(2,'0')+':'+m[2]}   /* v13.188: 하루 경계(dayStart) 앞 새벽 시각은 그날의 맨 끝(밤 뒤)으로 정렬 */
 function dawnE68(e){if(!e||!e.t)return false;const h=+String(e.t).split(':')[0];return h<((C&&C.dayStart)||0)}
 logRow=(function(prev){return function(date,e){let r=prev.apply(this,arguments);try{if(dawnE68(e)&&e.kind!=='jar')r=r.replace(/(<span class="num muted">[^<]*)(<\/span>)/,`$1<span class="dawn68" title="새벽에 적음 — 하루는 ${C.dayStart}시에 바뀌어서 전날 몫이에요"> 🌙</span>$2`)}catch(x){}return r}})(logRow);
 function dayName68(k){const d=new Date(k+'T12:00:00');return `${d.getMonth()+1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`}
@@ -12053,7 +12054,7 @@ function killFx68(bs,done){ui.kill68=1;const red=matchMedia('(prefers-reduced-mo
   d.addEventListener('click',fin,{once:true})}
 
 /* ---- 6) 우클릭(폰 꾹) 메뉴 더: 홈 칸 · 캘린더 날짜 · 캘린더 빈 시간 · 보스 ---- */
-addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#pk61,.trow,[data-ctask],.act,.quest,.x60c,.ditem'))return;
+addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#pk61,.trow,[data-ctask],.act,.quest,.x60c,.ditem,#pin141 [data-p141]'))return;   /* v13.188: 📌 빠른 기록 카드는 w172가 카드 메뉴로 */
   const x=e.clientX,y=e.clientY,touch=typeof lastPT61!=='undefined'&&lastPT61==='touch';const go=f=>{e.preventDefault();e.stopPropagation();lastPt={x,y};f()};
   const md=e.target.closest('.mc[data-calday]');if(md){go(()=>dayMenu68(md.dataset.calday,x,y));return}
   const col=e.target.closest('.tgcol[data-drop^="col:"]');if(col&&!touch&&!e.target.closest('.blk')){const r=col.getBoundingClientRect(),m=clamp(Math.floor(mOf(y-r.top)/15)*15,0,1425);go(()=>slotMenu68(col.dataset.drop.slice(4),m,x,y));return}
@@ -12409,7 +12410,7 @@ function moveEntry69(from,id,to){
     const d1=dayOf(to);
     if(e.kind==='weigh'){const w=d0.weight;d0.weight=null;const old=d1.entries.find(x=>x.kind==='weigh');if(old)unapplyEntry(d1,old);d1.weight=w}
     if(to!==dateKey())e.late=true;else delete e.late;e.moved69=from;
-    d1.entries.unshift(e);d1.entries.sort((a,b)=>String(b.t||'').localeCompare(String(a.t||'')));
+    d1.entries.unshift(e);d1.entries.sort((a,b)=>tk68(b).localeCompare(tk68(a)));
     try{syncQuests(d0)}catch(x){}
     if(e.tid){const t=TASKS[e.tid];if(t){if(t.doneAt===from)t.doneAt=to;if(t.last===from&&!d0.entries.some(x=>x.tid===t.id))t.last=to>(t.last||'')?to:t.last;saveTask(t)}}
   },[from,to]));
@@ -16643,11 +16644,12 @@ function homeLog98(){
   const taps=(Array.isArray(day.ft98)?day.ft98:[]).filter(x=>x&&C.food.some(f=>f.id===x.f)),tapF=new Set(taps.map(x=>x.f)),items=[];
   (day.entries||[]).forEach((e,i)=>{
     if(e.kind==='quest'){const q=C.dailies.find(x=>x.id===e.qid);if(q&&String(q.action||'').startsWith('@food:')&&tapF.has(String(q.action).slice(6)))return}   // 식사 칸 일퀘 자동 줄은 횟수 줄로 대신 보임
-    items.push({t:e.sl141==='bt151'?'':(e.t||''),o:i,tap:0,h:logRow(day.date,e)})});   // v13.47: 🛏 잠든 시각(어젯밤 잠)은 몇 시든 그날 맨 처음(가장 이른 줄) — 여파는 일어난 오늘 받으니까 줄 자리도 오늘 맨 앞
+    items.push({t:e.sl141==='bt151'?'':tk68(e),o:i,tap:0,h:logRow(day.date,e)})});   // v13.47: 🛏 잠든 시각(어젯밤 잠)은 몇 시든 그날 맨 처음(가장 이른 줄) — 여파는 일어난 오늘 받으니까 줄 자리도 오늘 맨 앞
   const cnt={},seen={};taps.forEach(x=>{cnt[x.f]=(cnt[x.f]||0)+1});
   taps.forEach((x,i)=>{const f=C.food.find(y=>y.id===x.f),ar=C.areas.find(a=>a.id===f.area),neg=f.points<0;seen[x.f]=(seen[x.f]||0)+1;
     const nth=f.kind==='check'||cnt[x.f]<2?'':` <span class="tiny muted">${seen[x.f]}번째</span>`;
-    items.push({t:x.t||'',o:i,tap:1,h:`<li class="ft98"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${neg?'bad':'good'}">${neg?'▼':'🍽'}</span><span>${esc(f.name)}${nth}</span><span class="num muted tiny">${esc((ar?ar.name+' ':'')+(neg?'−':'+')+Math.abs(f.points))}</span><span class="tiny muted" style="text-align:center">식사</span></li>`})});
+    items.push({t:tk68({t:x.t}),o:i,tap:1,h:`<li class="ft98"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${neg?'bad':'good'}">${neg?'▼':'🍽'}</span><span>${esc(f.name)}${nth}</span><span class="num muted tiny">${esc((ar?ar.name+' ':'')+(neg?'−':'+')+Math.abs(f.points))}</span><span class="tiny muted" style="text-align:center">식사</span></li>`})});
+  for(let i=items.length-1;i>=0;i--)if(items[i].h==='')items.splice(i,1);   // v13.188: 합쳐져 숨은 줄('')은 개수·줄 자리에서 뺌
   if(!items.length)return;                                   // 비었을 땐 원래 안내 글 그대로
   items.sort((a,b)=>String(b.t).localeCompare(String(a.t))||(a.tap-b.tap)||(a.tap?b.o-a.o:a.o-b.o));   // 같은 분이면 기록 줄 먼저 · 같은 종류 안에선 최근 것이 위
   const show=LOGALL98?items:items.slice(0,LOGCAP98),more=items.length-LOGCAP98;
@@ -16770,7 +16772,7 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 const FROM100={rest:'😴 쉼',low:'🥀 힘든 날',gap:'📭 비운 날'};
 function brv100(e){return !!(e&&e.type==='good'&&(e.kind==='courage'||e.brave))}
 function ev100(ws){const out=[];for(let i=0;i<7;i++){const k=addDays(ws,i),d=DAYS[k];(d&&d.entries||[]).forEach(e=>{if(brv100(e))out.push([k,e])})}
-  out.sort((a,b)=>a[0]===b[0]?String(b[1].t||'').localeCompare(String(a[1].t||'')):(a[0]<b[0]?1:-1));return out}
+  out.sort((a,b)=>a[0]===b[0]?tk68(b[1]).localeCompare(tk68(a[1])):(a[0]<b[0]?1:-1));return out}
 function brvAll100(){let n=0;for(const k in DAYS){const d=DAYS[k];(d&&d.entries||[]).forEach(e=>{if(brv100(e))n++})}return n}
 function proof100(){
   const off=ui.rv59||0,td=dateKey(),ws=addDays(weekStart(td),-7*off),we=addDays(ws,6);
@@ -22606,7 +22608,7 @@ drawDoneSheet=(function(prev){return function(){const S=sheetCtx;
   return r}})(drawDoneSheet);
 /* v13.33: 최근 적은 숫자(같은 카드·합친 옛 카드, 새것부터 겹치지 않게) */
 function recentQ153(a,n){const ids=typeof mgIds151==='function'?mgIds151(a):new Set([a.id]),out=[];
-  const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const es=((DAYS[k]||{}).entries||[]).map((e,i)=>[e,i]).sort((x,y)=>String((y[0]||{}).t||'').localeCompare(String((x[0]||{}).t||''))||(y[1]-x[1])).map(x=>x[0]);
+  const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const es=((DAYS[k]||{}).entries||[]).map((e,i)=>[e,i]).sort((x,y)=>tk68(y[0]).localeCompare(tk68(x[0]))||(y[1]-x[1])).map(x=>x[0]);
     for(const e of es){if(!e||!ids.has(e.aid)||e.q152==null||isNaN(+e.q152))continue;const v=Math.round(+e.q152*100)/100;if(!out.includes(v))out.push(v);if(out.length>=n)return out}
     if(out.length>=n)break}return out}
 window.recentQ153=recentQ153;
@@ -24061,11 +24063,13 @@ let PE=0,T=0,X=0,Y=0,FIRED=0;
 const chip=e=>e.target&&e.target.closest&&e.target.closest('#pin141 [data-p141]');
 window.pinTog171=()=>`<button type="button" class="chipbtn pt171" data-pt171="1" aria-pressed="${PE?'true':'false'}" aria-label="${PE?'편집 모드 끝내기':'카드 편집 모드'}" title="${PE?'눌러서 끝내기':'카드 편집 (카드를 길게 눌러도 돼요)'}">${PE?'✎ 끝':'⋯'}</button>`;
 window.pinEdit171=a=>{if(FIRED){FIRED=0;return true}if(PE){openActionEditor(a.id);return true}return false};
-function open(b){FIRED=1;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}openActionEditor(b.dataset.p141)}
+function open(b){FIRED=1;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  /* v13.188: 길게 누르기·우클릭은 편집 창이 아니라 카드 메뉴(통계·편집·오늘 기록 취소…, 관리 칩과 같은 방식) — 순서는 끌어서 바꿈 */
+  const a=C.actions.find(z=>z.id===b.dataset.p141);if(!a)return;const r=b.getBoundingClientRect(),x=(X||r.left+r.width/2),y=(Y||r.bottom);lastPt={x,y};if(typeof actMenu61==='function')actMenu61(a,x,y);else openActionEditor(a.id)}
 addEventListener('pointerdown',e=>{const b=chip(e);if(!b||e.button>0)return;FIRED=0;clearTimeout(T);X=e.clientX;Y=e.clientY;T=setTimeout(()=>{T=0;open(b)},480)},true);
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{clearTimeout(T);T=0},true));
 addEventListener('pointermove',e=>{if(T&&(Math.abs(e.clientX-X)>8||Math.abs(e.clientY-Y)>8)){clearTimeout(T);T=0}},true);
-addEventListener('contextmenu',e=>{const b=chip(e);if(!b)return;e.preventDefault();clearTimeout(T);T=0;open(b)},true);
+addEventListener('contextmenu',e=>{const b=chip(e);if(!b)return;e.preventDefault();clearTimeout(T);T=0;X=e.clientX;Y=e.clientY;open(b)},true);
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-pt171]');if(!b)return;e.preventDefault();e.stopPropagation();PE=PE?0:1;render();if(PE)toast('카드를 누르면 편집이 열려요')},true);
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{const p=$('pin141');if(p)p.classList.toggle('pe171',!!PE)}catch(e){}return r}})(renderHome);
 })();
@@ -25323,7 +25327,7 @@ homeLog98=(function(prev){return function(){const r=prev.apply(this,arguments);t
   const lis=L.map(x=>{const g=x.g||[],sc=g.reduce((s,t)=>s+pts(m,t),0),nm=(MEALS.find(z=>z[0]===x.m)||[])[1];
     return {t:x.t||'',h:`<li class="ft98 ml190l"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${isBad(x)?'bad':'good'}">${isBad(x)?'▼':'🍽'}</span><span>${esc(nm)} ${TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]+' '+t[2]).join(' · ')||'기록'}</span><span class="num muted tiny">몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span><span class="tiny muted" style="text-align:center">식사</span></li>`}});
   if(!ul.querySelector('li')||ul.querySelector('.empty'))ul.innerHTML='';
-  lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&t<x.t});
+  lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&tk68({t})<tk68({t:x.t})});
     if(at)at.insertAdjacentHTML('beforebegin',x.h);else{const mo=ul.querySelector(':scope>li.more98');if(mo)mo.insertAdjacentHTML('beforebegin',x.h);else ul.insertAdjacentHTML('beforeend',x.h)}})
   }catch(e){console.error(e)}return r}})(homeLog98);
 
@@ -29727,7 +29731,7 @@ function addMarble(date,jar,mt,note,bk){const day=DAYS[date]||(DAYS[date]={date,
 /* ---- 오늘(실제로 한 날): 점수 다시 매기기 + 모자란 타임은 정상 점수로 기록 ---- */
 const isToday=d=>d===dateKey();
 function cardInfo(){const K=kinds();if(!K.sc)return null;const a=cardOf207(K.sc.name);return a&&window.tm240Api&&window.tm240Api.tbl(a)?{a,K}:null}
-function cardEnts(date,a){const day=DAYS[date];if(!day)return[];return (day.entries||[]).map((e,i)=>({e,i})).filter(x=>x.e&&x.e.aid===a.id&&x.e.kind==='act'&&x.e.type==='good').sort((p,q)=>String(p.e.t||'').localeCompare(String(q.e.t||''))||(q.i-p.i)).map(x=>x.e)}
+function cardEnts(date,a){const day=DAYS[date];if(!day)return[];return (day.entries||[]).map((e,i)=>({e,i})).filter(x=>x.e&&x.e.aid===a.id&&x.e.kind==='act'&&x.e.type==='good').sort((p,q)=>tk68(p.e).localeCompare(tk68(q.e))||(q.i-p.i)).map(x=>x.e)}
 const cntOf=e=>e.tm240?(+e.tm240.cnt||1):Math.max(1,+e.n||1);
 function rescore(date,bk){const ci=cardInfo();if(!ci)return {n:0,dx:0,dm:0};const {a}=ci,A=window.tm240Api,t=A.tbl(a);let k0=0,n=0,dx=0,dg=0,dm=0;
   cardEnts(date,a).forEach(e=>{const cnt=cntOf(e),po=!!(e.pk240||/^🍅/.test(e.note||'')||e.pm205),neu=clone(e);delete neu.tm240;delete neu.ar2s;
@@ -29870,6 +29874,71 @@ habAuto=function(day,e){
     if(nx)t.due=nx;else{t.status=2;t.doneAt=day.date}
     saveTask(t);
   }catch(x){console.error(x)}};
+})();
+
+/* ================= v13.188 (w245): '오늘 한 일' 같은 일 한 줄로 합치기 (사용자 12/15 '가계부 기록 - 일퀘 따로 할 필요 없잖아, 일기쓰기도 마찬가지') =================
+   표시만 합침 — 기록·점수·HP는 그대로(지우면 짝도 같이 빠지는 건 원래 연결 그대로).
+   ① 일퀘 줄(`kind:'quest'`, 점수 0)은 그 일퀘를 채운 줄(같은 날 가장 이른 줄 — `watchTarget(q.action).done`이 그 줄 하나만으로 참인 것)에 `이름 · 일퀘`로 붙고 따로 안 보임.
+      일퀘에 XP가 있으면 그 줄 XP에 더해 보임. 골드·마음 점수가 있거나 짝 줄이 없으면 옛 모양 그대로.
+   ② 뽀모도로 카드 줄 + 구슬 줄: v13.181 전 기록은 `e.pk240` 짝표가 없어 두 줄이었음 → 같은 시각·같은 `🍅 …` 메모인 카드 줄·구슬 줄을 그릴 때만 임시 짝으로 보아 w241처럼 한 줄(`pairOld245`).
+   (시나리오 뽀모도로 합치기는 w241 그대로 — 여기선 건드리지 않음.) */
+(function(){
+const VIS=new Set(['act','task','courage','weigh','routine']);
+const dayLike=(d,x)=>({date:d.date,entries:[x],food:{},weight:null});
+function sat(q,x,d){
+  const a=q&&q.action;if(!a||!x||x.kind==='quest'||x.kind==='jar'||!VIS.has(x.kind))return false;
+  if(a==='@weigh')return x.kind==='weigh';
+  if(String(a).startsWith('@food:'))return false;
+  try{const w=watchTarget(a);return !!(w&&w.done(dayLike(d,x)))}catch(e){return false}}
+/* 일퀘 줄 → 짝 줄 */
+function partnerOf(date,qe){
+  const d=DAYS[date];if(!d||!qe||qe.kind!=='quest')return null;
+  const q=(C.dailies||[]).find(z=>z.id===qe.qid);if(!q||!q.action)return null;
+  const L=(d.entries||[]).map((x,i)=>({x,i})).filter(o=>sat(q,o.x,d)).sort((a,b)=>tk68(a.x).localeCompare(tk68(b.x))||(b.i-a.i));
+  return L.length?L[0].x:null}
+const hidable=qe=>!(+qe.gold||0)&&!(+qe.cond||0);
+function questsFor(date,x){
+  const d=DAYS[date];if(!d||!x||x.kind==='quest'||!VIS.has(x.kind))return [];
+  return (d.entries||[]).filter(qe=>qe&&qe.kind==='quest'&&hidable(qe)&&partnerOf(date,qe)===x)}
+/* 옛 뽀모도로 카드 줄·구슬 줄 짝 */
+function pairOld245(date,e){
+  const d=DAYS[date];if(!d||e.pk240||!e.note||!/🍅/.test(e.note))return null;
+  const jar=e.kind==='jar';if(!jar&&!(e.kind==='act'&&e.type==='good'&&e.aid))return null;
+  const L=(d.entries||[]).filter(x=>x&&x!==e&&!x.pk240&&x.t===e.t&&x.note===e.note&&(jar?(x.kind==='act'&&x.type==='good'&&x.aid):x.kind==='jar'));
+  return L.length===1?L[0]:null}
+const bump=(h,n)=>{const ms=[...h.matchAll(/XP \+(\d+)(?![0-9])/g)];if(!ms.length)return h;const m=ms[ms.length-1];return h.slice(0,m.index)+'XP +'+((+m[1])+n)+h.slice(m.index+m[0].length)};
+logRow=(function(prev){return function(date,e){
+  if(!e)return prev.apply(this,arguments);
+  let tmp=null;
+  try{if(!e.pk240&&(e.kind==='jar'||e.kind==='act')){const p=pairOld245(date,e);if(p&&!p.pk240){const k='pkold245'+(e.id||'')+(p.id||'');e.pk240=k;p.pk240=k;tmp=[e,p]}}}catch(x){console.error(x)}
+  let h;try{h=prev.apply(this,arguments)}finally{if(tmp){delete tmp[0].pk240;delete tmp[1].pk240}}
+  try{
+    if(e.kind==='quest'){
+      if(hidable(e)){const p=partnerOf(date,e);if(p&&(!(+e.xp||0)||(+p.xp||0)>0))return ''}
+      return h}
+    const qs=questsFor(date,e);
+    if(qs.length&&h){
+      const nm='>'+esc(e.name);const i=h.indexOf(nm);
+      if(i>=0)h=h.slice(0,i+nm.length)+'<span class="tiny muted"> · 일퀘</span>'+h.slice(i+nm.length);
+      const xs=qs.reduce((s,q)=>s+(+q.xp||0),0);if(xs)h=bump(h,xs)}
+  }catch(x){console.error(x)}
+  return h}})(logRow);
+window.tag245={partnerOf,questsFor,pairOld245};
+})();
+
+/* ================= 📌 빠른 기록 카드: 우클릭·길게 누르기 → 카드 메뉴 + 체크 되돌리기 (사용자 12/15) =================
+   w172가 우클릭·0.48초 꾹을 `actMenu61`(w103 카드 메뉴: ℹ 설명·통계 · ✎ 편집 · 일퀘·루틴…)로 열고, 여기서 그 메뉴에 `↶ 오늘 기록 취소`를 끼움(오늘 이 카드 기록이 있을 때만) —
+   마지막 기록 하나를 `removeEntry`로 지움(연결된 관리·일퀘 ✓·점수·구슬은 지울 때 원래 길로 같이 되돌아감). 기록하기 탭 행동 줄 메뉴에서도 같은 항목이 보임(그 화면의 날짜). */
+(function(){
+let AM=null;
+actMenu61=(function(prev){return function(a){AM=a;try{return prev.apply(this,arguments)}finally{AM=null}}})(actMenu61);
+function dateNow(){try{return (typeof curView==='function'&&curView()==='home')?gk76():curDay().date}catch(e){return gk76()}}
+function lastOf(a,date){const d=DAYS[date];if(!d)return null;const L=(d.entries||[]).map((e,i)=>({e,i})).filter(o=>o.e&&o.e.kind==='act'&&o.e.aid===a.id).sort((p,q)=>tk68(q.e).localeCompare(tk68(p.e))||(p.i-q.i));return L.length?L[0].e:null}
+window.undoCard245=function(a,date){const e=lastOf(a,date);if(!e){toast('이 날 이 카드 기록이 없어요');return}removeEntry(date,e.id)};
+menu61=(function(prev){return function(x,y,tt,items){try{if(AM&&Array.isArray(items)){const a=AM,date=dateNow(),n=((DAYS[date]||{}).entries||[]).filter(e=>e&&e.kind==='act'&&e.aid===a.id).length;
+  if(n>0){items=items.slice();const i=items.findIndex(z=>z&&typeof z.l==='string'&&z.l.indexOf('기록하기')>=0&&z.l.indexOf('✓')===0);
+    items.splice(i<0?1:i+1,0,{l:`↶ 오늘 기록 취소 <small class="muted">(${n>1?'마지막 1번 · 오늘 '+n+'번':'오늘 1번'})</small>`.replace('오늘',date===gk76()?'오늘':fmtD(date)),f:()=>undoCard245(a,date)})}}}catch(e){console.error(e)}
+  return prev.call(this,x,y,tt,items)}})(menu61);
 })();
 
 route();boot();

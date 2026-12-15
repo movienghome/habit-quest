@@ -68,7 +68,7 @@ drawDoneSheet=(function(prev){return function(){const S=sheetCtx;
   return r}})(drawDoneSheet);
 /* v13.33: 최근 적은 숫자(같은 카드·합친 옛 카드, 새것부터 겹치지 않게) */
 function recentQ153(a,n){const ids=typeof mgIds151==='function'?mgIds151(a):new Set([a.id]),out=[];
-  const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const es=((DAYS[k]||{}).entries||[]).map((e,i)=>[e,i]).sort((x,y)=>String((y[0]||{}).t||'').localeCompare(String((x[0]||{}).t||''))||(y[1]-x[1])).map(x=>x[0]);
+  const ks=Object.keys(DAYS).sort().reverse();for(const k of ks){const es=((DAYS[k]||{}).entries||[]).map((e,i)=>[e,i]).sort((x,y)=>tk68(y[0]).localeCompare(tk68(x[0]))||(y[1]-x[1])).map(x=>x[0]);
     for(const e of es){if(!e||!ids.has(e.aid)||e.q152==null||isNaN(+e.q152))continue;const v=Math.round(+e.q152*100)/100;if(!out.includes(v))out.push(v);if(out.length>=n)return out}
     if(out.length>=n)break}return out}
 window.recentQ153=recentQ153;

@@ -204,7 +204,7 @@ renderJars=(function(prev){return function(){const r=prev.apply(this,arguments);
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&Array.isArray(raw.j67))d.j67=clone(raw.j67)}catch(e){}return d}})(normDay);
 function jRow65(){return ''}
 function jAll67(k){const d=DAYS[k]||{},out=[];Object.entries(d.j65||{}).forEach(([s,v])=>{if(v&&(v.txt||v.m))out.push({id:'s:'+s,t:v.t||((J65.find(x=>x[0]===s)||[])[2]||''),m:v.m||'',txt:v.txt||'',old:1})});
-  (d.j67||[]).forEach(v=>out.push(v));return out.sort((a,b)=>String(a.t).localeCompare(String(b.t)))}
+  (d.j67||[]).forEach(v=>out.push(v));return out.sort((a,b)=>tk68(a).localeCompare(tk68(b)))}
 function jForm67(){const m=ui.jm67||'';return `<form class="j67f" id="j67F"><input id="j67T" maxlength="200" placeholder="💬 한 줄 남기기 — 적고 싶을 때만 (Enter)" autocomplete="off" enterkeyhint="done"><span class="j67m">${JM65.map(([k,ic,n])=>`<button type="button" data-jm67="${k}" aria-pressed="${m===k}" title="${n}" aria-label="기분 ${n}">${ic}</button>`).join('')}</span><button class="btn sm" type="submit">남기기</button></form>`}
 function jSave67(){const i=$('j67T'),txt=((i&&i.value)||'').trim(),m=ui.jm67||'';if(!txt&&!m){i&&i.focus();return}if(!guard())return;
   commit(()=>{const d=today();d.j67=Array.isArray(d.j67)?d.j67:[];d.j67.push({id:uid(),t:stamp(),m,txt})});ui.jm67='';if(i)i.value='';toast('💬 남겼어요');try{render();renderReview59()}catch(e){}}

@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{
   if(d.q5act){const a=C.actions.find(x=>x.id===d.q5act);closeSheet();if(a)startFive({aid:a.id,name:a.name});return}
   if(d.rfgo){closeSheet();const q=ui.rfRef;if(q&&q.tid&&TASKS[q.tid])startFive({tid:q.tid,name:TASKS[q.tid].title});else if(q&&q.aid){const a=C.actions.find(x=>x.id===q.aid);if(a)startFive({aid:a.id,name:a.name})}return}
   // 할 일
-  if(d.tdone){e.stopPropagation();const t=TASKS[d.tdone];if(!t)return;if(t.status===2){const ent=Object.values(DAYS).flatMap(dd=>(dd.entries||[]).filter(x=>x.tid===t.id).map(x=>({x,dd}))).sort((a,b)=>(b.dd.date+b.x.t).localeCompare(a.dd.date+a.x.t))[0];if(ent)removeEntry(ent.dd.date,ent.x.id);else{t.status=0;delete t.doneAt;saveTask(t);render()}return}ui.off=0;completeTask(t);return}
+  if(d.tdone){e.stopPropagation();const t=TASKS[d.tdone];if(!t)return;if(t.status===2){const ent=Object.values(DAYS).flatMap(dd=>(dd.entries||[]).filter(x=>x.tid===t.id).map(x=>({x,dd}))).sort((a,b)=>(b.dd.date+tk68(b.x)).localeCompare(a.dd.date+tk68(a.x)))[0];if(ent)removeEntry(ent.dd.date,ent.x.id);else{t.status=0;delete t.doneAt;saveTask(t);render()}return}ui.off=0;completeTask(t);return}
   if(d.trun){const t=TASKS[d.trun];const r=t&&t.rid&&(C.routines||[]).find(x=>x.id===t.rid);if(r)startRun({routine:r});else if(t)startRun({task:t});return}
   if(d.treframe){const t=TASKS[d.treframe];if(t){ui.rfRef={tid:t.id};reframeSheet(t.reframe,t.title)}return}
   if(d.tsel){C.ui.tasks.sel=d.tsel;save('config');if(curView()!=='tasks')location.hash='tasks';else renderTasks();return}
