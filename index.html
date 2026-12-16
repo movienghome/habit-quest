@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.191</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.192</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13191a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13192a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -24363,14 +24363,14 @@ function rebuild177(r,id){
   const neg=rows.filter(x=>/^방치/.test(x[0]));
   // 오늘 실제 기록(영역 몫)
   const D=typeof spDay103==='function'?spDay103(day):day,m=new Map();let sum=0;
-  (D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;const ca=e.aid&&e.kind==='act'?(C.actions||[]).find(x=>x.id===e.aid):null,nm=ca?ca.name:(e.name||'기록'),k=nm+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:nm,v:0,c:0};o.v+=+e.cond;o.c+=(e.tm240?(+e.tm240.cnt||1):(+e.n||1));m.set(k,o);sum+=+e.cond});
+  let brv=0;(D.entries||[]).forEach(e=>{if(!e||e.area!==id||!+e.cond)return;if(typeof isBrave==='function'&&isBrave(e))brv+=+e.cond;const ca=e.aid&&e.kind==='act'?(C.actions||[]).find(x=>x.id===e.aid):null,nm0=ca?ca.name:(e.name||'기록'),nm=(typeof isBrave==='function'&&isBrave(e)?'⚔ ':'')+nm0,k=nm+'|'+(e.cond>0?'+':'-'),o=m.get(k)||{n:nm,v:0,c:0};o.v+=+e.cond;o.c+=(e.tm240?(+e.tm240.cnt||1):(+e.n||1));m.set(k,o);sum+=+e.cond});
   const actsV=acts?num(acts[1]):sum,diff=actsV-sum,items=[...m.values()];
   if(diff)items.push({n:'기타',v:diff,c:1});
   if(meal&&num(meal[1]))items.push({n:'식사',v:num(meal[1]),c:1});
   neg.forEach(x=>items.push({n:x[0].replace(/^방치:\s*/,'방치 · '),v:num(x[1]),c:1}));
   const ups=items.filter(x=>x.v>0).sort((a,b)=>b.v-a.v),dns=items.filter(x=>x.v<0).sort((a,b)=>a.v-b.v);
   const chip=(l,v,sign)=>`<span style="white-space:nowrap">${l} <b class="num">${sign?sg177(v):v}</b></span>`;
-  const flow=[base?chip('아침',num(base[1])):'',acts?chip('행동·용기',actsV,1):'',meal&&num(meal[1])?chip('식사',num(meal[1]),1):'',neg.length?chip('방치',neg.reduce((t,x)=>t+num(x[1]),0),1):''].filter(Boolean).join(' <span class="muted">→</span> ');
+  const flow=[base?chip('아침',num(base[1])):'',acts?chip('행동',actsV-brv,1)+(brv?' <span class="muted">→</span> '+chip('⚔ 용기',brv,1):''):'',meal&&num(meal[1])?chip('식사',num(meal[1]),1):'',neg.length?chip('방치',neg.reduce((t,x)=>t+num(x[1]),0),1):''].filter(Boolean).join(' <span class="muted">→</span> ');
   // v13.190(w177): 합계가 0 아래로 내려가면 0에서 멈춤 — 올린 것이 안 반영된 걸로 보이던 것을 숫자로 풀어 줌(계산은 그대로)
   const raw177=(base?num(base[1]):0)+actsV+(meal?num(meal[1]):0)+neg.reduce((t,x)=>t+num(x[1]),0),upT=ups.reduce((t,x)=>t+x.v,0),dnT=dns.reduce((t,x)=>t+x.v,0);
   const floor177=raw177<0&&today177===0&&base?`<div class="fl190 small" style="margin:6px 0 0;padding:6px 8px;border:1px dashed var(--line);border-radius:8px"><b>0 아래로 내려가 있어요</b> — 아침 ${num(base[1])}에서 내린 것 ${sg177(dnT)}과 올린 것 ${sg177(upT)}을 다 더하면 <b class="num">${sg177(raw177)}</b>인데, 몸은 0 밑으로 안 내려가서 0으로 보여요. 올린 것은 <b>빠짐없이 들어가 있고</b>, 내린 것 ${sg177(dnT)}을 먼저 메꾸는 데 쓰였어요. <b>${-raw177}</b> 더 올리면 0에서 오르기 시작해요.</div>`:'';
@@ -24381,6 +24381,7 @@ function rebuild177(r,id){
     <div class="small" style="margin:4px 0 6px;display:flex;gap:4px 6px;flex-wrap:wrap">${flow}<span class="muted">→</span> <b>오늘 <span class="num">${today177}</span></b></div>
     ${floor177}
     ${cp?cp.outerHTML:''}
+    <div style="margin-top:6px"><button type="button" class="chipbtn" data-brv248="1">⚔ 용기 기록 보기 ›</button></div>
     ${ups.length?`<div class="small" style="margin-top:6px"><b>▲ 올린 것</b>${grp177(ups)}</div>`:''}
     ${dns.length?`<div class="small" style="margin-top:6px"><b>▼ 내린 것</b>${grp177(dns)}</div>`:''}
     ${!ups.length&&!dns.length?`<p class="small muted" style="margin:6px 0 0">오늘은 이 영역에 기록이 아직 없어요.</p>`:''}
@@ -30035,6 +30036,51 @@ function seed(){if(!C||C.mig247||typeof ready72!=='function'||!ready72()||typeof
   if(!r||r.err)return;C.mig247=1;save('config');
   const n=(r.n1||0)+(r.n2||0)+(r.n3||0)+(q.split||0)+(q.rescored||0);if(n)setTimeout(()=>{try{toast(`📓 12/15 시나리오: 구슬 ${r.n1||0}개 보충${q.split?' · 묶인 '+q.split+'타임 한 줄씩 나눔':''}${q.rescored?' · 타임별 점수 다시 매김 '+q.rescored+'건':''} — 🍅 창 → 📓에서 ↩ 되돌릴 수 있어요`)}catch(e){}},2200)}
 render=(function(prev){return function(){try{if(typeof tOK64!=='function'||tOK64())seed()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
+})();
+
+/* ---- v13.192 (w248): 잠·술이 몸을 세 번 깎던 것 정리 (사용자 12/16 '이대로 해' — 취침 −50·수면 −25·몸 최대 −24 가 겹쳐 몸 0) ----
+   한 번짜리 `C.mig248`(되돌릴 값 `C.mig248bk`): ① 🌙 취침 시각 카드(`sleepCard73()`)의 ▼ 옵션 점수를 ×0.2(−50 → −10, 최소 1) — 수면 시간 카드는 그대로
+   ② 술 카드(▼·몸 영역·이름에 술/음주): 옵션 없는 카드만 점수가 20보다 작으면 20으로(옵션이 있으면 손대지 않고 알림에서 말함) — 어젯밤 술에 따른 몸 최대 −15는 그대로.
+   ③ 오늘 이미 적힌 취침 시각 기록(`sl141==='bt151'`)은 지우고 `sleepSync141`로 새 점수로 다시 적음(지난 날 기록은 안 건드림). */
+(function(){
+const isBad=(a,o)=>typeof vt149==='function'?vt149(a,o)==='bad':(o&&o.tp==='bad');
+function run248(){
+  if(!C||C.mig248||typeof ready72!=='function'||!ready72()||!Array.isArray(C.actions)||typeof sleepCard73!=='function')return false;
+  C.mig248=1;const bk={},said=[];
+  const cl=sleepCard73();
+  if(cl){
+    (cl.opts||[]).forEach(o=>{if(o&&isBad(cl,o)&&+o.cond>0){bk[cl.id+':'+o.id]=o.cond;o.cond=Math.max(1,Math.round(o.cond*0.2))}});
+    if(cl.type==='bad'&&!(cl.opts||[]).length&&+cl.cond>0){bk[cl.id]=cl.cond;cl.cond=Math.max(1,Math.round(cl.cond*0.2))}
+    said.push(`취침 시각 ▼ ×0.2`)}
+  let bodyId='';try{bodyId=typeof bodyA102==='function'?bodyA102():''}catch(e){}
+  const dr=C.actions.find(a=>a&&a.type==='bad'&&/술|음주/.test(a.name||'')&&(!bodyId||a.area===bodyId)&&!a.mg);
+  if(dr){if((dr.opts||[]).length)said.push(`'${dr.name}'은 옵션이 있어 그대로`);
+    else if(+dr.cond>0&&+dr.cond<20){bk[dr.id]=dr.cond;dr.cond=20;said.push(`'${dr.name}' −20`)}}
+  C.mig248bk=bk;save('config');
+  try{const k=gk76(),d=DAYS[k];
+    if(cl&&d&&(d.entries||[]).some(e=>e.aid===cl.id&&e.sl141==='bt151')){
+      d.entries.filter(e=>e.aid===cl.id&&e.sl141==='bt151').forEach(e=>removeEntry(k,e.id));
+      if(typeof sleepSync141==='function')sleepSync141(k)}}catch(e){console.error(e)}
+  setTimeout(()=>{try{toast('🛏 잠·술 점수 정리: '+said.join(' · '),9000)}catch(e){}},1500);
+  return true}
+render=(function(prev){return function(){const r=prev.apply(this,arguments);try{if(!C.mig248&&run248())setTimeout(()=>{try{render()}catch(_){}},0)}catch(e){console.error(e)}return r}})(render);
+window.run248=run248;
+/* ---- ⚔ 용기 기록 한 번에 보기 (사용자 12/16 '용기기록을 보기도 찾기도 어려워. 클릭 한 번으로') ----
+   홈 머리줄 ⚡ 용기 점수 칸(`data-info="brave"`)·칭호 칸을 누르면 뜨는 창 맨 위에 최근 기록 목록(날짜별·이름·XP·영역) — 줄을 누르면 그 기록 고치기(`data-entry="날짜|id"`).
+   몸 영역 창의 `⚔ 용기 기록 보기 ›`도 같은 창을 엶. 읽기만 함(점수·저장 안 건드림). */
+const brv248=e=>!!(e&&e.type==='good'&&(e.kind==='courage'||e.brave));
+function brvList248(){
+  const td=dateKey(),all=[];
+  Object.keys(DAYS).sort().reverse().forEach(k=>{const d=DAYS[k];(d&&d.entries||[]).forEach(e=>{if(brv248(e))all.push({k,e})})});
+  const sinceK=addDays(td,-29),m30=all.filter(x=>x.k>=sinceK).length;
+  const rows=all.slice(0,40).map(({k,e})=>{const ar=(C.areas||[]).find(a=>a.id===e.area);
+    return `<li class="lt248" data-entry="${esc(k)}|${esc(e.id||'')}" style="display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;padding:4px 0;border-top:1px solid var(--line);cursor:pointer"><span class="num muted tiny">${esc(typeof d69lbl==='function'?d69lbl(k):k)}</span><span>⚔ ${esc(e.name||'용기')}${ar?` <span class="tiny muted">· ${esc(ar.name)}</span>`:''}${e.bv82?' <span class="tiny muted">🕘</span>':''}</span><span class="num tiny">${+e.xp?'✨'+(+e.xp):''}</span></li>`}).join('');
+  return `<div class="bl248" style="margin:4px 0 10px"><div class="small"><b>⚔ 용기 기록</b> <span class="muted">최근 30일 ${m30}번 · 지금까지 ${all.length}번</span></div>${rows?`<ul style="list-style:none;margin:4px 0 0;padding:0;max-height:260px;overflow:auto">${rows}</ul>${all.length>40?`<p class="tiny muted" style="margin:4px 0 0">…최근 40번만 보여요(전체는 돌아보기 → 이번 주)</p>`:''}`:'<p class="small muted" style="margin:4px 0 0">아직 용기 기록이 없어요. 할 일 상세의 ⚔ 칩이나 끝낸 뒤 알림의 ⚔로 붙일 수 있어요.</p>'}</div>`}
+infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
+  try{if(r&&typeof r.b==='string'&&(k==='brave'||k==='title'))r.b=brvList248()+r.b}catch(e){console.error(e)}return r}})(infoFor);
+addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('[data-brv248]');if(!b)return;
+  e.preventDefault();e.stopPropagation();try{openInfo('brave')}catch(x){console.error(x)}},true);
+
 })();
 
 route();boot();
