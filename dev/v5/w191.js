@@ -38,7 +38,7 @@ function state(s,upto){const g=G(),ks=days7(s),last=upto||dateKey(),done=last>ks
     over:{bad:bad>g.bad}};
   r.rows=['veg','bad','sleep','move','weight'];r.rowOK={veg:r.ok.veg,bad:r.ok.bad,sleep:r.ok.sleep,move:r.ok.move,weight:r.ok.wd&&r.ok.wavg};
   r.n=r.rows.filter(x=>r.rowOK[x]).length;r.ok.box=r.n===5;return r}
-window.bgState190=state;
+window.bgState190=state;window.badOf191=badOf;window.slOK191=slOK;   // v13.194: w250 기록 보기 창이 읽음
 // ---------- 보상 ----------
 const NM={veg:'🥗 채소',sleep:'🛏 잠',move:'🚶 움직인 날',ex:'★ 운동 덤',wd:'⚖ 잰 날',bad:'🍔 나쁜 식사 지킴',wavg:'⚖ 주 평균 목표',box:'🎁 주간 상자'};
 function findE(key){for(const k of Object.keys(DAYS)){const d=DAYS[k];const e=(d.entries||[]).find(x=>x.kind==='bg190'&&x.bg190===key);if(e)return {k,e}}return null}
@@ -107,6 +107,7 @@ function editSheet(){const s0=wkStart(dateKey()),t0=wTarget(s0),pa0=wAvg(days7(a
   <p class="tiny muted">이번 주 몸무게 목표는 위 칸에서 바로 고쳐요. 다음 주부터는 월요일에 '지난주 평균 − 아래 숫자'로 자동으로 정해져요. 움직인 날 = 걷기·산책(●)이나 운동(★) 카드를 적은 날.</p>
   <div class="row" style="justify-content:space-between"><button type="button" class="linkbtn tiny" data-bg191off="1">${C.bg190off?'목표판 다시 켜기':'목표판 끄기'}</button><button type="button" class="btn" data-bg191s="1">저장</button></div>`)}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+  if(window.gs250&&window.gs250(e))return;   // v13.194: 🍔·🛏 칩·줄 → 기록 창(w250)
   const a=T.closest('[data-bg191]');if(a){e.preventDefault();e.stopPropagation();window.BG191open=!window.BG191open;render();return}
   if(T.closest('[data-bg191e]')){e.preventDefault();e.stopPropagation();editSheet();return}
   if(T.closest('[data-bg191off]')){e.preventDefault();C.bg190off=C.bg190off?0:1;save('config');closeSheet();render();try{renderBoard()}catch(x){}return}
