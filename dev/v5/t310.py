@@ -13,7 +13,7 @@ def go(pg,tag):
     J(pg,"commit(()=>{applyEntry(curDay(),actEntry(C.actions.find(a=>a.id==='g9'),{n:3}))})")
     r=J(pg,"""()=>{const es=curDay().entries.filter(e=>e.aid==='g9').reverse();return es.map(e=>[e.tm240.f,e.tm240.n,e.tm240.mc,e.cond,e.mn||1])}""")
     ok(r[0][:3]==[1,1,10] and r[1][:3]==[2,4,12],f'[{tag}] 직접 기록 1번=마음 10 · 3번(2~4타임째)=5+4+3=12',r)
-    ok(r[0][4]==1 and r[1][4]==3 and J(pg,"(P.marbles.script||[]).length")==4,f'[{tag}] 구슬은 타임 수만큼',J(pg,"(P.marbles.script||[]).length"))
+    ok(r[0][4]==1 and r[1][4]==3 and J(pg,"curDay().entries.filter(e=>e.jar==='script').reduce((s,e)=>s+(+e.mn||1),0)")==4,f'[{tag}] 구슬은 타임 수만큼(오늘 기록 기준, 12/15 보충 이주분 제외)',J(pg,"curDay().entries.filter(e=>e.jar==='script').reduce((s,e)=>s+(+e.mn||1),0)"))
     J(pg,"commit(()=>{applyEntry(curDay(),actEntry(C.actions.find(a=>a.id==='g9'),{n:2}))})")
     ok(J(pg,"curDay().entries.find(e=>e.aid==='g9').tm240.mc")==3,f'[{tag}] 그 다음 2번은 5·6타임째(마음 2+1=3)')
     # 작업일지 맞추기

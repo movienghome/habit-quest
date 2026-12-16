@@ -1,0 +1,14 @@
+.js247 .jk247{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.js247 .jk247>div{background:var(--panel2,rgba(127,127,127,.08));border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.js247 .jk247 b{font-size:20px}.js247 .jk247 span{font-size:11px;color:var(--muted)}
+.js247 .jh247{margin:14px 0 6px;font-size:13px}
+.js247 .jr247{display:grid;grid-template-columns:minmax(80px,1.1fr) 2fr auto 34px;gap:6px;align-items:center;margin:3px 0}
+.js247 .jb247{height:8px;border-radius:4px;background:rgba(127,127,127,.15);overflow:hidden}
+.js247 .jb247 i{display:block;height:100%;background:var(--accent,#6b7fd7);border-radius:4px}
+.js247 .jc247{display:flex;gap:3px;align-items:flex-end;height:78px}
+.js247 .jcol247{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.js247 .jcol247 i{display:block;width:100%;background:var(--accent,#6b7fd7);border-radius:3px 3px 0 0;opacity:.75}
+.js247 .jcol247.on i{opacity:1}.js247 .jcol247.on>span:last-child{font-weight:700}
+.js247 .jd247 summary{cursor:pointer;padding:6px 0}
+.js247 .jdr247{display:grid;grid-template-columns:70px 1fr auto;gap:6px;align-items:center;padding:3px 0;border-top:1px solid var(--line,rgba(127,127,127,.2));font-size:12.5px}
+.js247 .jdc247{display:flex;gap:4px;flex-wrap:wrap}

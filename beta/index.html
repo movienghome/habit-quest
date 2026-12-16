@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.190</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.191</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13190a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13191a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4366,6 +4366,21 @@ details.bn240 table.t240 input:disabled{opacity:.45}
 #areaBars .a242{cursor:pointer;flex:1 1 100%;min-width:100%;grid-column:1/-1}
 #areaBars .a242 .fill{background:var(--accent,#c98a3b)}
 #areaBars .s242{font-size:11px;color:var(--muted,#6b7280);margin:-2px 0 4px 0;cursor:pointer;flex:1 1 100%;min-width:100%;grid-column:1/-1;white-space:nowrap}
+
+.js247 .jk247{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.js247 .jk247>div{background:var(--panel2,rgba(127,127,127,.08));border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.js247 .jk247 b{font-size:20px}.js247 .jk247 span{font-size:11px;color:var(--muted)}
+.js247 .jh247{margin:14px 0 6px;font-size:13px}
+.js247 .jr247{display:grid;grid-template-columns:minmax(80px,1.1fr) 2fr auto 34px;gap:6px;align-items:center;margin:3px 0}
+.js247 .jb247{height:8px;border-radius:4px;background:rgba(127,127,127,.15);overflow:hidden}
+.js247 .jb247 i{display:block;height:100%;background:var(--accent,#6b7fd7);border-radius:4px}
+.js247 .jc247{display:flex;gap:3px;align-items:flex-end;height:78px}
+.js247 .jcol247{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.js247 .jcol247 i{display:block;width:100%;background:var(--accent,#6b7fd7);border-radius:3px 3px 0 0;opacity:.75}
+.js247 .jcol247.on i{opacity:1}.js247 .jcol247.on>span:last-child{font-weight:700}
+.js247 .jd247 summary{cursor:pointer;padding:6px 0}
+.js247 .jdr247{display:grid;grid-template-columns:70px 1fr auto;gap:6px;align-items:center;padding:3px 0;border-top:1px solid var(--line,rgba(127,127,127,.2));font-size:12.5px}
+.js247 .jdc247{display:flex;gap:4px;flex-wrap:wrap}
 </style>
 
 <header class="hud" id="hud">
@@ -29751,9 +29766,23 @@ function stHm(){const i=document.querySelector('#sheetC [data-p242st]');const v=
 function linkRow(row,date,K,a){const mine=(pset88().log||[]).find(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&r.tid);if(mine)row.tid=mine.tid;else row.cid=a.id}
 function settime(date,startHm,bk){const c=pset88(),K=kinds(),ci=cardInfo();if(!K.sc||!startHm)return 0;let t=toMin(startHm),n=0;
   (c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).forEach(r=>{r.a=hmS(t);t+=Math.round((r.s||0)/60)+5;if(!r.tid&&!r.cid&&ci){linkRow(r,date,K,ci.a)}bk.setA.push(r.id);n++});return n}
+/* v13.189: 모자란 타임은 '한 타임 한 줄'로 — 예전엔 한 기록에 n번(구슬 ×3)으로 묶어 넣었음 */
+function addSlots(date,a,miss,startHm,bk,future){const K=kinds(),w0=Math.round((pget88(K.sc.id).w||25));const keep=ui.off;ui.off=Math.max(0,diffDays(dateKey(),date));
+  try{for(let i=0;i<miss;i++){const e=actEntry(a,{n:1});e.note='📓 오늘 타임 맞춤';
+    if(startHm){const st=toMin(startHm)+i*(w0+5);e.st=hmS(st);e.dur=w0;e.t=hmS(st+w0)}else e.t='12:00';
+    commit(()=>{applyEntry(DAYS[date],e)},[date]);bk.add.push({d:date,id:e.id})}}finally{ui.off=keep}}
+/* 한 기록에 n번으로 묶여 들어간 '📓 타임 맞춤' 기록을 한 타임 한 줄로 쪼갬(되돌리기 = bk.rem 복구) */
+function splitMulti(date,bk){const ci=cardInfo();if(!ci)return 0;const {a}=ci;let n=0;
+  cardEnts(date,a).filter(e=>/📓 오늘 타임 맞춤/.test(e.note||'')&&cntOf(e)>1).forEach(e=>{const cnt=cntOf(e),st=e.st&&/^\d{1,2}:\d{2}$/.test(e.st)?toMin(e.st):null,w0=Math.round((pget88(ci.K.sc.id).w||25));
+    bk.rem.ents.push({d:date,e:clone(e)});removeEntry(date,e.id);
+    const keep=ui.off;ui.off=Math.max(0,diffDays(dateKey(),date));
+    try{for(let i=0;i<cnt;i++){const x=actEntry(a,{n:1});x.note='📓 오늘 타임 맞춤';if(st!=null){const t0=st+i*(w0+5);x.st=hmS(t0);x.dur=w0;x.t=hmS(t0+w0)}else x.t=e.t||'12:00';commit(()=>{applyEntry(DAYS[date],x)},[date]);bk.add.push({d:date,id:x.id})}}finally{ui.off=keep}n+=cnt});
+  return n}
+window.fixScore242=function(date){const bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};const ci=cardInfo();if(!ci)return {err:'카드를 못 찾음'};
+  const sp=splitMulti(date,bk),r=rescore(date,bk);if(sp||r.n){const c=pset88();c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config')}try{render()}catch(e){}return {split:sp,rescored:r.n}};
 function fillToday(date,n,bk,startHm){const ci=cardInfo();if(!ci)return {add:0,rows:0};const {a,K}=ci,c=pset88();
   rescore(date,bk);const have=haveToday(date),miss=n-have;let add=0,rows=0;
-  if(miss>0){const e=actEntry(a,{n:miss});e.t=e.t||'12:00';e.note='📓 오늘 타임 맞춤';const w0=Math.round((pget88(K.sc.id).w||25));if(startHm){const sp=miss*w0+(miss-1)*5;e.st=startHm;e.dur=sp;e.t=hmS(toMin(startHm)+sp)}const keep=ui.off;ui.off=0;try{commit(()=>{applyEntry(DAYS[date],e)},[date])}finally{ui.off=keep}bk.add.push({d:date,id:e.id});add=miss}
+  if(miss>0){addSlots(date,a,miss,startHm,bk);add=miss}
   const lg=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name).length,w=(pget88(K.sc.id).w||25)*60;
   let tt=startHm?toMin(startHm):null;const noA=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).length;
   for(let i=0;i<n-lg;i++){const row={id:'f242'+date+'_t'+i+'_'+Date.now().toString(36),k:K.sc.name,s:w,f:1,m:0,d:date,fw:w,ed218:1,fx242:1};if(tt!=null){row.a=hmS(tt);tt+=w/60+5}linkRow(row,date,K,a);c.log.push(row);bk.add.push({row:row.id});rows++}
@@ -29761,13 +29790,13 @@ function fillToday(date,n,bk,startHm){const ci=cardInfo();if(!ci)return {add:0,r
   try{if(a.bn240&&window.bn240Check){const before=new Set(((DAYS[date]&&DAYS[date].entries)||[]).map(e=>e.id));commit(()=>{window.bn240Check(DAYS[date],a)});
     ((DAYS[date]&&DAYS[date].entries)||[]).forEach(e=>{if(e.bk240&&!before.has(e.id))bk.add.push({d:date,id:e.id})})}}catch(x){console.error(x)}
   return {add,rows}}
-function fill(){let S=SCAN;const c=pset88(),K=S.K,bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0,nt=0;
+function fill(quiet){let S=SCAN;const c=pset88(),K=S.K,bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0,nt=0;
   S.rows.filter(r=>isToday(r.d)).forEach(r=>{const o=fillToday(r.d,r.n,bk,stHm());nt+=o.add});if(S.rows.some(r=>isToday(r.d)))S=scan();
   S.rows.forEach(r=>{for(let i=0;i<r.n-r.mC;i++){if(addMarble(r.d,K.scm.jar,K.scm.mt,'📓 작업일지 맞춤',bk))n1++}
     for(let i=0;i<r.n-r.L.length;i++){const row={id:'f242'+r.d+'_'+(r.L.length+i)+'_'+Date.now().toString(36),k:K.sc.name,s:(pget88(K.sc.id).w||25)*60,f:1,m:0,d:r.d,fw:(pget88(K.sc.id).w||25)*60,ed218:1,fx242:1};c.log.push(row);bk.add.push({row:row.id});n2++}
     if(K.jnm&&K.jnm.jar&&r.jC!=null&&r.jC<1){for(let i=0;i<1-r.jC;i++){if(addMarble(r.d,K.jnm.jar,K.jnm.mt,'📓 작업일지 맞춤',bk))n3++}}});
   c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config');
-  NOTE=`✅ ${nt?'오늘 모자란 '+nt+'타임은 점수 그대로 기록하고 · ':''}집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}SCAN=scanNow();open242()}
+  NOTE=`✅ ${nt?'오늘 모자란 '+nt+'타임은 점수 그대로 기록하고 · ':''}집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}if(quiet)return {n1,n2,n3,nt};SCAN=scanNow();open242()}
 function trim(){const S=SCAN,c=pset88(),K=S.K,bk={t:stampT(),add:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0;
   const dropM=(r,jar,mt,over)=>{const es=((DAYS[r.d]&&DAYS[r.d].entries)||[]).filter(e=>e.kind==='jar'&&e.jar===jar&&(e.mt||'')===mt&&!e.an66&&(+e.mn||1)===1);let k=0;
     es.forEach(e=>{if(k<over){bk.rem.ents.push({d:r.d,e:clone(e)});k++}});return k};
@@ -29805,6 +29834,8 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
   else if(a==='undo')undo();
   else if(a==='back'){NOTE='';pOpen88(true)}},true);
 window.parse242=parse;
+/* v13.189: 한 날만 조용히 맞춤(w246 한 번짜리 이주용) — 모자란 것만 채움(있으면 아무것도 안 함), 백업은 fix242 */
+window.fixDay242=function(date,n){DOC={[date]:n};SCAN=scan();if(SCAN.err)return {err:SCAN.err};return fill(true)};
 })();
 
 /* ================= v13.183 (w243): 작품 영역 — 홈에 '오늘 투자' 막대 + 눌러서 이번 주·누적 창 (사용자 12/15 '작품은 쌓이는 느낌·얼마큼 투자했는지가 안 보여요' → 시안 A) =================
@@ -29955,6 +29986,55 @@ st.textContent='details.wy146{margin:8px 0 10px;padding:3px 8px;background:var(-
   'details.wy146[open]{padding-bottom:6px}'+
   'details.wy146[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:4px}';
 document.head.appendChild(st);
+})();
+
+/* ================= v13.191 (w247): 🔮 구슬 통계 + 12/15 시나리오 구슬 4개 보충 (사용자 12/16) =================
+   ① 유리병 → 위 줄 `📊 구슬 통계` → 고른 병의 구슬 종류별 개수·들어간 곳(행동 카드·뽀모도로·할 일·직접·아날로그·작업일지 맞춤)·최근 14일 막대·주별·날짜별 목록·최근 넣은 구슬(시각).
+      읽기만 — 기록·점수는 안 건드림. 세는 기준은 병에 쌓이는 것과 같음(`e.jar` 있고 나쁜 기록 아님, 개수 `e.mn||1`).
+   ② 한 번짜리 `C.mig247`: 12/15 작업일지(🍅 4)가 구슬에 덜 들어간 것을 w242 맞추기(`fixDay242`)로 모자란 만큼만 채움 — XP·골드 0, 이미 있으면 아무것도 안 함, 되돌리기 = 🍅 창 → 📓 → ↩. */
+(function(){
+const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const src=e=>e.an66?'📥 아날로그 옮김':e.fx242?'📓 작업일지 맞춤':(e.pk240||e.pm205||/^🍅/.test(e.note||''))?'🍅 뽀모도로':e.kind==='jar'?'🔮 직접 넣음':e.kind==='act'?'🃏 행동 카드':(e.kind==='task'||e.kind==='routine')?'☑ 할 일·루틴':'기타';
+function collect(jid){const out=[];Object.keys(DAYS).sort().forEach(d=>{((DAYS[d]&&DAYS[d].entries)||[]).forEach(e=>{if(e&&e.jar===jid&&e.type!=='bad')out.push({d,e,n:+e.mn||1,t:e.t||''})})});return out}
+const md=d=>d.slice(5).replace('-','/');
+const wd=d=>'일월화수목금토'[new Date(d+'T12:00:00').getDay()];
+function stats(j){const L=collect(j.id),byT={},byS={},byD={};let tot=0;
+  L.forEach(x=>{const t=typeOf(j,x.e.mt).id;byT[t]=(byT[t]||0)+x.n;const s=src(x.e);byS[s]=(byS[s]||0)+x.n;(byD[x.d]=byD[x.d]||{}) [t]=((byD[x.d]||{})[t]||0)+x.n;tot+=x.n});
+  return {L,byT,byS,byD,tot}}
+const dayN=o=>Object.values(o).reduce((s,v)=>s+v,0);
+function sheet(jid){const j=C.jars.find(x=>x.id===(jid||ui.jarView))||C.jars[0];if(!j)return;sheetCtx={js247:j.id};
+  const S=stats(j),days=Object.keys(S.byD).sort(),today=dateKey();
+  const tab=C.jars.length>1?`<div class="row" style="gap:4px;flex-wrap:wrap;margin:0 0 8px">${C.jars.map(x=>`<button type="button" class="chipbtn" data-js247="${x.id}" aria-pressed="${x.id===j.id}">${esc2(x.name)}</button>`).join('')}</div>`:'';
+  let h=`<div class="sh"><h3>📊 ${esc2(j.name)} 구슬 통계</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>${tab}`;
+  if(!S.tot){openSheet(h+'<p class="help">아직 이 병에 들어간 구슬 기록이 없어요.</p>');return}
+  const first=days[0],last=days[days.length-1],span=Math.max(1,diffDays(last,first)+1);
+  const wk=weekStart(today),inW=days.filter(d=>d>=wk).reduce((s,d)=>s+dayN(S.byD[d]),0);
+  const r14=[];for(let i=13;i>=0;i--){const d=addDays(today,-i);r14.push([d,dayN(S.byD[d]||{})])}
+  const mx=Math.max(1,...r14.map(x=>x[1]));
+  h+=`<div class="js247"><div class="jk247"><div><b class="num">${S.tot}</b><span>모두 담긴 구슬</span></div><div><b class="num">${days.length}</b><span>구슬 넣은 날</span></div><div><b class="num">${inW}</b><span>이번 주</span></div><div><b class="num">${(S.tot/days.length).toFixed(1)}</b><span>넣은 날 평균</span></div></div>
+  <p class="tiny muted" style="margin:6px 0">처음 ${md(first)}(${wd(first)}) · 마지막 ${md(last)}(${wd(last)}) · ${span}일 중 ${days.length}일 · 병은 ${jarLayout(j).full}번 가득 찼고 지금 ${Math.round(jarLayout(j).acc/jarLayout(j).cap*100)}%</p>
+  <h4 class="jh247">구슬 종류별</h4>${j.types.map(t=>{const n=S.byT[t.id]||0;return `<div class="jr247"><span class="jn247">${mGlyph(t)} ${esc2(t.name)}</span><span class="jb247"><i style="width:${Math.round(n/S.tot*100)}%"></i></span><b class="num">${n}개</b><span class="tiny muted">${Math.round(n/S.tot*100)}%</span></div>`}).join('')}
+  <h4 class="jh247">어디서 들어왔나</h4><div class="row" style="gap:5px;flex-wrap:wrap">${Object.entries(S.byS).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span class="lgi">${esc2(k)} <b class="num">${n}</b></span>`).join('')}</div>
+  <h4 class="jh247">최근 14일</h4><div class="jc247">${r14.map(([d,n])=>`<div class="jcol247${d===today?' on':''}"><span class="num tiny">${n||''}</span><i style="height:${Math.round(n/mx*44)+(n?3:1)}px"></i><span class="tiny muted">${+d.slice(8)}</span></div>`).join('')}</div>`;
+  const wks={};days.forEach(d=>{const k=weekStart(d);wks[k]=(wks[k]||0)+dayN(S.byD[d])});const wl=Object.keys(wks).sort().slice(-8).reverse();
+  h+=`<h4 class="jh247">주별 (최근 8주)</h4><div class="row" style="gap:5px;flex-wrap:wrap">${wl.map(k=>`<span class="lgi">${md(k)}~ <b class="num">${wks[k]}</b></span>`).join('')}</div>`;
+  const dl=days.slice().reverse();
+  h+=`<details class="jd247" style="margin-top:10px"><summary><b>날짜별로 보기</b> <span class="tiny muted">${days.length}일</span></summary>${dl.map(d=>`<div class="jdr247"><span class="num">${md(d)} <span class="muted">${wd(d)}</span></span><span class="jdc247">${j.types.filter(t=>S.byD[d][t.id]).map(t=>`<span class="lgi">${mGlyph(t)} ${esc2(t.name)} <b class="num">${S.byD[d][t.id]}</b></span>`).join('')}</span><b class="num">${dayN(S.byD[d])}</b></div>`).join('')}</details>`;
+  const rec=S.L.slice().sort((a,b)=>(b.d+tk68({t:b.t||'00:00'})).localeCompare(a.d+tk68({t:a.t||'00:00'}))).slice(0,30);
+  h+=`<details class="jd247"><summary><b>최근 넣은 구슬</b> <span class="tiny muted">${rec.length}개 · 시각 순</span></summary>${rec.map(x=>{const t=typeOf(j,x.e.mt);return `<div class="jdr247"><span class="num">${md(x.d)} ${esc2(x.t)}</span><span class="jdc247">${mGlyph(t)} ${esc2(t.name)}${x.n>1?' ×'+x.n:''} <span class="tiny muted">${esc2(src(x.e))}</span></span></div>`}).join('')}<p class="tiny muted" style="margin:4px 0 0">지난 날에 몰아 넣은 건 시각이 12:00(맞춤)이거나 비어 있을 수 있어요.</p></details></div>`;
+  openSheet(h)}
+window.jarStats247=sheet;
+/* 병 위 줄에 단추 */
+const _jb=typeof jarBar66==='function'?jarBar66:null;
+if(_jb)jarBar66=function(){let h=_jb.apply(this,arguments);try{h=h.replace('<span style="flex:1"></span>','<span style="flex:1"></span><button type="button" class="chipbtn" data-js247="1">📊 구슬 통계</button>')}catch(e){}return h};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-js247]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.js247;sheet(v==='1'?null:v)},true);
+/* ---- 한 번짜리: 12/15 시나리오 구슬 보충 ---- */
+function seed(){if(!C||C.mig247||typeof ready72!=='function'||!ready72()||typeof window.fixDay242!=='function')return;
+  if(seed.run)return;seed.run=1;let r,q={};
+  try{try{q=window.fixScore242('2026-12-15')||{}}catch(x){console.error(x)}r=window.fixDay242('2026-12-15',4)}catch(x){console.error(x);return}finally{seed.run=0}
+  if(!r||r.err)return;C.mig247=1;save('config');
+  const n=(r.n1||0)+(r.n2||0)+(r.n3||0)+(q.split||0)+(q.rescored||0);if(n)setTimeout(()=>{try{toast(`📓 12/15 시나리오: 구슬 ${r.n1||0}개 보충${q.split?' · 묶인 '+q.split+'타임 한 줄씩 나눔':''}${q.rescored?' · 타임별 점수 다시 매김 '+q.rescored+'건':''} — 🍅 창 → 📓에서 ↩ 되돌릴 수 있어요`)}catch(e){}},2200)}
+render=(function(prev){return function(){try{if(typeof tOK64!=='function'||tOK64())seed()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 })();
 
 route();boot();

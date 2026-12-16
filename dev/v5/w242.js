@@ -69,9 +69,23 @@ function stHm(){const i=document.querySelector('#sheetC [data-p242st]');const v=
 function linkRow(row,date,K,a){const mine=(pset88().log||[]).find(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&r.tid);if(mine)row.tid=mine.tid;else row.cid=a.id}
 function settime(date,startHm,bk){const c=pset88(),K=kinds(),ci=cardInfo();if(!K.sc||!startHm)return 0;let t=toMin(startHm),n=0;
   (c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).forEach(r=>{r.a=hmS(t);t+=Math.round((r.s||0)/60)+5;if(!r.tid&&!r.cid&&ci){linkRow(r,date,K,ci.a)}bk.setA.push(r.id);n++});return n}
+/* v13.189: 모자란 타임은 '한 타임 한 줄'로 — 예전엔 한 기록에 n번(구슬 ×3)으로 묶어 넣었음 */
+function addSlots(date,a,miss,startHm,bk,future){const K=kinds(),w0=Math.round((pget88(K.sc.id).w||25));const keep=ui.off;ui.off=Math.max(0,diffDays(dateKey(),date));
+  try{for(let i=0;i<miss;i++){const e=actEntry(a,{n:1});e.note='📓 오늘 타임 맞춤';
+    if(startHm){const st=toMin(startHm)+i*(w0+5);e.st=hmS(st);e.dur=w0;e.t=hmS(st+w0)}else e.t='12:00';
+    commit(()=>{applyEntry(DAYS[date],e)},[date]);bk.add.push({d:date,id:e.id})}}finally{ui.off=keep}}
+/* 한 기록에 n번으로 묶여 들어간 '📓 타임 맞춤' 기록을 한 타임 한 줄로 쪼갬(되돌리기 = bk.rem 복구) */
+function splitMulti(date,bk){const ci=cardInfo();if(!ci)return 0;const {a}=ci;let n=0;
+  cardEnts(date,a).filter(e=>/📓 오늘 타임 맞춤/.test(e.note||'')&&cntOf(e)>1).forEach(e=>{const cnt=cntOf(e),st=e.st&&/^\d{1,2}:\d{2}$/.test(e.st)?toMin(e.st):null,w0=Math.round((pget88(ci.K.sc.id).w||25));
+    bk.rem.ents.push({d:date,e:clone(e)});removeEntry(date,e.id);
+    const keep=ui.off;ui.off=Math.max(0,diffDays(dateKey(),date));
+    try{for(let i=0;i<cnt;i++){const x=actEntry(a,{n:1});x.note='📓 오늘 타임 맞춤';if(st!=null){const t0=st+i*(w0+5);x.st=hmS(t0);x.dur=w0;x.t=hmS(t0+w0)}else x.t=e.t||'12:00';commit(()=>{applyEntry(DAYS[date],x)},[date]);bk.add.push({d:date,id:x.id})}}finally{ui.off=keep}n+=cnt});
+  return n}
+window.fixScore242=function(date){const bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};const ci=cardInfo();if(!ci)return {err:'카드를 못 찾음'};
+  const sp=splitMulti(date,bk),r=rescore(date,bk);if(sp||r.n){const c=pset88();c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config')}try{render()}catch(e){}return {split:sp,rescored:r.n}};
 function fillToday(date,n,bk,startHm){const ci=cardInfo();if(!ci)return {add:0,rows:0};const {a,K}=ci,c=pset88();
   rescore(date,bk);const have=haveToday(date),miss=n-have;let add=0,rows=0;
-  if(miss>0){const e=actEntry(a,{n:miss});e.t=e.t||'12:00';e.note='📓 오늘 타임 맞춤';const w0=Math.round((pget88(K.sc.id).w||25));if(startHm){const sp=miss*w0+(miss-1)*5;e.st=startHm;e.dur=sp;e.t=hmS(toMin(startHm)+sp)}const keep=ui.off;ui.off=0;try{commit(()=>{applyEntry(DAYS[date],e)},[date])}finally{ui.off=keep}bk.add.push({d:date,id:e.id});add=miss}
+  if(miss>0){addSlots(date,a,miss,startHm,bk);add=miss}
   const lg=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name).length,w=(pget88(K.sc.id).w||25)*60;
   let tt=startHm?toMin(startHm):null;const noA=(c.log||[]).filter(r=>r.d===date&&r.f===1&&r.k===K.sc.name&&!r.a).length;
   for(let i=0;i<n-lg;i++){const row={id:'f242'+date+'_t'+i+'_'+Date.now().toString(36),k:K.sc.name,s:w,f:1,m:0,d:date,fw:w,ed218:1,fx242:1};if(tt!=null){row.a=hmS(tt);tt+=w/60+5}linkRow(row,date,K,a);c.log.push(row);bk.add.push({row:row.id});rows++}
@@ -79,13 +93,13 @@ function fillToday(date,n,bk,startHm){const ci=cardInfo();if(!ci)return {add:0,r
   try{if(a.bn240&&window.bn240Check){const before=new Set(((DAYS[date]&&DAYS[date].entries)||[]).map(e=>e.id));commit(()=>{window.bn240Check(DAYS[date],a)});
     ((DAYS[date]&&DAYS[date].entries)||[]).forEach(e=>{if(e.bk240&&!before.has(e.id))bk.add.push({d:date,id:e.id})})}}catch(x){console.error(x)}
   return {add,rows}}
-function fill(){let S=SCAN;const c=pset88(),K=S.K,bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0,nt=0;
+function fill(quiet){let S=SCAN;const c=pset88(),K=S.K,bk={t:stampT(),add:[],res:[],setA:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0,nt=0;
   S.rows.filter(r=>isToday(r.d)).forEach(r=>{const o=fillToday(r.d,r.n,bk,stHm());nt+=o.add});if(S.rows.some(r=>isToday(r.d)))S=scan();
   S.rows.forEach(r=>{for(let i=0;i<r.n-r.mC;i++){if(addMarble(r.d,K.scm.jar,K.scm.mt,'📓 작업일지 맞춤',bk))n1++}
     for(let i=0;i<r.n-r.L.length;i++){const row={id:'f242'+r.d+'_'+(r.L.length+i)+'_'+Date.now().toString(36),k:K.sc.name,s:(pget88(K.sc.id).w||25)*60,f:1,m:0,d:r.d,fw:(pget88(K.sc.id).w||25)*60,ed218:1,fx242:1};c.log.push(row);bk.add.push({row:row.id});n2++}
     if(K.jnm&&K.jnm.jar&&r.jC!=null&&r.jC<1){for(let i=0;i<1-r.jC;i++){if(addMarble(r.d,K.jnm.jar,K.jnm.mt,'📓 작업일지 맞춤',bk))n3++}}});
   c.fix242=(c.fix242||[]).concat([bk]).slice(-5);save('config');
-  NOTE=`✅ ${nt?'오늘 모자란 '+nt+'타임은 점수 그대로 기록하고 · ':''}집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}SCAN=scanNow();open242()}
+  NOTE=`✅ ${nt?'오늘 모자란 '+nt+'타임은 점수 그대로 기록하고 · ':''}집필 구슬 ${n1} · 뽀모 통계 ${n2} · 작업일지 구슬 ${n3}개를 더했어요.`;try{render()}catch(e){}if(quiet)return {n1,n2,n3,nt};SCAN=scanNow();open242()}
 function trim(){const S=SCAN,c=pset88(),K=S.K,bk={t:stampT(),add:[],rem:{ents:[],rows:[]}};let n1=0,n2=0,n3=0;
   const dropM=(r,jar,mt,over)=>{const es=((DAYS[r.d]&&DAYS[r.d].entries)||[]).filter(e=>e.kind==='jar'&&e.jar===jar&&(e.mt||'')===mt&&!e.an66&&(+e.mn||1)===1);let k=0;
     es.forEach(e=>{if(k<over){bk.rem.ents.push({d:r.d,e:clone(e)});k++}});return k};
@@ -123,4 +137,6 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
   else if(a==='undo')undo();
   else if(a==='back'){NOTE='';pOpen88(true)}},true);
 window.parse242=parse;
+/* v13.189: 한 날만 조용히 맞춤(w246 한 번짜리 이주용) — 모자란 것만 채움(있으면 아무것도 안 함), 백업은 fix242 */
+window.fixDay242=function(date,n){DOC={[date]:n};SCAN=scan();if(SCAN.err)return {err:SCAN.err};return fill(true)};
 })();
