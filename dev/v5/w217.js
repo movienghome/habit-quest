@@ -39,7 +39,7 @@ function rows217(){
   out.sort((a,b)=>String(b.e.wt||'').localeCompare(String(a.e.wt||'')));return out}
 function paint217(id){
   try{const ul=$(id);if(!ul)return;ul.querySelectorAll('.lt217').forEach(x=>x.remove());
-    if(ui.off||curDay().date!==dateKey())return;const L=rows217();if(!L.length)return;
+    if(ui.off||curDay().date!==dateKey())return;if(id==='homeLog'&&(+ui.hl142||0)>0)return;const L=rows217();if(!L.length)return;
     const sh=L.slice(0,3).map(({k,e})=>`<li class="lt217" data-entry="${esc(k)}|${esc(e.id)}" title="눌러서 고치기 — 점수는 ${esc(d69lbl(k))} 기록에 들어가 있어요"><span class="num muted">${esc(e.wt||'')}</span><span class="mk">↩</span><span>${esc(d69lbl(k))} 일 적음 · ${esc(e.name)}</span><span class="num muted tiny">점수는 ${esc(d69lbl(k))}로</span><span></span></li>`).join('');
     const more=L.length>3?`<li class="lt217 tiny muted" style="cursor:default"><span></span><span></span><span>↩ 지난 날에 적은 기록 ${L.length-3}개 더</span><span></span><span></span></li>`:'';
     ul.insertAdjacentHTML('afterbegin',sh+more)}catch(x){console.error(x)}}
