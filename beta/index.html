@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.194</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.195</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13194a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-16-v13195a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -6401,7 +6401,8 @@ function drawDoneSheet(){
   html+=`</div><label class="f">메모<input id="sxNote" maxlength="140" value="${esc(S.note)}" placeholder="한 줄 (선택)"></label>`;
   const pts=[];if(pv.xp)pts.push(`<span class="good">XP +${pv.xp}</span>`);if(pv.cond)pts.push(`<span class="${pv.cond>0?'good':'bad'}">${esc(ar?ar.name:'')} ${pv.cond>0?'+':'−'}${Math.abs(pv.cond)}</span>`);if(pv.gold)pts.push(`<span class="${pv.gold>0?'good':'bad'}">${gtx(pv.gold)}</span>`);
   if(S.mark&&good){const [j,tid]=S.mark.split(':');const jj=C.jars.find(x=>x.id===j);if(jj)pts.push(`<span>${mGlyph(typeOf(jj,tid))}${S.n>1?' ×'+S.n:''}</span>`)}
-  if(pv.mult)pts.push(`<span class="warn">⚠ 누적 페널티 ×${pv.mult} · 최근 7일 같은 행동·나쁜 날이 이어져서 더 깎여요. 오늘 끊으면 내일 보상!</span>`);
+  if(pv.mult){let why='';try{const bm=a?badMult(a,e0?S.edit.date:curDay().date,e0&&e0.id):null;if(bm){const w=[];if(bm.same)w.push(`같은 행동 최근 7일 안에 ${bm.same}번`);if(bm.chain)w.push(`나쁜 날 ${bm.chain}일 연속`);why=w.join(' · ')}}catch(x){}
+    pts.push(`<span class="warn">⚠ 누적 페널티 ×${pv.mult} · ${why?esc(why)+'이라':'같은 행동이 7일 안에 반복되거나 나쁜 날이 이어져서'} 더 깎여요. 오늘 끊으면 내일 보상!</span>`)}
   if(gachaMatch(t?'task':'act',t?t.id:a&&a.id)&&!e0)pts.push(`<span class="good">🎲 가챠 ×${(C.gacha||{}).mult||1.5}</span>`);
   html+=`<div class="prev" id="sxPrev">${pts.join('')||'<span class="muted">효과 없음</span>'}</div>`;
   html+=`<div class="row" style="justify-content:flex-end">`;
@@ -30219,6 +30220,40 @@ window.gs250=function(e){const T=e.target;if(!T||!T.closest)return false;
   if(c){const a=c.getAttribute('aria-label');w=a==='나쁜 식사'?'bad':a==='잠'?'sl':null}
   else if(r){const ic=(r.querySelector('.ic')||{}).textContent||'';w=ic==='🍔'?'bad':ic==='🛏'?'sl':null}
   if(!w)return false;e.preventDefault();e.stopPropagation();try{w==='bad'?sheetBad():sheetSleep()}catch(x){console.error(x)}return true};
+})();
+
+/* ================= v13.195 (w251): 시나리오 '마음 덤 100%'가 실제 카드엔 안 들어가 있던 것 고침 (사용자 12/16 점검 요청) =================
+   원인: 타임별 점수(w241 `a.tm240`)의 마음 칸은 '카드의 마음 덤 몫(`a.ar2s`의 p)에 곱하는 %'인데, 12/15에 정한 10·5·4·3·2·1은 카드 덤이 100%라는 전제였음.
+        그런데 한 번짜리 `C.mig241`은 표(`tm240`)만 달고 덤 몫은 안 건드렸고, 시나리오 카드의 덤 몫은 옛 값(`C.mig186` 30% 등)이라
+        실제 마음 점수는 10·5·4·3·2·1이 아니라 그 몫만큼 줄어든 값(예: 50%면 5·3·2·2…)이었음. (시험 t309는 카드를 100%로 직접 맞춰 놓고 돌려서 못 잡았음.)
+   고침: 한 번짜리 `C.mig251`(되돌릴 값 `C.mig251bk`) — 타임별 점수 표가 켜진 좋은 카드의 마음 덤 몫을 100%로(없으면 추가).
+        최근 3일(오늘 포함)의 그 카드 기록은 w242 `fixScore242`로 타임별 점수를 다시 매김(그 이전 날은 지난 일이라 그대로). 알림의 '되돌리기'는 몫을 옛 값으로 돌리고 같은 날을 다시 매김. */
+(function(){
+const mindId=()=>{const m=(C.areas||[]).find(x=>x&&x.name==='마음');return m?m.id:'mind'};
+const cards=()=>(C.actions||[]).filter(a=>a&&a.tm240&&a.type==='good'&&!a.hid&&!a.doneAt);
+const recent=()=>[0,1,2].map(i=>addDays(dateKey(),-i));
+function rescoreDays(ids){let n=0;recent().forEach(d=>{const day=DAYS[d];if(!day||!(day.entries||[]).some(e=>e&&ids.has(e.aid)&&e.tm240))return;
+  try{const r=window.fixScore242(d);if(r&&!r.err)n+=(r.rescored||0)+(r.split||0)}catch(x){console.error(x)}});return n}
+function run(){
+  if(!C||C.mig251||typeof ready72!=='function'||!ready72()||!Array.isArray(C.actions)||!C.mig241||typeof window.fixScore242!=='function')return;
+  const L=cards();C.mig251=1;
+  if(!L.length){save('config');return}
+  const mi=mindId(),bk={},ids=new Set();
+  L.forEach(a=>{if(a.area===mi)return;const arr=Array.isArray(a.ar2s)?a.ar2s.filter(Boolean):[];const x=arr.find(z=>z.a===mi);
+    if(x&&+x.p>=100)return;
+    bk[a.id]=x?+x.p:null;if(x)x.p=100;else arr.push({a:mi,p:100});a.ar2s=arr;ids.add(a.id)});
+  C.mig251bk=bk;save('config');
+  if(!ids.size)return;
+  const n=rescoreDays(ids),names=L.filter(a=>ids.has(a.id)).map(a=>a.name).join('·');
+  setTimeout(()=>{try{
+    const msg=`🔧 ${names}: 마음 점수가 정한 대로(첫 타임 10 · 5·4·3·2·1) 들어가게 카드의 마음 덤을 100%로 고쳤어요${n?' · 최근 3일 기록 '+n+'건 다시 매김':''}`;
+    if(typeof toastAct==='function')toastAct(msg,'되돌리기',undo);else toast(msg)}catch(e){}},2400)}
+function undo(){const bk=C.mig251bk||{},mi=mindId(),ids=new Set();
+  Object.keys(bk).forEach(id=>{const a=(C.actions||[]).find(z=>z.id===id);if(!a)return;let arr=Array.isArray(a.ar2s)?a.ar2s.filter(Boolean):[];
+    if(bk[id]==null)arr=arr.filter(z=>z.a!==mi);else{const x=arr.find(z=>z.a===mi);if(x)x.p=bk[id]}
+    if(arr.length)a.ar2s=arr;else delete a.ar2s;ids.add(id)});
+  save('config');const n=rescoreDays(ids);try{toast('↩ 마음 덤을 옛 값으로 돌렸어요'+(n?' · '+n+'건 다시 매김':''))}catch(e){}}
+render=(function(prev){return function(){try{if(typeof tOK64!=='function'||tOK64())run()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 })();
 
 route();boot();
