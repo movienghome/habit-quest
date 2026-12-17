@@ -40,7 +40,7 @@ window.badMeals190=badMeals190;
 // 끼니 → day.food 횟수 맞추기
 function sync190(day,create){if(!Array.isArray(day.ml190))return false;const m=map190(create);day.food=day.food||{};
   if(!day.ml190b||typeof day.ml190b!=='object'){day.ml190b={};Object.values(m).forEach(f=>{if(f)day.ml190b[f.id]=+(day.food[f.id]||0)})}
-  let ch=false;Object.keys(m).forEach(t=>{const f=m[t];if(!f)return;const n=(+day.ml190b[f.id]||0)+meals(day).filter(x=>(x.g||[]).includes(t)).length;
+  let ch=false;Object.keys(m).forEach(t=>{const f=m[t];if(!f)return;const n=(+day.ml190b[f.id]||0)+meals(day).filter(x=>(x.g||[]).includes(t)&&!(t==='alc'&&x.lk257)).length;   // v13.198: 술 카드에서 생긴 짝 끼니(lk257)의 술 태그는 점수·횟수에 안 셈(w252)
     const v=f.kind==='check'?Math.min(1,n):n;if(+(day.food[f.id]||0)!==v){day.food[f.id]=v;ch=true}});return ch}
 window.sync190=sync190;
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&Array.isArray(raw.ml190))d.ml190=clone(raw.ml190);if(raw&&raw.ml190b&&typeof raw.ml190b==='object')d.ml190b=clone(raw.ml190b);if(raw&&raw.wg190&&typeof raw.wg190==='object')d.wg190=clone(raw.wg190)}catch(e){}return d}})(normDay);
@@ -56,7 +56,7 @@ function sleepLine(day){const s=day.sl102,m=(s&&s.b&&s.w&&window.slMin102)?slMin
   const avg=a.n>1?`<span class="mu">7일 평균 ${a.b!=null?fromMin(a.b):'—'} · ${a.w!=null?fromMin(a.w):'—'}</span>`:'';
   return `<div class="ln190 sl190" data-sl190="1" role="button" tabindex="0" title="눌러서 어젯밤 잠 적기·고치기"><span class="k">🛏 잠</span>${s&&s.b&&s.w?`<span class="num">${esc(s.b)} → ${esc(s.w)} · <b>${hm(m)}</b></span>`:'<span class="mu">어젯밤 잠든·일어난 시각 적기 ›</span>'}${avg}</div>`}
 function chip(x,m){const g=x.g||[],ic=TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]).join('');const nm=(MEALS.find(z=>z[0]===x.m)||[])[1]||'';
-  const sc=g.reduce((s,t)=>s+pts(m,t),0);
+  const sc=g.reduce((s,t)=>s+(t==='alc'&&x.lk257?0:pts(m,t)),0);
   return `<button type="button" class="m190 rec${isBad(x)?' bad':''}${E190.id===x.id?' open':''}" data-m190e="${esc(x.id)}" aria-label="${esc(nm)} 기록 고치기 · ${esc(TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[2]).join(' '))}">${esc(nm)} ${ic||'·'}${isBad(x)?' <small>▼</small>':''}</button>`}
 function menu190(k,slot){try{if(typeof ml80cfg!=='function')return '';const c=ml80cfg();return String(((c.menu||{})[k]||{})[slot]||'')}catch(e){return ''}}   // 캘린더 식단표(w80·w188)에 적은 그 끼니 메뉴
 // 끼니를 적으면 캘린더 식사 블록(w80 `ml80_날짜_끼니`)도: 메뉴를 먹은 것으로 고치고 ✓ 먹었어요. 끼니 기록을 지우면 이 길로 ✓한 블록만 되돌림
@@ -69,7 +69,7 @@ function calSync190(k,slot,mn,done,tm){if(!slot||slot==='n'||typeof setMenu80!==
 window.calSync190=calSync190;
 function editor(day,m){const x=E190.id?(Array.isArray(day.ml190)?day.ml190:[]).find(y=>y.id===E190.id):null,g=E190.g,nm=(MEALS.find(z=>z[0]===E190.m)||[])[1]||'';
   const tb=t=>{const on=g.includes(t[0]),p=pts(m,t[0]),bad=BADT.includes(t[0]);return `<button type="button" class="${on?'on ':''}${bad?'bad':''}" data-m190t="${t[0]}" aria-pressed="${on}">${t[1]} ${t[2]}${t[3]?`<small>(${t[3]})</small>`:''}<small>${p>0?'+'+p:p<0?'−'+Math.abs(p):'0'}</small></button>`};
-  const sc=g.reduce((s,t)=>s+pts(m,t),0),hint=(+C.mlHint190||0)<5;
+  const sc=g.reduce((s,t)=>s+(t==='alc'&&x&&x.lk257?0:pts(m,t)),0),hint=(+C.mlHint190||0)<5;
   return `<div class="ed190" data-ed190="1"><div class="h"><b>${esc(nm)}</b><input type="time" data-m190tm="1" value="${esc(E190.t||'')}" aria-label="${esc(nm)} 먹은 시각"><span class="mu">여러 개 골라도 돼요</span></div>
     <label class="mn190"><span>📝 메뉴</span><input type="text" id="mn190i" data-mn190="1" value="${esc(E190.mn||'')}" maxlength="120" placeholder="먹은 것 (예: 잡곡밥 / 된장찌개)" autocomplete="off"></label>${window.picker190?picker190('mn190i',E190.mn):''}
     ${E190.te?tePanel(m):`<div class="t">${TAGS.map(tb).join('')}<button type="button" class="ted" data-te190="open" title="태그 추가·이름·점수·삭제">✎ 태그</button></div>`}
@@ -113,7 +113,7 @@ function redraw(){try{fillHome()}catch(e){}try{fillLog()}catch(e){}}
 // ---------- 오늘 한 일: 끼니 줄 ----------
 homeLog98=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const ul=$('homeLog');if(!ul||curView()!=='home')return r;const day=curDay(),L=meals(day);if(!L.length)return r;const m=map190(false);
-  const lis=L.map(x=>{const g=x.g||[],sc=g.reduce((s,t)=>s+pts(m,t),0),nm=(MEALS.find(z=>z[0]===x.m)||[])[1];
+  const lis=L.map(x=>{const g=x.g||[],sc=g.reduce((s,t)=>s+(t==='alc'&&x.lk257?0:pts(m,t)),0),nm=(MEALS.find(z=>z[0]===x.m)||[])[1];
     return {t:x.t||'',h:`<li class="ft98 ml190l"><span class="num muted">${esc(x.t||'')}</span><span class="mk ${isBad(x)?'bad':'good'}">${isBad(x)?'▼':'🍽'}</span><span>${esc(nm)} ${TAGS_ALL.filter(t=>g.includes(t[0])).map(t=>t[1]+' '+t[2]).join(' · ')||'기록'}</span><span class="num muted tiny">몸 ${sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'0'}</span><span class="tiny muted" style="text-align:center">식사</span></li>`}});
   if(!ul.querySelector('li')||ul.querySelector('.empty'))ul.innerHTML='';
   lis.forEach(x=>{const rows=[...ul.querySelectorAll(':scope>li:not(.more98)')];const at=rows.find(li=>{const t=((li.querySelector('.num')||{}).textContent||'').trim();return /^\d{1,2}:\d{2}$/.test(t)&&tk68({t})<tk68({t:x.t})});
@@ -133,13 +133,15 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
   if(b.dataset.m190t){const t=b.dataset.m190t,g=E190.g,i=g.indexOf(t);if(i>=0)g.splice(i,1);else{g.push(t);if(t==='good'){const j=g.indexOf('norm');if(j>=0)g.splice(j,1)}if(t==='norm'){const j=g.indexOf('good');if(j>=0)g.splice(j,1)}}
     const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value;redraw();return}
   if(b.dataset.m190c){E190.te=0;E190.m=null;E190.id=null;redraw();return}
-  if(b.dataset.m190x){const id=E190.id,ms=E190.m;E190.m=null;E190.id=null;try{calSync190(k,ms,null,false)}catch(x){}withOff(k,()=>{const d=dayOf(k);d.ml190=(d.ml190||[]).filter(y=>y.id!==id);sync190(d,true)});toast('끼니 기록을 지웠어요');return}
+  if(b.dataset.m190x){const id=E190.id,ms=E190.m,gone=(day.ml190||[]).find(y=>y.id===id);E190.m=null;E190.id=null;try{calSync190(k,ms,null,false)}catch(x){}withOff(k,()=>{const d=dayOf(k);d.ml190=(d.ml190||[]).filter(y=>y.id!==id);sync190(d,true)});toast('끼니 기록을 지웠어요');try{if(window.alcMeal257&&gone)alcMeal257(k,gone,null)}catch(x){console.error(x)}return}
   if(b.dataset.m190ok){const ed=b.closest('.ed190'),tm=ed&&ed.querySelector('[data-m190tm]');if(tm)E190.t=tm.value;const mi=ed&&ed.querySelector('[data-mn190]');if(mi)E190.mn=mi.value.trim();
     if(!E190.g.length){toast('먹은 것을 하나 이상 골라요');return}
     const S=Object.assign({},E190),m=map190(true);E190.te=0;const sc=S.g.reduce((s,t)=>s+pts(m,t),0);E190.m=null;E190.id=null;
+    const prevX=S.id?JSON.parse(JSON.stringify((dayOf(k).ml190||[]).find(y=>y.id===S.id)||null)):null;
     withOff(k,()=>{const d=dayOf(k);if(!Array.isArray(d.ml190))d.ml190=[];sync190(d,true);
       if(S.id){const x=d.ml190.find(y=>y.id===S.id);if(x){x.g=S.g.slice();x.t=S.t||'';x.mn=S.mn||''}}else d.ml190.push({id:uid(),m:S.m,t:S.t||'',g:S.g.slice(),mn:S.mn||''});sync190(d,true)});
     try{calSync190(k,S.m,S.mn,true,S.t)}catch(x){console.error(x)}
+    try{if(window.alcMeal257){const d2=dayOf(k),nowX=S.id?(d2.ml190||[]).find(y=>y.id===S.id):(d2.ml190||[])[(d2.ml190||[]).length-1];alcMeal257(k,prevX,nowX)}}catch(x){console.error(x)}   // v13.198: 술 태그 ↔ 술 카드(w252)
     C.mlHint190=(+C.mlHint190||0)+1;save('config');
     try{fxPop(sc>0?'+'+sc:sc<0?'−'+Math.abs(sc):'✓',sc<0?'var(--bad)':'var(--good)')}catch(x){}return}
 },true);

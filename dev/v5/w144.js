@@ -151,7 +151,7 @@ window.badCard144=badCard144;
 function gEntry144(x){const d=x.ghk&&DAYS[x.ghk];return d&&(d.entries||[]).find(e=>e.id===x.geid)}
 function gDrop144(x){try{if(x.geid&&gEntry144(x))removeEntry(x.ghk,x.geid)}catch(e){console.error(e)}delete x.geid;delete x.ghk}
 gave110=(function(prev){return function(id){const r=prev.apply(this,arguments);
-  try{const f=find110(id);if(!f||f.x.s!=='g'||(f.x.geid&&gEntry144(f.x)))return r;const a=badCard144(f.x.k);if(!a||!guard())return r;
+  try{const f=find110(id);if(!f||f.x.s!=='g'||(f.x.geid&&gEntry144(f.x)))return r;const a=(window.isAlcImp257&&isAlcImp257(f.x)&&window.alcCard257&&alcCard257())||badCard144(f.x.k);if(!a||!guard())return r;   // v13.198: 이름이 술·맥주… 인 충동은 술 카드로(w252)
     const d=today(),e=actEntry(a,{});e.note=note144(f.x);e.n144=e.note;e.imp110=f.x.id;
     commit(()=>{applyEntry(d,e);f.x.geid=e.id;f.x.ghk=d.date},[f.k,d.date]);render();
     toast(`${IK110[f.x.k][0]} '${a.name}' 카드로도 기록했어요 — 상황·메모를 적으면 기록 메모에 따라가요`)}catch(e){console.error(e)}return r}})(gave110);
