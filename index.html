@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.198</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.199</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13198a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13199a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -30332,6 +30332,31 @@ gave110=(function(prev){return function(id){const t=this,a=arguments;return aft(
 undo110=(function(prev){return function(id){const t=this,a=arguments;return aft(id,()=>prev.apply(t,a))}})(undo110);
 del110=(function(prev){return function(id){const t=this,a=arguments;return aft(id,()=>prev.apply(t,a))}})(del110);
 hold110=(function(prev){return function(id){const t=this,a=arguments;return aft(id,()=>prev.apply(t,a))}})(hold110);
+})();
+
+/* ---- v13.199 (w253.js): 홈 🍽 식사 · 몸무게 칸 날짜를 메뉴 대신 칩으로 ----
+   w159의 `📅 오늘 ▾` 한 칩(눌러야 메뉴가 뜸)을 오늘 한 일 칸(w142)처럼 [오늘][어제][그저께][📅 날짜] 칩 줄로 바꿈.
+   저장·동작은 w159 그대로(`ui.md159k`, 저장 안 함·새로고침하면 오늘 / 고르면 홈 오늘 한 일 날짜 `ui.hl142`도 같이). 📌 빠른 기록은 늘 오늘. */
+(function(){
+const td=()=>dateKey();
+function set253(k){ui.md159k=(k&&k<td())?k:null;ui.hl142=window.md159off();render()}
+function bar253(){
+  const row=document.querySelector('[data-hid="meal141"] .ptitle .row');if(!row)return;
+  const old=row.querySelector('[data-md159]');if(old)old.remove();
+  const n=window.md159off(),T=td(),far=n>2,date=addDays(T,-n),sig=n+'|'+T;
+  let bar=row.querySelector('.md253');
+  if(!bar){bar=document.createElement('span');bar.className='md253 daychips';row.insertBefore(bar,row.firstChild)}
+  if(bar.dataset.sig===sig)return;bar.dataset.sig=sig;
+  bar.innerHTML=[0,1,2].map(o=>`<button type="button" class="chipbtn" data-md253="${o}" aria-pressed="${n===o}" aria-label="식사 몸무게 ${['오늘','어제','그저께'][o]}">${['오늘','어제','그저께'][o]}</button>`).join('')
+    +`<label class="chipbtn d69p" aria-pressed="${far}" title="식사·몸무게를 보고 적을 날 고르기">📅 ${far?esc(d69lbl(date)):'날짜'}<input type="date" id="md253d" max="${T}" value="${date}" aria-label="식사 몸무게 날짜 고르기"></label>`}
+renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{bar253()}catch(e){console.error(e)}return r}})(renderHome);
+addEventListener('click',e=>{const t=e.target,b=t&&t.closest&&t.closest('[data-md253]');
+  if(b){e.preventDefault();e.stopPropagation();const o=+b.dataset.md253||0;set253(o?addDays(td(),-o):null);return}
+  if(t&&t.id==='md253d'){try{t.showPicker&&t.showPicker()}catch(_){}}},true);
+addEventListener('change',e=>{const i=e.target;if(!i||i.id!=='md253d')return;e.stopPropagation();const v=i.value;
+  if(/^\d{4}-\d\d-\d\d$/.test(v||'')&&v<=td())set253(v<td()?v:null)},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['📅 식사·몸무게 날짜 칩','홈 → 🍽 식사 · 몸무게 → 제목 줄 `오늘`·`어제`·`그저께`·`📅 날짜` 칩','고른 날의 식사 횟수·몸무게를 보고 적어요(홈 오늘 한 일 날짜도 같이 바뀜). 새로고침하면 오늘로 돌아와요. 📌 빠른 기록은 늘 오늘.']])}})(F67);
 })();
 
 route();boot();

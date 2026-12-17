@@ -1,0 +1,43 @@
+# v13.199 시험 — 홈 식사·몸무게 날짜 칩(오늘·어제·그저께·날짜)
+exec(open('h61.py').read())
+URL=os.environ.get('HQURL',URL)
+FAILS=[]
+def ok(c,msg,extra=''):
+    print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
+    if not c:FAILS.append(msg)
+def J(pg,s):return pg.evaluate(s)
+def go(pg,tag):
+    pg.wait_for_timeout(2500)
+    J(pg,"location.hash='home'");pg.wait_for_timeout(800)
+    ok(J(pg,"!document.querySelector('[data-md159]')"),f'[{tag}] 옛 📅 메뉴 칩 없음')
+    ok(J(pg,"document.querySelectorAll('[data-hid=\"meal141\"] [data-md253]').length")==3,f'[{tag}] 오늘·어제·그저께 칩 3개')
+    ok(J(pg,"document.querySelector('[data-md253=\"0\"]').getAttribute('aria-pressed')")=='true',f'[{tag}] 처음엔 오늘 눌림')
+    pg.click('[data-md253="1"]');pg.wait_for_timeout(600)
+    ok(J(pg,"window.md159off()")==1,f'[{tag}] 어제 → md159off 1')
+    ok(J(pg,"document.querySelector('[data-md253=\"1\"]').getAttribute('aria-pressed')")=='true',f'[{tag}] 어제 눌림 표시')
+    ok(J(pg,"ui.hl142")==1,f'[{tag}] 오늘 한 일도 어제')
+    # 어제로 몸무게 적기
+    y=J(pg,"addDays(dateKey(),-1)")
+    J(pg,"(()=>{document.getElementById('w141i').value='77.7';document.querySelector('#w141f button[type=submit]').click()})()");pg.wait_for_timeout(700)
+    w=J(pg,f"({{t:(DAYS[dateKey()]||{{}}).weight||null,y:(DAYS['{y}']||{{}}).weight||null}})")
+    ok(w['y']==77.7 and w['t'] is None,f'[{tag}] 몸무게는 어제로 들어감',w)
+    ok(J(pg,"ui.off")==0,f'[{tag}] ui.off 0으로 복귀')
+    pg.click('[data-md253="2"]');pg.wait_for_timeout(500)
+    ok(J(pg,"window.md159off()")==2,f'[{tag}] 그저께')
+    # 달력 날짜
+    d3=J(pg,"addDays(dateKey(),-5)")
+    J(pg,f"(()=>{{const i=document.getElementById('md253d');i.value='{d3}';i.dispatchEvent(new Event('change',{{bubbles:true}}))}})()");pg.wait_for_timeout(500)
+    ok(J(pg,"window.md159off()")==5,f'[{tag}] 달력 5일 전')
+    ok(J(pg,"document.querySelector('.md253 label').getAttribute('aria-pressed')")=='true',f'[{tag}] 날짜 칩 눌림')
+    pg.screenshot(path=f'/tmp/md253-{tag}.png')
+    pg.click('[data-md253="0"]');pg.wait_for_timeout(500)
+    ok(J(pg,"window.md159off()")==0,f'[{tag}] 오늘로 복귀')
+with sync_playwright() as pw:
+    for W,H,tag in [(1400,900,'PC'),(390,844,'폰')]:
+        b,pg=run(pw,W,H)
+        try:go(pg,tag)
+        except Exception as e:ok(False,'예외',repr(e)[:300])
+        b.close()
+    print('ERRS',[x for x in errs if 'PAGEERR' in x][:5])
+    print('FAILS',len(FAILS),FAILS)
+sys.exit(1 if FAILS else 0)

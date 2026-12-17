@@ -20,11 +20,9 @@ with sync_playwright() as pw:
     st=pg.evaluate("""()=>{const y=addDays(dateKey(),-1);const f=(C.food||[]).find(x=>x.kind!=='check')||(C.food||[])[0];
       return JSON.stringify({id:f&&f.id,td:dateKey(),y,t0:((dayOf(dateKey()).food||{})[f.id]||0),y0:((dayOf(y).food||{})[f.id]||0)})}""")
     import json as J;st=J.loads(st)
-    chip=pg.locator('[data-md159]');ok(chip.count()==1 and '오늘' in chip.inner_text(),'S2 칩 있음',chip.inner_text())
-    chip.click();pg.wait_for_timeout(300)
-    ok(pg.is_visible('#m61'),'S2 날짜 메뉴 열림')
-    pg.locator('#m61 button[data-m61]').nth(1).click();pg.wait_for_timeout(500)   # 어제
-    ok('어제' in pg.locator('[data-md159]').inner_text(),'S2 칩이 어제로',pg.locator('[data-md159]').inner_text())
+    ok(pg.locator('[data-md253]').count()==3 and pg.locator('[data-md253="0"]').get_attribute('aria-pressed')=='true','S2 날짜 칩 오늘·어제·그저께(v13.199 w252)')
+    pg.locator('[data-md253="1"]').click();pg.wait_for_timeout(500)   # 어제
+    ok(pg.locator('[data-md253="1"]').get_attribute('aria-pressed')=='true','S2 칩이 어제로')
     ok(pg.evaluate("ui.hl142")==1,'S2 홈 오늘 한 일 날짜도 어제',pg.evaluate("ui.hl142"))
     pg.locator(f'#meal141 [data-food="{st["id"]}"][data-d="1"]').first.click();pg.wait_for_timeout(500)
     r=pg.evaluate(f"""()=>({{t:((dayOf(dateKey()).food||{{}})['{st["id"]}']||0),y:((dayOf('{st["y"]}').food||{{}})['{st["id"]}']||0),off:ui.off}})""")
@@ -37,19 +35,18 @@ with sync_playwright() as pw:
     lg=pg.evaluate("[...document.querySelectorAll('#homeLog li')].map(x=>x.innerText.replace(/\\n/g,' '))")
     ok(any('88.4' in x for x in lg),'S2 홈 오늘 한 일(어제)에 몸무게 줄이 보임',lg[:4])
     # 오늘로 되돌려서 기록하면 오늘로 들어감
-    pg.locator('[data-md159]').click();pg.wait_for_timeout(250);pg.locator('#m61 button[data-m61]').nth(0).click();pg.wait_for_timeout(400)
+    pg.locator('[data-md253="0"]').click();pg.wait_for_timeout(400)
     pg.locator(f'#meal141 [data-food="{st["id"]}"][data-d="1"]').first.click();pg.wait_for_timeout(400)
     t1=pg.evaluate(f"((dayOf(dateKey()).food||{{}})['{st['id']}']||0)");ok(t1==st['t0']+1,'S2 오늘로 고르면 오늘에 기록',t1)
     # 날짜 입력으로 3일 전
-    pg.locator('[data-md159]').click();pg.wait_for_timeout(250)
-    d3=pg.evaluate("addDays(dateKey(),-3)");pg.fill('#pd159',d3);pg.locator('#m61 .dm130 button').click();pg.wait_for_timeout(500)
-    ok(d3[5:7].lstrip('0') in pg.locator('[data-md159]').inner_text(),'S2 날짜 입력으로 3일 전',pg.locator('[data-md159]').inner_text())
+    d3=pg.evaluate("addDays(dateKey(),-3)");pg.evaluate(f"(()=>{{const i=document.getElementById('md253d');i.value='{d3}';i.dispatchEvent(new Event('change',{{bubbles:true}}))}})()");pg.wait_for_timeout(500)
+    ok(pg.evaluate("window.md159off()")==3,'S2 날짜 입력으로 3일 전')
     # 폰 폭
     b2,p2=run(pw,W=390,H=800);p2.evaluate("location.hash='#home'");p2.wait_for_timeout(700);bb=p2.locator('[data-hid="meal141"] .ptitle').bounding_box();ok(bb and bb['x']+bb['width']<=392,'S2 폰 폭 안 '+str(bb))
-    hh=p2.evaluate("(()=>{const t=document.querySelector('[data-hid=\"meal141\"] .ptitle');return t.getBoundingClientRect().height})()");ok(hh<60,'S2 제목 줄이 한 줄 높이',hh)
+    hh=p2.evaluate("(()=>{const t=document.querySelector('[data-hid=\"meal141\"] .ptitle');return t.getBoundingClientRect().height})()");ok(hh<130,'S2 제목 줄(칩 포함)이 두 줄 안',hh)
     p2.locator('[data-hid="meal141"]').scroll_into_view_if_needed();p2.locator('[data-hid="meal141"] .ptitle').screenshot(path='/tmp/t183.png')
     # 새로고침하면 오늘
-    pg.reload();pg.wait_for_timeout(2000);ok('오늘' in pg.locator('[data-md159]').inner_text(),'S2 새로고침하면 오늘')
+    pg.reload();pg.wait_for_timeout(2000);ok(pg.evaluate("window.md159off()")==0,'S2 새로고침하면 오늘')
     # S3
     pg.evaluate("""()=>{const c=newTask({title:'빨래 시험'});careOn77(c,7);c.due=dateKey();saveTask(c);window.__c=c.id;render()}""")
     pg.evaluate("(()=>{const t=TASKS[window.__c];careMenu76(t,200,300)})()");pg.wait_for_timeout(300)
