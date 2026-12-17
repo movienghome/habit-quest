@@ -11,9 +11,11 @@ const WY=window.WY146={open:false,more:false,upm:false,flow:false,q5:false};
 const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(Math.round(v));
 const an=id=>{const a=C.areas.find(x=>x.id===id);return a?a.name:String(id||'')};
 /* HP에 들어간 기록을 이름별로 합침(그날 `d`는 spDay103 거친 것). adl=영역별 변화 합을 모을 곳 */
+/* v13.197: 타임별 점수 표(`a.tm240`)가 있는 카드는 기록 이름이 달라도(첫 타임은 할 일 길이라 `시나리오`, 나머지는 `시나리오 25분 집필`) 카드 이름 한 줄로 합침 */
+function nm146(e){try{if(e&&e.aid&&e.kind==='act'&&e.type==='good'){const a=(C.actions||[]).find(x=>x.id===e.aid);if(a&&a.tm240)return String(a.name||e.name||'기록')}}catch(x){}return String(e.name||'기록')}
 function grp146(d,adl){const ids=new Set(C.areas.map(a=>a.id)),g={};
   (d.entries||[]).forEach(e=>{if(!e||!e.cond||!ids.has(e.area)||!inHP101(e))return;
-    const k=String(e.name||'기록'),o=g[k]||(g[k]={n:k,v:0,c:0,e:1,a:e.area,m:0,dt:d.date,ids:[]});o.v+=e.cond;
+    const k=nm146(e),o=g[k]||(g[k]={n:k,v:0,c:0,e:1,a:e.area,m:0,dt:d.date,ids:[]});o.v+=e.cond;
     /* v13.64: 보조 영역 몫(`sp103===2`)은 같은 기록의 조각 — 번 수(×n)에 더하지 않고 '몫'으로 따로 보임(예전엔 한 번 한 운동이 `×2`로 보였음) */
     if(e.sp103===2){o.as=o.as||[o.a];if(o.as.indexOf(e.area)<0)o.as.push(e.area);o.sc=(o.sc||0)+e.cond;o.sa=e.area;if(!o.c)o.c=1}else o.c++;
     const rid=String(e.id||'').replace(/~2$/,'');if(rid&&o.ids.indexOf(rid)<0)o.ids.push(rid);
