@@ -25,7 +25,7 @@ let PLAN210=1;   // 소급(지난 뽀모도로 맞추기) 중엔 '오늘 계획'
 function planned210(kindName,base){if(!PLAN210)return null;try{const td=gk76(),A=cardsOf(),names=new Set([nm(kindName)]);
   if(base)names.add(nm(base.title));
   const c0=cardOf0(kindName);if(c0)names.add(nm(c0.name));
-  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!own210(t,td)
+  const L=Object.values(TASKS).filter(t=>t&&t.status===0&&!t.rid&&!t.hg119&&!t.cb76&&!t.ml80&&!isStep62(t)&&names.has(nm(t.title))&&!own210(t,td)
     &&((t.due===td)||(t.sl91&&t.sl91[td]!==undefined)));
   const tm=t=>(t.sl91&&t.sl91[td])||t.time||'99';
   L.sort((a,b)=>String(tm(a)).localeCompare(String(tm(b)))||String(a.title).length-String(b.title).length);
