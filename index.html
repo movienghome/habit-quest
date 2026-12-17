@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.204</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.205</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13204a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13205a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -24457,7 +24457,7 @@ function html179(){const x=calCtx132(),i=x&&$(x.id);if(!i)return '';const v=i.va
   const L=p&&p.list?C.lists.find(l=>l.id===p.list):defL179(),A=p&&p.area?C.areas.find(a=>a.id===p.area):null,P=p&&p.prio;
   const care=p&&p.care77,cl=care?(typeof care==='number'?care+'일마다':'관리'):'';
   return pre+(p&&p.listName&&!p.list?chip('list','📂 ＋새 목록 '+esc(p.listName),true):chip('list','📂 '+(L?esc(L.name):'목록'),!!L))+chip('care','🧽 '+(care?'✓ '+cl:'관리'),!!care)+chip('prio','❗ '+(P?(P>=5?'!!! 높음':P>=3?'!! 중간':'! 낮음'):'중요도'),!!P)+chip('area','🧭 '+(A?esc(A.name):'영역'),!!A)}
-function defL179(){try{const f=fixId122();return C.lists.find(l=>l.id===f)||null}catch(e){return null}}
+function defL179(){try{if(curView()==='tasks'){const d=defList71();return C.lists.find(l=>l.id===d)||null}const f=fixId122();return C.lists.find(l=>l.id===f)||null}catch(e){return null}}
 function refresh179(){const o=$('c132p');if(!o||!calCtx132())return;o.innerHTML=html179()}
 addEventListener('input',e=>{const x=calCtx132();if(!x||!e.target||e.target.id!==x.id)return;refresh179()},true);
 calAddDay=(function(prev){return function(){const r=prev.apply(this,arguments);try{refresh179()}catch(e){console.error(e)}return r}})(calAddDay);
@@ -24469,7 +24469,7 @@ function open179(kind,btn){close179();const x=calCtx132(),i=x&&$(x.id);if(!i)ret
   let items=[];
   if(kind==='list'){const cnt={};Object.values(TASKS).forEach(t=>{const k=t.list||'inbox';cnt[k]=(cnt[k]||0)+1});
     const ls=[...C.lists].sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0));
-    items=[{l:'기본 (Fixed)',tok:'',on:!(p&&p.list)},...ls.map(l=>({l:l.name+(l.folder?' · '+l.folder:''),tok:'^'+(nz(l.name)||l.name),on:p&&p.list===l.id}))]}
+    items=[{l:curView()==='tasks'?'기본 (퍼스널)':'기본 (Fixed)',tok:'',on:!(p&&p.list)},...ls.map(l=>({l:l.name+(l.folder?' · '+l.folder:''),tok:'^'+(nz(l.name)||l.name),on:p&&p.list===l.id}))]}
   if(kind==='care')items=[{l:'관리 아님',tok:'',on:!(p&&p.care77)},{l:'관리 (주기는 알아서)',tok:'%',on:!!(p&&p.care77===true)},...[7,14,30].map(n=>({l:n+'일마다',tok:'%'+n,on:p&&p.care77===n}))];
   if(kind==='prio')items=[{l:'중요도 없음',tok:'',on:!(p&&p.prio)},{l:'!!! 높음',tok:'!!!',on:p&&p.prio>=5},{l:'!! 중간',tok:'!!',on:p&&p.prio===3},{l:'! 낮음',tok:'!',on:p&&p.prio===1}];
   if(kind==='area')items=[{l:'영역 자동',tok:'',on:!(p&&p.area)},...C.areas.map(a=>({l:a.name,tok:'@'+a.name.replace(/\s+/g,''),on:p&&p.area===a.id}))];
@@ -26035,7 +26035,7 @@ renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments)
 
 /* ---------- ③ 캘린더 추가 기본 목록 Fixed ---------- */
 addTaskFrom=(function(prev){return function(raw,o){
-  try{if(BD132){const f=fixId122();if((C.lists||[]).some(l=>l.id===f)&&!(o&&o.list))o=Object.assign({},o,{list:f})}}catch(e){console.error(e)}
+  try{if(BD132&&curView()!=='tasks'){const f=fixId122();if((C.lists||[]).some(l=>l.id===f)&&!(o&&o.list))o=Object.assign({},o,{list:f})}}catch(e){console.error(e)}
   return prev.call(this,raw,o)}})(addTaskFrom);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([

@@ -148,7 +148,7 @@ renderTasks=(function(prev){return function(){const r=prev.apply(this,arguments)
 
 /* ---------- ③ 캘린더 추가 기본 목록 Fixed ---------- */
 addTaskFrom=(function(prev){return function(raw,o){
-  try{if(BD132){const f=fixId122();if((C.lists||[]).some(l=>l.id===f)&&!(o&&o.list))o=Object.assign({},o,{list:f})}}catch(e){console.error(e)}
+  try{if(BD132&&curView()!=='tasks'){const f=fixId122();if((C.lists||[]).some(l=>l.id===f)&&!(o&&o.list))o=Object.assign({},o,{list:f})}}catch(e){console.error(e)}
   return prev.call(this,raw,o)}})(addTaskFrom);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
