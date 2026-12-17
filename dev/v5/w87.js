@@ -34,7 +34,7 @@ spanDays71=(function(prev){return function(t){
     const sk=Object.keys(t.sl91);if(!sk.length)return r;
     const wks=new Set(sk.map(weekStart)),td=midKey68(),N=+t.rep.n||3;
     const out=r.filter(k=>!wks.has(weekStart(k)));
-    sk.sort().forEach(k=>{if(k<td||slotDoneOn91(t,k)||wkCnt91(t,weekStart(k))>=N)return;out.push(k)});
+    sk.sort().forEach(k=>{if(k<td||slotDoneOn91(t,k)||(k<td&&wkCnt91(t,weekStart(k))>=N))return;out.push(k)});
     return out}catch(x){console.error(x);return r}}})(spanDays71);
 
 /* ③ 이미 합쳐서 찼는데 due가 이번 주에 남은 주 N회 할 일(v8.7 이전에 끝낸 것) 고쳐 주기 — 렌더 앞, 서버 확인 뒤. 값이 같게 나오는 일이라 기기마다 해도 안전(한 번 넘기면 조건이 거짓). */

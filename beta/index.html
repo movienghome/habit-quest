@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.206</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.207</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13206a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13207a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -15166,7 +15166,8 @@ tasksOn=(function(prev){return function(k){
   try{const ws=weekStart(k),td=midKey68();
     const base=a.filter(t=>!(wx91(t)&&t.sl91&&slotKeys91(t,ws).length));
     openTasks().forEach(t=>{if(!wx91(t)||!t.sl91||t.sl91[k]===undefined)return;
-      if(k<addDays(weekStart(td),-14)||slotDoneOn91(t,k)||wkCnt91(t,ws)>=(+t.rep.n||3))return;   // v13.44: 못 한 지난 날 자리도 남김(미루기·늦은 완료·옮기기로 정리) — 옮길 때 지우는 기준(지난주 −14일)까지만
+      if(k<addDays(weekStart(td),-14)||slotDoneOn91(t,k)||(k<td&&wkCnt91(t,ws)>=(+t.rep.n||3)))return;   // v13.207: 오늘·앞날 자리는 N을 채운 주에도 보임(사용자가 덤으로 정한 날)
+        // v13.44: 못 한 지난 날 자리도 남김(미루기·늦은 완료·옮기기로 정리) — 옮길 때 지우는 기준(지난주 −14일)까지만
       const c=Object.assign({},t,{due:k,time:t.sl91[k]||null});if(t.sd119&&+t.sd119[k]>0)c.dur=+t.sd119[k];base.push(c)});   // v12.2: 날마다 다른 길이(t.sd119)
     return base}catch(e){console.error(e);return a}}})(tasksOn);
 
@@ -15261,7 +15262,7 @@ spanDays71=(function(prev){return function(t){
     const sk=Object.keys(t.sl91);if(!sk.length)return r;
     const wks=new Set(sk.map(weekStart)),td=midKey68(),N=+t.rep.n||3;
     const out=r.filter(k=>!wks.has(weekStart(k)));
-    sk.sort().forEach(k=>{if(k<td||slotDoneOn91(t,k)||wkCnt91(t,weekStart(k))>=N)return;out.push(k)});
+    sk.sort().forEach(k=>{if(k<td||slotDoneOn91(t,k)||(k<td&&wkCnt91(t,weekStart(k))>=N))return;out.push(k)});
     return out}catch(x){console.error(x);return r}}})(spanDays71);
 
 /* ③ 이미 합쳐서 찼는데 due가 이번 주에 남은 주 N회 할 일(v8.7 이전에 끝낸 것) 고쳐 주기 — 렌더 앞, 서버 확인 뒤. 값이 같게 나오는 일이라 기기마다 해도 안전(한 번 넘기면 조건이 거짓). */
