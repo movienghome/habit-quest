@@ -16,7 +16,7 @@ function pmCount(a,date){try{const L=(pget88('-').log||[]);return L.filter(x=>x.
 function wkDays(a,date){const ws=weekStart(date);let n=0;const ks=[];for(let i=0;i<7;i++){const k=addDays(ws,i);ks.push(k);const d=DAYS[k];
   if(d&&(d.entries||[]).some(e=>e&&e.aid===a.id&&e.type==='good'&&!e.bk240&&e.kind!=='badge'))n++}return {n,ks,ws}}
 let busy=0;
-function give(day,a,key,label,r){applyEntry(day,{kind:'badge',type:'good',name:'🎁 '+a.name+' 보너스 · '+label,xp:r.xp,gold:r.gold,bk240:key});
+function give(day,a,key,label,r){if(hasKey([day.date],key))return;applyEntry(day,{id:'bn'+String(key).replace(/[^0-9A-Za-z]/g,'_'),kind:'badge',type:'good',name:'🎁 '+a.name+' 보너스 · '+label,xp:r.xp,gold:r.gold,bk240:key});
   const t=[r.xp?'+'+r.xp+' XP':'',r.gold?'+'+r.gold+' 💰':''].filter(Boolean).join(' ');
   try{setTimeout(()=>toast(`🎁 ${a.name} 보너스 · ${label} ${t}`),700)}catch(e){}}
 function check(day,a,only){if(busy||!a||!a.bn240||!day||!day.date)return;busy=1;try{const R=rules(a),date=day.date;

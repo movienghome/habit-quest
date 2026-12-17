@@ -4,6 +4,7 @@
    - 이미 🍅가 돌고 있으면 덮어쓰지 않고 뽀모도로 창만 열어 줌. 기록·구슬은 기존 PM88 길(pComplete88) 그대로 — 새 저장 키 없음. */
 const GN137=t=>String(t&&t.title||'').replace(/\s/g,'');
 function kind137(t){ // 할 일 이름에 맞는 뽀모도로 종류: 같은 이름 > 서로 포함 > 앞 세 글자 같음 > 새로 만듦
+  try{if(t&&t.hg119&&TASKS[t.hg119])t=TASKS[t.hg119]}catch(e){}   // v13.201: 🤝 하나 그리고 둘 일정에서 시작해도 원래 할 일(시나리오 쓰기)의 종류로(안 그러면 '하나 그리고 둘' 종류가 새로 생겨 카드·구슬과 끊겼음)
   const g=pget88(),n=GN137(t);if(!n)return g.kinds[0];
   const nm=k=>String(k.name||'').replace(/\s/g,'');
   let k=g.kinds.find(z=>nm(z)===n)||g.kinds.find(z=>nm(z).length>=2&&n.length>=2&&(n.includes(nm(z))||nm(z).includes(n)))
