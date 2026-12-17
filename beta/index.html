@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.201</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.202</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13201a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13202a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -30199,13 +30199,15 @@ function sheetBad(){const today=dateKey(),G=window.bgState190?window.bgState190(
   let h=`<div class="sh"><h3>🍔 나쁜 식사 기록</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
   if(!days.length){openSheet(h+'<p class="help">아직 나쁜 식사로 적은 기록이 없어요. 끼니에서 😣 과식 · 🍚 고탄수 · 🍺 술 · 😖 나쁨을 고르면 여기 모여요.</p></div>');return}
   h+=kpi([[G?G.bad:'—','이번 주 (목표 '+(G?G.g.bad:'—')+'번까지)'],[tot30,'최근 30일'],[d30,'30일 중 나쁜 날'],[eat30?Math.round(d30/eat30*100)+'%':'—','끼니 기록한 날 중']]);
-  h+=`<p class="tiny muted" style="margin:6px 0">처음 ${md(days[days.length-1][0])} · 마지막 ${md(days[0][0])} · 모두 ${days.reduce((s,x)=>s+x[1].n,0)}번 · ${days.length}일. 같은 날 술 카드와 술 끼니는 한 번으로 세요.</p>`;
+  h+=`<p class="tiny muted" style="margin:6px 0">처음 ${md(days[0][0])} · 마지막 ${md(days[days.length-1][0])} · 모두 ${days.reduce((s,x)=>s+x[1].n,0)}번 · ${days.length}일. 같은 날 술 카드와 술 끼니는 한 번으로 세요.</p>`;
   const r14=[];for(let i=13;i>=0;i--){const d=addDays(today,-i);r14.push([d,DAYS[d]?badRows(d).n:0])}
   h+=`<h4 class="jh247">최근 14일</h4>${bars(r14,today,n=>n)}`;
   const tg=Object.entries(byTag).sort((a,b)=>b[1]-a[1]);
   if(tg.length||Object.keys(byMeal).length)h+=`<h4 class="jh247">최근 8주 · 무엇이 · 언제</h4><div class="row" style="gap:5px;flex-wrap:wrap">${tg.map(([t,n])=>{const i=tagInfo(t);return `<span class="lgi">${i[0]} ${esc(i[1])} <b class="num">${n}</b></span>`}).join('')}${MO.filter(m=>byMeal[m]).map(m=>`<span class="lgi">${MEALN[m]} <b class="num">${byMeal[m]}</b></span>`).join('')}</div>
     <div class="row" style="gap:5px;flex-wrap:wrap;margin-top:5px">${[1,2,3,4,5,6,0].map(i=>`<span class="lgi">${'일월화수목금토'[i]} <b class="num">${byWd[i]}</b></span>`).join('')}</div>`;
-  h+=`<h4 class="jh247">날짜별 기록 <span class="tiny muted">(최근 ${Math.min(60,days.length)}일)</span></h4>`+days.slice(0,60).map(([k,r])=>`<div class="jdr247" style="grid-template-columns:70px 1fr"><span class="num">${md(k)} <span class="muted">${wd(k)}</span></span><span class="jdc247" style="flex-direction:column;gap:2px">${r.rows.map(x=>`<span>${x.t?`<span class="num">${esc(x.t)}</span> `:''}${MEALN[x.m]||''} ${x.g.map(t=>{const i=tagInfo(t);return i[0]+' '+esc(i[1])}).join(' · ')}${x.mn?` <span class="muted">· ${esc(x.mn)}</span>`:''}</span>`).join('')}${r.extra?`<span class="muted">${r.rows.length?'＋ ':''}${r.extra}번 — 술 카드나 옛 식사 기록(시각·메뉴 없음)</span>`:''}</span></div>`).join('');
+  const SO=window.SORT250||'new',SL=[['new','최근순'],['old','오래된순'],['many','많은 순']];
+  const dl=days.slice();dl.sort((x,y)=>SO==='old'?x[0].localeCompare(y[0]):SO==='many'?(y[1].n-x[1].n)||y[0].localeCompare(x[0]):y[0].localeCompare(x[0]));
+  h+=`<h4 class="jh247">날짜별 기록 <span class="tiny muted">(${SO==='old'?'오래된 ':'최근 '}${Math.min(60,dl.length)}일)</span></h4><div class="row" style="gap:5px;margin:4px 0">${SL.map(([v,l])=>`<button class="chipbtn${SO===v?' on':''}" data-so250="${v}" aria-pressed="${SO===v}">${l}</button>`).join('')}</div>`+dl.slice(0,60).map(([k,r])=>`<div class="jdr247" style="grid-template-columns:70px 1fr"><span class="num">${md(k)} <span class="muted">${wd(k)}</span></span><span class="jdc247" style="flex-direction:column;gap:2px">${r.rows.map(x=>`<span>${x.t?`<span class="num">${esc(x.t)}</span> `:''}${MEALN[x.m]||''} ${x.g.map(t=>{const i=tagInfo(t);return i[0]+' '+esc(i[1])}).join(' · ')}${x.mn?` <span class="muted">· ${esc(x.mn)}</span>`:''}</span>`).join('')}${r.extra?`<span class="muted">${r.rows.length?'＋ ':''}${r.extra}번 — 술 카드나 옛 식사 기록(시각·메뉴 없음)</span>`:''}</span></div>`).join('');
   openSheet(h+'</div>')}
 
 /* ---------- 🛏 잠 ---------- */
@@ -30224,6 +30226,9 @@ function sheetSleep(){const today=dateKey(),L=slRows(),g=(window.bgState190?wind
     const sc=(day.entries||[]).filter(e=>e&&e.sl141).map(e=>`${esc(e.name||'')}${e.opt?' · '+esc(e.opt):''} ${e.cond?`몸 ${e.cond>0?'+':''}${e.cond}`:''}`).join(' / ');
     return `<div class="jdr247" style="grid-template-columns:70px 1fr"><span class="num">${md(x.k)} <span class="muted">${wd(x.k)}</span></span><span class="jdc247" style="flex-direction:column;gap:2px"><span><b class="num">${esc(x.b)} → ${esc(x.w)}</b> · ${hm(x.m)} ${ok(x)?'✓':'<span class="muted">✗ '+H+'시간 미만</span>'}${x.dr?' · 🍺 술':''}${x.ln?' · 🌙 늦은 야식':''}<span class="muted">${cap}</span></span>${sc?`<span class="tiny muted">${sc}</span>`:''}</span></div>`}).join('');
   openSheet(h+'</div>')}
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-so250]');if(!t)return;e.preventDefault();e.stopPropagation();
+  window.SORT250=t.getAttribute('data-so250');const sc=t.closest('.js247'),y=sc?sc.scrollTop:0,par=sc&&sc.parentElement?sc.parentElement.scrollTop:0;
+  try{sheetBad()}catch(x){console.error(x)}const n=document.querySelector('.js247');if(n){n.scrollTop=y;if(n.parentElement)n.parentElement.scrollTop=par}},true);
 window.sheetBad250=sheetBad;window.sheetSleep250=sheetSleep;
 window.gs250=function(e){const T=e.target;if(!T||!T.closest)return false;
   const c=T.closest('.c191[aria-label]'),r=T.closest('.gr191');let w=null;
