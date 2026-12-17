@@ -104,8 +104,8 @@ function drawDoneSheet(){
   html+=`</div><label class="f">메모<input id="sxNote" maxlength="140" value="${esc(S.note)}" placeholder="한 줄 (선택)"></label>`;
   const pts=[];if(pv.xp)pts.push(`<span class="good">XP +${pv.xp}</span>`);if(pv.cond)pts.push(`<span class="${pv.cond>0?'good':'bad'}">${esc(ar?ar.name:'')} ${pv.cond>0?'+':'−'}${Math.abs(pv.cond)}</span>`);if(pv.gold)pts.push(`<span class="${pv.gold>0?'good':'bad'}">${gtx(pv.gold)}</span>`);
   if(S.mark&&good){const [j,tid]=S.mark.split(':');const jj=C.jars.find(x=>x.id===j);if(jj)pts.push(`<span>${mGlyph(typeOf(jj,tid))}${S.n>1?' ×'+S.n:''}</span>`)}
-  if(pv.mult){let why='';try{const bm=a?badMult(a,e0?S.edit.date:curDay().date,e0&&e0.id):null;if(bm){const w=[];if(bm.same)w.push(`같은 행동 최근 7일 안에 ${bm.same}번`);if(bm.chain)w.push(`나쁜 날 ${bm.chain}일 연속`);why=w.join(' · ')}}catch(x){}
-    pts.push(`<span class="warn">⚠ 누적 페널티 ×${pv.mult} · ${why?esc(why)+'이라':'같은 행동이 7일 안에 반복되거나 나쁜 날이 이어져서'} 더 깎여요. 오늘 끊으면 내일 보상!</span>`)}
+  if(pv.mult){let why='';try{const bm=a?badMult(a,e0?S.edit.date:curDay().date,e0&&e0.id):null;if(bm){const w=[];if(bm.same)w.push(`같은 행동 최근 7일 안에 ${bm.same}번`);if(bm.chain)w.push(`나쁜 날이 어제까지 ${bm.chain}일 연속(최대 14일까지 셈)`);why=w.join(' · ')}}catch(x){}
+    pts.push(`<span class="warn">⚠ 누적 페널티 ×${pv.mult} · ${why?esc(why)+'이라':'같은 행동이 최근 7일 안에 반복되거나 나쁜 날이 최대 14일 연속 이어져서'} 더 깎여요. 오늘 끊으면 내일 보상!</span>`)}
   if(gachaMatch(t?'task':'act',t?t.id:a&&a.id)&&!e0)pts.push(`<span class="good">🎲 가챠 ×${(C.gacha||{}).mult||1.5}</span>`);
   html+=`<div class="prev" id="sxPrev">${pts.join('')||'<span class="muted">효과 없음</span>'}</div>`;
   html+=`<div class="row" style="justify-content:flex-end">`;
