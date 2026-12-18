@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.207</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.208</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-17-v13207a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-18-v13208a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -21355,7 +21355,7 @@ function mig144(){if(!ready||C.mig144)return;if(mode==='db'&&!SRV59.c)return;
 function chipRow144(){try{document.body.classList.toggle('nochip144',!chipPass144())}catch(e){}}
 
 /* ---------- ② 슬롯: 숨는 할 일(습관·관리)도 + ④ 루틴 미리 보기 ---------- */
-const slotOn144=(t,k)=>!!(t&&t.status===0&&t.rep&&t.rep.f==='x'&&t.sl91&&t.sl91[k]!==undefined&&!slotDoneOn91(t,k)&&wkCnt91(t,weekStart(k))<(+t.rep.n||3));
+const slotOn144=(t,k)=>!!(t&&t.status===0&&t.rep&&t.rep.f==='x'&&t.sl91&&t.sl91[k]!==undefined&&!slotDoneOn91(t,k)&&(k>=midKey68()||wkCnt91(t,weekStart(k))<(+t.rep.n||3)));   // v13.208: 오늘·앞날 자리는 N을 채운 주에도(w86과 같은 기준)
 window.slotOn144=slotOn144;
 const ghostOK=()=>true;   // 월 칸은 그린 뒤 ghost144가 뺌(할 일 화면 옆 시간표와 캘린더 화면의 보기 모드가 따로라 여기서 못 가림)
 tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);

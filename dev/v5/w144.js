@@ -27,7 +27,7 @@ function mig144(){if(!ready||C.mig144)return;if(mode==='db'&&!SRV59.c)return;
 function chipRow144(){try{document.body.classList.toggle('nochip144',!chipPass144())}catch(e){}}
 
 /* ---------- ② 슬롯: 숨는 할 일(습관·관리)도 + ④ 루틴 미리 보기 ---------- */
-const slotOn144=(t,k)=>!!(t&&t.status===0&&t.rep&&t.rep.f==='x'&&t.sl91&&t.sl91[k]!==undefined&&!slotDoneOn91(t,k)&&wkCnt91(t,weekStart(k))<(+t.rep.n||3));
+const slotOn144=(t,k)=>!!(t&&t.status===0&&t.rep&&t.rep.f==='x'&&t.sl91&&t.sl91[k]!==undefined&&!slotDoneOn91(t,k)&&(k>=midKey68()||wkCnt91(t,weekStart(k))<(+t.rep.n||3)));   // v13.208: 오늘·앞날 자리는 N을 채운 주에도(w86과 같은 기준)
 window.slotOn144=slotOn144;
 const ghostOK=()=>true;   // 월 칸은 그린 뒤 ghost144가 뺌(할 일 화면 옆 시간표와 캘린더 화면의 보기 모드가 따로라 여기서 못 가림)
 tasksOn=(function(prev){return function(k){const a=prev.apply(this,arguments);
