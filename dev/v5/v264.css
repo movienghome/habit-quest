@@ -1,0 +1,7 @@
+#alf264{position:fixed;inset:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:#fff;background:#c2410c;animation:alf264 1s steps(1,end) infinite;cursor:pointer}
+#alf264 .e{font-size:84px;line-height:1}
+#alf264 h2{margin:0;font-size:30px;letter-spacing:-.5px;color:#fff}
+#alf264 p{margin:0;font-size:16px;opacity:.95}
+#alf264 .b{margin-top:14px;padding:14px 34px;border-radius:999px;border:3px solid #fff;font-size:20px;font-weight:700;background:rgba(0,0,0,.25)}
+@keyframes alf264{0%{background:#c2410c}50%{background:#1d4ed8}}
+@media (prefers-reduced-motion:reduce){#alf264{animation:none}}
