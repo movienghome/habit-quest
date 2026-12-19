@@ -158,6 +158,12 @@ function slotMenu68(k,m,x,y){menu61(x,y,`🕒 ${dayName68(k)} ${hm(m)}`,[
   {l:`＋ ${hm(m)}에 할 일 (30분)`,f:()=>calAddSheet(k,m,30)},{l:`＋ ${hm(m)}에 할 일 (1시간)`,f:()=>calAddSheet(k,m,60)},
   {l:'🗓 이 날 하루 보기',f:()=>{ui.calAnchor=k;C.ui.cal.mode='day';save('config');renderCal()}}])}
 function homeMenu68(hb,id,x,y){const nm=(HOME_BLOCKS&&HOME_BLOCKS[id])||id,col=hb.querySelector('[data-collapse]');const H=C.ui.home||[],i=H.findIndex(z=>z[0]===id);
+  if(id==='todaylog'){const dp=hb.querySelector('#hl142d'),go=v=>{location.hash=v};   /* v13.213: 오늘 한 일은 접기·위로·아래로 대신 통계·기록 고치기·편집 */
+    menu61(x,y,`🏠 ${esc(String(nm))}`,[
+      {l:'📊 통계 (돌아보기)',f:()=>go('stats')},
+      {l:'📝 기록하기에서 고치기·더하기',f:()=>go('log')},
+      {l:'📅 다른 날 보기',dis:!dp,f:()=>{if(dp){try{dp.showPicker?dp.showPicker():dp.click()}catch(_){dp.click()}}}},
+      '-',{l:'⚙ 편집 화면',f:()=>go('edit')}]);return}
   menu61(x,y,`🏠 ${esc(String(nm))}`,[
     {l:col?(hb.classList.contains('collapsed')?'▾ 펴기':'▴ 접기'):'▴ 접기',dis:!col,f:()=>col&&col.click()},
     {l:'↑ 위로',dis:i<=0,f:()=>{[H[i-1],H[i]]=[H[i],H[i-1]];save('config');render()}},

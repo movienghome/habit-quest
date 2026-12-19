@@ -332,6 +332,7 @@ function listMenu61(l,x,y){
     {html:`<div class="m61h">🎨 색 (목록 왼쪽 띠 · 캘린더)</div>${cols}`,f:()=>{}},
     {l:'📁 폴더…',keep:1,f:()=>{const f=prompt('폴더 이름 (비우면 폴더 없이)',l.folder||'');if(f==null)return;l.folder=f.trim();save('config');closeMenu61();render()}},
     {l:'📝 설명…',keep:1,f:()=>{const f=prompt('어떤 목록인가요?',l.desc||'');if(f==null)return;l.desc=f.trim();save('config');closeMenu61();render()}},
+    ...visItems260('l:'+l.id,l.name),
     '-',
     {l:'↑ 위로',dis:i<=1,f:()=>{const j=i-1;[C.lists[i],C.lists[j]]=[C.lists[j],C.lists[i]];save('config');render()}},
     {l:'↓ 아래로',dis:i>=C.lists.length-1,f:()=>{const j=i+1;[C.lists[i],C.lists[j]]=[C.lists[j],C.lists[i]];save('config');render()}},

@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.212</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.213</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13212a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13213a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -6595,16 +6595,18 @@ function renderTasks(){
   const T=C.ui.tasks,sel=T.sel||'today',all=Object.values(TASKS);
   const cnt=s=>all.filter(t=>taskMatches(t,s)).length;
   const folders=[...new Set(C.lists.map(l=>l.folder).filter(Boolean))];
-  const lb=l=>`<button data-tsel="l:${l.id}" aria-pressed="${sel==='l:'+l.id}" data-rowid="${l.id}" data-drag="row:${l.id}" data-dragmode="hold" data-drop="tolist:${l.id}" ${l.desc?`title="${esc(l.desc)}"`:''}>${esc(l.name)}<span class="c">${cnt('l:'+l.id)||''}</span></button>`;
+  const hidN=[0],hv260=(id,n)=>{const h=sideHid260(id,n,sel);if(h)hidN[0]++;return h?(SHOWHID260?' class="hid260"':null):''};   /* v13.209: 우클릭 숨기기·비면 숨기기 */
+  const lb=l=>{const hc=hv260('l:'+l.id,cnt('l:'+l.id));if(hc===null)return '';return `<button data-tsel="l:${l.id}" ${hc} aria-pressed="${sel==='l:'+l.id}" data-rowid="${l.id}" data-drag="row:${l.id}" data-dragmode="hold" data-drop="tolist:${l.id}" ${l.desc?`title="${esc(l.desc)}"`:''}>${hc?'🙈 ':''}${esc(l.name)}<span class="c">${cnt('l:'+l.id)||''}</span></button>`};
   const SDROP={today:1,tomorrow:1,inbox:1,nodate:1,focus:1};let lh='';const seenF=new Set();
-  C.lists.filter(l=>l.id!=='inbox').forEach(l=>{if(!l.folder){lh+=lb(l);return}if(seenF.has(l.folder))return;seenF.add(l.folder);lh+=`<div class="fold">📁 ${esc(l.folder)}</div>`+C.lists.filter(x=>x.folder===l.folder).map(lb).join('')});
+  C.lists.filter(l=>l.id!=='inbox').forEach(l=>{if(!l.folder){lh+=lb(l);return}if(seenF.has(l.folder))return;seenF.add(l.folder);const fl=C.lists.filter(x=>x.folder===l.folder).map(lb).join('');if(fl)lh+=`<div class="fold">📁 ${esc(l.folder)}</div>`+fl});
   const tags={};openTasks().forEach(t=>(t.tags||[]).forEach(x=>tags[x]=(tags[x]||0)+1));
-  const side=`<div data-drop="reorder:smart">`+smartList().map(([k,l])=>`<button data-tsel="${k}" aria-pressed="${sel===k}" data-rowid="${k}" data-drag="row:${k}" data-dragmode="hold" ${SDROP[k]?`data-drop="tosmart:${k}"`:''}>${l}<span class="c">${k==='done'?'':cnt(k)||''}</span></button>`).join('')+`</div>`
+  const side=`<div data-drop="reorder:smart">`+smartOrder().map(x=>SMART.find(z=>z[0]===x[0])).filter(Boolean).map(([k,l])=>{const hc=hv260(k,k==='done'?1:cnt(k));if(hc===null)return '';return `<button data-tsel="${k}" ${hc} aria-pressed="${sel===k}" data-rowid="${k}" data-drag="row:${k}" data-dragmode="hold" ${SDROP[k]?`data-drop="tosmart:${k}"`:''}>${hc?'🙈 ':''}${l}<span class="c">${k==='done'?'':cnt(k)||''}</span></button>`}).join('')+`</div>`
     +`<div class="fold">목록 <span class="tiny" style="font-weight:400">· 끌어서 순서</span></div><div data-drop="reorder:lists">`+lh+`</div>`
     +`<button data-tlistadd="1" style="color:var(--accent)">＋ 새 목록</button>`
+    +(hidN[0]?`<button data-hidtog260="1" class="hidtog260">🙈 숨긴 목록 ${hidN[0]}개 ${SHOWHID260?'가리기 ▴':'보기 ▾'}</button>`:'')
     +(Object.keys(tags).length?`<div class="fold">태그</div>`+Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,n])=>`<button data-tsel="#${esc(k)}" aria-pressed="${sel==='#'+k}">#${esc(k)}<span class="c">${n}</span></button>`).join(''):'');
   if(!DND.on&&$('tSide').innerHTML!==side)$('tSide').innerHTML=side;
-  $('tChips').innerHTML=smartList().filter(x=>x[0]!=='done').map(([k,l])=>`<button class="chipbtn" data-tsel="${k}" aria-pressed="${sel===k}">${l} ${cnt(k)||''}</button>`).join('')
+  $('tChips').innerHTML=smartList().filter(x=>x[0]!=='done'&&!sideHid260(x[0],cnt(x[0]),sel)).map(([k,l])=>`<button class="chipbtn" data-tsel="${k}" aria-pressed="${sel===k}">${l} ${cnt(k)||''}</button>`).join('')
     +`<select id="tListSel" aria-label="목록 고르기" style="width:auto;flex:none;padding:4px 8px;font-size:13px;border-radius:999px"><option value="">📂 목록…</option>${C.lists.filter(l=>l.id!=='inbox').map(l=>`<option value="l:${l.id}" ${sel==='l:'+l.id?'selected':''}>${esc((l.folder?l.folder+' / ':'')+l.name)} (${cnt('l:'+l.id)})</option>`).join('')}<option value="done" ${sel==='done'?'selected':''}>✅ 완료</option></select>`;
   $('tTitle').textContent=selTitle(sel);
   $('tGroup').innerHTML=[['auto','묶기: 자동'],['date','날짜별'],['list','목록별'],['prio','중요도별'],...(Object.values(TASKS).some(t=>t.sec&&t.status===0)?[['sec','칸(섹션)별']]:[]),['none','안 묶음']].map(([v,l])=>`<option value="${v}" ${T.group===v?'selected':''}>${l}</option>`).join('');
@@ -10060,6 +10062,7 @@ function listMenu61(l,x,y){
     {html:`<div class="m61h">🎨 색 (목록 왼쪽 띠 · 캘린더)</div>${cols}`,f:()=>{}},
     {l:'📁 폴더…',keep:1,f:()=>{const f=prompt('폴더 이름 (비우면 폴더 없이)',l.folder||'');if(f==null)return;l.folder=f.trim();save('config');closeMenu61();render()}},
     {l:'📝 설명…',keep:1,f:()=>{const f=prompt('어떤 목록인가요?',l.desc||'');if(f==null)return;l.desc=f.trim();save('config');closeMenu61();render()}},
+    ...visItems260('l:'+l.id,l.name),
     '-',
     {l:'↑ 위로',dis:i<=1,f:()=>{const j=i-1;[C.lists[i],C.lists[j]]=[C.lists[j],C.lists[i]];save('config');render()}},
     {l:'↓ 아래로',dis:i>=C.lists.length-1,f:()=>{const j=i+1;[C.lists[i],C.lists[j]]=[C.lists[j],C.lists[i]];save('config');render()}},
@@ -12112,6 +12115,12 @@ function slotMenu68(k,m,x,y){menu61(x,y,`🕒 ${dayName68(k)} ${hm(m)}`,[
   {l:`＋ ${hm(m)}에 할 일 (30분)`,f:()=>calAddSheet(k,m,30)},{l:`＋ ${hm(m)}에 할 일 (1시간)`,f:()=>calAddSheet(k,m,60)},
   {l:'🗓 이 날 하루 보기',f:()=>{ui.calAnchor=k;C.ui.cal.mode='1day';save('config');renderCal()}}])}
 function homeMenu68(hb,id,x,y){const nm=(HOME_BLOCKS&&HOME_BLOCKS[id])||id,col=hb.querySelector('[data-collapse]');const H=C.ui.home||[],i=H.findIndex(z=>z[0]===id);
+  if(id==='todaylog'){const dp=hb.querySelector('#hl142d'),go=v=>{location.hash=v};   /* v13.213: 오늘 한 일은 접기·위로·아래로 대신 통계·기록 고치기·편집 */
+    menu61(x,y,`🏠 ${esc(String(nm))}`,[
+      {l:'📊 통계 (돌아보기)',f:()=>go('stats')},
+      {l:'📝 기록하기에서 고치기·더하기',f:()=>go('log')},
+      {l:'📅 다른 날 보기',dis:!dp,f:()=>{if(dp){try{dp.showPicker?dp.showPicker():dp.click()}catch(_){dp.click()}}}},
+      '-',{l:'⚙ 편집 화면',f:()=>go('edit')}]);return}
   menu61(x,y,`🏠 ${esc(String(nm))}`,[
     {l:col?(hb.classList.contains('collapsed')?'▾ 펴기':'▴ 접기'):'▴ 접기',dis:!col,f:()=>col&&col.click()},
     {l:'↑ 위로',dis:i<=0,f:()=>{[H[i-1],H[i]]=[H[i],H[i-1]];save('config');render()}},
@@ -30663,6 +30672,26 @@ function ERRN259(){try{return Object.keys(ERR69).length>0}catch(e){return false}
       if(idle259()){clearInterval(iv);try{hideSave259()}catch(e){}setTimeout(()=>{if(idle259())location.reload()},600)}},2000)};
   if(!me){go();return}
   caches.keys().then(ks=>{if(!ks.includes(pre+me))go()}).catch(()=>{})}}
+
+/* ===== v13.213 (12/19 사용자): 할 일 왼쪽 목록 우클릭 → 보이기/숨기기 · 목록이 비면 숨기기 =====
+   · 스마트 목록(오늘·내일·관리…): 보이기 꺼짐은 기존 `C.ui.smart`의 [키,0/1] 그대로(설정 체크박스와 같은 값). 사용자 목록: `l.hide=1`.
+   · '비면 숨기기'는 `C.ui.hideEmpty`(아이디 배열: 스마트는 키, 사용자 목록은 'l:아이디'). 지금 고른 목록은 안 숨김.
+   · 숨긴 것이 있으면 맨 아래 '🙈 숨긴 목록 n개 보기'(그 기기 화면 한정 `SHOWHID260`)로 흐리게 펼쳐 우클릭 → 다시 보이기. */
+var SHOWHID260=false;
+function hideEmpty260(){const u=C.ui;if(!Array.isArray(u.hideEmpty))u.hideEmpty=[];return u.hideEmpty}
+function isOff260(id){if(id.startsWith('l:')){const l=C.lists.find(z=>z.id===id.slice(2));return !!(l&&l.hide)}const it=smartOrder().find(x=>x[0]===id);return !!(it&&!it[1])}
+function sideHid260(id,n,sel){if(id===sel)return false;if(isOff260(id))return true;return hideEmpty260().includes(id)&&!n}
+function setOff260(id,off){if(id.startsWith('l:')){const l=C.lists.find(z=>z.id===id.slice(2));if(!l)return;if(off)l.hide=1;else delete l.hide}
+  else{const o=smartOrder(),it=o.find(x=>x[0]===id);if(!it)return;it[1]=off?0:1;C.ui.smart=o}}
+function visItems260(id,nm){const off=isOff260(id),he=hideEmpty260().includes(id);
+  return [{l:off?'👁 다시 보이기':'🙈 목록에서 숨기기',f:()=>{setOff260(id,!off);save('config');render();toast(off?`'${nm}' 목록을 다시 보여요`:`'${nm}' 목록을 숨겼어요 — 아래 '숨긴 목록'에서 다시 볼 수 있어요`)}},
+    {l:he?'☑ 비면 숨기기 켜짐 — 끄기':'∅ 비면(할 일 0개) 숨기기',f:()=>{const a=hideEmpty260();if(he)a.splice(a.indexOf(id),1);else a.push(id);save('config');render();toast(he?`'${nm}' 비어도 계속 보여요`:`'${nm}' 목록이 비면 숨겨요`)}}]}
+function smartMenu260(k,x,y){const s=SMART.find(z=>z[0]===k);if(!s)return;menu61(x,y,s[1],visItems260(k,s[1]))}
+addEventListener('contextmenu',e=>{if(typeof lastPT61!=='undefined'&&lastPT61==='touch')return;
+  const b=e.target.closest&&e.target.closest('#tSide [data-tsel]');if(!b)return;const k=b.dataset.tsel;if(k.startsWith('l:')||k.startsWith('#'))return;
+  e.preventDefault();e.stopPropagation();smartMenu260(k,e.clientX,e.clientY)},true);
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hidtog260]');if(!b)return;e.preventDefault();e.stopPropagation();SHOWHID260=!SHOWHID260;renderTasks()},true);
+(function(){const st=document.createElement('style');st.textContent='#tSide .hid260{opacity:.5}#tSide .hidtog260{font-size:12px;color:var(--muted,#777)}';document.head.appendChild(st)})();
 
 route();boot();
 </script>

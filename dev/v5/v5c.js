@@ -99,16 +99,18 @@ function renderTasks(){
   const T=C.ui.tasks,sel=T.sel||'today',all=Object.values(TASKS);
   const cnt=s=>all.filter(t=>taskMatches(t,s)).length;
   const folders=[...new Set(C.lists.map(l=>l.folder).filter(Boolean))];
-  const lb=l=>`<button data-tsel="l:${l.id}" aria-pressed="${sel==='l:'+l.id}" data-rowid="${l.id}" data-drag="row:${l.id}" data-dragmode="hold" data-drop="tolist:${l.id}" ${l.desc?`title="${esc(l.desc)}"`:''}>${esc(l.name)}<span class="c">${cnt('l:'+l.id)||''}</span></button>`;
+  const hidN=[0],hv260=(id,n)=>{const h=sideHid260(id,n,sel);if(h)hidN[0]++;return h?(SHOWHID260?' class="hid260"':null):''};   /* v13.209: 우클릭 숨기기·비면 숨기기 */
+  const lb=l=>{const hc=hv260('l:'+l.id,cnt('l:'+l.id));if(hc===null)return '';return `<button data-tsel="l:${l.id}" ${hc} aria-pressed="${sel==='l:'+l.id}" data-rowid="${l.id}" data-drag="row:${l.id}" data-dragmode="hold" data-drop="tolist:${l.id}" ${l.desc?`title="${esc(l.desc)}"`:''}>${hc?'🙈 ':''}${esc(l.name)}<span class="c">${cnt('l:'+l.id)||''}</span></button>`};
   const SDROP={today:1,tomorrow:1,inbox:1,nodate:1,focus:1};let lh='';const seenF=new Set();
-  C.lists.filter(l=>l.id!=='inbox').forEach(l=>{if(!l.folder){lh+=lb(l);return}if(seenF.has(l.folder))return;seenF.add(l.folder);lh+=`<div class="fold">📁 ${esc(l.folder)}</div>`+C.lists.filter(x=>x.folder===l.folder).map(lb).join('')});
+  C.lists.filter(l=>l.id!=='inbox').forEach(l=>{if(!l.folder){lh+=lb(l);return}if(seenF.has(l.folder))return;seenF.add(l.folder);const fl=C.lists.filter(x=>x.folder===l.folder).map(lb).join('');if(fl)lh+=`<div class="fold">📁 ${esc(l.folder)}</div>`+fl});
   const tags={};openTasks().forEach(t=>(t.tags||[]).forEach(x=>tags[x]=(tags[x]||0)+1));
-  const side=`<div data-drop="reorder:smart">`+smartList().map(([k,l])=>`<button data-tsel="${k}" aria-pressed="${sel===k}" data-rowid="${k}" data-drag="row:${k}" data-dragmode="hold" ${SDROP[k]?`data-drop="tosmart:${k}"`:''}>${l}<span class="c">${k==='done'?'':cnt(k)||''}</span></button>`).join('')+`</div>`
+  const side=`<div data-drop="reorder:smart">`+smartOrder().map(x=>SMART.find(z=>z[0]===x[0])).filter(Boolean).map(([k,l])=>{const hc=hv260(k,k==='done'?1:cnt(k));if(hc===null)return '';return `<button data-tsel="${k}" ${hc} aria-pressed="${sel===k}" data-rowid="${k}" data-drag="row:${k}" data-dragmode="hold" ${SDROP[k]?`data-drop="tosmart:${k}"`:''}>${hc?'🙈 ':''}${l}<span class="c">${k==='done'?'':cnt(k)||''}</span></button>`}).join('')+`</div>`
     +`<div class="fold">목록 <span class="tiny" style="font-weight:400">· 끌어서 순서</span></div><div data-drop="reorder:lists">`+lh+`</div>`
     +`<button data-tlistadd="1" style="color:var(--accent)">＋ 새 목록</button>`
+    +(hidN[0]?`<button data-hidtog260="1" class="hidtog260">🙈 숨긴 목록 ${hidN[0]}개 ${SHOWHID260?'가리기 ▴':'보기 ▾'}</button>`:'')
     +(Object.keys(tags).length?`<div class="fold">태그</div>`+Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,n])=>`<button data-tsel="#${esc(k)}" aria-pressed="${sel==='#'+k}">#${esc(k)}<span class="c">${n}</span></button>`).join(''):'');
   if(!DND.on&&$('tSide').innerHTML!==side)$('tSide').innerHTML=side;
-  $('tChips').innerHTML=smartList().filter(x=>x[0]!=='done').map(([k,l])=>`<button class="chipbtn" data-tsel="${k}" aria-pressed="${sel===k}">${l} ${cnt(k)||''}</button>`).join('')
+  $('tChips').innerHTML=smartList().filter(x=>x[0]!=='done'&&!sideHid260(x[0],cnt(x[0]),sel)).map(([k,l])=>`<button class="chipbtn" data-tsel="${k}" aria-pressed="${sel===k}">${l} ${cnt(k)||''}</button>`).join('')
     +`<select id="tListSel" aria-label="목록 고르기" style="width:auto;flex:none;padding:4px 8px;font-size:13px;border-radius:999px"><option value="">📂 목록…</option>${C.lists.filter(l=>l.id!=='inbox').map(l=>`<option value="l:${l.id}" ${sel==='l:'+l.id?'selected':''}>${esc((l.folder?l.folder+' / ':'')+l.name)} (${cnt('l:'+l.id)})</option>`).join('')}<option value="done" ${sel==='done'?'selected':''}>✅ 완료</option></select>`;
   $('tTitle').textContent=selTitle(sel);
   $('tGroup').innerHTML=[['auto','묶기: 자동'],['date','날짜별'],['list','목록별'],['prio','중요도별'],['sec','칸(섹션)별'],['none','안 묶음']].map(([v,l])=>`<option value="${v}" ${T.group===v?'selected':''}>${l}</option>`).join('');
