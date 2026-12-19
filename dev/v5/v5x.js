@@ -260,13 +260,20 @@ function apply67(v){v=v||curView();if(!(v in K67().VIEWS))return;const R=lroot67
 }
 function L67(v){return (lay67(v)||ui.cur67&&ui.cur67[v]||ui.def67&&ui.def67[v]||[]).map(x=>[...x])}
 function set67(v,L){C.lay67=C.lay67&&typeof C.lay67==='object'&&!Array.isArray(C.lay67)?C.lay67:{};C.lay67[v]=L;save('config');apply67(v);if(sheetCtx&&sheetCtx.l67===v)map67(v)}
+function rows67(L){const rows=[];let cur=null;L.forEach(it=>{if(it[1]==='W'){rows.push({w:it});cur=null}else{if(!cur||it[4]&&(cur.L.length||cur.R.length)){cur={L:[],R:[]};rows.push(cur)}cur[it[1]==='R'?'R':'L'].push(it)}});return rows}
+function seen67(v,L){const nm=ui.nm67||{};return L.filter(x=>nm[v+'|'+x[0]])}
+function ord67(v,L){return rows67(seen67(v,L)).reduce((a,r)=>a.concat(r.w?[r.w]:r.L.concat(r.R)),[])}
 function map67(v){sheetCtx={l67:v};const L=L67(v),nm=k=>(ui.nm67||{})[v+'|'+k]||k,w=innerWidth>=900;const y=$('sheetC')?$('sheetC').scrollTop:0;
-  const blk=x=>`<div class="lm61b ${x[3]?'off':''}" data-lm67="${esc(x[0])}"><span class="hand" aria-hidden="true">⋮⋮</span><b>${esc(nm(x[0]))}</b>${x[2]?'<span class="tiny muted">접힘</span>':''}<span style="flex:1"></span>
-    <button class="ib" data-lm67op="up|${esc(x[0])}" aria-label="위로">↑</button><button class="ib" data-lm67op="dn|${esc(x[0])}" aria-label="아래로">↓</button>${w?`<button class="ib" data-lm67op="col|${esc(x[0])}" title="왼쪽 → 오른쪽 → 넓게" aria-label="칸 바꾸기">${x[1]==='L'?'⇢':x[1]==='R'?'⇔':'⇠'}</button>`:''}<button class="ib" data-lm67op="fold|${esc(x[0])}" aria-label="접기">${x[2]?'▸':'▾'}</button><button class="ib" data-lm67op="hide|${esc(x[0])}" aria-label="숨기기" title="${x[3]?'숨김 · 누르면 보이기':'보임 · 누르면 숨기기'}">${x[3]?'🚫':'👁'}</button></div>`;
+  const blk=x=>`<div class="lm61b ${x[3]?'off':''}" data-lm67="${esc(x[0])}"><span class="hand" aria-hidden="true">⋮⋮</span><b>${esc(nm(x[0]))}</b>${x[2]?'<span class="tiny muted">접힘</span>':''}<span class="sp67"></span><span class="bt67">
+    <button class="ib" data-lm67op="up|${esc(x[0])}" aria-label="위로">↑</button><button class="ib" data-lm67op="dn|${esc(x[0])}" aria-label="아래로">↓</button>${w?`<button class="ib" data-lm67op="col|${esc(x[0])}" title="왼쪽 → 오른쪽 → 넓게" aria-label="칸 바꾸기">${x[1]==='L'?'⇢':x[1]==='R'?'⇔':'⇠'}</button>`:''}<button class="ib" data-lm67op="fold|${esc(x[0])}" aria-label="접기">${x[2]?'▸':'▾'}</button><button class="ib" data-lm67op="hide|${esc(x[0])}" aria-label="숨기기" title="${x[3]?'숨김 · 누르면 보이기':'보임 · 누르면 숨기기'}">${x[3]?'🚫':'👁'}</button></span></div>`;
+  const cell=(c,a)=>`<div class="lm61c${a.length?'':' emp67'}" data-lm67col="${c}">${a.map(blk).join('')}${a.length?'':'<span class="tiny muted">비어 있어요 · 여기로 끌어 놓기</span>'}</div>`;
+  // 실제 화면과 같은 줄 구성: 넓은 칸은 한 줄 전체, 왼쪽·오른쪽은 한 줄에 둘씩 (apply67과 같은 규칙)
+  const body=w?`<div class="lm67 rows">${rows67(seen67(v,L)).map(r=>r.w?`<div class="lm67r one">${cell('W',[r.w])}</div>`:`<div class="lm67r">${cell('L',r.L)}${cell('R',r.R)}</div>`).join('')}<div class="lm61c lm67end" data-lm67col="W" data-lm67end="1"><span class="tiny muted">＋ 여기로 끌면 맨 아래에 넓게</span></div></div>`
+    :`<div class="lm61c" data-lm67col="*">${ord67(v,L).map(blk).join('')}</div>`;
   openSheet(`<div class="sh"><h3>▦ ${esc(K67().VNAME[v]||v)} 화면 배치</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="chipbtn" data-lm67p="def">처음대로</button><button class="chipbtn" data-lm67p="open">모두 펴기</button><button class="chipbtn" data-lm67p="one">한 줄로</button><button class="chipbtn" data-lm67p="fold">모두 접기</button></div>
-  <p class="tiny muted" style="margin:6px 0">${w?'칸을 끌어서 순서·왼쪽/오른쪽/넓게를 바꿔요. 바로 적용돼요.':'폰에서는 한 줄이에요. 끌거나 ↑↓로 순서를 바꿔요.'} 👁 숨기기 · ▾ 접기.</p>
-  ${w?`<div class="lm67 three">${[['L','왼쪽 칸'],['R','오른쪽 칸'],['W','넓게(한 줄 전체)']].map(([c,l])=>`<div class="lm61c" data-lm67col="${c}"><span class="tiny muted">${l}</span>${L.filter(x=>x[1]===c).map(blk).join('')}</div>`).join('')}</div>`:`<div class="lm61c" data-lm67col="*">${L.map(blk).join('')}</div>`}
+  <p class="tiny muted" style="margin:6px 0">${w?'실제 화면과 같은 모양이에요. 칸을 끌어서 순서·왼쪽/오른쪽/넓게를 바꿔요. 바로 적용돼요.':'폰에서는 한 줄이에요(실제 화면과 같은 순서). 끌거나 ↑↓로 순서를 바꿔요.'} 👁 숨기기 · ▾ 접기.</p>
+  ${body}
   <p class="tiny muted" style="margin:8px 0 0">홈은 ✎ 홈 배치, 기록하기는 ▦ 화면 배치(그 화면 위)에서 따로 바꿔요. 할 일·캘린더는 칸이 아니라 목록·달력 자체라 배치 대신 보기 설정(정렬·묶기·월/주)으로 바꿔요.</p>
   <div class="row" style="margin-top:10px"><span style="flex:1"></span><button class="btn sm" data-sheet="close">다 했어요</button></div>`);try{$('sheetC').scrollTop=y}catch(x){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-l67open],[data-lm67op],[data-lm67p],[data-lf67]');if(!b)return;e.preventDefault();e.stopPropagation();
@@ -278,7 +285,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-l67open],[
   const [op,k]=b.dataset.lm67op.split('|');const it=L.find(x=>x[0]===k);if(!it)return;if(op!=='hide'&&op!=='fold')it[4]=0;
   if(op==='hide')it[3]=it[3]?0:1;else if(op==='fold')it[2]=it[2]?0:1;
   else if(op==='col'){it[1]=it[1]==='L'?'R':it[1]==='R'?'W':'L'}
-  else{const w=innerWidth>=900,same=w?L.filter(x=>x[1]===it[1]):L,i=same.indexOf(it),j=op==='up'?i-1:i+1;if(j<0||j>=same.length)return;const o=same[j],a=L.indexOf(it),c=L.indexOf(o);L[a]=o;L[c]=it}
+  else{const w=innerWidth>=900,same=w?L.filter(x=>x[1]===it[1]):ord67(v,L),i=same.indexOf(it),j=op==='up'?i-1:i+1;if(j<0||j>=same.length)return;const o=same[j],a=L.indexOf(it),c=L.indexOf(o);L[a]=o;L[c]=it;
+    if(!w&&it[1]!=='W'&&o[1]!=='W'&&it[1]!==o[1]){const t=it[1];it[1]=o[1];o[1]=t}}
   set67(v,L)},true);
 (function(){let d=null;
   document.addEventListener('pointerdown',e=>{const h=e.target.closest('.lm61b[data-lm67]');if(!h||e.target.closest('button')||e.button>0)return;d={k:h.dataset.lm67,el:h,x:e.clientX,y:e.clientY,on:false}},true);
@@ -287,7 +295,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-l67open],[
     const v=sheetCtx&&sheetCtx.l67;if(!v)return;const tb=u&&u.closest('.lm61b[data-lm67]'),tc=u&&u.closest('[data-lm67col]');if(!tb&&!tc)return;
     const col=(tb?tb.closest('[data-lm67col]'):tc).dataset.lm67col;const L=L67(v),it=L.find(y=>y[0]===x.k);if(!it)return;let rest=L.filter(y=>y!==it);if(col!=='*')it[1]=col;it[4]=0;
     let i=-1;if(tb&&tb!==x.el){const r=tb.getBoundingClientRect(),bk=e.clientY<r.top+r.height/2?tb.dataset.lm67:null;i=rest.findIndex(y=>y[0]===tb.dataset.lm67);if(!bk)i++}
-    if(i<0){if(col!=='*'){let j=-1;rest.forEach((y,n)=>{if(y[1]===col)j=n});i=j+1}else i=rest.length}rest.splice(i,0,it);set67(v,rest)});
+    if(i<0){const cl=tc||(tb&&tb.closest('[data-lm67col]'));if(cl&&cl.dataset.lm67end)i=rest.length;else if(col!=='*'){const bs=cl?[...cl.querySelectorAll('.lm61b[data-lm67]')].filter(q=>q!==x.el):[];let ref=bs.length?bs[bs.length-1]:null;if(!ref&&cl){const row=cl.closest('.lm67r');const rb=row?[...row.querySelectorAll('.lm61b[data-lm67]')].filter(q=>q!==x.el):[];ref=rb.length?rb[rb.length-1]:null}
+      let j=ref?rest.findIndex(y=>y[0]===ref.dataset.lm67):-1;if(j<0){rest.forEach((y,n)=>{if(y[1]===col)j=n})}i=j+1}else i=rest.length}rest.splice(i,0,it);set67(v,rest)});
 })();
 
 /* ---- 11) 기능 지도 · 검색에 새 기능 ---- */
