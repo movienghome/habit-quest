@@ -5,7 +5,7 @@
       이 카드의 타임별 비율표(이 타임 칸 강조) · 구슬 XP 합산. 뽀모도로 줄이 아니어도 기록 종류별 기본 설명(`explain142`)과 점수를 보여 줌. 읽기만 함 — 점수·기록은 안 바꿈. */
 (function(){
 const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const partnerOf=(date,e)=>{const d=DAYS[date];return d&&e&&e.pk240?(d.entries||[]).find(x=>x!==e&&x.pk240===e.pk240):null};
+const partnerOf=(date,e)=>{const d=DAYS[date];if(!d||!e||!e.pk240)return null;const L=(d.entries||[]).filter(x=>x!==e&&x.pk240===e.pk240);return L.find(x=>x.kind!==e.kind)||L[0]||null};
 const parseNote=n=>{const m=/^🍅\s.*?\s(\d+)분$/.exec(String(n||''));return m?+m[1]:0};
 /* ① 형식 맞추기 */
 function needFix(e,p){return e&&p&&e.kind==='act'&&p.kind==='jar'&&/^🍅/.test(p.note||'')&&(!e.note||!e.dur||!e.st)}

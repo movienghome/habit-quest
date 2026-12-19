@@ -40,9 +40,18 @@ function rows217(){
 function paint217(id){
   try{const ul=$(id);if(!ul)return;ul.querySelectorAll('.lt217').forEach(x=>x.remove());
     if(ui.off||curDay().date!==dateKey())return;if(id==='homeLog'&&(+ui.hl142||0)>0)return;const L=rows217();if(!L.length)return;
-    const sh=L.slice(0,3).map(({k,e})=>`<li class="lt217" data-entry="${esc(k)}|${esc(e.id)}" title="눌러서 고치기 — 점수는 ${esc(d69lbl(k))} 기록에 들어가 있어요"><span class="num muted">${esc(e.wt||'')}</span><span class="mk">↩</span><span>${esc(d69lbl(k))} 일 적음 · ${esc(e.name)}</span><span class="num muted tiny">점수는 ${esc(d69lbl(k))}로</span><span></span></li>`).join('');
+    const mk217=({k,e})=>`<li class="lt217" data-entry="${esc(k)}|${esc(e.id)}" title="눌러서 고치기 — 점수는 ${esc(d69lbl(k))} 기록에 들어가 있어요"><span class="num muted">${esc(e.wt||'')}</span><span class="mk">↩</span><span>${esc(d69lbl(k))} 일 적음 · ${esc(e.name)}</span><span class="num muted tiny">점수는 ${esc(d69lbl(k))}로</span><span></span></li>`;
     const more=L.length>3?`<li class="lt217 tiny muted" style="cursor:default"><span></span><span></span><span>↩ 지난 날에 적은 기록 ${L.length-3}개 더</span><span></span><span></span></li>`:'';
-    ul.insertAdjacentHTML('afterbegin',sh+more)}catch(x){console.error(x)}}
+    /* v13.216: 적은 시각(`e.wt`)대로 오늘 한 일 사이에 끼움(맨 위 고정이던 것 — 사용자 12/19 '17:36에 기록한 거니 시간 순 정렬'). 시각을 안 골랐으면(`e.ut`) 예전처럼 맨 위 */
+    const key=t=>{const m=/(\d{1,2}):(\d{2})/.exec(String(t||''));if(!m)return null;let h=+m[1];if(h<((C&&C.dayStart)||0))h+=24;return h*60+(+m[2])};
+    const place=(html,t)=>{const tmp=document.createElement('ul');tmp.innerHTML=html;const li=tmp.firstElementChild;if(!li)return null;const kk=key(t);
+      if(kk==null){ul.insertBefore(li,ul.firstChild);return li}
+      const rows=[...ul.children].filter(x=>!x.classList.contains('lt217'));
+      const at=rows.find(x=>{const n=x.querySelector('.num'),k2=n&&key(n.textContent);return k2!=null&&k2<kk});
+      if(at)ul.insertBefore(li,at);else ul.appendChild(li);return li};
+    L.slice(0,3).forEach(o=>place(mk217(o),o.e.wt));   // 늦은 시각부터 차례로(같은 자리 앞에 끼므로 순서가 유지됨)
+    if(more){const all=[...ul.querySelectorAll('.lt217')],li=document.createElement('ul');li.innerHTML=more;const m=li.firstElementChild;
+      if(all.length)all[all.length-1].after(m);else ul.insertBefore(m,ul.firstChild)}}catch(x){console.error(x)}}
 homeLog98=(function(prev){return function(){const r=prev.apply(this,arguments);paint217('homeLog');return r}})(homeLog98);
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);paint217('log');return r}})(renderLog);
 })();

@@ -37,7 +37,7 @@ pLog88=(function(prev){return function(row){
     if(mk&&cd){const stamp=(e,extra)=>{const nn=clone(e);nn.pk240=pk;Object.assign(nn,extra||{});replaceEntry(day.date,e,nn)};stamp(mk);stamp(cd)}}}}catch(x){console.error(x)}
   return r}})(pLog88);
 /* ② 한 줄로 보이기 */
-const partner=(date,e)=>{const d=DAYS[date];return d&&e&&e.pk240?(d.entries||[]).find(x=>x!==e&&x.pk240===e.pk240):null};
+const partner=(date,e)=>{const d=DAYS[date];if(!d||!e||!e.pk240)return null;const L=(d.entries||[]).filter(x=>x!==e&&x.pk240===e.pk240);return L.find(x=>x.kind!==e.kind)||L[0]||null};   // v13.216: 짝은 반대 종류(카드↔구슬) 먼저 — 두 기기가 같은 타임을 적어 카드 줄이 둘일 때 카드끼리 짝이 돼 줄이 풀리던 것
 logRow=(function(prev){return function(date,e){
   if(!e||!e.pk240)return prev.apply(this,arguments);
   let p=null;try{p=partner(date,e)}catch(x){}
