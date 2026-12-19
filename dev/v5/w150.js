@@ -41,6 +41,9 @@ pickVariant=(function(prev){return function(a,h){if(!anyCn(a))return prev.apply(
 actEntry=(function(prev){return function(a,o){if(!anyCn(a))return prev.apply(this,arguments);
   const keep=PKD;o=Object.assign({},o||{});PKD=o.date||null;
   try{const c=ctxOf(a);if(!o.vid&&!(c&&c.man)){const v=pickVariant(a,o.date?undefined:nowHour());if(v)o.vid=v.id}
+    // v13.209: 나쁜 카드에 🔢 횟수 옵션이 있는데 아무 옵션도 안 골라졌으면(주 N번 이하·옵션 안 누름) 데미지 없는 ○ 기록 — 카드 기본 점수·누적 배수를 안 입음(횟수는 그대로 셈)
+    if(!o.vid&&a.type==='bad'&&!(c&&c.man)){const n=Math.max(1,Math.min(20,Math.round(+o.n||1)));
+      const e={kind:'act',aid:a.id,type:'good',name:a.name,area:a.area,cond:0,gold:0,xp:0,tp149:'mid'};if(n>1)e.n=n;if(o.amt)e.amt=Math.round(+o.amt);return e}
     return prev.call(this,a,o)}finally{PKD=keep}}})(actEntry);
 
 /* ---- 글자 ---- */
