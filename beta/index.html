@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.211</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.212</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13211a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13212a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -25785,16 +25785,16 @@ function wchart192(){
   while(mx-mn<3){if(k5++%2)mx++;else mn--}
   const step=mx-mn<=8?1:mx-mn<=16?2:5;if(step>1){mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step}
   const bars=N<=100;
-  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=58,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
+  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(1100,cw||360)),_=(()=>{try{const e=$('wChart');if(e)e.dataset.cw192=cw?w:0}catch(x){}})(),h=w<450?240:250,pl=36,pr=58,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
   let grid='';if(step===1)for(let v=mn+0.5;v<mx;v+=1)grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>`;
   for(let v=mn;v<=mx+1e-9;v+=step){grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${+v.toFixed(1)}</text>`}
   // 7일 평균: 끊긴 곳은 이어 그리지 않음
   let segs=[],cur=[];pts.forEach((p,i)=>{if(p.a!=null)cur.push([X(i),Y(p.a)]);else if(cur.length){segs.push(cur);cur=[]}});if(cur.length)segs.push(cur);
-  const line=segs.map(sg=>sg.length>1?`<path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:`<circle cx="${sg[0][0].toFixed(1)}" cy="${sg[0][1].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  const line=segs.map(sg=>sg.length>1?`<path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--panel)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>`:`<circle cx="${sg[0][0].toFixed(1)}" cy="${sg[0][1].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
   const area='';
   // 하루 값: 100일 이하는 막대(바닥=세로 맨 아래), 더 길면 가는 막대가 안 보이니 작은 점
   const bw=Math.max(1.4,sx*(N>45?0.62:0.56));
-  const dots=bars?pts.map((p,i)=>p.w==null?'':`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ih-Y(p.w)).toFixed(1)}" rx="${bw>4?2:0.6}" fill="var(--accent)" opacity=".4"/>`).join(''):pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${N>300?1.1:1.6}" fill="var(--muted)" opacity=".6"/>`).join('');
+  const dots=bars?pts.map((p,i)=>p.w==null?'':`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ih-Y(p.w)).toFixed(1)}" rx="${bw>4?2:0.6}" fill="var(--muted)" opacity=".34"/>${bw>=3?`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="2.2" rx="1" fill="var(--muted)" opacity=".8"/>`:""}`).join(''):pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${N>300?1.1:1.6}" fill="var(--muted)" opacity=".6"/>`).join('');
   // 목표선(최종) + 이번 주 평균 목표(짧은 선)
   let gl='';if(g!=null){if(gOff)gl=`<text x="${w-pr+4}" y="${gOff<0?h-pb-14:pt+8}" font-size="10" fill="var(--good)">🎯${f1(g)}</text><text x="${w-pr+4}" y="${gOff<0?h-pb-3:pt+19}" font-size="9" fill="var(--muted)">${gOff<0?'▼ 아래':'▲ 위'}</text>`;
     else gl=`<line x1="${pl}" x2="${w-pr+6}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${w-pr+8}" y="${(Y(g)+3.5).toFixed(1)}" font-size="10" fill="var(--good)">🎯${f1(g)}</text>`}
@@ -25809,9 +25809,14 @@ function wchart192(){
   const hits=pts.map((p,i)=>`<rect class="ht162" x="${(X(i)-sx/2).toFixed(1)}" y="${pt}" width="${sx.toFixed(1)}" height="${ih}" fill="transparent" data-ty="w" data-k="${p.date}" data-x="${X(i).toFixed(1)}"/>`).join('');
   const svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="몸무게 추세 그래프" style="display:block;min-width:0;max-width:100%;height:auto">${grid}${area}${dots}${gl}${wk}${line}${last}${xt}<line class="gl162" y1="${pt}" y2="${pt+ih}" x1="0" x2="0" visibility="hidden" stroke="var(--muted)"/>${hits}</svg>`;
   const chips=[[30,'30일'],[90,'90일'],[180,'반년'],['all','전체']].map(([v,l])=>`<button type="button" class="chipbtn${R===v?' on':''}" data-wr192="${v}" aria-pressed="${R===v}">${l}</button>`).join('');
-  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균'},{k:bars?'bar':'dot',c:bars?'var(--accent)':'var(--muted)',t:'그날 몸무게'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],(step===1?'막대·선을 눌러 보면 숫자 · 옅은 점선은 0.5kg':'눌러 보면 숫자'));
+  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균(굵은 선)'},{k:bars?'bar':'dot',c:'var(--muted)',t:'그날 몸무게(회색 막대)'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],(step===1?'막대·선을 눌러 보면 숫자 · 옅은 점선은 0.5kg':'눌러 보면 숫자'));
   return `<div class="row" style="gap:4px;margin:0 0 4px;justify-content:flex-end">${chips}</div>${svg}${leg}`}
-renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1'}}catch(e){console.error(e)}return r}})(renderBody);
+function fit192(){try{const el=$('wChart');if(!el||!el.clientWidth||!Object.values(DAYS).some(d=>d.weight))return;
+  const want=Math.max(300,Math.min(1100,el.clientWidth));if(Math.abs(want-(+el.dataset.cw192||0))<10)return;
+  const sl=el.scrollLeft;el.innerHTML=wchart192();el.scrollLeft=sl}catch(e){console.error(e)}}
+function watch192(){try{const el=$('wChart');if(!el||el._ro192)return;el._ro192=1;if(window.ResizeObserver)new ResizeObserver(()=>fit192()).observe(el)}catch(e){}}
+renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1';watch192();setTimeout(fit192,0);setTimeout(fit192,300)}}catch(e){console.error(e)}return r}})(renderBody);
+addEventListener('hashchange',()=>setTimeout(fit192,120));addEventListener('resize',()=>setTimeout(fit192,120));
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-wr192]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.wr192;ui.wr192=v==='all'?'all':+v;renderBody()},true);
 })();
 
@@ -30529,14 +30534,18 @@ function pop(msg,sub,ic){try{
   let el=document.getElementById('wp257');if(el)el.remove();
   el=document.createElement('div');el.id='wp257';el.setAttribute('role','status');
   el.style.cssText='position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:99999;max-width:86vw;min-width:220px;padding:16px 20px;border-radius:16px;background:var(--card,#fff);color:var(--text,#222);border:2px solid var(--accent,#6c63ff);box-shadow:0 10px 32px rgba(0,0,0,.28);text-align:center;cursor:pointer';
-  el.innerHTML=`<div style="font-size:28px;line-height:1">${ic}</div><div style="font-size:18px;font-weight:800;margin-top:6px">${msg}</div><div style="font-size:12px;opacity:.7;margin-top:4px">${sub}</div>`;
-  const close=()=>{clearTimeout(el._t);el.remove()};el.onclick=close;el._t=setTimeout(close,5000);
+  el.innerHTML=`<div style="font-size:28px;line-height:1">${ic}</div><div style="font-size:18px;font-weight:800;margin-top:6px">${msg}</div><div style="font-size:12px;line-height:1.5;opacity:.8;margin-top:4px">${sub}</div>`;
+  const close=()=>{clearTimeout(el._t);el.remove()};el.onclick=close;el._t=setTimeout(close,8000);
   document.body.appendChild(el)}catch(e){console.error(e)}}
 window.weighPop257=function(v,dk){
   const p=window.lastW190&&lastW190(dk);if(!p||!(v>0))return false;
   const d=+(v-p.w).toFixed(1),f=x=>(+x).toFixed(1),y=addDays(dk,-1);
   const when=p.k===y?'어제':fmtD(p.k)+' 기록';
-  const sub=`${when} ${f(p.w)}kg → 오늘 ${f(v)}kg`;
+  let sub=`${when} ${f(p.w)}kg → 오늘 ${f(v)}kg`;
+  try{const a=weightAvg7(dk),b=weightAvg7(addDays(dk,-1)),wi=window.wkInfo190&&wkInfo190(DAYS[dk]||dayOf(dk));
+    const sg=x=>Math.abs(x)<0.05?'같아요':`${f(Math.abs(x))}kg ${x>0?'▲ 늘었어요':'▼ 줄었어요'}`;
+    if(a!=null)sub+=`<br>7일 평균 ${f(a)}kg`+(b!=null?` · 어제 평균보다 ${sg(a-b)}`:'');
+    if(wi&&wi.t!=null){const wa=wi.a;sub+=`<br>이번 주 목표 평균 ${f(wi.t)}kg 이하`+(wa!=null?` · 지금 주 평균 ${f(wa)}kg (${wa-wi.t<=0.001?'목표 안 ✓':'목표까지 '+f(wa-wi.t)+'kg ▲'})`:'')}}catch(e){console.error(e)}
   if(Math.abs(d)<0.05)pop(`${when}${p.k===y?'와':'과'} 같아요`,sub,'⚖ →');
   else pop(`${when}보다 ${f(Math.abs(d))}kg ${d>0?'늘었어요':'줄었어요'}`,sub,d>0?'⚖ ▲':'⚖ ▼');
   return true};

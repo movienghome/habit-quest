@@ -107,16 +107,16 @@ function wchart192(){
   while(mx-mn<3){if(k5++%2)mx++;else mn--}
   const step=mx-mn<=8?1:mx-mn<=16?2:5;if(step>1){mn=Math.floor(mn/step)*step;mx=Math.ceil(mx/step)*step}
   const bars=N<=100;
-  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(720,cw||360)),h=w<450?240:250,pl=36,pr=58,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
+  const cw=($('wChart')||{}).clientWidth,w=Math.max(300,Math.min(1100,cw||360)),_=(()=>{try{const e=$('wChart');if(e)e.dataset.cw192=cw?w:0}catch(x){}})(),h=w<450?240:250,pl=36,pr=58,pt=16,pb=26,iw=w-pl-pr,ih=h-pt-pb,X=i=>pl+(i+.5)*iw/N,Y=v=>pt+(mx-v)/(mx-mn)*ih,sx=iw/N;
   let grid='';if(step===1)for(let v=mn+0.5;v<mx;v+=1)grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>`;
   for(let v=mn;v<=mx+1e-9;v+=step){grid+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-5}" y="${(Y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted)">${+v.toFixed(1)}</text>`}
   // 7일 평균: 끊긴 곳은 이어 그리지 않음
   let segs=[],cur=[];pts.forEach((p,i)=>{if(p.a!=null)cur.push([X(i),Y(p.a)]);else if(cur.length){segs.push(cur);cur=[]}});if(cur.length)segs.push(cur);
-  const line=segs.map(sg=>sg.length>1?`<path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:`<circle cx="${sg[0][0].toFixed(1)}" cy="${sg[0][1].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  const line=segs.map(sg=>sg.length>1?`<path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--panel)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${sg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>`:`<circle cx="${sg[0][0].toFixed(1)}" cy="${sg[0][1].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
   const area='';
   // 하루 값: 100일 이하는 막대(바닥=세로 맨 아래), 더 길면 가는 막대가 안 보이니 작은 점
   const bw=Math.max(1.4,sx*(N>45?0.62:0.56));
-  const dots=bars?pts.map((p,i)=>p.w==null?'':`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ih-Y(p.w)).toFixed(1)}" rx="${bw>4?2:0.6}" fill="var(--accent)" opacity=".4"/>`).join(''):pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${N>300?1.1:1.6}" fill="var(--muted)" opacity=".6"/>`).join('');
+  const dots=bars?pts.map((p,i)=>p.w==null?'':`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="${(pt+ih-Y(p.w)).toFixed(1)}" rx="${bw>4?2:0.6}" fill="var(--muted)" opacity=".34"/>${bw>=3?`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Y(p.w).toFixed(1)}" width="${bw.toFixed(1)}" height="2.2" rx="1" fill="var(--muted)" opacity=".8"/>`:""}`).join(''):pts.map((p,i)=>p.w==null?'':`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.w).toFixed(1)}" r="${N>300?1.1:1.6}" fill="var(--muted)" opacity=".6"/>`).join('');
   // 목표선(최종) + 이번 주 평균 목표(짧은 선)
   let gl='';if(g!=null){if(gOff)gl=`<text x="${w-pr+4}" y="${gOff<0?h-pb-14:pt+8}" font-size="10" fill="var(--good)">🎯${f1(g)}</text><text x="${w-pr+4}" y="${gOff<0?h-pb-3:pt+19}" font-size="9" fill="var(--muted)">${gOff<0?'▼ 아래':'▲ 위'}</text>`;
     else gl=`<line x1="${pl}" x2="${w-pr+6}" y1="${Y(g).toFixed(1)}" y2="${Y(g).toFixed(1)}" stroke="var(--good)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${w-pr+8}" y="${(Y(g)+3.5).toFixed(1)}" font-size="10" fill="var(--good)">🎯${f1(g)}</text>`}
@@ -131,8 +131,13 @@ function wchart192(){
   const hits=pts.map((p,i)=>`<rect class="ht162" x="${(X(i)-sx/2).toFixed(1)}" y="${pt}" width="${sx.toFixed(1)}" height="${ih}" fill="transparent" data-ty="w" data-k="${p.date}" data-x="${X(i).toFixed(1)}"/>`).join('');
   const svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="몸무게 추세 그래프" style="display:block;min-width:0;max-width:100%;height:auto">${grid}${area}${dots}${gl}${wk}${line}${last}${xt}<line class="gl162" y1="${pt}" y2="${pt+ih}" x1="0" x2="0" visibility="hidden" stroke="var(--muted)"/>${hits}</svg>`;
   const chips=[[30,'30일'],[90,'90일'],[180,'반년'],['all','전체']].map(([v,l])=>`<button type="button" class="chipbtn${R===v?' on':''}" data-wr192="${v}" aria-pressed="${R===v}">${l}</button>`).join('');
-  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균'},{k:bars?'bar':'dot',c:bars?'var(--accent)':'var(--muted)',t:'그날 몸무게'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],(step===1?'막대·선을 눌러 보면 숫자 · 옅은 점선은 0.5kg':'눌러 보면 숫자'));
+  const leg=lg203([{k:'line',c:'var(--accent)',t:'7일 평균(굵은 선)'},{k:bars?'bar':'dot',c:'var(--muted)',t:'그날 몸무게(회색 막대)'},g!=null?{k:'dash',c:'var(--good)',t:'목표'}:null,wk?{k:'dots',c:'var(--good)',t:'이번 주 평균 목표'}:null],(step===1?'막대·선을 눌러 보면 숫자 · 옅은 점선은 0.5kg':'눌러 보면 숫자'));
   return `<div class="row" style="gap:4px;margin:0 0 4px;justify-content:flex-end">${chips}</div>${svg}${leg}`}
-renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1'}}catch(e){console.error(e)}return r}})(renderBody);
+function fit192(){try{const el=$('wChart');if(!el||!el.clientWidth||!Object.values(DAYS).some(d=>d.weight))return;
+  const want=Math.max(300,Math.min(1100,el.clientWidth));if(Math.abs(want-(+el.dataset.cw192||0))<10)return;
+  const sl=el.scrollLeft;el.innerHTML=wchart192();el.scrollLeft=sl}catch(e){console.error(e)}}
+function watch192(){try{const el=$('wChart');if(!el||el._ro192)return;el._ro192=1;if(window.ResizeObserver)new ResizeObserver(()=>fit192()).observe(el)}catch(e){}}
+renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const el=$('wChart');if(el&&Object.values(DAYS).some(d=>d.weight)){el.innerHTML=wchart192();el.dataset.u162='1';watch192();setTimeout(fit192,0);setTimeout(fit192,300)}}catch(e){console.error(e)}return r}})(renderBody);
+addEventListener('hashchange',()=>setTimeout(fit192,120));addEventListener('resize',()=>setTimeout(fit192,120));
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-wr192]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.wr192;ui.wr192=v==='all'?'all':+v;renderBody()},true);
 })();
