@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.217</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.218</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13217a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13218a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -25678,7 +25678,7 @@ window.goalChips190=function(day){if(C.bg190off)return '';const st=state(wkStart
   const chips=`<button type="button" class="gl191" data-bg191="1" aria-expanded="${o}" title="이번 주 몸 목표 — 눌러서 펼치기">`+
     c(st.ok.veg,0,`🥗 ${st.veg}/${g.veg}`,'채소')+c(st.ok.bad,st.over.bad,`🍔 ${st.bad}/${g.bad}`,'나쁜 식사')+c(st.ok.sleep,0,`🛏 ${st.slN}/${g.slD}`,'잠')+
     c(st.ok.move,0,`🚶 ${st.mvN}/${g.mv}`,'움직인 날')+c(st.ok.wd&&st.ok.wavg,0,`⚖ ${st.wt!=null?`평균 ${wNow(st)} · 목표 ≤${f1(st.wt)}${st.wa!=null&&st.wa<=st.wt+0.001&&!(st.ok.wd&&st.ok.wavg)?' ✓':''}`:'잰 날 '+st.wdN+'/'+g.wd}`,'몸무게: 이번 주 평균 / 이번 주 목표(이하)')+c(st.ok.box,0,`🎁 ${st.n}/5`,'주간 상자')+`</button>`;
-  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}</div>`:''}</div>`};
+  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}<div class="tiny" style="text-align:right"><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button></div></div>`:''}</div>`};   // v13.218: 홈에서 바로 목표 바꾸기
 window.wkInfo190=function(day){const s=wkStart(day.date),t=wTarget(s);if(t==null)return null;
   const ks=days7(s).filter(k=>k<=day.date),a=wAvg(ks),b=day.weight?wAvg(ks.filter(k=>k!==day.date)):null;
   return {s,e:addDays(s,6),t,a,b,inn:a!=null&&a-t<=0.001,pa:wAvg(days7(addDays(s,-7))),n:ks.filter(k=>(DAYS[k]||{}).weight).length}};
@@ -30270,7 +30270,7 @@ function sheetBad(){const today=dateKey(),G=window.bgState190?window.bgState190(
   const ks=keys(),days=[],byTag={},byMeal={},byWd=[0,0,0,0,0,0,0];let tot30=0,d30=0,eat30=0;const from30=addDays(today,-29);
   ks.forEach(k=>{const r=badRows(k);if(r.n>0)days.push([k,r]);if(k>=from30&&k<=today){tot30+=r.n;if(r.n)d30++;if(Array.isArray(DAYS[k].ml190)&&DAYS[k].ml190.length)eat30++}
     if(k>=addDays(today,-55)&&r.n){byWd[new Date(k+'T12:00:00').getDay()]+=r.n;r.rows.forEach(x=>{byMeal[x.m]=(byMeal[x.m]||0)+1;x.g.forEach(t=>{byTag[t]=(byTag[t]||0)+1})})}});
-  let h=`<div class="sh"><h3>🍔 나쁜 식사 기록</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
+  let h=`<div class="sh"><h3>🍔 나쁜 식사 기록</h3><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
   if(!days.length){openSheet(h+'<p class="help">아직 나쁜 식사로 적은 기록이 없어요. 끼니에서 😣 과식 · 🍚 고탄수 · 🍺 술 · 😖 나쁨을 고르면 여기 모여요.</p></div>');return}
   h+=kpi([[G?G.bad:'—','이번 주 (목표 '+(G?G.g.bad:'—')+'번까지)'],[tot30,'최근 30일'],[d30,'30일 중 나쁜 날'],[eat30?Math.round(d30/eat30*100)+'%':'—','끼니 기록한 날 중']]);
   h+=`<p class="tiny muted" style="margin:6px 0">처음 ${md(days[0][0])} · 마지막 ${md(days[days.length-1][0])} · 모두 ${days.reduce((s,x)=>s+x[1].n,0)}번 · ${days.length}일. 같은 날 술 카드와 술 끼니는 한 번으로 세요.</p>`;
@@ -30287,7 +30287,7 @@ function sheetBad(){const today=dateKey(),G=window.bgState190?window.bgState190(
 /* ---------- 🛏 잠 ---------- */
 function slRows(){const o=[];keys().forEach(k=>{const s=DAYS[k].sl102;if(!s||!s.b||!s.w)return;const m=typeof slMin102==='function'?slMin102(s):null;if(m==null)return;o.push({k,b:s.b,w:s.w,m,dr:s.dr,ln:s.ln})});return o}
 function sheetSleep(){const today=dateKey(),L=slRows(),g=(window.bgState190?window.bgState190(weekStart(today),today):null),H=g?g.g.slH:7;
-  let h=`<div class="sh"><h3>🛏 잠 기록</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
+  let h=`<div class="sh"><h3>🛏 잠 기록</h3><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
   if(!L.length){openSheet(h+'<p class="help">아직 잠든·일어난 시각 기록이 없어요. 홈 🛏 칩이나 어젯밤 창에서 적으면 여기 모여요.</p></div>');return}
   const avg=(a,f)=>a.length?a.reduce((s,x)=>s+f(x),0)/a.length:null;
   const w7=L.filter(x=>x.k>addDays(today,-7)),w30=L.filter(x=>x.k>addDays(today,-30)),bed=a=>{const v=a.map(x=>{const t=tmin(x.b);return t==null?null:(t<720?t+1440:t)}).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null},wk=a=>{const v=a.map(x=>tmin(x.w)).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};

@@ -83,7 +83,7 @@ window.goalChips190=function(day){if(C.bg190off)return '';const st=state(wkStart
   const chips=`<button type="button" class="gl191" data-bg191="1" aria-expanded="${o}" title="이번 주 몸 목표 — 눌러서 펼치기">`+
     c(st.ok.veg,0,`🥗 ${st.veg}/${g.veg}`,'채소')+c(st.ok.bad,st.over.bad,`🍔 ${st.bad}/${g.bad}`,'나쁜 식사')+c(st.ok.sleep,0,`🛏 ${st.slN}/${g.slD}`,'잠')+
     c(st.ok.move,0,`🚶 ${st.mvN}/${g.mv}`,'움직인 날')+c(st.ok.wd&&st.ok.wavg,0,`⚖ ${st.wt!=null?`평균 ${wNow(st)} · 목표 ≤${f1(st.wt)}${st.wa!=null&&st.wa<=st.wt+0.001&&!(st.ok.wd&&st.ok.wavg)?' ✓':''}`:'잰 날 '+st.wdN+'/'+g.wd}`,'몸무게: 이번 주 평균 / 이번 주 목표(이하)')+c(st.ok.box,0,`🎁 ${st.n}/5`,'주간 상자')+`</button>`;
-  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}</div>`:''}</div>`};
+  return `<div class="gc190">${chips}${o?`<div class="bd191">${rowsOf(st,false)}${boxLine(st)}${tip(st)?`<div class="tip191">💡 ${tip(st)}</div>`:''}<div class="tiny" style="text-align:right"><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button></div></div>`:''}</div>`};   // v13.218: 홈에서 바로 목표 바꾸기
 window.wkInfo190=function(day){const s=wkStart(day.date),t=wTarget(s);if(t==null)return null;
   const ks=days7(s).filter(k=>k<=day.date),a=wAvg(ks),b=day.weight?wAvg(ks.filter(k=>k!==day.date)):null;
   return {s,e:addDays(s,6),t,a,b,inn:a!=null&&a-t<=0.001,pa:wAvg(days7(addDays(s,-7))),n:ks.filter(k=>(DAYS[k]||{}).weight).length}};

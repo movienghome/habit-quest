@@ -25,7 +25,7 @@ function sheetBad(){const today=dateKey(),G=window.bgState190?window.bgState190(
   const ks=keys(),days=[],byTag={},byMeal={},byWd=[0,0,0,0,0,0,0];let tot30=0,d30=0,eat30=0;const from30=addDays(today,-29);
   ks.forEach(k=>{const r=badRows(k);if(r.n>0)days.push([k,r]);if(k>=from30&&k<=today){tot30+=r.n;if(r.n)d30++;if(Array.isArray(DAYS[k].ml190)&&DAYS[k].ml190.length)eat30++}
     if(k>=addDays(today,-55)&&r.n){byWd[new Date(k+'T12:00:00').getDay()]+=r.n;r.rows.forEach(x=>{byMeal[x.m]=(byMeal[x.m]||0)+1;x.g.forEach(t=>{byTag[t]=(byTag[t]||0)+1})})}});
-  let h=`<div class="sh"><h3>🍔 나쁜 식사 기록</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
+  let h=`<div class="sh"><h3>🍔 나쁜 식사 기록</h3><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
   if(!days.length){openSheet(h+'<p class="help">아직 나쁜 식사로 적은 기록이 없어요. 끼니에서 😣 과식 · 🍚 고탄수 · 🍺 술 · 😖 나쁨을 고르면 여기 모여요.</p></div>');return}
   h+=kpi([[G?G.bad:'—','이번 주 (목표 '+(G?G.g.bad:'—')+'번까지)'],[tot30,'최근 30일'],[d30,'30일 중 나쁜 날'],[eat30?Math.round(d30/eat30*100)+'%':'—','끼니 기록한 날 중']]);
   h+=`<p class="tiny muted" style="margin:6px 0">처음 ${md(days[0][0])} · 마지막 ${md(days[days.length-1][0])} · 모두 ${days.reduce((s,x)=>s+x[1].n,0)}번 · ${days.length}일. 같은 날 술 카드와 술 끼니는 한 번으로 세요.</p>`;
@@ -42,7 +42,7 @@ function sheetBad(){const today=dateKey(),G=window.bgState190?window.bgState190(
 /* ---------- 🛏 잠 ---------- */
 function slRows(){const o=[];keys().forEach(k=>{const s=DAYS[k].sl102;if(!s||!s.b||!s.w)return;const m=typeof slMin102==='function'?slMin102(s):null;if(m==null)return;o.push({k,b:s.b,w:s.w,m,dr:s.dr,ln:s.ln})});return o}
 function sheetSleep(){const today=dateKey(),L=slRows(),g=(window.bgState190?window.bgState190(weekStart(today),today):null),H=g?g.g.slH:7;
-  let h=`<div class="sh"><h3>🛏 잠 기록</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
+  let h=`<div class="sh"><h3>🛏 잠 기록</h3><button type="button" class="linkbtn tiny" data-bg191e="1">✎ 목표 바꾸기</button><button class="x" data-sheet="close" aria-label="닫기">×</button></div><div class="js247">`;
   if(!L.length){openSheet(h+'<p class="help">아직 잠든·일어난 시각 기록이 없어요. 홈 🛏 칩이나 어젯밤 창에서 적으면 여기 모여요.</p></div>');return}
   const avg=(a,f)=>a.length?a.reduce((s,x)=>s+f(x),0)/a.length:null;
   const w7=L.filter(x=>x.k>addDays(today,-7)),w30=L.filter(x=>x.k>addDays(today,-30)),bed=a=>{const v=a.map(x=>{const t=tmin(x.b);return t==null?null:(t<720?t+1440:t)}).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null},wk=a=>{const v=a.map(x=>tmin(x.w)).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
