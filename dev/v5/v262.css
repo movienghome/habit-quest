@@ -1,0 +1,11 @@
+.tm262{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.tmh262{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;padding:4px 2px;font:inherit;color:var(--ink);cursor:pointer}
+.tmh262 .tmn262{color:var(--muted);font-size:.85em}
+.tmh262 .tmc262{margin-left:auto;color:var(--muted)}
+.tmb262{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.tmr262{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;color:var(--ink);cursor:pointer}
+.tmr262 .tmk262{flex:none;font-weight:700}
+.tmr262 .tmm262{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.tmr262.has .tmm262{color:var(--ink)}
+.tmf262{display:flex;flex-wrap:wrap;gap:6px}
+.tmh262:focus-visible,.tmr262:focus-visible{outline:2px solid var(--ink);outline-offset:1px}

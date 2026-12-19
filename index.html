@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.214</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.215</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13214a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13215a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4402,6 +4402,18 @@ details.bn240 table.t240 input:disabled{opacity:.45}
 .bf261{font:inherit;font-size:12px;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:1px 7px;margin-left:4px;cursor:pointer}
 .bx261{margin:0 0 10px;padding:8px 10px;border:1px dashed var(--line);border-radius:12px}
 .bx261 div{margin:2px 0}
+
+.tm262{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.tmh262{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;padding:4px 2px;font:inherit;color:var(--ink);cursor:pointer}
+.tmh262 .tmn262{color:var(--muted);font-size:.85em}
+.tmh262 .tmc262{margin-left:auto;color:var(--muted)}
+.tmb262{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.tmr262{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font:inherit;color:var(--ink);cursor:pointer}
+.tmr262 .tmk262{flex:none;font-weight:700}
+.tmr262 .tmm262{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.tmr262.has .tmm262{color:var(--ink)}
+.tmf262{display:flex;flex-wrap:wrap;gap:6px}
+.tmh262:focus-visible,.tmr262:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 </style>
 
 <header class="hud" id="hud">
@@ -30795,6 +30807,37 @@ infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   return r}})(infoFor);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['🛡 완충','홈 전투 카드 HP 숫자 옆 `🛡 완충` 칩 누르기 → HP 창 맨 위','몸·마음이 100을 넘은 날의 초과분이 영역마다 최대 20점까지 모였다가(다음 날부터 3일), 나쁜 날 막대가 시작값보다 떨어지면 그만큼을 대신 막아요.',()=>{location.hash='home'}]])}})(F67);
+})();
+
+/* ---- v13.215 (w262.js): 홈 🍽 식사 · 몸무게 칸 맨 밑 `🗓 내일 식단` 접힘 줄 ----
+   내일 끼니(켜진 것만)의 메뉴를 한눈에 보고, 줄을 누르면 그 끼니 메뉴 창(이미 시간표에 블록이 있으면 끼니 하나 창 `mealItem80`, 없으면 식사 추가 창 `sheet188`)이 열려 메뉴를 고름.
+   저장은 캘린더 식단표와 같은 `C.meal80.menu[날짜][끼니]`(setMenu80) — 새 저장 없음. 펼침 기억은 기기별 localStorage `hq-tm262`(기본 접힘). 몸무게는 내일 것을 미리 적을 일이 없어 이 줄에 안 넣음. */
+(function(){
+const LS='hq-tm262',tom=()=>addDays(midKey68(),1);
+const isOpen=()=>{try{return localStorage.getItem(LS)==='1'}catch(e){return false}};
+const setOpen=v=>{try{localStorage.setItem(LS,v?'1':'0')}catch(e){}};
+function slots(k){const c=ml80cfg();return SL80.map(([s,n])=>({s,n,on:slOn80(s,c,k),m:menuOf80(k,s)}))}
+function html(k){const L=slots(k),on=L.filter(x=>x.on),off=L.filter(x=>!x.on),have=on.filter(x=>x.m).length,o=isOpen();
+  const sum=!on.length?'':have===on.length?`${have}/${on.length} 정함`:have?`${have}/${on.length} 정함`:'아직 안 정함';
+  const head=`<button type="button" class="tmh262" data-tm262="tog" aria-expanded="${o}" title="내일 끼니 메뉴 미리 정하기">🗓 내일 식단 <span class="tmn262">${esc(dayName68(k))}${sum?' · '+sum:''}</span><span class="tmc262" aria-hidden="true">${o?'▾':'▸'}</span></button>`;
+  if(!o)return head;
+  return head+`<div class="tmb262">${on.map(x=>`<button type="button" class="tmr262${x.m?' has':''}" data-tm262="edit" data-s="${x.s}" aria-label="내일 ${x.n} 메뉴 ${x.m?esc(x.m):'정하기'}"><span class="tmk262">${SI80[x.s]} ${x.n}</span><span class="tmm262">${x.m?esc(x.m):'＋ 메뉴 정하기'}</span></button>`).join('')}
+    <div class="tmf262">${off.map(x=>`<button type="button" class="chipbtn" data-tm262="edit" data-s="${x.s}" title="${x.n}을 내일만 넣기">＋ ${SI80[x.s]} ${x.n}</button>`).join('')}<button type="button" class="chipbtn" data-tm262="table" title="이번 주 식단표 열기">🍱 식단표</button></div></div>`}
+function deco(){const box=document.getElementById('meal141');if(!box||!box.parentElement)return;const k=tom(),sig=k+'|'+isOpen()+'|'+JSON.stringify((ml80cfg().menu||{})[k]||{})+'|'+JSON.stringify(((ml80cfg().dy||{})[k])||{});
+  let el=box.parentElement.querySelector('.tm262');
+  if(!el){el=document.createElement('div');el.className='tm262';box.insertAdjacentElement('afterend',el)}
+  if(el.dataset.sig===sig)return;el.dataset.sig=sig;el.innerHTML=html(k)}
+renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}})(renderHome);
+function edit(k,s){const c=ml80cfg(),t=TASKS[id80(k,s)];
+  if(t&&t.ml80&&t.status===0&&t.due===k){mealItem80(t);return}
+  const m=hm80(c[s].t),dur=+c[s].m||30;sheet188(k,m==null?720:m,dur,s,null,false)}
+addEventListener('click',e=>{const T=e.target,b=T&&T.closest&&T.closest('[data-tm262]');if(!b)return;
+  e.preventDefault();e.stopPropagation();const w=b.dataset.tm262,k=tom();
+  if(w==='tog'){setOpen(!isOpen());deco();return}
+  if(w==='edit'){edit(k,b.dataset.s);return}
+  if(w==='table'){mealSheet80(k)}},true);
+F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
+  ['🗓 내일 식단','홈 → 🍽 식사 · 몸무게 칸 맨 밑 `🗓 내일 식단` 줄 → 눌러 펼치기','내일 끼니(점심·저녁, 켜 둔 아침·간식)의 메뉴를 보고, 줄을 눌러 메뉴를 고르거나 `＋ 아침`·`＋ 간식`으로 내일만 넣어요. 캘린더 식단표·시간표 식사 블록과 같은 메뉴예요.']])}})(F67);
 })();
 
 route();boot();
