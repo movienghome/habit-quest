@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.221</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.222</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13221a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13222a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -28415,7 +28415,8 @@ const isRun=n=>/러닝|달리기|조깅/.test(n||'');
 const SGT={w:'웜업',r:'달림',k:'걷기',c:'쿨다운'},SGC={w:'w',r:'r',k:'z',c:'cd'},SGD={w:300,r:180,k:90,c:300},SGO=['w','r','k','c'];
 const fmtP=p=>p>0&&isFinite(p)?Math.floor(Math.round(p)/60)+"′"+pad(Math.round(p)%60)+"″":'—';
 function parseT(v){v=String(v||'').trim();if(!v)return 0;if(/:/.test(v)){const a=v.split(':').map(Number);if(a.some(isNaN))return 0;return a.length===3?a[0]*3600+a[1]*60+a[2]:a[0]*60+a[1]}const n=parseFloat(v);return isNaN(n)?0:Math.round(n*60)}
-function parseP(v){const m=String(v||'').match(/(\d+)\s*['′’:]\s*(\d+)/);return m?(+m[1])*60+(+m[2]):0}
+function parseP(v){v=String(v||'').trim();let m=v.match(/^(\d{1,2})\s*['′’:"″.,\s]\s*(\d{1,2})\s*["″초]?$/)||v.match(/^(\d{1,2})(\d{2})$/);/* v13.220: 숫자만 530·1000 → 5′30″·10′00″ */
+  if(!m){m=v.match(/(\d+)\s*['′’:]\s*(\d+)/)}if(!m)return 0;const a=+m[1],b=+m[2];return b<60?a*60+b:0}
 const segP=g=>g.pc||(g.km>0&&g.d>0?g.d/g.km:0);
 function segTot(x){const sg=x.seg||[];let d=0,km=0,rd=0,rk=0;sg.forEach(g=>{d+=+g.d||0;km+=+g.km||0;if(g.t==='r'){rd+=+g.d||0;rk+=+g.km||0}});return {d,km,p:km>0?d/km:0,rd,rk,rp:rk>0?rd/rk:0}}
 function syncSeg(x){const t=segTot(x);x.km=Math.round(t.km*100)/100;x.m=Math.round(t.d/60)}
@@ -28437,11 +28438,11 @@ const runNo=(x,i)=>{let n=0;for(let j=0;j<=i;j++)if(x.seg[j].t==='r')n++;return 
 function segRow(x,xi,g,i){sid(g);const run=g.t==='r',hand=`<span class="hand fh sgh231" data-drag="row:${g.id}" data-dragmode="now" aria-label="구간 끌어서 순서 바꾸기">⋮⋮</span>`;
   const lab=run?`🏃 러닝 ${runNo(x,i)}`:g.t==='k'?'🚶 걷기':SGT[g.t];
   const chip=`<span class="k231 ${SGC[g.t]}" data-w231="sgty" data-xi="${xi}" data-i="${i}" title="눌러서 종류 바꾸기">${lab}</span>`;
-  const tin=`<input data-sg="d" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${g.d?mmss(g.d):''}" placeholder="0:00" aria-label="시간">`;
+  const tin=`<input enterkeyhint="next" data-sg="d" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${g.d?mmss(g.d):''}" placeholder="0:00" aria-label="시간">`;
   const rm=`<button type="button" class="x" data-w231="sgrm" data-xi="${xi}" data-i="${i}" aria-label="구간 지우기">×</button>`;
   if(!run)return `<div class="sg231 lite" data-rowid="${g.id}">${hand}${chip}${tin}${rm}</div>`;
-  return `<div class="sg231 run" data-rowid="${g.id}">${hand}${chip}${tin}<input data-sg="km" data-xi="${xi}" data-i="${i}" inputmode="decimal" value="${g.km?String(Math.round(g.km*100)/100):''}" placeholder="km" aria-label="거리">`+
-    `<input data-sg="pc" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${segP(g)?fmtP(segP(g)):''}" placeholder="페이스" aria-label="평균 페이스"><input data-sg="hr" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${g.hr||''}" placeholder="♥" aria-label="평균 심박">${rm}</div>`}
+  return `<div class="sg231 run" data-rowid="${g.id}">${hand}${chip}${tin}<input enterkeyhint="next" data-sg="km" data-xi="${xi}" data-i="${i}" inputmode="decimal" value="${g.km?String(Math.round(g.km*100)/100):''}" placeholder="km" aria-label="거리">`+
+    `<input enterkeyhint="next" data-sg="pc" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${segP(g)?fmtP(segP(g)):''}" placeholder="530" aria-label="평균 페이스 (숫자만 530 → 5′30″)"><input data-sg="hr" data-xi="${xi}" data-i="${i}" inputmode="numeric" value="${g.hr||''}" placeholder="♥" aria-label="평균 심박">${rm}</div>`}
 const anySeg=w=>(w.ex||[]).some(x=>x.seg);
 function runSum(w){let d=0,km=0,rd=0,rk=0,n=0;(w.ex||[]).forEach(x=>{if(!x.seg||!x.seg.length)return;const t=segTot(x);d+=t.d;km+=t.km;rd+=t.rd;rk+=t.rk;n+=x.seg.filter(g=>g.t==='r').length});return {d,km,rd,rk,n}}
 function runTopIn(w){const t=runSum(w);if(!t.d&&!t.km)return '<span class="mu">구간을 적으면 여기에 오늘 러닝이 요약돼요</span>';
@@ -28458,7 +28459,7 @@ function runBlock(S,x,xi,head){
   if(S.pgnew===xi)h+=`<div class="row231"><input id="wk231pn" maxlength="24" placeholder="예: 런데이 초보 30분" value="${esc((pg&&pg.n)||'')}" style="flex:1"><button type="button" class="btn sm" data-w231="pgsave" data-xi="${xi}">저장</button></div>`;
   if(pg)h+=`<div class="row231"><span class="mu">회차</span>${stp('pgw',xi,-1,(pg.w||1)+'주',1)}${stp('pgi',xi,-1,(pg.i||1)+'회',1)}<span class="c231" data-w231="pgcopy" data-xi="${xi}">↩ 지난 회차 복사</span></div>`;
   else h+=`<div class="row231"><span class="c231" data-w231="pgcopy" data-xi="${xi}">↩ 지난 러닝 복사</span></div>`;
-  if(x.seg.some(g=>g.t==='r'))h+=`<div class="sg231 run hd"><span></span><span></span><span>시간</span><span>거리km</span><span>페이스</span><span>심박</span><span></span></div>`;
+  if(x.seg.some(g=>g.t==='r'))h+=`<div class="sg231 run hd"><span></span><span></span><span>시간</span><span>거리km</span><span>페이스</span><span>심박</span><span></span></div><div class="mu" style="margin:0 2px 4px">⌨ 페이스는 숫자만 · <b>530</b> → 5′30″ · 시간·거리를 적으면 자동 계산 · 줄바꿈(다음) 키로 다음 칸</div>`;
   h+=`<div class="sgl231" data-drop="reorder:sg231">${x.seg.map((g,i)=>segRow(x,xi,g,i)).join('')}</div>`;
   h+=`<div class="chips231 sm2" style="margin-top:6px">${[['r','🏃 ＋ 러닝'],['k','🚶 ＋ 걷기'],['w','＋ 웜업'],['c','＋ 쿨다운']].map(a=>`<span class="c231" data-w231="sgadd" data-xi="${xi}" data-k="${a[0]}">${a[1]}</span>`).join('')}<span class="c231" data-w231="sgpaste" data-xi="${xi}">📋 워치 랩 붙여넣기</span><span class="c231" data-w231="sgwt" data-xi="${xi}">⌚ 워치 전체값</span></div>`;
   const iv=S.iv||{n:6,r:'4:00',z:'2:00'};
@@ -28470,15 +28471,16 @@ function runBlock(S,x,xi,head){
 function segMin(w){let d=0;(w.ex||[]).forEach(x=>{if(x.seg&&x.seg.length)d+=segTot(x).d});return Math.round(d/60)}
 function autoDur(w){if(w.dm)return;const m=segMin(w);if(m>0)w.dur=m}
 function updSeg(xi){const S=sheetCtx;if(!S||!S.wk)return;const x=S.wk.ex[xi];if(!x)return;syncSeg(x);autoDur(S.wk);const el=document.getElementById('rsum231');if(el)el.innerHTML=runTopIn(S.wk);const d=document.getElementById('wk231dur');if(d&&!S.wk.dm)d.value=S.wk.dur}
+addEventListener('keydown',ev=>{const t=ev.target;if(ev.key!=='Enter'||!t||!t.dataset||!(t.dataset.sg||t.dataset.wt))return;const all=[...document.querySelectorAll('input[data-sg],input[data-wt]')],n=all[all.indexOf(t)+1];ev.preventDefault();if(n){n.focus();n.select&&n.select()}else t.blur()});
 addEventListener('change',ev=>{const t=ev.target,S=sheetCtx;if(!t||!S||!S.wk||!t.dataset)return;const xi=+t.dataset.xi,x=S.wk.ex[xi];if(!x)return;
   if(t.dataset.sg){const g=(x.seg||[])[+t.dataset.i];if(!g)return;const f=t.dataset.sg;
     if(f==='d'){g.d=parseT(t.value);t.value=g.d?mmss(g.d):'';if(!g.pm)delete g.pc}
     else if(f==='km'){g.km=Math.max(0,parseFloat(String(t.value).replace(',','.'))||0);if(!g.pm)delete g.pc}
-    else if(f==='pc'){const p=parseP(t.value);if(p){g.pc=p;g.pm=1;if(g.d&&!g.km)g.km=Math.round(g.d/p*100)/100}else{delete g.pc;delete g.pm}}
+    else if(f==='pc'){const p=parseP(t.value);if(p){g.pc=p;g.pm=1;t.value=fmtP(p);if(g.d&&!g.km)g.km=Math.round(g.d/p*100)/100}else{delete g.pc;delete g.pm;if(t.value.trim())toast('페이스는 숫자만 적어도 돼요 · 예: 530 → 5′30″')}}
     else if(f==='hr'){const n=Math.round(+t.value)||0;if(n)g.hr=n;else delete g.hr}
     const row=t.closest('.sg231');if(row){const km=row.querySelector('[data-sg=km]'),pc=row.querySelector('[data-sg=pc]');if(km)km.value=g.km?String(Math.round(g.km*100)/100):'';if(pc&&f!=='pc')pc.value=segP(g)?fmtP(segP(g)):''}updSeg(xi);return}
   if(t.dataset.iv){S.iv=S.iv||{n:6,r:'4:00',z:'2:00'};S.iv[t.dataset.iv]=t.value;return}
-  if(t.dataset.wt){const f=t.dataset.wt;x.wt=x.wt||{};if(f==='pc'){const p=parseP(t.value);if(p)x.wt.pc=p;else delete x.wt.pc}else{const n=parseFloat(String(t.value).replace(',','.'))||0;if(n)x.wt[f]=n;else delete x.wt[f]}if(!Object.keys(x.wt).length)delete x.wt;updSeg(xi)}});
+  if(t.dataset.wt){const f=t.dataset.wt;x.wt=x.wt||{};if(f==='pc'){const p=parseP(t.value);if(p){x.wt.pc=p;t.value=fmtP(p)}else delete x.wt.pc}else{const n=parseFloat(String(t.value).replace(',','.'))||0;if(n)x.wt[f]=n;else delete x.wt[f]}if(!Object.keys(x.wt).length)delete x.wt;updSeg(xi)}});
 function exBlock(S,x,xi){
   const w=S.wk,last=lastEx(x.n),ty=tyOf(x),rtd=x.rt||catRt(x.n);
   const head=`<div class="h"><b>${esc(x.n)}</b>${RUN&&RUN.cx===x.n?'<small>지금 종목</small>':''}${rtd&&ty==='s'?`<small class="mu">휴식 기본 ${mmss(rtd)}</small>`:''}`;
@@ -29063,7 +29065,7 @@ st.textContent+=`
 .rt241{font-size:20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rt241 b{font-weight:800}.rc241{margin:8px 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rc241 .c231{flex:none;font-size:12.5px}
 .rs241{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(91,99,214,.1);margin:4px 0 8px}.rs241 b{font-size:22px;font-variant-numeric:tabular-nums;color:var(--accent)}.rs241 .btn{margin-left:auto}.rs241n{margin:0 0 6px}.rs241n u{color:var(--accent);cursor:pointer}`;
 document.head.appendChild(st);
-window.__wk231={sess231,dayS231,agg,isEx,draw231,draftGet,bwAt,exLine,panel,renderWk,exHist,cat,restFor,prCheck,r7,parseLaps,segTot,fmtP};
+window.__wk231={parseP,sess231,dayS231,agg,isEx,draw231,draftGet,bwAt,exLine,panel,renderWk,exHist,cat,restFor,prCheck,r7,parseLaps,segTot,fmtP};
 })();
 
 /* ================= v13.146 (w232): 🧽 '얼마마다?' 주기 메뉴 정리(사용자 12/13 'A 고') =================
