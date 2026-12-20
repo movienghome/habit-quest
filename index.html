@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.226</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.227</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13226a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13227a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -12150,7 +12150,9 @@ addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#p
   const md=e.target.closest('.mc[data-calday]');if(md){go(()=>dayMenu68(md.dataset.calday,x,y));return}
   const col=e.target.closest('.tgcol[data-drop^="col:"]');if(col&&!touch&&!e.target.closest('.blk')){const r=col.getBoundingClientRect(),m=clamp(Math.floor(mOf(y-r.top)/15)*15,0,1425);go(()=>slotMenu68(col.dataset.drop.slice(4),m,x,y));return}
   const bo=e.target.closest('#battleBox .boss2');if(bo){go(()=>menu61(x,y,'👾 이번 주 보스',[{l:'👾 보스 보기 · 약점',f:()=>bossSheet65()},{l:'📖 도감',f:()=>openDex61()},{l:'⚙ 보스 HP·보상 바꾸기',f:()=>{bossSheet65();setTimeout(()=>{const d=document.querySelector('#sheetC .br68');if(d)d.open=true},30)}}]));return}
-  const hb=e.target.closest('.hblock[data-hid]');if(hb&&curView()==='home'&&!document.body.classList.contains('homeedit')){const id=hb.dataset.hid;if(!touch||!e.target.closest('[data-dragmode]'))go(()=>homeMenu68(hb,id,x,y));return}
+  const hb=e.target.closest('.hblock[data-hid]');if(hb&&curView()==='home'&&!document.body.classList.contains('homeedit')){const id=hb.dataset.hid;
+    if(id==='todaylog'){const li=e.target.closest('#homeLog li'),op=li&&typeof logMenu268==='function'?logMenu268(li):null;if(op&&(!touch||!e.target.closest('[data-dragmode]')))go(()=>op(x,y));return}   /* v13.227: 오늘 한 일은 줄 우클릭=그 카드 메뉴, 그 밖엔 기본 메뉴 */
+    if(!touch||!e.target.closest('[data-dragmode]'))go(()=>homeMenu68(hb,id,x,y));return}
 },false);
 function dayMenu68(k,x,y){menu61(x,y,`📅 ${dayName68(k)}`,[
   {l:'＋ 이 날 할 일',f:()=>calAddDay(k)},
@@ -12161,12 +12163,6 @@ function slotMenu68(k,m,x,y){menu61(x,y,`🕒 ${dayName68(k)} ${hm(m)}`,[
   {l:`＋ ${hm(m)}에 할 일 (30분)`,f:()=>calAddSheet(k,m,30)},{l:`＋ ${hm(m)}에 할 일 (1시간)`,f:()=>calAddSheet(k,m,60)},
   {l:'🗓 이 날 하루 보기',f:()=>{ui.calAnchor=k;C.ui.cal.mode='1day';save('config');renderCal()}}])}
 function homeMenu68(hb,id,x,y){const nm=(HOME_BLOCKS&&HOME_BLOCKS[id])||id,col=hb.querySelector('[data-collapse]');const H=C.ui.home||[],i=H.findIndex(z=>z[0]===id);
-  if(id==='todaylog'){const dp=hb.querySelector('#hl142d'),go=v=>{location.hash=v};   /* v13.213: 오늘 한 일은 접기·위로·아래로 대신 통계·기록 고치기·편집 */
-    menu61(x,y,`🏠 ${esc(String(nm))}`,[
-      {l:'📊 통계 (돌아보기)',f:()=>go('stats')},
-      {l:'📝 기록하기에서 고치기·더하기',f:()=>go('log')},
-      {l:'📅 다른 날 보기',dis:!dp,f:()=>{if(dp){try{dp.showPicker?dp.showPicker():dp.click()}catch(_){dp.click()}}}},
-      '-',{l:'⚙ 편집 화면',f:()=>go('edit')}]);return}
   menu61(x,y,`🏠 ${esc(String(nm))}`,[
     {l:col?(hb.classList.contains('collapsed')?'▾ 펴기':'▴ 접기'):'▴ 접기',dis:!col,f:()=>col&&col.click()},
     {l:'↑ 위로',dis:i<=0,f:()=>{[H[i-1],H[i]]=[H[i],H[i-1]];save('config');render()}},
@@ -31168,6 +31164,26 @@ skipToday61=(function(prev){return function(t){
         toastAct(`'${t.title}' 오늘은 안/못 함으로 뒀어요 (오늘 목록에서만 숨김 · 이번 주 ${n}/${N} 그대로 · ☠ 없음 · 내일 다시 떠요)`,'되돌리기',()=>{if(old.length)t.skip61=old;else delete t.skip61;saveTask(t);save('config');render()},8000);
         return}}}catch(e){console.error(e)}
   return prev.apply(this,arguments)}})(skipToday61);
+
+/* ===== v13.227 (w268, 12/20 사용자): 홈 '오늘 한 일' 줄 우클릭(폰은 꾹) = 그 기록의 카드 메뉴(기록하기·위 고정·오늘 기록 취소·설명·통계·편집·편집 목록에서 보기) =====
+   · v13.213의 통계·기록하기에서 고치기·다른 날 보기·편집 화면 메뉴는 없앰(사용자: 필요 없음).
+   · 줄 → 카드: 기록의 `e.aid` → 할 일로 끝낸 줄은 `t.aid` → 일퀘 줄은 그 일퀘의 카드(`q.action`). 카드가 없는 줄은 할 일 메뉴, 그것도 없으면 ✎ 고치기·🗑 지우기.
+   · 제목 줄·빈 곳·식사 횟수 줄은 메뉴를 띄우지 않고 브라우저 기본 메뉴(홈 칸 접기·순서는 원래 오늘 한 일엔 없었음). */
+function entOfLi268(li){let x=li.querySelector(':scope > [data-rm][data-date]');
+  if(!x&&li.classList.contains('g174w')){   /* 묶음 머리(같은 카드 여러 번·관리 n개): 맨 위 기록의 카드 / 루틴 묶음은 메뉴 없음 */
+    if(String(li.dataset.g174w||'').includes('|rt|'))return null;x=li.querySelector('.g174l > li > [data-rm][data-date]')}
+  if(!x)return null;const d=dayOf(x.dataset.date),e=(d.entries||[]).find(z=>z.id===x.dataset.rm);return e?{d,e,x}:null}
+function cardOf268(e){let a=e.aid&&C.actions.find(z=>z.id===e.aid);if(a)return a;
+  if(e.kind==='task'&&e.tid){const t=TASKS[e.tid];if(t&&t.aid){a=C.actions.find(z=>z.id===t.aid);if(a)return a}}
+  if(e.kind==='quest'){const q=(C.dailies||[]).find(z=>z.id===e.qid);if(q&&q.action&&!String(q.action).startsWith('@')){a=C.actions.find(z=>z.id===q.action);if(a)return a}}
+  return null}
+/* 줄을 받아 메뉴를 여는 함수를 돌려줌(열 수 없는 줄이면 null) */
+function logMenu268(li){const r=entOfLi268(li);if(!r)return null;const {e,x}=r,a=cardOf268(e);
+  if(a)return (px,py)=>actMenu61(a,px,py);
+  const t=e.kind==='task'&&e.tid&&TASKS[e.tid];if(t&&typeof taskMenu61==='function')return (px,py)=>taskMenu61(t,px,py);
+  return (px,py)=>menu61(px,py,esc(e.name||'기록'),[
+    {l:'✎ 고치기',dis:!li.hasAttribute('data-entry'),f:()=>li.click()},
+    '-',{l:'🗑 이 기록 지우기',bad:1,f:()=>x.click()}])}
 
 route();boot();
 </script>

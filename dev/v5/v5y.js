@@ -147,7 +147,9 @@ addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,#p
   const md=e.target.closest('.mc[data-calday]');if(md){go(()=>dayMenu68(md.dataset.calday,x,y));return}
   const col=e.target.closest('.tgcol[data-drop^="col:"]');if(col&&!touch&&!e.target.closest('.blk')){const r=col.getBoundingClientRect(),m=clamp(Math.floor(mOf(y-r.top)/15)*15,0,1425);go(()=>slotMenu68(col.dataset.drop.slice(4),m,x,y));return}
   const bo=e.target.closest('#battleBox .boss2');if(bo){go(()=>menu61(x,y,'👾 이번 주 보스',[{l:'👾 보스 보기 · 약점',f:()=>bossSheet65()},{l:'📖 도감',f:()=>openDex61()},{l:'⚙ 보스 HP·보상 바꾸기',f:()=>{bossSheet65();setTimeout(()=>{const d=document.querySelector('#sheetC .br68');if(d)d.open=true},30)}}]));return}
-  const hb=e.target.closest('.hblock[data-hid]');if(hb&&curView()==='home'&&!document.body.classList.contains('homeedit')){const id=hb.dataset.hid;if(!touch||!e.target.closest('[data-dragmode]'))go(()=>homeMenu68(hb,id,x,y));return}
+  const hb=e.target.closest('.hblock[data-hid]');if(hb&&curView()==='home'&&!document.body.classList.contains('homeedit')){const id=hb.dataset.hid;
+    if(id==='todaylog'){const li=e.target.closest('#homeLog li'),op=li&&typeof logMenu268==='function'?logMenu268(li):null;if(op&&(!touch||!e.target.closest('[data-dragmode]')))go(()=>op(x,y));return}   /* v13.227: 오늘 한 일은 줄 우클릭=그 카드 메뉴, 그 밖엔 기본 메뉴 */
+    if(!touch||!e.target.closest('[data-dragmode]'))go(()=>homeMenu68(hb,id,x,y));return}
 },false);
 function dayMenu68(k,x,y){menu61(x,y,`📅 ${dayName68(k)}`,[
   {l:'＋ 이 날 할 일',f:()=>calAddDay(k)},
@@ -158,12 +160,6 @@ function slotMenu68(k,m,x,y){menu61(x,y,`🕒 ${dayName68(k)} ${hm(m)}`,[
   {l:`＋ ${hm(m)}에 할 일 (30분)`,f:()=>calAddSheet(k,m,30)},{l:`＋ ${hm(m)}에 할 일 (1시간)`,f:()=>calAddSheet(k,m,60)},
   {l:'🗓 이 날 하루 보기',f:()=>{ui.calAnchor=k;C.ui.cal.mode='day';save('config');renderCal()}}])}
 function homeMenu68(hb,id,x,y){const nm=(HOME_BLOCKS&&HOME_BLOCKS[id])||id,col=hb.querySelector('[data-collapse]');const H=C.ui.home||[],i=H.findIndex(z=>z[0]===id);
-  if(id==='todaylog'){const dp=hb.querySelector('#hl142d'),go=v=>{location.hash=v};   /* v13.213: 오늘 한 일은 접기·위로·아래로 대신 통계·기록 고치기·편집 */
-    menu61(x,y,`🏠 ${esc(String(nm))}`,[
-      {l:'📊 통계 (돌아보기)',f:()=>go('stats')},
-      {l:'📝 기록하기에서 고치기·더하기',f:()=>go('log')},
-      {l:'📅 다른 날 보기',dis:!dp,f:()=>{if(dp){try{dp.showPicker?dp.showPicker():dp.click()}catch(_){dp.click()}}}},
-      '-',{l:'⚙ 편집 화면',f:()=>go('edit')}]);return}
   menu61(x,y,`🏠 ${esc(String(nm))}`,[
     {l:col?(hb.classList.contains('collapsed')?'▾ 펴기':'▴ 접기'):'▴ 접기',dis:!col,f:()=>col&&col.click()},
     {l:'↑ 위로',dis:i<=0,f:()=>{[H[i-1],H[i]]=[H[i],H[i-1]];save('config');render()}},
