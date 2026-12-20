@@ -892,7 +892,7 @@ const LKEY='habit-quest-v2';
 const dirty=new Set(), timers={}, writing={}, rev={};
 function docPath(n){return n==='config'?'game/config':n==='progress'?'game/progress':'days/'+n}
 function bodyOf(n){return n==='config'?C:n==='progress'?P:DAYS[n]}
-function save(n){dirty.add(n);rev[n]=(rev[n]||0)+1;clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),450)}
+function save(n){dirty.add(n);rev[n]=(rev[n]||0)+1;clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),250)}
 async function flush(n){
   if(mode==='local'){dirty.delete(n);try{localStorage.setItem(LKEY,JSON.stringify({C,P,DAYS}))}catch(e){}return}
   if(mode!=='db')return;

@@ -19,7 +19,7 @@ async function start() {
   const app = initializeApp(cfg);
   const auth = A.getAuth(app);
   let fs;
-  try { fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+  try { fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }), experimentalAutoDetectLongPolling: true }); }   /* v13.220: 웹소켓이 막히거나 느린 망(사파리·와이파이 프록시)에서 실시간 듣기가 몇십 초 늦던 것 → 안 붙으면 롱폴링으로 자동 전환 */
   catch (e) { fs = F.getFirestore(app); }
 
   /* ---------- v13.15: 숨은 탭은 10분 뒤 서버 연결을 끊어 둠 ----------
@@ -39,7 +39,14 @@ async function start() {
     netOff = true; rlog('숨긴 지 10분 · 연결 끊음'); F.disableNetwork(fs).catch(() => {});
   };
   const goOn = () => { clearTimeout(hideT); hideT = null; if (netOff) { netOff = false; rlog('화면 보임 · 연결 다시'); F.enableNetwork(fs).catch(() => {}); } };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(hideT); hideT = setTimeout(goOff, 10 * 60 * 1000); } else goOn(); });
+  /* v13.220: 숨은 지 15초~10분인 기기(앱 전환·화면 끔)가 돌아올 때, 조용히 죽은 실시간 연결을 알아채는 데 Firebase가 몇십 초 걸려 다른 기기에서 한 변경이 늦게 떴음
+     → 보이는 순간 연결을 한 번 껐다 켬(30분 안이면 바뀐 문서만 받아 읽기 거의 안 듦. 저장 중이면 건드리지 않음). 10분 넘게 숨었으면 위 goOff/goOn 길 그대로. */
+  let hiddenAt = 0, lastCycle = 0;
+  const cycle = () => { const now = Date.now(); if (netOff || document.hidden || !hiddenAt || now - lastCycle < 60000) return; const gap = now - hiddenAt; hiddenAt = 0;
+    if (gap < 15000 || gap > 10 * 60 * 1000 || navigator.onLine === false) return;
+    if ((window.__hqBusy && window.__hqBusy()) || window.HQ_PENDING) return;
+    lastCycle = now; rlog('숨은 ' + Math.round(gap / 1000) + '초 뒤 보임 · 연결 새로 잇기'); F.disableNetwork(fs).then(() => F.enableNetwork(fs)).catch(() => { F.enableNetwork(fs).catch(() => {}); }); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(hideT); hideT = setTimeout(goOff, 10 * 60 * 1000); hiddenAt = Date.now(); } else { goOn(); cycle(); } });
   addEventListener('pageshow', goOn); addEventListener('online', () => { if (!document.hidden) goOn(); });
   /* v13.109: 아이패드·사파리 계열에서 '깨어나는 순간'에 숨은 지 10분 타이머(goOff)가 먼저 돌고, 화면이 다시 보인다는 알림(visibilitychange)이 안 와서
      연결이 끊긴 채 남던 것(연결 기록에 '연결 끊음'이 마지막이고 '연결 다시'가 없음 → 다른 기기에서 끝낸 할 일이 계속 떠 있음). 화면이 보이는데 끊겨 있으면 손댈 때·30초마다·잠금 풀 때 다시 잇는다. */
