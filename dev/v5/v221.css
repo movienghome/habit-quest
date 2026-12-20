@@ -13,3 +13,14 @@
 #sheetC .tpanel.w221 .duedl:not(:has(>label:not(.hid78):not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox:not(:has(.wdays,#tsRepN,#tsRepTxt,#tsRepM,#tsRepMd,#tsRepUntil,.row:not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox{border:0;padding:0;background:none}
+
+/* v13.221 날짜 알약 → 바로 달력 */
+#sheetC .c221 .cal221{max-width:320px}
+#sheetC .c221 .ch221{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#sheetC .c221 .ch221 b{font-size:14px;flex:1;text-align:center}
+#sheetC .c221 .ch221 .ib{width:30px;height:30px;padding:0;font-size:16px}
+#sheetC .c221 .c221d{min-height:34px;font-size:14px;display:flex;align-items:center;justify-content:center;border:1px solid transparent}
+#sheetC .c221 .c221d:hover,#sheetC .c221 .c221d:focus-visible{border-color:var(--ink)}
+#sheetC .c221 .c221d.td:not(.on221){border-color:var(--ink);border-width:2px}
+#sheetC .c221 .c221d.on221{background:var(--ink);color:var(--panel);font-weight:700}
+#sheetC .c221 .q221 .chipbtn{font-size:13px;padding:4px 10px}

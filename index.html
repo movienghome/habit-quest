@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.220</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.221</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13220a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13221a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4002,6 +4002,17 @@ body.fl88on .fab88{display:none}
 #sheetC .tpanel.w221 .duedl:not(:has(>label:not(.hid78):not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox:not(:has(.wdays,#tsRepN,#tsRepTxt,#tsRepM,#tsRepMd,#tsRepUntil,.row:not(.h221))){display:none}
 #sheetC .c221 .rb221 .repbox{border:0;padding:0;background:none}
+
+/* v13.221 날짜 알약 → 바로 달력 */
+#sheetC .c221 .cal221{max-width:320px}
+#sheetC .c221 .ch221{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#sheetC .c221 .ch221 b{font-size:14px;flex:1;text-align:center}
+#sheetC .c221 .ch221 .ib{width:30px;height:30px;padding:0;font-size:16px}
+#sheetC .c221 .c221d{min-height:34px;font-size:14px;display:flex;align-items:center;justify-content:center;border:1px solid transparent}
+#sheetC .c221 .c221d:hover,#sheetC .c221 .c221d:focus-visible{border-color:var(--ink)}
+#sheetC .c221 .c221d.td:not(.on221){border-color:var(--ink);border-width:2px}
+#sheetC .c221 .c221d.on221{background:var(--ink);color:var(--panel);font-weight:700}
+#sheetC .c221 .q221 .chipbtn{font-size:13px;padding:4px 10px}
 
 .htoday .ptitle .h222{min-height:30px}
 .htoday .ptitle .h222[aria-pressed="true"]{border-color:var(--ink);border-width:2px;font-weight:700}
@@ -27747,13 +27758,20 @@ function repTail(t){const r=t.rep;
   if(!r||!r.f)return `<button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">반복 안 함</button>`;
   if(r.f==='d'&&r.after)return `끝낸 뒤 <button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">${+r.i||1}일</button> 지나면 다시`;
   return `<button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">🔁 ${esc(repLabel(r))}</button> 반복`}
+var M221=null;
+function cal221(t){const td=dateKey(),sel=t.due||'',mk=M221||(sel||td).slice(0,7),ws=weekStart(mk+'-01'),nm=mAdd221(mk,1)+'-01';let cells='';
+  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,on=k===sel;
+    cells+=`<button type="button" class="rc132d c221d${inm?'':' o'}${on?' on221':''}${k===td?' td':''}" data-c221="due:${k}" aria-pressed="${on}" aria-label="${esc(k)}">${+k.slice(8)}</button>`}
+  const [yy,mm]=mk.split('-');
+  return `<div class="cal221"><div class="ch221"><button type="button" class="ib" data-c221="m:-1" aria-label="이전 달">‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-c221="m:1" aria-label="다음 달">›</button></div><div class="rc132g">${(window.WKH71?WKH71():['일','월','화','수','목','금','토']).map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div></div>`}
+function mAdd221(mk,n){const [y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function build(t){
   const td=dateKey(),r=t.rep&&t.rep.f,P=O221.p;
   const sent=`<div class="s221"><button type="button" class="p221" data-c221="date" aria-expanded="${P==='date'}">${esc(dayTxt(t.due))}</button> <button type="button" class="p221" data-c221="time" aria-expanded="${P==='time'}">${esc(timeTxt(t))}</button>${t.due?(r?' 에 하고,':' 에 해요'):''}${r||!t.due?'<br>':' · '}${repTail(t)}</div>`;
   let pan='';
   if(P==='date'){
     const L=[['오늘',td],['내일',addDays(td,1)],['주말',weekend(td)],['다음 주',addDays(weekStart(td),7)],['날짜 없음','']];
-    pan=`<div class="d221"><div class="row">${L.map(([l,k])=>`<button type="button" class="chipbtn" data-c221="due:${k}" aria-pressed="${(t.due||'')===k}">${l}</button>`).join('')}</div><input type="date" data-c221i="due" value="${t.due||''}" aria-label="날짜 고르기"></div>`}
+    pan=`<div class="d221">${cal221(t)}<div class="row q221">${L.map(([l,k])=>`<button type="button" class="chipbtn" data-c221="due:${k}" aria-pressed="${(t.due||'')===k}">${l}</button>`).join('')}</div></div>`}
   else if(P==='time'){
     const dur=[15,30,60,90,120],e=t.time&&t.dur?hm(toMin(t.time)+(+t.dur)):'';
     pan=`<div class="d221"><div class="seg"><button type="button" data-c221="allday" aria-pressed="${!t.time}">종일</button><button type="button" data-c221="timed" aria-pressed="${!!t.time}">시간 정함</button></div>
@@ -27784,8 +27802,9 @@ drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,argument
 
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('[data-c221]');if(!b)return;
   e.preventDefault();e.stopPropagation();const t=cur();if(!t)return;const k=b.dataset.c221,td=dateKey();
-  if(k==='date'||k==='time'||k==='rep'){O221.p=O221.p===k?null:k;const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
-  if(k.startsWith('due:')){const nd=k.slice(4)||null;mut(x=>{if(x.due&&x.due<=td&&nd&&nd>x.due)x.skull=(x.skull||0)+1;x.due=nd;if(!nd)x.time=null});return}
+  if(k.startsWith('m:')){const t0=cur();M221=mAdd221(M221||(t0.due||td).slice(0,7),+k.slice(2));const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
+  if(k==='date'||k==='time'||k==='rep'){O221.p=O221.p===k?null:k;M221=null;const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
+  if(k.startsWith('due:')){const nd=k.slice(4)||null;M221=null;mut(x=>{if(x.due&&x.due<=td&&nd&&nd>x.due)x.skull=(x.skull||0)+1;x.due=nd;if(!nd)x.time=null});return}
   if(k==='allday'){mut(x=>{x.time=null});return}
   if(k==='timed'){mut(x=>{if(!x.due)x.due=td;const d=+x.dur||+LS('hq221d')||30;x.time=x.due===td?half():(LS('hq221s')||'09:00');x.dur=d});return}
   if(k.startsWith('dur:')){const n=+k.slice(4);mut(x=>{x.dur=+x.dur===n?null:n;if(x.dur)LS('hq221d',String(x.dur))});return}

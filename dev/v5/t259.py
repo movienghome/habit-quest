@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     pg.click('[data-c221=allday]');pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>TASKS[window.__id].time")is None,nm+' 종일로 되돌림')
     # 날짜
-    pg.click('[data-c221=date]');pg.wait_for_timeout(200);pg.click('[data-c221^="due:"]:nth-of-type(2)');pg.wait_for_timeout(300)
+    pg.click('[data-c221=date]');pg.wait_for_timeout(200);pg.click('.q221 [data-c221^="due:"]:nth-of-type(2)');pg.wait_for_timeout(300)
     ok(pg.evaluate("()=>TASKS[window.__id].due===addDays(dateKey(),1)"),nm+' 내일 칩')
     # 반복 stepper
     pg.click('[data-c221=rep]');pg.wait_for_timeout(200)

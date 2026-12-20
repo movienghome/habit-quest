@@ -16,13 +16,20 @@ function repTail(t){const r=t.rep;
   if(!r||!r.f)return `<button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">반복 안 함</button>`;
   if(r.f==='d'&&r.after)return `끝낸 뒤 <button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">${+r.i||1}일</button> 지나면 다시`;
   return `<button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">🔁 ${esc(repLabel(r))}</button> 반복`}
+var M221=null;
+function cal221(t){const td=dateKey(),sel=t.due||'',mk=M221||(sel||td).slice(0,7),ws=weekStart(mk+'-01'),nm=mAdd221(mk,1)+'-01';let cells='';
+  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,on=k===sel;
+    cells+=`<button type="button" class="rc132d c221d${inm?'':' o'}${on?' on221':''}${k===td?' td':''}" data-c221="due:${k}" aria-pressed="${on}" aria-label="${esc(k)}">${+k.slice(8)}</button>`}
+  const [yy,mm]=mk.split('-');
+  return `<div class="cal221"><div class="ch221"><button type="button" class="ib" data-c221="m:-1" aria-label="이전 달">‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-c221="m:1" aria-label="다음 달">›</button></div><div class="rc132g">${(window.WKH71?WKH71():['일','월','화','수','목','금','토']).map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div></div>`}
+function mAdd221(mk,n){const [y,m]=mk.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function build(t){
   const td=dateKey(),r=t.rep&&t.rep.f,P=O221.p;
   const sent=`<div class="s221"><button type="button" class="p221" data-c221="date" aria-expanded="${P==='date'}">${esc(dayTxt(t.due))}</button> <button type="button" class="p221" data-c221="time" aria-expanded="${P==='time'}">${esc(timeTxt(t))}</button>${t.due?(r?' 에 하고,':' 에 해요'):''}${r||!t.due?'<br>':' · '}${repTail(t)}</div>`;
   let pan='';
   if(P==='date'){
     const L=[['오늘',td],['내일',addDays(td,1)],['주말',weekend(td)],['다음 주',addDays(weekStart(td),7)],['날짜 없음','']];
-    pan=`<div class="d221"><div class="row">${L.map(([l,k])=>`<button type="button" class="chipbtn" data-c221="due:${k}" aria-pressed="${(t.due||'')===k}">${l}</button>`).join('')}</div><input type="date" data-c221i="due" value="${t.due||''}" aria-label="날짜 고르기"></div>`}
+    pan=`<div class="d221">${cal221(t)}<div class="row q221">${L.map(([l,k])=>`<button type="button" class="chipbtn" data-c221="due:${k}" aria-pressed="${(t.due||'')===k}">${l}</button>`).join('')}</div></div>`}
   else if(P==='time'){
     const dur=[15,30,60,90,120],e=t.time&&t.dur?hm(toMin(t.time)+(+t.dur)):'';
     pan=`<div class="d221"><div class="seg"><button type="button" data-c221="allday" aria-pressed="${!t.time}">종일</button><button type="button" data-c221="timed" aria-pressed="${!!t.time}">시간 정함</button></div>
@@ -53,8 +60,9 @@ drawTaskSheet=(function(prev){return function(){const r=prev.apply(this,argument
 
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;const b=T.closest('[data-c221]');if(!b)return;
   e.preventDefault();e.stopPropagation();const t=cur();if(!t)return;const k=b.dataset.c221,td=dateKey();
-  if(k==='date'||k==='time'||k==='rep'){O221.p=O221.p===k?null:k;const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
-  if(k.startsWith('due:')){const nd=k.slice(4)||null;mut(x=>{if(x.due&&x.due<=td&&nd&&nd>x.due)x.skull=(x.skull||0)+1;x.due=nd;if(!nd)x.time=null});return}
+  if(k.startsWith('m:')){const t0=cur();M221=mAdd221(M221||(t0.due||td).slice(0,7),+k.slice(2));const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
+  if(k==='date'||k==='time'||k==='rep'){O221.p=O221.p===k?null:k;M221=null;const y=$('sheetC').scrollTop;tsRead();drawTaskSheet();$('sheetC').scrollTop=y;return}
+  if(k.startsWith('due:')){const nd=k.slice(4)||null;M221=null;mut(x=>{if(x.due&&x.due<=td&&nd&&nd>x.due)x.skull=(x.skull||0)+1;x.due=nd;if(!nd)x.time=null});return}
   if(k==='allday'){mut(x=>{x.time=null});return}
   if(k==='timed'){mut(x=>{if(!x.due)x.due=td;const d=+x.dur||+LS('hq221d')||30;x.time=x.due===td?half():(LS('hq221s')||'09:00');x.dur=d});return}
   if(k.startsWith('dur:')){const n=+k.slice(4);mut(x=>{x.dur=+x.dur===n?null:n;if(x.dur)LS('hq221d',String(x.dur))});return}
