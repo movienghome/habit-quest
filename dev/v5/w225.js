@@ -26,14 +26,14 @@ dndStart=(function(prev){return function(e){
 dndMove=(function(prev){return function(x,y,fs){
   if(DND.kind==='dresize225'&&DND.on){DND.lastX=x;DND.lastY=y;
     const mx=Math.max(STEP,1440-DND.s225);
-    const nd=Math.min(mx,Math.max(STEP,Math.round((DND.d225+(y-DND.sy)/PXM)/STEP)*STEP));DND.n225=nd;
-    const b=DND.b225;if(b){b.style.height=Math.max(14,yOf(DND.s225+nd)-yOf(DND.s225)-2)+'px';const m=b.querySelector('.bm');if(m)m.textContent=rng(DND.s225,nd)+' · '+durTxt(nd)}
+    const raw=Math.min(mx,Math.max(STEP,DND.d225+(y-DND.sy)/PXM)),nd=Math.min(mx,Math.max(STEP,Math.round(raw/STEP)*STEP));DND.n225=nd;
+    const b=DND.b225;if(b)rzSet(b,Math.max(14,yOf(DND.s225+raw)-yOf(DND.s225)-2),rng(DND.s225,nd)+' · '+durTxt(nd))
     return}
   return prev.apply(this,arguments)}})(dndMove);
 dndEnd=(function(prev){return function(x,y){
   if(DND.kind==='dresize225'){
     const k=DND.k225,id=DND.id,nd=DND.n225,d0=DND.d225,s=DND.s225;
-    document.body.classList.remove('dragging','rs134');DND.on=false;DND.kind=null;DND.b225=null;
+    document.body.classList.remove('dragging','rs134');DND.on=false;DND.kind=null;DND.b225=null;rzDone(DND.n225?Math.max(14,yOf(DND.s225+DND.n225)-yOf(DND.s225)-2):null);
     setTimeout(()=>{lpFired=false},50);
     const t=TASKS[id],e=entOf105(k,id);
     if(t&&e&&nd&&nd!==d0){const n=clone(e);n.cdur205=nd;if(n.pe205)n.pe205=hm(s+nd);replaceEntry(k,e,n);ui.calKeepScroll=true;render();toast(`✓ ${t.title} · ${rng(s,nd)} (${durTxt(nd)})`)}

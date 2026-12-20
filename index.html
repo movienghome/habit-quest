@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.219</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.220</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-19-v13219a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13220a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -6889,9 +6889,16 @@ function dndAutoScroll(){
   if(DND.lastX)dndMove(DND.lastX,DND.lastY,true);
 }
 function clearHi(){document.querySelectorAll('.drop-hi').forEach(x=>x.classList.remove('drop-hi'));if(DND.ind){DND.ind.remove();DND.ind=null}}
+/* 시간표 블록 길이 끌기(v13.220, w265): 높이는 포인터를 그대로 따라 연속으로(15분 칸 점프 없음), 글자만 15분 칸 값 · 한 프레임에 한 번만 그림 */
+var RZ={raf:0,b:null,h:0,txt:''};
+function rzSet(b,h,txt){if(RZ.b!==b){RZ.b=b;try{b.style.willChange='height'}catch(_){}}RZ.h=h;RZ.txt=txt;if(RZ.raf)return;
+  RZ.raf=requestAnimationFrame(()=>{RZ.raf=0;const b=RZ.b;if(!b||!b.isConnected)return;b.style.height=RZ.h+'px';const m=b.querySelector('.bm');if(m&&m.textContent!==RZ.txt)m.textContent=RZ.txt})}
+function rzDone(h){if(RZ.raf){cancelAnimationFrame(RZ.raf);RZ.raf=0}const b=RZ.b;if(b&&b.isConnected){if(h!=null)b.style.height=h+'px';b.style.willChange=''}RZ.b=null}
 function dndMove(x,y,fromScroll){
   DND.lastX=x;DND.lastY=y;
-  if(DND.kind==='resize'){const t=TASKS[DND.id];if(!t)return;const nd=Math.max(15,Math.round((DND.startDur+(y-DND.sy)/PXM)/15)*15);DND.newDur=nd;const b=document.querySelector(`.blk[data-ctask="${DND.id}"]`);if(b){b.style.height=(yOf(toMin(t.time)+nd)-yOf(toMin(t.time))-2)+'px';const m=b.querySelector('.bm');if(m)m.textContent=t.time+' · '+durTxt(nd)}return}
+  if(DND.kind==='resize'){const t=TASKS[DND.id];if(!t)return;const raw=Math.max(15,DND.startDur+(y-DND.sy)/PXM),nd=Math.max(15,Math.round(raw/15)*15);DND.newDur=nd;
+    const b=(DND.rzb&&DND.rzb.isConnected)?DND.rzb:(DND.rzb=document.querySelector(`.blk[data-ctask="${DND.id}"]`));
+    if(b){const s0=toMin(t.time);rzSet(b,Math.max(14,yOf(s0+raw)-yOf(s0)-2),t.time+' · '+durTxt(nd))}return}
   if(DND.ghost){DND.ghost.style.left=x+'px';DND.ghost.style.top=y+'px'}
   DND.ghost&&(DND.ghost.style.display='none');const under=document.elementFromPoint(x,y);DND.ghost&&(DND.ghost.style.display='');
   let tgt=under&&under.closest('[data-drop]');if(tgt&&/^to(list|smart):/.test(tgt.dataset.drop)&&DND.kind==='row')tgt=tgt.parentElement.closest('[data-drop]');
@@ -6922,7 +6929,7 @@ function dndMove(x,y,fromScroll){
 function dndAbort(){clearHi();clearInterval(DND.scrollIv);if(DND.ghost)DND.ghost.remove();DND.ghost=null;if(DND.el)DND.el.classList.remove('dragsrc');document.body.classList.remove('dragging');DND.on=false;setTimeout(()=>{lpFired=false},50)}
 function dndEnd(x,y){
   const kind=DND.kind,id=DND.id,drop=DND.drop;
-  if(kind==='resize'){document.body.classList.remove('dragging');DND.on=false;const t=TASKS[id];if(t&&DND.newDur){t.dur=DND.newDur;saveTask(t);ui.calKeepScroll=true;render();toast(`${t.title} · ${durTxt(t.dur)}`)}DND.newDur=null;setTimeout(()=>{lpFired=false},50);return}
+  if(kind==='resize'){document.body.classList.remove('dragging');DND.on=false;DND.rzb=null;const t=TASKS[id];rzDone(t&&DND.newDur&&t.time?Math.max(14,yOf(toMin(t.time)+DND.newDur)-yOf(toMin(t.time))-2):null);if(t&&DND.newDur){t.dur=DND.newDur;saveTask(t);ui.calKeepScroll=true;render();toast(`${t.title} · ${durTxt(t.dur)}`)}DND.newDur=null;setTimeout(()=>{lpFired=false},50);return}
   dndAbort();if(!drop)return;
   {const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur&&!ae.matches('input[type=text],input:not([type]),textarea'))ae.blur()}
   if(drop.type==='reorder'){
@@ -27922,14 +27929,14 @@ dndStart=(function(prev){return function(e){
 dndMove=(function(prev){return function(x,y,fs){
   if(DND.kind==='dresize225'&&DND.on){DND.lastX=x;DND.lastY=y;
     const mx=Math.max(STEP,1440-DND.s225);
-    const nd=Math.min(mx,Math.max(STEP,Math.round((DND.d225+(y-DND.sy)/PXM)/STEP)*STEP));DND.n225=nd;
-    const b=DND.b225;if(b){b.style.height=Math.max(14,yOf(DND.s225+nd)-yOf(DND.s225)-2)+'px';const m=b.querySelector('.bm');if(m)m.textContent=rng(DND.s225,nd)+' · '+durTxt(nd)}
+    const raw=Math.min(mx,Math.max(STEP,DND.d225+(y-DND.sy)/PXM)),nd=Math.min(mx,Math.max(STEP,Math.round(raw/STEP)*STEP));DND.n225=nd;
+    const b=DND.b225;if(b)rzSet(b,Math.max(14,yOf(DND.s225+raw)-yOf(DND.s225)-2),rng(DND.s225,nd)+' · '+durTxt(nd))
     return}
   return prev.apply(this,arguments)}})(dndMove);
 dndEnd=(function(prev){return function(x,y){
   if(DND.kind==='dresize225'){
     const k=DND.k225,id=DND.id,nd=DND.n225,d0=DND.d225,s=DND.s225;
-    document.body.classList.remove('dragging','rs134');DND.on=false;DND.kind=null;DND.b225=null;
+    document.body.classList.remove('dragging','rs134');DND.on=false;DND.kind=null;DND.b225=null;rzDone(DND.n225?Math.max(14,yOf(DND.s225+DND.n225)-yOf(DND.s225)-2):null);
     setTimeout(()=>{lpFired=false},50);
     const t=TASKS[id],e=entOf105(k,id);
     if(t&&e&&nd&&nd!==d0){const n=clone(e);n.cdur205=nd;if(n.pe205)n.pe205=hm(s+nd);replaceEntry(k,e,n);ui.calKeepScroll=true;render();toast(`✓ ${t.title} · ${rng(s,nd)} (${durTxt(nd)})`)}
