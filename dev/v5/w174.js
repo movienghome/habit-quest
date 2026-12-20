@@ -27,7 +27,7 @@ logRow=(function(prev){return function(date,e){let h=prev.apply(this,arguments);
     if(e&&e.cond&&e.area&&C.areas.some(a=>a.id===e.area)&&!e.brave&&e.kind!=='courage'&&akOf101(e.area)==='k'&&!inHP101(e)){
       const ar=C.areas.find(a=>a.id===e.area),c=(ar?ar.name:'')+' '+(e.cond>0?'+':'−')+Math.abs(e.cond);
       if(h.indexOf(c)>=0)h=h.replace(c+' ','').replace(c,'')}
-    if(e&&e.kind==='routine'&&typeof h==='string'&&/^<li/.test(h))h=h.replace(/^<li/,`<li data-rn174="${esc(String(e.name||'').replace(/ \(\d+\/\d+\)$| 완주$/,''))}"`)
+    if(e&&e.kind==='routine'&&typeof h==='string'&&/^<li/.test(h)){const md=/ \((\d+)\/\d+\)$/.exec(String(e.name||''));h=h.replace(/^<li/,`<li data-rn174="${esc(String(e.name||'').replace(/ \(\d+\/\d+\)$| 완주$/,''))}"${md?` data-rd174="${md[1]}"`:''}`)}
     const k=keyOf174(e);
     if(k&&typeof h==='string'&&/^<li/.test(h))h=h.replace(/^<li/,`<li data-g174="${esc(k.id)}" data-c174="${k.care}" data-x174="${+e.xp||0}" data-o174="${+e.gold||0}"`)}
   catch(err){console.error(err)}
@@ -45,7 +45,7 @@ function routines174(ul){
     let xp=0;all.forEach(li=>{xp+=xpOf(li)});
     const key=(ul.id||'u')+'|rt|'+nm,open=OPENED.has(key);
     /* v13.230: 단계 수 = 그날 ✓ 된 루틴 단계 수(루틴 편집·체크 창의 ✓와 같은 셈) — 단계 기록 줄이 따로 안 묶였어도(몸무게·카드 직접 기록 등) 모자라게 안 보이게. 줄 수가 더 많으면 그 수 */
-    let nStep=L.length;try{const rt=(C.routines||[]).find(r=>String(r.name||'').trim()===nm),dd=(all[0].querySelector('[data-date]')||{dataset:{}}).dataset.date||dateKey();
+    let nStep=L.length;try{[...ul.children].forEach(li=>{if(li.dataset&&li.dataset.rn174===nm&&li.dataset.rd174)nStep=Math.max(nStep,+li.dataset.rd174||0)});const rt=(C.routines||[]).find(r=>String(r.name||'').trim()===nm),dd=(all[0].querySelector('[data-date]')||{dataset:{}}).dataset.date||dateKey();
       if(rt)nStep=Math.max(nStep,(rt.steps||[]).filter(s=>TASKS[s.tid]&&stOn69(TASKS[s.tid],dd)).length)}catch(x){}
     const w=document.createElement('li');w.className='g174w';w.dataset.g174w=key;
     w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 단계 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">⏱</span><span><b>${esc(nm)}</b> · ${nStep}단계 <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${xp?'XP +'+xp:''}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
