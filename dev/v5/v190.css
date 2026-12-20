@@ -121,3 +121,6 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 #mn238 .gs238 i{background:var(--ink);opacity:.55}
 #mn238 .bs238 em{font-style:normal;font-size:10.5px;color:var(--muted)}
 #mn238 .l238{max-height:420px;overflow:auto}
+
+.pk190 .tg190 .rn190{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%}
+.pk190 .tg190 .rn190 input{flex:1 1 120px;min-width:0;font-size:13px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink)}

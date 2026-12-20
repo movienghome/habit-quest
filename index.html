@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.227</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.228</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13227a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13228a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3765,6 +3765,9 @@ label.mn190:has(+ .pk190) input,label.m80l:has(+ .pk190) input,.tadd:has(+ .pk19
 #mn238 .gs238 i{background:var(--ink);opacity:.55}
 #mn238 .bs238 em{font-style:normal;font-size:10.5px;color:var(--muted)}
 #mn238 .l238{max-height:420px;overflow:auto}
+
+.pk190 .tg190 .rn190{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%}
+.pk190 .tg190 .rn190 input{flex:1 1 120px;min-width:0;font-size:13px;padding:4px 9px;border-radius:999px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink)}
 
 /* v13.72 (w191) 🎯 이번 주 몸 목표판 */
 .gc190{padding:2px 0 6px}
@@ -25499,8 +25502,24 @@ const QRE=/\s*×\s*(\d{1,2})$/,GRE=/\s*×\s*(\d{1,4}(?:\.\d)?)\s*g$/i,qb190=x=>S
 const qg190=x=>{const m=GRE.exec(String(x||''));return m?Math.max(0,+m[1]):0},qjg190=(b,g)=>g>0?b+' ×'+(Math.round(g*10)/10)+'g':b,gfmt190=g=>g>=1000?(Math.round(g/100)/10)+'kg':(Math.round(g*10)/10)+'g';
 window.qb190=qb190;window.qn190=qn190;window.qg190=qg190;window.gfmt190=gfmt190;
 let UC={t:0,m:{}};function usage190(){const n=Date.now();if(n-UC.t<4000)return UC.m;const m={};Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{const b=qb190(y);m[b]=(m[b]||0)+1})));UC={t:n,m};return m}
-function recent(){const all=new Set(mc().flatMap(c=>c.items));let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
-  Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{y=qb190(y);if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)).slice(0,24)}
+function recent(){const all=new Set(mc().flatMap(c=>c.items));const hid=new Set(Array.isArray(C.mh190)?C.mh190:[]);let f=[];try{f=typeof favs188==='function'?favs188(30):[]}catch(e){}
+  Object.values(DAYS).forEach(d=>(Array.isArray(d.ml190)?d.ml190:[]).forEach(x=>parts(x.mn).forEach(y=>{y=qb190(y);if(!f.includes(y))f.push(y)})));return f.filter(x=>!all.has(x)&&!hid.has(x)).slice(0,24)}
+/* v13.228: 메뉴 이름 바꾸기·'최근' 메뉴 지우기 — 후보 목록(C.mc190)은 늘 바뀜, 지난 기록(날 ml190 mn·C.ms190 칸·식단표 C.meal80.menu)은 past일 때만. 지운 '최근'은 C.mh190에 이름을 적어 숨김(기록은 그대로) */
+function hide190(x){if(!Array.isArray(C.mh190))C.mh190=[];if(!C.mh190.includes(x))C.mh190.push(x);if(C.mh190.length>200)C.mh190=C.mh190.slice(-200)}
+function unhide190(x){if(Array.isArray(C.mh190)&&C.mh190.includes(x))C.mh190=C.mh190.filter(y=>y!==x)}
+function renStr190(v,o,n){let ch=0;const L=String(v||'').split(SPL).map(x=>x.trim()).filter(Boolean).map(x=>{const b=qb190(x);if(b===o){ch=1;return n+x.slice(b.length)}return x});return {s:L.join(' / '),ch}}
+function ren190(o,n,past,curKey,cat){n=String(n||'').trim().slice(0,30);if(!n||n===o||/[\/,·]/.test(n))return -1;
+  const inList=mc().some(c=>c.items.includes(o));
+  mc().forEach(c=>{c.items=c.items.map(y=>y===o?n:y).filter((y,i,a)=>a.indexOf(y)===i)});
+  if(!inList){const c=mc().find(z=>z.id===cat);if(c&&!c.items.includes(n))c.items.push(n)}
+  hide190(o);unhide190(n);let cnt=0;
+  const slot=(k)=>{const m=(C.ms190||{})[k];if(!m)return;Object.keys(m).forEach(sid=>{if(!Array.isArray(m[sid]))return;m[sid]=m[sid].map(it=>{const b=qb190(it);return b===o?n+String(it).trim().slice(b.length):it})})};
+  if(past){
+    Object.keys(C.ms190||{}).forEach(slot);
+    Object.keys(DAYS).forEach(k=>{const d=DAYS[k];if(!d||!Array.isArray(d.ml190))return;let ch=0;d.ml190.forEach(x=>{if(!x||!x.mn)return;const r=renStr190(x.mn,o,n);if(r.ch){x.mn=r.s;ch=1;cnt++}});if(ch)save(k)});
+    const mm=C.meal80&&C.meal80.menu;if(mm)Object.keys(mm).forEach(k=>Object.keys(mm[k]||{}).forEach(s=>{const r=renStr190(mm[k][s],o,n);if(r.ch){mm[k][s]=r.s;cnt++}}));
+  }else if(curKey)slot(curKey);
+  return cnt}
 /* v13.99: 끼니 메뉴를 구역(식전·메인·사이드·식후)별로 — 끼니마다 `C.ms190[날짜_끼니]={구역id:[메뉴…]}`(이 끼니만의 자리, 같은 메뉴를 두 구역에 둘 수 있음). 메뉴 글자 칸(m80mi·m188in·mn190i)은 숨기고 '식전 / 메뉴 / …' 한 줄 글로 계속 맞춰 둠 → 캘린더 📝·식단표·기록은 옛 그대로 */
 function mkey(id){try{if(id==='mn190i')return (E190.k||'')+'_'+(E190.m||'');if(id==='m80mi'){const t=TASKS[(sheetCtx||{}).m80i];if(t)return (t.md80||t.due)+'_'+(t.ms80||'l')}
   if(id==='m188in'){const x=(sheetCtx||{}).m188;if(x)return x.k+'_'+x.s}}catch(e){}return 'tmp'}
@@ -25528,7 +25547,7 @@ function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat
     const U=usage190(),tagOf=x=>C0.filter(c=>c.id!==open&&c.items.includes(x)).map(c=>c.n).join('·');
     const sorted=oc.items.map((x,i)=>[x,i]).sort((a,b)=>(U[b[0]]||0)-(U[a[0]]||0)||a[1]-b[1]).map(z=>z[0]);
     let items=sorted.filter(x=>!q||x.toLowerCase().includes(q)).map(x=>PK.tg===x?'':chip(x,open,tagOf(x)));
-    if(PK.tg&&oc.items.includes(PK.tg))items.unshift(`<span class="tg190" data-tg190="${esb(PK.tg)}"><b>${esb(PK.tg)}</b>${C0.map(c=>`<button type="button" data-tgc="${c.id}" aria-pressed="${c.items.includes(PK.tg)}">${c.items.includes(PK.tg)?'✓ ':''}${esb(c.n)}</button>`).join('')}<button type="button" class="del" data-tgd="1">🗑 모두에서 지우기</button><button type="button" data-tgx="1" aria-label="닫기">✓</button></span>`);
+    if(PK.tg&&(oc.items.includes(PK.tg)||recent().includes(PK.tg)))items.unshift(`<span class="tg190" data-tg190="${esb(PK.tg)}"><b>${esb(PK.tg)}</b><button type="button" data-rn190="1" aria-pressed="${PK.rn===PK.tg}">✏ 이름 바꾸기</button>${PK.rn===PK.tg?`<span class="rn190"><input type="text" data-rni190="1" maxlength="30" value="${esb(PK.tg)}" aria-label="새 이름" autocomplete="off"><button type="button" data-rno190="past" title="지난 끼니 기록·식단표의 같은 이름도 바꿔요">지난 기록도 같이</button><button type="button" data-rno190="new" title="후보 목록과 지금 열린 끼니만 바꿔요">앞으로만</button></span>`:''}${C0.map(c=>`<button type="button" data-tgc="${c.id}" aria-pressed="${c.items.includes(PK.tg)}">${c.items.includes(PK.tg)?'✓ ':''}${esb(c.n)}</button>`).join('')}<button type="button" class="del" data-tgd="1">🗑 모두에서 지우기</button><button type="button" data-tgx="1" aria-label="닫기">✓</button></span>`);
     if(q){const names=[];C0.forEach(c=>{if(c.id===open)return;c.items.forEach(x=>{if(x.toLowerCase().includes(q)&&!oc.items.includes(x)&&!names.find(z=>z[0]===x))names.push([x,c.n])})});
       recent().forEach(x=>{if(x.toLowerCase().includes(q)&&!names.find(z=>z[0]===x))names.push([x,'최근'])});
       names.forEach(([x,cn])=>items.push(`<button type="button" class="add" data-pkn="${esb(x)}">＋ ${esb(x)} <small>${esb(cn)}에 있음 · ${esb(oc.n)}에도 등록</small></button>`));
@@ -25547,6 +25566,7 @@ function pkSet(i,v){if(!i)return;i.value=v;i.dispatchEvent(new Event('input',{bu
 function pkSave(w,i,secs){const flat=mpCommit190(w.dataset.pk190,secs);pkSet(i,flat);try{save('config')}catch(e){}return pkRepaint(w,i)}
 function pkCat(c){return (mc().find(z=>z.id===c)||{}).n||c}
 function closeQ190(){if(!PK.qe)return;PK.qe=null;document.querySelectorAll('.pk190').forEach(w=>{try{pkRepaint(w,document.getElementById(w.dataset.pk190))}catch(x){}})}
+addEventListener('keydown',e=>{const T=e.target;if(T&&T.matches&&T.matches('[data-rni190]')&&e.key==='Enter'){e.preventDefault();e.stopPropagation()}},true);   // v13.228: 이름 바꾸기 칸 Enter가 끼니 창을 제출하지 않게
 addEventListener('click',e=>{if(!PK.qe)return;const T=e.target;if(T&&T.closest&&T.closest('.pk190 .c.qo'))return;closeQ190()},true);   // 수량 칸은 칩 밖을 누르면 닫힘(다른 칩·단추를 누른 그 동작은 그대로 이어짐)
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk190'))return;if(window.__pkdrag190){e.preventDefault();e.stopPropagation();return}
   const qo=T.closest('[data-qo]');if(qo&&!T.closest('button')){const c=qo.closest('[data-pkr]'),{w,i}=pkTarget(qo);if(c&&w){e.preventDefault();e.stopPropagation();const k=c.dataset.pkr+'|'+c.dataset.pkv;PK.qe=PK.qe===k?null:k;pkRepaint(w,i);return}}
@@ -25555,7 +25575,13 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.pkc!=null){PK.cat=b.dataset.pkc||null;PK.tg=null;PK.q='';PK.ed=0;PK.focus=1;pkRepaint(w,i);return}
   if(b.dataset.pke){PK.ed=PK.ed?0:1;PK.tg=null;pkRepaint(w,i);return}
   if(b.dataset.tgc){const c=mc().find(z=>z.id===b.dataset.tgc),x=PK.tg;if(c&&x){const j=c.items.indexOf(x);if(j>=0)c.items.splice(j,1);else c.items.push(x);save('config')}pkRepaint(w,i);return}
-  if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
+  if(b.dataset.rn190){PK.rn=PK.rn===PK.tg?null:PK.tg;pkRepaint(w,i);const ri=w.parentNode&&document.querySelector('.pk190 [data-rni190]');if(ri){try{ri.focus();ri.select()}catch(x){}}return}
+  if(b.dataset.rno190){const x=PK.tg,ri=w.querySelector('[data-rni190]'),nv=ri?ri.value:'',past=b.dataset.rno190==='past';
+    if(!x||!ri)return;const nn=String(nv).trim();if(!nn){toast('새 이름을 적어 주세요');return}if(nn===x){PK.rn=null;pkRepaint(w,i);return}if(/[\/,·]/.test(nn)){toast('이름에 / , · 는 쓸 수 없어요(메뉴를 나누는 글자예요)');return}
+    const cnt=ren190(x,nn,past,mkey(w.dataset.pk190),PK.cat);if(cnt<0)return;
+    if(i){const r=renStr190(i.value,x,nn);if(r.ch)pkSet(i,r.s)}
+    PK.tg=nn;PK.rn=null;try{save('config')}catch(e){}pkRepaint(w,i);toast(`'${x}' → '${nn}'로 바꿨어요${past?` · 지난 기록 ${cnt}곳도 같이`:' · 지난 기록은 그대로'}`);return}
+  if(b.dataset.tgd){const x=PK.tg;mc().forEach(c=>{c.items=c.items.filter(y=>y!==x)});hide190(x);PK.rn=null;PK.tg=null;save('config');pkRepaint(w,i);toast(`'${x}'를 모든 코스 목록에서 지웠어요(기록은 그대로)`);return}
   if(b.dataset.qd){PK.qe=null;pkRepaint(w,i);return}
   if(b.dataset.tgx){PK.tg=null;pkRepaint(w,i);return}
   if(b.dataset.qu){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr),old=sp.dataset.pkv;   // 개 ↔ g 바꾸기(g로 바꾸면 100g에서 시작)
@@ -25565,12 +25591,12 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
     if(s){const j=s.items.indexOf(old);if(j>=0){const q=Math.min(99,Math.max(1,qn190(old)+(b.dataset.qp?1:-1))),nv=qj190(qb190(old),q);s.items[j]=nv;PK.qe=s.id+'|'+nv}}pkSave(w,i,secs);return}
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
-    if(PK.ed&&PK.cat){PK.tg=x;pkRepaint(w,i);return}
+    if(PK.ed&&PK.cat){PK.tg=x;PK.rn=null;pkRepaint(w,i);return}
     PK.tg=null;const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);
     if(s){const j=s.items.findIndex(y=>qb190(y)===x);if(j>=0)s.items.splice(j,1);else s.items.push(x)}
     else{const c=mc().find(z=>z.id===sid);if(c)secs.push({id:sid,n:c.n,items:[x]})}
     pkSave(w,i,secs);return}
-  if(b.dataset.pkn!=null||b.dataset.pka){const x=(b.dataset.pkn!=null?b.dataset.pkn:PK.q.trim()).slice(0,30);if(!x||!PK.cat)return;const c=mc().find(z=>z.id===PK.cat);if(c&&!c.items.includes(x))c.items.push(x);
+  if(b.dataset.pkn!=null||b.dataset.pka){const x=(b.dataset.pkn!=null?b.dataset.pkn:PK.q.trim()).slice(0,30);if(!x||!PK.cat)return;const c=mc().find(z=>z.id===PK.cat);if(c&&!c.items.includes(x))c.items.push(x);unhide190(x);
     const secs=secsOf(mkey(w.dataset.pk190),val);let s=secs.find(z=>z.id===PK.cat);if(!s){s={id:PK.cat,n:pkCat(PK.cat),items:[]};secs.push(s)}if(!s.items.includes(x))s.items.push(x);
     PK.q='';PK.focus=1;PK.tg=x;pkSave(w,i,secs);toast(`'${x}' → ${pkCat(PK.cat)} · 다른 코스에도 쓰려면 아래 꼬리표를 켜요`);return}
 },true);
