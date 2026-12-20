@@ -89,6 +89,10 @@ function parseIvList(v){const toks=String(v||'').replace(/[,，]/g,' ').replace(
   toks.forEach(t=>{const r=/^×(\d+)$/.exec(t);if(r){const n=Math.max(1,Math.min(30,+r[1]));const g=grp.slice();for(let i=1;i<n;i++)g.forEach(d=>out.push(d));grp=[];return}
     const d=one(t);if(d>0){out.push(d);grp.push(d)}});
   return out.slice(0,80)}
+function pcSync(x,k){if(!x||x.seg||!x.wt||!(+x.wt.pc>0))return false;const p=+x.wt.pc;let ch=false;
+  if(k==='km'&&x.km>0){const m=Math.round(x.km*p/60);if(m!==x.m){x.m=m;ch=true}}
+  else if(k==='m'&&x.m>0){const km=Math.round(x.m*60/p*100)/100;if(km!==x.km){x.km=km;ch=true}}
+  x.wt.km=+x.km||0;if(!x.wt.km)delete x.wt.km;return ch}
 const segP=g=>g.pc||(g.km>0&&g.d>0?g.d/g.km:0);
 function segTot(x){const sg=x.seg||[];let d=0,km=0,rd=0,rk=0;sg.forEach(g=>{d+=+g.d||0;km+=+g.km||0;if(g.t==='r'){rd+=+g.d||0;rk+=+g.km||0}});return {d,km,p:km>0?d/km:0,rd,rk,rp:rk>0?rd/rk:0}}
 function syncSeg(x){const t=segTot(x);x.km=Math.round(t.km*100)/100;x.m=Math.round(t.d/60)}
@@ -124,6 +128,7 @@ function runBlock(S,x,xi,head){
   const rm=`<button type="button" class="x" data-w231="rmx" data-xi="${xi}" aria-label="종목 빼기">×</button>`;
   if(!x.seg)return `<div class="ex231">${head}${rm}</div>
     <div class="row231"><span class="mu">거리</span>${stpn('km',xi,1,f1(x.km||0),'km')}<span class="mu">시간</span>${stpn('m',xi,1,x.m||0,'분')}</div>
+    <div class="row231"><span class="mu">평균 페이스</span><input data-np="pc" data-xi="${xi}" class="ivi" inputmode="numeric" placeholder="530" value="${x.wt&&x.wt.pc?fmtP(x.wt.pc):''}" aria-label="평균 페이스 (숫자만 530 → 5′30″)"><span class="mu">거리·시간·페이스 중 두 칸만 적으면 나머지는 계산</span></div>
     <div class="row231"><span class="c231" data-w231="sgon" data-xi="${xi}">🏃 구간으로 기록 <small class="mu">웜업·러닝·걷기·쿨다운</small></span></div></div>`;
   S.sgx=xi;const pl=progs(),pg=x.pg;
   let h=`<div class="ex231">${head}${rm}</div>
@@ -153,6 +158,9 @@ addEventListener('change',ev=>{const t=ev.target,S=sheetCtx;if(!t||!S||!S.wk||!t
     else if(f==='pc'){const p=parseP(t.value);if(p){g.pc=p;g.pm=1;t.value=fmtP(p);if(g.d&&!g.km)g.km=Math.round(g.d/p*100)/100}else{delete g.pc;delete g.pm;if(t.value.trim())toast('페이스는 숫자만 적어도 돼요 · 예: 530 → 5′30″')}}
     else if(f==='hr'){const n=Math.round(+t.value)||0;if(n)g.hr=n;else delete g.hr}
     const row=t.closest('.sg231');if(row){const km=row.querySelector('[data-sg=km]'),pc=row.querySelector('[data-sg=pc]');if(km)km.value=g.km?String(Math.round(g.km*100)/100):'';if(pc&&f!=='pc')pc.value=segP(g)?fmtP(segP(g)):''}updSeg(xi);return}
+  if(t.dataset.np){const p=parseP(t.value);
+    if(p){x.wt=x.wt||{};x.wt.pc=p;t.value=fmtP(p);if(x.km>0)pcSync(x,'km');else if(x.m>0)pcSync(x,'m');x.wt.km=+x.km||0;if(!x.wt.km)delete x.wt.km;draw231()}
+    else{if(x.wt){delete x.wt.pc;delete x.wt.km;if(!Object.keys(x.wt).length)delete x.wt}if(t.value.trim())toast('페이스는 숫자만 적어도 돼요 · 예: 530 → 5′30″')}return}
   if(t.dataset.iv){S.iv=S.iv||{n:6,r:'4:00',z:'2:00'};S.iv[t.dataset.iv]=t.value;return}
   if(t.dataset.wt){const f=t.dataset.wt;x.wt=x.wt||{};if(f==='pc'){const p=parseP(t.value);if(p){x.wt.pc=p;t.value=fmtP(p)}else delete x.wt.pc}else{const n=parseFloat(String(t.value).replace(',','.'))||0;if(n)x.wt[f]=n;else delete x.wt[f]}if(!Object.keys(x.wt).length)delete x.wt;updSeg(xi)}});
 function exBlock(S,x,xi){
@@ -392,8 +400,8 @@ function cmd(b){
   else if(c==='rmset'&&S.sel){const xx=w.ex[S.sel[0]];if(xx){xx.s.splice(S.sel[1],1)}S.sel=null}
   else if(c==='adj'){const k=b.dataset.k,d=+b.dataset.d;
     if(k==='rt'){localStorage.setItem(LS_REST,Math.max(15,Math.min(600,restTarget()+d)))}
-    else if(k==='km')x.km=Math.max(0,Math.round(((+x.km||0)+d*.5)*10)/10);
-    else if(k==='m')x.m=Math.max(0,(+x.m||0)+d);
+    else if(k==='km'){x.km=Math.max(0,Math.round(((+x.km||0)+d*.5)*10)/10);pcSync(x,'km')}
+    else if(k==='m'){x.m=Math.max(0,(+x.m||0)+d);pcSync(x,'m')}
     else if(k==='pgw'){if(x&&x.pg)x.pg.w=Math.max(1,(x.pg.w||1)+d)}
     else if(k==='pgi'){if(x&&x.pg)x.pg.i=Math.max(1,(x.pg.i||1)+d)}
     else if(k==='srt'){if(S.sel&&x)applyRest(S,w,xi,S.sel[1],restFor(x,S.sel[1])+d)}
@@ -473,7 +481,7 @@ setInterval(()=>{try{tick()}catch(e){}},1000);
 drawDoneSheet=(function(prev){return function(){const S=sheetCtx;if(S&&isEx(S)){try{return draw231()}catch(e){console.error(e)}}return prev.apply(this,arguments)}})(drawDoneSheet);
 completeTask=(function(prev){return function(t,ctx){ctx=ctx||{};if(!ctx.direct&&isExTask(t)&&!(t.aid&&(C.actions||[]).find(x=>x.id===t.aid&&(x.opts||[]).length))){if(typeof guard==='function'&&!guard())return;if(t.status!==0&&!t.rep){toast('이미 끝낸 할 일이에요');return}
     openDoneSheet({t,a:t.aid&&(C.actions||[]).find(x=>x.id===t.aid),...ctx});return}return prev.apply(this,arguments)}})(completeTask);
-const clean=w=>{const o=cl(w);o.ex=(o.ex||[]).filter(x=>(x.s&&x.s.length)||x.km||x.m||true);delete o.tot;delete o.tm241;o.ex.forEach(x=>{delete x.ok;(x.s||[]).forEach(s=>delete s.ok)});return o};
+const clean=w=>{const o=cl(w);o.ex=(o.ex||[]).filter(x=>(x.s&&x.s.length)||x.km||x.m||true);delete o.tot;delete o.tm241;o.ex.forEach(x=>{if(!x.seg&&x.wt&&+x.wt.pc>0){x.wt.km=+x.km||0;if(!x.wt.km)delete x.wt.km}delete x.ok;(x.s||[]).forEach(s=>delete s.ok)});return o};
 sheetOK=(function(prev){return function(){const S=sheetCtx;let w=null;if(S&&isEx(S)&&!S.e){w=initWk(S);fixBw(S);syncVid(S)}
   window.__wk231P=w?{w:clean(w),run:RUN}:null;try{return prev.apply(this,arguments)}finally{window.__wk231P=null;if(w&&window.__wk231S)draftClear();try{afterOK231()}catch(er){console.error(er)};if(w&&RUN&&RUN.wk===w){RUN=null;persist()}}}})(sheetOK);
 finishCtx=(function(prev){return function(e,ctx,src){const r=prev.apply(this,arguments);const P=window.__wk231P;
@@ -616,7 +624,7 @@ function exSheet(n){const H=exHist(n).slice(-12);sheetCtx=null;if(H.some(h=>h.x.
 addEventListener('change',ev=>{const t=ev.target;if(!t||t.id!=='wk231dur')return;const S=sheetCtx;if(!S)return;const w=initWk(S);w.dur=Math.max(1,Math.min(600,Math.round(+t.value)||1));w.dm=1;t.value=w.dur});
 addEventListener('change',ev=>{const t=ev.target;if(!t||!t.dataset||!t.dataset.nv)return;const S=sheetCtx;if(!S||!S.wk)return;const w=S.wk,xi=+t.dataset.xi,x=w.ex[xi];if(!x)return;const k=t.dataset.nv;let v=parseFloat(String(t.value).replace(',','.'));if(!(v>=0))v=0;
   if(k==='w'||k==='r'){const z=S.sel&&S.sel[0]===xi?x.s[S.sel[1]]:null;if(z){z[k]=k==='w'?Math.round(v*10)/10:Math.round(v);t.value=z[k];const c=document.querySelector(`[data-w231=sel][data-xi="${xi}"][data-si="${S.sel[1]}"]`);if(c)c.outerHTML=setChip(x,xi,S.sel[1],true)}}
-  else if(k==='km'){x.km=Math.round(v*100)/100;t.value=x.km}else if(k==='m'){x.m=Math.round(v);t.value=x.m}});
+  else if(k==='km'){x.km=Math.round(v*100)/100;t.value=x.km;if(pcSync(x,'km'))draw231()}else if(k==='m'){x.m=Math.round(v);t.value=x.m;if(pcSync(x,'m'))draw231()}});
 addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('[data-w231]');if(!b)return;ev.preventDefault();ev.stopPropagation();
   const c=b.dataset.w231;
   if(c==='stats'){const S=sheetCtx;try{sheetRead()}catch(er){}const keep=!!(S&&S.wk&&!S.e);if(keep)draftSave(S);HS241=false;closeSheet();sheetCtx=null;location.hash='body';setTimeout(()=>{try{renderWk()}catch(er){}const el=$('wk231');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},450);if(keep)toast('📊 쓰던 운동은 저장돼 있어요 · 운동 ○를 누르면 이어서 열려요');return}

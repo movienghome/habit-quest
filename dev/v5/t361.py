@@ -1,0 +1,45 @@
+# v13.234 시험 — 러닝 거리·시간·페이스 두 칸 자동 · 같은 날 러닝 둘 '페이스 없음'·페이스 있는 쪽만 남기기 (w231·w271)
+exec(open('h61.py').read())
+URL=os.environ.get('HQURL',URL)
+FAILS=[]
+def ok(c,msg,extra=''):
+    print(('PASS ' if c else 'FAIL ')+msg+(' · '+str(extra) if extra!='' else ''))
+    if not c:FAILS.append(msg)
+def rec(pg,pace):
+    pg.evaluate("()=>{sheetCtx=null;doAction(C.actions.find(x=>x.name==='운동'))}");pg.wait_for_timeout(500)
+    pg.evaluate("()=>{sheetCtx.v241='pick';sheetCtx.pty241='c';__wk231.draw231()}");pg.wait_for_timeout(100)
+    pg.click('[data-w231=exn][data-n=러닝]');pg.wait_for_timeout(150)
+    pg.evaluate("()=>{sheetCtx.v241='plan';sheetCtx.op241=sheetCtx.wk.ex.findIndex(x=>x.n==='러닝');__wk231.draw231()}");pg.wait_for_timeout(200)
+    if pace:
+        pg.fill('[data-nv=km]','5');pg.press('[data-nv=km]','Tab');pg.wait_for_timeout(150)
+        pg.fill('[data-np=pc]','1000');pg.press('[data-np=pc]','Tab');pg.wait_for_timeout(250)
+    return pg.evaluate("()=>{const x=sheetCtx.wk.ex.find(z=>z.n==='러닝');return [x.km,x.m,x.wt&&x.wt.pc]}")
+with sync_playwright() as pw:
+  for W,H,nm in ((390,844,'폰'),(1400,900,'PC')):
+    b,pg=run(pw,W,H);closepops(pg)
+    pg.on('dialog',lambda d:d.accept())
+    pg.evaluate("""()=>{let a=C.actions.find(x=>x.name==='운동');
+      if(!a){a={id:'ex231',name:'운동',type:'good',area:'body',xp:30,gold:5,cond:6,opts:[{id:'str143',name:'💪 근력'},{id:'car143',name:'🏃 유산소'}]};C.actions.push(a)}
+      location.hash='home';render()}""");pg.wait_for_timeout(400)
+    v=rec(pg,True)
+    ok(v==[5,50,600],nm+' 거리 5km + 페이스 10′00″ → 시간 50분 자동',v)
+    pg.fill('[data-nv=m]','30');pg.press('[data-nv=m]','Tab');pg.wait_for_timeout(250)
+    v=pg.evaluate("()=>{const x=sheetCtx.wk.ex.find(z=>z.n==='러닝');return [x.km,x.m,x.wt&&x.wt.pc,x.wt&&x.wt.km]}")
+    ok(v==[3,30,600,3],nm+' 시간 30분 바꾸면 거리 3km 자동',v)
+    pg.evaluate("()=>{sheetCtx.v241='fin';__wk231.draw231()}");pg.wait_for_timeout(100)
+    pg.click('[data-sheet=ok]');pg.wait_for_timeout(900)
+    rec(pg,False)
+    pg.evaluate("()=>{sheetCtx.wk.ex.find(z=>z.n==='러닝').km=2;sheetCtx.wk.ex.find(z=>z.n==='러닝').m=20;sheetCtx.v241='fin';__wk231.draw231()}");pg.wait_for_timeout(100)
+    pg.click('[data-sheet=ok]');pg.wait_for_timeout(900)
+    pg.evaluate("()=>{location.hash='home';render()}");pg.wait_for_timeout(600)
+    n=pg.evaluate("()=>document.querySelectorAll('.dup271').length")
+    ok(n>=1,nm+" '페이스 없음' 줄",n)
+    ok(pg.evaluate("()=>[...document.querySelectorAll('.dup271')[0].querySelectorAll('[data-dp271]')].map(b=>b.textContent.trim())")==['＋ 페이스 적기','페이스 있는 쪽만 남기기'],nm+' 단추 둘')
+    pg.screenshot(path=f'/tmp/t361-{nm}.png')
+    pg.click('.dup271 [data-dp271^=del]');pg.wait_for_timeout(600)
+    left=pg.evaluate("()=>curDay().entries.filter(e=>e.wk231).map(e=>e.wk231.ex[0].wt&&e.wk231.ex[0].wt.pc)")
+    ok(left==[600],nm+' 페이스 있는 기록만 남음',left)
+    ok(pg.evaluate("()=>(C.trash266||[]).length")==1,nm+' 보관함에 남음')
+    b.close()
+print('ERRS',[e for e in errs if 'PAGEERR' in e][:5])
+print('FAILS',len(FAILS),FAILS)
