@@ -44,8 +44,11 @@ function routines174(ul){
     const all=sum?[sum,...L]:L,first=all[0],tm=(first.querySelector('.num')||{}).textContent||'';
     let xp=0;all.forEach(li=>{xp+=xpOf(li)});
     const key=(ul.id||'u')+'|rt|'+nm,open=OPENED.has(key);
+    /* v13.230: 단계 수 = 그날 ✓ 된 루틴 단계 수(루틴 편집·체크 창의 ✓와 같은 셈) — 단계 기록 줄이 따로 안 묶였어도(몸무게·카드 직접 기록 등) 모자라게 안 보이게. 줄 수가 더 많으면 그 수 */
+    let nStep=L.length;try{const rt=(C.routines||[]).find(r=>String(r.name||'').trim()===nm),dd=(all[0].querySelector('[data-date]')||{dataset:{}}).dataset.date||dateKey();
+      if(rt)nStep=Math.max(nStep,(rt.steps||[]).filter(s=>TASKS[s.tid]&&stOn69(TASKS[s.tid],dd)).length)}catch(x){}
     const w=document.createElement('li');w.className='g174w';w.dataset.g174w=key;
-    w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 단계 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">⏱</span><span><b>${esc(nm)}</b> · ${L.length}단계 <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${xp?'XP +'+xp:''}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
+    w.innerHTML=`<button type="button" class="g174h" data-g174t="${esc(key)}" aria-expanded="${open}" title="눌러서 단계 보기"><span class="num muted">${esc(tm)}</span><span class="mk good">⏱</span><span><b>${esc(nm)}</b> · ${nStep}단계 <span class="tiny muted g174s">${open?'▾ 접기':'▸ 펼치기'}</span></span><span class="num muted tiny">${xp?'XP +'+xp:''}</span><span></span></button><ul class="g174l"${open?'':' hidden'}></ul>`;
     first.before(w);const inner=w.querySelector('.g174l');all.forEach(li=>inner.appendChild(li))})}
 function group174(ul,showAll){
   if(!ul)return;
