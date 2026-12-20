@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.225</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.226</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13225a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-20-v13226a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -10127,7 +10127,7 @@ function taskMenu61(t,x,y){
     {l:t.rid?'⏱ 루틴 시작':'✓ 끝내기',dis:!open,f:()=>{const r=t.rid&&(C.routines||[]).find(z=>z.id===t.rid);if(r)startRun({routine:r});else completeTask(t)}},
     '-',
     {l:'📅 오늘로',dis:!open||t.due===td,f:()=>{t.due=td;saveTask(t);render();toast('오늘로 옮겼어요')}},
-    {l:rep?'⏭ 오늘은 건너뛰기':'⏩ 내일로 미루기',dis:!open,f:()=>{if(rep)skipToday61(t);else postpone(t,addDays(td,1))}},
+    {l:rep?(t.rep.f==='x'?'🚫 오늘 안/못 함':'⏭ 오늘은 건너뛰기'):'⏩ 내일로 미루기',dis:!open,f:()=>{if(rep)skipToday61(t);else postpone(t,addDays(td,1))}},
     {l:'⏩ 다음 주 월요일로',dis:!open||rep,f:()=>postpone(t,addDays(weekStart(td),7))},
     {l:rep?'🚫 반복 그만두기':'🚫 안 하기',dis:!open,f:()=>{if(rep){t.status=-1;t.doneAt=td;saveTask(t);render();toastAct(`'${t.title}' 반복을 그만뒀어요`,'되돌리기',()=>{t.status=0;delete t.doneAt;saveTask(t);render()})}else skipToday61(t)}},
     '-',
@@ -15406,7 +15406,7 @@ cchip=(function(prev){return function(t,k){try{if(t&&!t.dl91&&dlNeed88(t,k))t=dl
 menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&t.status===0&&t.rep&&t.rep.f&&Array.isArray(items)&&items.some(i=>i&&i.keep&&i.l==='🗑 삭제')&&!items.some(i=>i&&/건너뛰기/.test(i.l||''))){
-      items=[{l:'⏭ 오늘은 건너뛰기 <small class="muted">미룸·☠ 없이 다음 차례로</small>',f:()=>{try{tsRead()}catch(x){}closeSheet();skipToday61(TASKS[t.id]||t)}},'-'].concat(items)}}catch(e){console.error(e)}
+      items=[{l:t.rep.f==='x'?'🚫 오늘 안/못 함 <small class="muted">주 횟수·☠ 그대로 · 오늘 목록에서만 숨겨요</small>':'⏭ 오늘은 건너뛰기 <small class="muted">미룸·☠ 없이 다음 차례로</small>',f:()=>{try{tsRead()}catch(x){}closeSheet();skipToday61(TASKS[t.id]||t)}},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 
 /* ⑤ 🍅 뽀모도로 ------------------------------------------------------------ */
@@ -31148,6 +31148,26 @@ addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-t
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['🗑 지운 기록 되돌리기','더보기 → 계정·백업 → 🗑 지운 기록 n','잘못 지운 기록을 30일 동안(최대 40개) 보관해요. 지운 직후 알림의 되돌리기로도 돼요.',()=>{location.hash='#more'},'지운 기록 휴지통 복구 되돌리기']])}})(F67);
 })();
+
+/* v13.226 (w267): 주 N회(rep.f==='x') 할 일 '🚫 오늘 안/못 함' — 마감이 앞날이라 목록 '내일·다음 7일'에 떠 있는 주 N회 할 일은 '오늘은 건너뛰기'가 아무 일도 안 했음
+   (skipToday61이 due<=오늘일 때만 due를 옮김). 사용자 12/20 "편집 강의 들을 시간이 없는데 목록에 자꾸 떠 있어서 스트레스".
+   ① 마감이 오늘·지난 날이거나 오늘 자리(sl91)가 있으면 예전 그대로(자리만 뺌 / 마감을 다음 주로). ② 그 밖(마감이 앞날)엔 오늘 skip61에 넣고 목록에서 오늘 하루만 숨김
+   (taskMatches 맨 바깥 — '전체'·끝낸 일·검색은 그대로). 주 횟수(n/N)·☠·점수·⚠ 계산은 그대로, 되돌리기 알림. 내일이 되면 다시 뜸. */
+const k267=()=>midKey68();
+const hid267=t=>!!(t&&typeof wx91==='function'&&wx91(t)&&Array.isArray(t.skip61)&&t.skip61.includes(k267()));
+taskMatches=(function(prev){return function(t,sel){
+  try{if(hid267(t)&&sel!=='all'&&sel!=='done'&&!(typeof ui!=='undefined'&&ui.tq71&&String(ui.tq71).trim()))return false}catch(e){}
+  return prev.apply(this,arguments)}})(taskMatches);
+skipToday61=(function(prev){return function(t){
+  try{if(t&&typeof wx91==='function'&&wx91(t)){
+      const k=k267(),hasSlot=!!(t.sl91&&t.sl91[k]!==undefined),due=!!(t.due&&t.due<=dateKey());
+      if(!hasSlot&&!due){
+        const old=(t.skip61||[]).slice();
+        t.skip61=[...new Set([...old.filter(d=>d>=addDays(k,-14)),k])];saveTask(t);save('config');render();
+        const N=+t.rep.n||3,n=wkCnt91(t,weekStart(k));
+        toastAct(`'${t.title}' 오늘은 안/못 함으로 뒀어요 (오늘 목록에서만 숨김 · 이번 주 ${n}/${N} 그대로 · ☠ 없음 · 내일 다시 떠요)`,'되돌리기',()=>{if(old.length)t.skip61=old;else delete t.skip61;saveTask(t);save('config');render()},8000);
+        return}}}catch(e){console.error(e)}
+  return prev.apply(this,arguments)}})(skipToday61);
 
 route();boot();
 </script>

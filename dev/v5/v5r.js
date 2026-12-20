@@ -351,7 +351,7 @@ function taskMenu61(t,x,y){
     {l:t.rid?'⏱ 루틴 시작':'✓ 끝내기',dis:!open,f:()=>{const r=t.rid&&(C.routines||[]).find(z=>z.id===t.rid);if(r)startRun({routine:r});else completeTask(t)}},
     '-',
     {l:'📅 오늘로',dis:!open||t.due===td,f:()=>{t.due=td;saveTask(t);render();toast('오늘로 옮겼어요')}},
-    {l:rep?'⏭ 오늘은 건너뛰기':'⏩ 내일로 미루기',dis:!open,f:()=>{if(rep)skipToday61(t);else postpone(t,addDays(td,1))}},
+    {l:rep?(t.rep.f==='x'?'🚫 오늘 안/못 함':'⏭ 오늘은 건너뛰기'):'⏩ 내일로 미루기',dis:!open,f:()=>{if(rep)skipToday61(t);else postpone(t,addDays(td,1))}},
     {l:'⏩ 다음 주 월요일로',dis:!open||rep,f:()=>postpone(t,addDays(weekStart(td),7))},
     {l:rep?'🚫 반복 그만두기':'🚫 안 하기',dis:!open,f:()=>{if(rep){t.status=-1;t.doneAt=td;saveTask(t);render();toastAct(`'${t.title}' 반복을 그만뒀어요`,'되돌리기',()=>{t.status=0;delete t.doneAt;saveTask(t);render()})}else skipToday61(t)}},
     '-',

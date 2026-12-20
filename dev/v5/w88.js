@@ -47,7 +47,7 @@ cchip=(function(prev){return function(t,k){try{if(t&&!t.dl91&&dlNeed88(t,k))t=dl
 menu61=(function(prev){return function(x,y,title,items){
   try{const t=sheetCtx&&sheetCtx.task&&TASKS[sheetCtx.task];
     if(t&&t.status===0&&t.rep&&t.rep.f&&Array.isArray(items)&&items.some(i=>i&&i.keep&&i.l==='🗑 삭제')&&!items.some(i=>i&&/건너뛰기/.test(i.l||''))){
-      items=[{l:'⏭ 오늘은 건너뛰기 <small class="muted">미룸·☠ 없이 다음 차례로</small>',f:()=>{try{tsRead()}catch(x){}closeSheet();skipToday61(TASKS[t.id]||t)}},'-'].concat(items)}}catch(e){console.error(e)}
+      items=[{l:t.rep.f==='x'?'🚫 오늘 안/못 함 <small class="muted">주 횟수·☠ 그대로 · 오늘 목록에서만 숨겨요</small>':'⏭ 오늘은 건너뛰기 <small class="muted">미룸·☠ 없이 다음 차례로</small>',f:()=>{try{tsRead()}catch(x){}closeSheet();skipToday61(TASKS[t.id]||t)}},'-'].concat(items)}}catch(e){console.error(e)}
   return prev.call(this,x,y,title,items)}})(menu61);
 
 /* ⑤ 🍅 뽀모도로 ------------------------------------------------------------ */
