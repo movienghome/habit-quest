@@ -84,6 +84,11 @@ const fmtP=p=>p>0&&isFinite(p)?Math.floor(Math.round(p)/60)+"′"+pad(Math.round
 function parseT(v){v=String(v||'').trim();if(!v)return 0;if(/:/.test(v)){const a=v.split(':').map(Number);if(a.some(isNaN))return 0;return a.length===3?a[0]*3600+a[1]*60+a[2]:a[0]*60+a[1]}const n=parseFloat(v);return isNaN(n)?0:Math.round(n*60)}
 function parseP(v){v=String(v||'').trim();let m=v.match(/^(\d{1,2})\s*['′’:"″.,\s]\s*(\d{1,2})\s*["″초]?$/)||v.match(/^(\d{1,2})(\d{2})$/);/* v13.220: 숫자만 530·1000 → 5′30″·10′00″ */
   if(!m){m=v.match(/(\d+)\s*['′’:]\s*(\d+)/)}if(!m)return 0;const a=+m[1],b=+m[2];return b<60?a*60+b:0}
+function parseIvList(v){const toks=String(v||'').replace(/[,，]/g,' ').replace(/\s*[x×]\s*(\d+)/gi,' ×$1 ').trim().split(/\s+/).filter(Boolean),out=[];let grp=[];
+  const one=t=>{const m=/^(\d+)\s*분\s*(\d+)?\s*초?$/.exec(t);if(m)return (+m[1])*60+(+m[2]||0);const q=/^(\d+)\s*초$/.exec(t);if(q)return +q[1];return parseT(t)};
+  toks.forEach(t=>{const r=/^×(\d+)$/.exec(t);if(r){const n=Math.max(1,Math.min(30,+r[1]));const g=grp.slice();for(let i=1;i<n;i++)g.forEach(d=>out.push(d));grp=[];return}
+    const d=one(t);if(d>0){out.push(d);grp.push(d)}});
+  return out.slice(0,80)}
 const segP=g=>g.pc||(g.km>0&&g.d>0?g.d/g.km:0);
 function segTot(x){const sg=x.seg||[];let d=0,km=0,rd=0,rk=0;sg.forEach(g=>{d+=+g.d||0;km+=+g.km||0;if(g.t==='r'){rd+=+g.d||0;rk+=+g.km||0}});return {d,km,p:km>0?d/km:0,rd,rk,rp:rk>0?rd/rk:0}}
 function syncSeg(x){const t=segTot(x);x.km=Math.round(t.km*100)/100;x.m=Math.round(t.d/60)}
@@ -130,7 +135,9 @@ function runBlock(S,x,xi,head){
   h+=`<div class="sgl231" data-drop="reorder:sg231">${x.seg.map((g,i)=>segRow(x,xi,g,i)).join('')}</div>`;
   h+=`<div class="chips231 sm2" style="margin-top:6px">${[['r','🏃 ＋ 러닝'],['k','🚶 ＋ 걷기'],['w','＋ 웜업'],['c','＋ 쿨다운']].map(a=>`<span class="c231" data-w231="sgadd" data-xi="${xi}" data-k="${a[0]}">${a[1]}</span>`).join('')}<span class="c231" data-w231="sgpaste" data-xi="${xi}">📋 워치 랩 붙여넣기</span><span class="c231" data-w231="sgwt" data-xi="${xi}">⌚ 워치 전체값</span></div>`;
   const iv=S.iv||{n:6,r:'4:00',z:'2:00'};
-  h+=`<div class="row231"><span class="mu">인터벌 만들기</span><span class="mu">세트</span><input data-iv="n" data-xi="${xi}" class="ivi" inputmode="numeric" value="${iv.n}"><span class="mu">러닝</span><input data-iv="r" data-xi="${xi}" class="ivi" value="${esc(iv.r)}"><span class="mu">걷기</span><input data-iv="z" data-xi="${xi}" class="ivi" value="${esc(iv.z)}"><button type="button" class="btn sm" data-w231="sgmk" data-xi="${xi}">만들기</button></div>`;
+  h+=`<div class="row231"><span class="mu">인터벌 만들기</span><span class="mu">러닝</span><input data-iv="r" data-xi="${xi}" class="ivi" value="${esc(iv.r)}"><span class="mu">걷기</span><input data-iv="z" data-xi="${xi}" class="ivi" value="${esc(iv.z)}"><span class="mu">×</span><input data-iv="n" data-xi="${xi}" class="ivi" inputmode="numeric" value="${iv.n}"><span class="c231${iv.e==='z'?'':' on'}" data-w231="sgend" data-xi="${xi}" data-k="r">러닝으로 끝</span><span class="c231${iv.e==='z'?' on':''}" data-w231="sgend" data-xi="${xi}" data-k="z">걷기로 끝</span><button type="button" class="btn sm" data-w231="sgmk" data-xi="${xi}">만들기</button></div>
+    <div class="row231"><span class="mu">시간 제각각</span><input data-iv="l" data-xi="${xi}" class="ivi" style="flex:1;min-width:0;width:auto" placeholder="1:30 2:00 ×8 1:30  (러닝·걷기 번갈아, ×8은 앞 묶음 8번)" value="${esc(iv.l||'')}"><button type="button" class="btn sm" data-w231="sgls" data-xi="${xi}">만들기</button></div>
+    <div class="row231"><span class="c231" data-w231="sgone" data-xi="${xi}">＋ 러닝 한 번 더</span><span class="mu">마지막 걷기·러닝 시간 그대로 이어붙여요 · 구간 시간은 줄마다 눌러서 고쳐요</span></div>`;
   if(S.paste===xi)h+=`<div class="pop231"><div class="mu">한 줄 = 한 구간 · 시간 거리 페이스 (심박은 선택) — 예: <code>4:00 0.85 4'42" 150</code>. 첫 줄은 웜업, 끝 줄은 쿨다운으로, 가운데는 느리면 걷기로 짐작해요(눌러서 바꾸기).</div><textarea id="wk231paste" rows="5" placeholder="5:00 0.40 12'30&#10;3:00 0.46 6'31"></textarea><div class="row231" style="justify-content:flex-end"><button type="button" class="btn sm" data-w231="sgpok" data-xi="${xi}">구간으로 넣기</button></div></div>`;
   const wt=x.wt||{};
   if(S.wtx===xi||x.wt)h+=`<div class="row231"><span class="mu">⌚ 워치 전체</span><input data-wt="km" data-xi="${xi}" class="ivi" inputmode="decimal" placeholder="거리km" value="${wt.km||''}"><input data-wt="pc" data-xi="${xi}" class="ivi" placeholder="평균 페이스" value="${wt.pc?fmtP(wt.pc):''}"><input data-wt="hr" data-xi="${xi}" class="ivi" inputmode="numeric" placeholder="평균 심박" value="${wt.hr||''}"><input data-wt="cad" data-xi="${xi}" class="ivi" inputmode="numeric" placeholder="케이던스" value="${wt.cad||''}"></div>`;
@@ -415,8 +422,14 @@ function cmd(b){
   else if(c==='sgrm'){if(x){x.seg.splice(+b.dataset.i,1);syncSeg(x)}}
   else if(c==='sgadd'){if(x){const t=b.dataset.k;x.seg.push(segNew(t));syncSeg(x)}}
   else if(c==='sgmk'){if(x){const iv=S.iv||{n:6,r:'4:00',z:'2:00'},n=Math.max(1,Math.min(30,Math.round(+iv.n)||1)),dr=parseT(iv.r)||180,dz=parseT(iv.z)||90;
-      for(let i=0;i<n;i++){x.seg.push(segNew('r',dr));if(i<n-1&&dz)x.seg.push(segNew('k',dz))}
+      for(let i=0;i<n;i++){x.seg.push(segNew('r',dr));if((i<n-1||iv.e==='z')&&dz)x.seg.push(segNew('k',dz))}
       syncSeg(x)}}
+  else if(c==='sgend'){S.iv=S.iv||{n:6,r:'4:00',z:'2:00'};S.iv.e=b.dataset.k==='z'?'z':'r'}
+  else if(c==='sgls'){if(x){const L=parseIvList(((S.iv||{}).l)||'');if(!L.length){toast('시간을 적어 주세요 · 예: 1:30 2:00 ×8 1:30')}else{L.forEach((d,i)=>x.seg.push(segNew(i%2?'k':'r',d)));syncSeg(x);toast(`🏃 ${L.length}구간을 만들었어요 · 줄마다 눌러서 고칠 수 있어요`)}}}
+  else if(c==='sgone'){if(x){const sg=x.seg,lr=[...sg].reverse().find(g=>g.t==='r'),lk=[...sg].reverse().find(g=>g.t==='k'),iv=S.iv||{};
+      const dr=(lr&&lr.d)||parseT(iv.r)||180,dz=(lk&&lk.d)||parseT(iv.z)||90,last=sg[sg.length-1];
+      if(last&&last.t==='r')sg.push(segNew('k',dz));else if(last&&last.t==='c'){}
+      const ci=sg.length&&sg[sg.length-1].t==='c'?sg.length-1:sg.length;sg.splice(ci,0,segNew('r',dr));syncSeg(x)}}
   else if(c==='sgpaste'){S.paste=S.paste===xi?null:xi}
   else if(c==='sgpok'){const L=parseLaps(($('wk231paste')||{}).value);if(L.length&&x){x.seg=L;syncSeg(x);S.paste=null;toast('📋 '+L.length+'구간을 넣었어요 · 종류는 눌러서 바꿀 수 있어요')}else toast('읽을 수 있는 줄이 없어요 · 시간 거리 페이스 순서로 적어 주세요')}
   else if(c==='sgwt'){S.wtx=S.wtx===xi?null:xi}
