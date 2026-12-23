@@ -1521,7 +1521,7 @@ function renderMore(){
 /* ================= 편집 ================= */
 const EDIT_TABS=[['screen','테마·화면'],['actions','행동'],['courage','⚡ 용기'],['jars','유리병·구슬'],['dailies','일퀘'],['watches','방치 경보'],['areas','컨디션 영역'],['road','여정·레벨 보상'],['shop','상점'],['food','식사·몸무게'],['avatar','아바타'],['rules','규칙·주간']];
 function selectHTML(id,data,opts,sel){return `<select id="${id}" ${data}>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(sel??'')?'selected':''}>${esc(l)}</option>`).join('')}</select>`}
-function listOf(col){if(col.startsWith('jt:')){const j=C.jars.find(x=>x.id===col.slice(3));return j?j.types:null}return C[col]}
+function listOfEdit(col){if(col.startsWith('jt:')){const j=C.jars.find(x=>x.id===col.slice(3));return j?j.types:null}return C[col]}
 function table(col,cols,list,{delOk=()=>true}={}){
   const tpl=cols.map(c=>c.w+'fr').join(' ')+' 26px';
   const head=`<div class="erow head" style="grid-template-columns:${tpl}">${cols.map(c=>`<span>${c.label}</span>`).join('')}<span></span></div>`;
@@ -1866,7 +1866,7 @@ document.addEventListener('click',e=>{
   if(d.deljar){const id=d.deljar;C.jars=C.jars.filter(j=>j.id!==id);delete P.marbles[id];[...C.actions,...C.courage,...C.courageSizes].forEach(x=>{if(x.marble&&x.marble.split(':')[0]===id)x.marble=''});ui.confirm=null;save('config');save('progress');render();toast('병을 지웠어요');return}
   if(d.wdel){const day=DAYS[d.wdel];if(!day)return;const w=day.entries.find(x=>x.kind==='weigh');commit(()=>{if(w)unapplyEntry(day,w);day.weight=null},[d.wdel]);toast('지웠어요');return}
   if(d.del){
-    const col=d.del,id=d.id,list=listOf(col);if(!list)return;
+    const col=d.del,id=d.id,list=listOfEdit(col);if(!list)return;
     if(col==='areas'&&C.areas.length<=1)return;
     if(col.startsWith('jt:')){const j=C.jars.find(x=>x.id===col.slice(3));if(j.types.length<=1)return;j.types=j.types.filter(x=>x.id!==id);const fb=j.types[0].id;P.marbles[j.id]=marblesOf(j.id).map(t=>t===id?fb:t);relinkAll((jj,t)=>jj===j.id&&t===id?[jj,fb]:null);save('config');save('progress');render();toast('구슬 종류를 지웠어요. 그 구슬은 첫 종류로 바뀌어요');return}
     C[col]=C[col].filter(x=>x.id!==id);
@@ -1923,7 +1923,7 @@ document.addEventListener('change',async e=>{
     catch(err){toast('습관 퀘스트 백업 파일이 아니에요')}
     t.value='';return}
   if(d.col){
-    const list=listOf(d.col),it=list&&list.find(x=>x.id===d.id);if(!it)return;
+    const list=listOfEdit(d.col),it=list&&list.find(x=>x.id===d.id);if(!it)return;
     let v=t.value;
     if(d.t==='num'||d.t==='abs'){
       if(v===''&&d.col==='shop'&&d.f==='price'){it.price=null;save('config');t.blur();render();return}
