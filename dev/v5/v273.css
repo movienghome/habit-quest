@@ -1,0 +1,4 @@
+.pop273{position:fixed;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:6px}
+.pop273 .pr119{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pop273 .pc119{display:flex;gap:6px;flex-wrap:wrap}
+.pop273 .ed273{align-self:flex-end;font-size:12px}

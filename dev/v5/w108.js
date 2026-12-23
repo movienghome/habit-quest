@@ -18,7 +18,7 @@ quitAsk62=(function(prev){return function(){const r=prev.apply(this,arguments);t
   if(!RUN||RUN.kind!=='routine'||RUN.log.some(x=>!x.skip))return r;
   const rt=(C.routines||[]).find(x=>x.id===RUN.id);if(!rtSkipOk108(rt))return r;
   const q=document.querySelector('#hunt .q62 [data-q62="quit"]');if(!q||q.parentNode.querySelector('[data-sk108]'))return r;
-  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.dataset.sk108=rtT(rt).id;b.textContent='⏭ 오늘은 건너뛰기 (다음 차례로)';
+  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.dataset.sk108=rtT(rt).id;b.textContent='⏭ 오늘 건너뛰기';
   q.parentNode.insertBefore(b,q)}catch(e){console.error(e)}return r}})(quitAsk62);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sk108]');if(!b)return;e.preventDefault();e.stopPropagation();
   const t=TASKS[b.dataset.sk108];if(!t)return;

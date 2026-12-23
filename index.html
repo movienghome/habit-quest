@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.235</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.236</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-23-v13235a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-23-v13236a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4443,6 +4443,11 @@ details.bn240 table.t240 input:disabled{opacity:.45}
 
 .dup271{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 4px 44px}
 .tag271{font-size:11px;border-radius:6px;padding:2px 6px;background:#fde68a;color:#78350f}
+
+.pop273{position:fixed;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:6px}
+.pop273 .pr119{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pop273 .pc119{display:flex;gap:6px;flex-wrap:wrap}
+.pop273 .ed273{align-self:flex-end;font-size:12px}
 </style>
 
 <header class="hud" id="hud">
@@ -17620,9 +17625,7 @@ dndEnd=(function(prev){return function(x,y){
     const id=b.dataset.ch105,h=(C.careHist105||[]).find(x=>x.id===id),t=TASKS[id];if(!h||!t){toast('이미 바뀌었어요');return}
     const k=sheetCtx&&sheetCtx.c76;setCare76(t,false);t.rep=h.rep;t.due=h.due;if(h.time)t.time=h.time;saveTask(t);C.careHist105=C.careHist105.filter(x=>x.id!==id);save('config');render();
     toast(`'${t.title}'을 관리에서 빼고 원래 반복(${t.rep?repLabel(t.rep):'없음'})으로 돌렸어요`);careSheet76(k)},true);
-  // 루틴 카드: 오늘 차례면 '⏭ 오늘은 건너뛰기' (폰엔 우클릭이 없어서 눈에 보이는 단추)
-  (function(prev){rtCard61=function(r){let h=prev.apply(this,arguments);try{const t=rtT(r),td=dateKey();
-    if(t&&t.due&&t.due<=td&&!(t.skip61||[]).includes(td)){const btn=`<button type="button" class="chipbtn" data-sk105="${t.id}">⏭ 오늘은 건너뛰기</button>`;let i=h.indexOf('<span class="tiny muted">다음:');if(i<0)i=h.indexOf('data-x60task="'+t.id+'"');if(i>=0){if(h[i]!=='<')i=h.lastIndexOf('<button',i);h=h.slice(0,i)+btn+h.slice(i)}}}catch(x){}return h}})(rtCard61);
+  // (v13.236) 루틴 카드의 📅 언제 줄 '⏭ 오늘은 건너뛰기' 단추는 없앰 — 머리줄 `⏭ 오늘 건너뛰기`(w108)와 같은 단추가 한 카드에 둘이던 것. 아래 클릭 처리는 옛 단추용으로 남김.
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sk105]');if(!b)return;e.preventDefault();e.stopPropagation();
     const t=TASKS[b.dataset.sk105];if(!t)return;closeSheet();skipToday61(t)},true);
 })();
@@ -17899,7 +17902,7 @@ quitAsk62=(function(prev){return function(){const r=prev.apply(this,arguments);t
   if(!RUN||RUN.kind!=='routine'||RUN.log.some(x=>!x.skip))return r;
   const rt=(C.routines||[]).find(x=>x.id===RUN.id);if(!rtSkipOk108(rt))return r;
   const q=document.querySelector('#hunt .q62 [data-q62="quit"]');if(!q||q.parentNode.querySelector('[data-sk108]'))return r;
-  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.dataset.sk108=rtT(rt).id;b.textContent='⏭ 오늘은 건너뛰기 (다음 차례로)';
+  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.dataset.sk108=rtT(rt).id;b.textContent='⏭ 오늘 건너뛰기';
   q.parentNode.insertBefore(b,q)}catch(e){console.error(e)}return r}})(quitAsk62);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sk108]');if(!b)return;e.preventDefault();e.stopPropagation();
   const t=TASKS[b.dataset.sk108];if(!t)return;
@@ -31354,6 +31357,27 @@ const role=e=>String(e.kind||'')+'_'+String(e.aid||e.jar||e.tid||e.name||'').rep
   try{return _c.apply(this,arguments)}finally{CTX=prev}}}
 window.pCtx272=()=>CTX;
 })();
+
+/* ================= v13.236 (w273): 루틴 입구 통일 R4 (사용자 12/23 시안 승인 '둘 다') =================
+   ① 건너뛰기: 루틴 카드엔 머리줄 `⏭ 오늘 건너뛰기`(w108) 하나만(w105의 📅 언제 줄 단추 삭제) · 실행 화면 '그만' 창 단추 이름도 같은 `⏭ 오늘 건너뛰기`(w108 직접). 동작은 모두 skipToday61 그대로.
+   ② 프리셋 고르기: 목록 줄 `⏱ 🌿 일반 · 3단계 ▾`(data-pc117)가 큰 시트(`pickSheet117`) 대신, 카드·체크 창·실행 화면과 같은 칩 줄(`barRow119` · `data-pk117`)을 줄 아래 작은 팝오버(`.pop273`)로. 고르면 닫힘.
+      `pickSheet117`를 다시 선언(마지막 선언이 이김) — 다른 곳에서 부르는 길도 같이 바뀜. 시험 t363. */
+var POP273=null,T273=0;
+function close273(){if(POP273){POP273.remove();POP273=null}}
+pickSheet117=function(rid,d){
+  const r=(C.routines||[]).find(x=>x.id===rid);if(!r)return;close273();
+  const btn=document.querySelector(`[data-pc117="${rid}|${d}"]`);
+  const p=document.createElement('div');p.className='pop273';p.setAttribute('role','group');p.setAttribute('aria-label','루틴 상황');
+  p.innerHTML=barRow119(r,d,lbl117(d))+`<button type="button" class="chipbtn ed273" data-ed117="${esc(r.id)}" aria-label="프리셋 편집·추가">✎ 편집</button>`;
+  document.body.appendChild(p);POP273=p;T273=Date.now();
+  const vw=innerWidth,vh=innerHeight,w=Math.min(p.offsetWidth||320,vw-16),h=p.offsetHeight;
+  let x=8,y=vh/2;
+  if(btn){const b=btn.getBoundingClientRect();x=Math.max(8,Math.min(b.left,vw-w-8));y=b.bottom+6;if(y+h>vh-70)y=Math.max(8,b.top-h-6)}
+  p.style.left=x+'px';p.style.top=y+'px';p.style.maxWidth=(vw-16)+'px'};
+addEventListener('click',e=>{if(!POP273)return;if(e.target.closest('[data-pk117],[data-ed117]')){setTimeout(close273,0);return}
+  if(!e.target.closest('.pop273')&&!e.target.closest('[data-pc117]'))close273()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')close273()});
+addEventListener('scroll',e=>{if(Date.now()-T273>500)close273()},true);
 
 route();boot();
 </script>

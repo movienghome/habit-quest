@@ -139,8 +139,8 @@ def run_care(pg,W):
     closeS=J(pg,"closeSheet()")
     # 루틴 카드 건너뛰기 단추
     J(pg,"openRt61(window.__r)");pg.wait_for_timeout(400)
-    ok(J(pg,"!!document.querySelector('[data-sk105]')"),f'[{W}] 루틴 카드에 ⏭ 오늘은 건너뛰기')
-    J(pg,"document.querySelector('[data-sk105]').click()");pg.wait_for_timeout(400)
+    ok(J(pg,"!!document.querySelector('[data-sk108]')") and not J(pg,"!!document.querySelector('[data-sk105]')"),f'[{W}] 루틴 카드에 ⏭ 오늘 건너뛰기 하나(📅 언제 줄엔 없음)')
+    J(pg,"document.querySelector('[data-sk108]').click()");pg.wait_for_timeout(400)
     ok(J(pg,"(()=>{const t=TASKS[window.__h];return (t.skip61||[]).includes(dateKey())&&t.due>dateKey()})()"),f'[{W}] 건너뜀 → due 다음 날로',J(pg,"TASKS[window.__h].due"))
     notoast(pg)
 
