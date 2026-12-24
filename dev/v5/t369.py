@@ -17,13 +17,15 @@ for W,Hh in((390,844),(1400,900)):
     J(pg,"()=>{location.hash='#home';scrollTo(0,0)}");pg.wait_for_timeout(700);closepops(pg)
     # B1
     r=J(pg,"()=>{const m=document.querySelector('#battleBox .minions');return [m?getComputedStyle(m).display:'-',document.getElementById('btLbl').textContent]}")
-    ok(r[0]=='none' and r[1].endswith('▾'),f'[{W}] B1 쫄따구 줄 기본 접힘',r)
+    ok(r[0]=='none' and r[1].endswith('▸ 펼치기'),f'[{W}] B1 쫄따구 줄 기본 접힘',r)
     pg.click('#btLbl');pg.wait_for_timeout(200)
     r2=J(pg,"()=>[getComputedStyle(document.querySelector('#battleBox .minions')).display,localStorage.getItem('hq-mo277')]")
     ok(r2[0]!='none' and r2[1]=='1',f'[{W}] B1 머리 누르면 펼침·기억',r2)
     J(pg,"()=>render()");pg.wait_for_timeout(200)
     ok(J(pg,"()=>getComputedStyle(document.querySelector('#battleBox .minions')).display")!='none',f'[{W}] B1 다시 그려도 펼친 채')
     pg.click('#btLbl');pg.wait_for_timeout(200)
+    r=J(pg,"()=>{const l=document.getElementById('btLbl');return [Math.round(l.getBoundingClientRect().height),document.documentElement.scrollWidth]}")
+    ok(r[0]<=26 and r[1]<=W,f'[{W}] B1 머리 글자 한 줄·가로 안 넘침',r)
     # B2
     if J(pg,"()=>!!document.querySelector('.hblock.tw184')"):
       ok(J(pg,H,'dopa')<80,f'[{W}] B2 지금 어때? 기본은 탭 줄만',J(pg,H,'dopa'))
@@ -57,7 +59,7 @@ for W,Hh in((390,844),(1400,900)):
     J(pg,"()=>{location.hash='#log'}");pg.wait_for_timeout(700)
     ok(J(pg,"()=>!!document.querySelector('#log li.g277')"),f'[{W}] B6 기록하기 오늘 한 일도 묶임')
     # 모든 스킨 같은 배치
-    if W<500:
+    if True:   # v13.244: PC도 13개 스킨 같은 접힘
       J(pg,"()=>{location.hash='#home'}");pg.wait_for_timeout(600)
       hs={}
       for s in J(pg,"()=>SKINS.map(x=>x[0])"):

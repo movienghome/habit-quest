@@ -14,3 +14,4 @@
 #alerts>li.s277{cursor:pointer}
 .s277b{all:unset;box-sizing:border-box;display:block;width:100%;min-width:0;cursor:pointer;line-height:1.45}
 .s277b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#btLbl .a277{font-size:11px;color:var(--muted)}

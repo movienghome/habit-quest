@@ -1,6 +1,6 @@
 /* ================= v13.243 (w277): 홈 공간 줄이기 — 전반 검토 B1·B2·B3·B6·C1 (사용자 12/24 '홈 공간부터') =================
    표시만 바꿈(점수·기록·설정 키 그대로). 모든 스킨 같은 배치(스킨 선택자 없음).
-   · B1 전투 카드: 쫄따구 줄(.minions, 📖 도감 포함)은 기본 접힘 — 머리 `쫄따구 n마리 남음 ▾`(#btLbl)를 눌러 펼침(기기별 localStorage `hq-mo277`).
+   · B1 전투 카드: 쫄따구 줄(.minions, 📖 도감 포함)은 기본 접힘 — 머리 `쫄따구 n마리 남음 ▸ 펼치기`(#btLbl)를 눌러 펼침(기기별 localStorage `hq-mo277`).
         보스 대사(.say62)는 한 줄로.
    · B2 '지금 어때? · 하면 좋은 것'(w184 탭 묶음 .tw184): 앱을 열면 탭 줄만 — 탭을 누르면 펼침, 펼친 탭을 다시 누르면 접힘(이 화면 동안만 기억).
    · B3 📌 빠른 기록: 고정한 카드가 없으면 설명 문단을 숨기고 제목 옆 ⓘ로(누르면 설명 보였다 숨김).
@@ -15,7 +15,7 @@ function b1(){const h=document.querySelector('.hblock[data-hid="battle"]');if(!h
   const o=mo();h.classList.toggle('mo277',o);
   const l=document.getElementById('btLbl');if(!l)return;
   let a=l.querySelector('.a277');if(!a){l.insertAdjacentHTML('beforeend',' <span class="a277" aria-hidden="true"></span>');a=l.querySelector('.a277')}
-  a.textContent=o?'▴':'▾';l.setAttribute('role','button');l.tabIndex=0;l.setAttribute('aria-expanded',String(o));l.title=o?'쫄따구 줄 접기':'쫄따구 줄 펼치기'}
+  a.textContent=o?'▾ 접기':'▸ 펼치기';/* v13.244: 옆 카드 접기 ⌄와 헷갈리지 않게 다른 묶음 줄처럼 글자로 */l.setAttribute('role','button');l.tabIndex=0;l.setAttribute('aria-expanded',String(o));l.title=o?'쫄따구 줄 접기':'쫄따구 줄 펼치기'}
 function b2(){document.querySelectorAll('.hblock.tw184').forEach(h=>h.classList.toggle('c277',!dOpen))}
 function b3(){const h=document.querySelector('.hblock[data-hid="pin141"]');if(!h)return;const p=document.getElementById('pin141');
   const empty=!!p&&!p.querySelector('[data-act],button,.tile,.pin141t')&&!!p.querySelector('.tiny.muted');
