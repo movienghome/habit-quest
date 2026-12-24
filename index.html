@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.244</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.245</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-25-v13244a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-25-v13245a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4575,6 +4575,36 @@ body.cal62 #calPane .calbar2 .deck127b{min-height:0;height:30px;align-self:cente
 .s277b{all:unset;box-sizing:border-box;display:block;width:100%;min-width:0;cursor:pointer;line-height:1.45}
 .s277b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #btLbl .a277{font-size:11px;color:var(--muted)}
+
+/* v13.245 (w278): 기록하기 카드 영역 A안 — 한 줄 행(폰 1열·PC 2열) + 머리 정리. 모든 스킨 같은 배치, 색은 변수만 */
+:root{--h196:auto}
+:is(#actGroups,#braveActs).t96 .acts,#braveActs.t96{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))!important;gap:6px!important}
+:is(#actGroups,#braveActs).t96 .act{height:auto!important;min-height:52px;overflow:visible;padding:7px 12px!important;border-radius:14px;
+  grid-template-columns:32px minmax(0,1fr) auto auto!important;grid-template-rows:auto auto!important;grid-template-areas:"c n a p" "c s m m"!important;gap:0 11px!important;align-content:center!important;align-items:center}
+:is(#actGroups,#braveActs).t96 .act .chk{width:30px!important;height:30px!important;min-width:30px;border-radius:10px;grid-row:1/3;align-self:center}
+:is(#actGroups,#braveActs).t96 .act .n{font-size:15.5px;font-weight:600;line-height:1.25;-webkit-line-clamp:2}
+:is(#actGroups,#braveActs).t96 .act .mxs{margin-top:2px;gap:9px;font-size:12.5px;overflow:visible;flex-wrap:wrap;white-space:normal;align-self:center}
+:is(#actGroups,#braveActs).t96 .act .mxs>.rh,:is(#actGroups,#braveActs).t96 .act .mxs>.g96.rh{border:0!important;background:none!important;padding:0!important;color:var(--muted)}
+:is(#actGroups,#braveActs).t96 .act .ar186{margin:0;justify-self:end}
+:is(#actGroups,#braveActs).t96 .act .pinb{opacity:.55}
+:is(#actGroups,#braveActs).t96 .act .meta,:is(#actGroups,#braveActs).t96 .act:has(.why96) .meta{display:flex!important;grid-area:m!important;justify-self:end!important;align-self:center!important;align-items:center;gap:6px}
+:is(#actGroups,#braveActs).t96 .act .meta>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;align-self:auto!important}
+:is(#actGroups,#braveActs).t96 .act:hover{border-color:var(--accent);box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 10%,transparent)}
+:is(#actGroups,#braveActs).t96 .act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 머리: 탭 한 줄(가로 밀기) + ⚙ 보기 */
+#actTools.tb278{display:block!important}
+.tr278{display:flex;align-items:center;gap:8px;min-width:0}
+.sg278{flex:1 1 auto;min-width:0;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px;background:none!important;border:0!important;padding:0!important}
+.sg278::-webkit-scrollbar{display:none}
+.sg278 button{flex:none;white-space:nowrap;border-radius:15px!important;border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--ink)!important;padding:6px 12px!important;writing-mode:horizontal-tb}
+.sg278 button[aria-pressed="true"]{background:var(--accent)!important;color:var(--panel)!important;border-color:var(--accent)!important;font-weight:700}
+.sg278 button small{opacity:.75;margin-left:2px}
+.mo278{position:relative;flex:none}
+.mo278>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:15px;padding:6px 12px;font-size:13px;font-weight:600;background:var(--panel);white-space:nowrap}
+.mo278>summary::-webkit-details-marker{display:none}
+.mo278[open]>summary{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.mp278{position:absolute;right:0;top:40px;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 22px color-mix(in srgb,var(--ink) 16%,transparent);padding:10px;display:flex;flex-direction:column;gap:8px;width:min(280px,80vw)}
+.mp278>*{margin:0!important}.mp278 select{width:100%}
 </style>
 
 <header class="hud" id="hud">
@@ -31047,6 +31077,32 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
 },true);
 addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.id==='btLbl'){e.preventDefault();e.target.click()}});
 deco277();
+})();
+
+/* ================= v13.245 (w278): 기록하기 카드 영역 A안 — 한 줄 행 + 머리 정리 (사용자 12/25 '와이 A로 적용') =================
+   표시만 바꿈(점수·기록·설정 키 그대로). 모든 스킨 같은 배치(스킨 선택자 없음). 폰·PC 같은 비중 — 폰 1열, PC 2열(CSS v278.css).
+   · 머리(#actTools): 탭 줄 한 줄(가로 밀기) + 오른쪽 `⚙ 보기 ▾`(묶기·정렬·☰ 목록/▦ 타일·↕ 옮기기·도파민 전용 안내를 한곳에). 편집 화면 w235 `tool235`와 같은 모양.
+   · PC: `/` 키를 누르면 카드 찾기(w142 🔍)가 열리고 입력칸에 커서(입력 중·창 열림·수정키 땐 무시). */
+(function(){
+function bar278(){
+  const tl=document.getElementById('actTools');if(!tl||tl.querySelector('.tr278'))return;
+  const seg=tl.querySelector(':scope > .seg3');if(!seg)return;
+  const row=document.createElement('div');row.className='tr278';
+  const more=document.createElement('details');more.className='mo278';
+  more.innerHTML='<summary class="sm278" title="묶기·정렬·보기 방식" aria-label="보기 설정">⚙ 보기 ▾</summary><div class="mp278"></div>';
+  const mp=more.querySelector('.mp278');
+  [...tl.children].forEach(c=>{if(c===seg)return;mp.appendChild(c)});
+  seg.classList.add('sg278');row.appendChild(seg);row.appendChild(more);tl.appendChild(row);tl.classList.add('tb278');
+  const on=seg.querySelector('[aria-pressed="true"]');if(on&&seg.scrollWidth>seg.clientWidth)try{seg.scrollLeft=Math.max(0,on.offsetLeft-seg.clientWidth/2+on.offsetWidth/2)}catch(x){}}
+renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{bar278()}catch(e){console.error(e)}return r}})(renderLog);
+document.addEventListener('click',e=>{const o=document.querySelector('.mo278[open]');if(o&&!o.contains(e.target))o.removeAttribute('open')});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;
+  if((location.hash||'').replace('#','')!=='log')return;
+  if([...document.querySelectorAll('[data-sheet],.sheet.on,#pk61,#m61')].some(x=>x.offsetParent))return;
+  const b=document.getElementById('aq142b'),i=document.getElementById('aq141i');if(!b||!b.offsetParent)return;
+  e.preventDefault();if(!ui.aqOpen142)b.click();setTimeout(()=>{const q=document.getElementById('aq141i');q&&q.focus()},0)});
 })();
 
 route();boot();
