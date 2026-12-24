@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.240</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.241</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-24-v13240a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-24-v13241a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -3889,8 +3889,7 @@ div.st65b{cursor:default}
 div.st65b:hover{background:var(--panel)}
 #sheetC textarea#s199{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel);color:var(--ink)}
 
-/* v13.82 (w200): 더보기의 '✅ 틱틱에서 가져오기' 칸 숨김 */
-.panel:has(>#ttBox){display:none!important}
+/* v13.82 (w200): 더보기의 '✅ 틱틱에서 가져오기' 칸 숨김 — v13.241에서 칸·코드째 지워 규칙도 없앰 */
 
 /* v13.83 (v201.css): 기록하기 — 영역 제목 오른쪽 작은 ＋ · 입력 줄은 영역 맨 위 · 용기 카드 줄 없앰 */
 #actGroups .add141f:not(.open142){display:none}
@@ -4527,6 +4526,30 @@ details.bn240 table.t240 input:disabled{opacity:.45}
   .qw61c{height:34px}
 }
 @media (min-width:900px){.etable.t274,.vtable.t274{max-width:860px}.kv.kv274{max-width:680px}}
+
+/* v13.241 (w276): 전반 검토 A 묶음 — 화면 오류 바로잡기(설계 그대로) */
+/* A1 구름 인디고 폰 캘린더: 보기 단추(일·2일·3일·주·월·목록·⋯) 줄에 ⚲·▣·🧽·⋯ 설정이 한 줄로 들어가게 —
+   보기 묶음이 남는 폭만 쓰고(줄이 넘치면 먼저 이 묶음이 줄어듦) 아이콘 단추는 30px */
+:root[data-skin="cloud"] body.cal62 .calbar2{gap:4px}
+:root[data-skin="cloud"] body.cal62 #calModes{flex:1 1 150px;min-width:0}
+:root[data-skin="cloud"] body.cal62 #calModes button{flex:1 1 0;min-width:0;padding:6px 3px;white-space:nowrap}
+:root[data-skin="cloud"] body.cal62 #calFilterBtn,:root[data-skin="cloud"] body.cal62 #calTrayBtn,:root[data-skin="cloud"] body.cal62 .deck127b,:root[data-skin="cloud"] body.cal62 #cal62m{flex:0 0 30px;width:30px;min-width:30px;padding:0;justify-content:center}
+/* A2 돌아보기 → 전투 기록 거르기 단추: 폭이 모자라면 글자가 한 자씩 꺾이던 것 → 한 줄, 넘치면 가로로 밀기 */
+.seg3:has(>[data-x58bk]){display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg3:has(>[data-x58bk])::-webkit-scrollbar{display:none}
+.seg3>[data-x58bk]{flex:0 0 auto;white-space:nowrap}
+/* A3 몸무게 추세 '🎯 정하기'(목표 없음)가 숫자용 큰 글씨로 뜨던 것 */
+.wg192.wg276e{font-size:14px;font-weight:700}
+/* A4 상점 정렬 단추: 브라우저 기본 단추 → 다른 화면과 같은 알약 묶음(.seg3 모양) */
+.seg:has(>[data-shop71]){display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.seg>[data-shop71]{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.seg>[data-shop71][aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+/* A7 손가락으로 누르는 기기에서 작은 단추의 누르는 영역만 넓히기(보이는 크기는 그대로) */
+@media (pointer:coarse){
+  .lfb59,.linkbtn,.ptitle a.small,.c76h.f106{position:relative}
+  .lfb59::after,.c76h.f106::after{content:'';position:absolute;inset:-12px -10px}
+  .linkbtn::after,.ptitle a.small::after{content:'';position:absolute;inset:-8px -2px}
+}
 </style>
 
 <header class="hud" id="hud">
@@ -4674,7 +4697,6 @@ details.bn240 table.t240 input:disabled{opacity:.45}
   <section class="view" data-view="more" hidden>
     <div class="moregrid" id="moreGrid"></div>
     <div class="row"><button class="btn ghost sm" data-goedit="screen">테마·메뉴·홈 화면 바꾸기</button><button class="btn ghost sm" id="tourAgain2">처음 안내 보기</button></div>
-    <div class="panel"><div class="ptitle"><h2>✅ 틱틱에서 가져오기</h2></div><div id="ttBox"></div></div>
     <div class="panel"><div class="ptitle"><h2>계정 · 백업</h2></div><p class="help" id="acctHelp"></p><div class="row" id="acctBox"></div><input type="file" id="restoreFile" accept="application/json,.json" hidden></div>
   </section>
 
@@ -5729,7 +5751,6 @@ function applyHome(){
 function renderMore(){
   $('acctHelp').textContent=(ACCOUNT?ACCOUNT+'로 로그인돼 있어요. ':'')+'백업 파일은 이 기기에 JSON으로 저장돼요. 복원하면 지금 기록을 백업 내용으로 바꿔요.';
   if(!$('acctBox').contains(document.activeElement))$('acctBox').innerHTML=acctBoxHTML();
-  if(!$('ttBox').contains(document.activeElement))$('ttBox').innerHTML=importBoxHTML();
 }
 
 /* ================= 편집 ================= */
@@ -7341,71 +7362,6 @@ function listsEditHTML(){
   <div class="seg3">${[['smart','필요할 때만 창'],['always','항상 창 열기']].map(([v,l])=>`<button data-sheetmode="${v}" aria-pressed="${(C.ui.sheet||'smart')===v}">${l}</button>`).join('')}</div>
   <h3 style="margin-top:18px">가챠</h3><div class="kv" style="margin-top:6px"><label>가챠 퀘스트 XP 배수<input data-rule="gacha.mult" type="number" step="0.1" min="1" max="3" value="${C.gacha.mult||1.5}"></label><label>다시 뽑기 기본 골드<input data-rule="gacha.rerollBase" type="number" min="0" value="${C.gacha.rerollBase||20}"></label><label>퀘스트 포기 골드<input data-rule="gacha.giveup" type="number" min="0" value="${C.gacha.giveup||30}"></label></div>`;
 }
-/* ================= v5: 틱틱 가져오기 ================= */
-function parseCSV(text){
-  const rows=[];let row=[],f='',q=false;
-  for(let i=0;i<text.length;i++){const c=text[i];
-    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
-  if(f||row.length){row.push(f);rows.push(row)}return rows;
-}
-function ttLocal(iso,tz){if(!iso)return null;const d=new Date(iso.replace(/\+0000$/,'Z'));if(isNaN(d))return null;
-  const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz||'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);const g=k=>(p.find(x=>x.type===k)||{}).value;
-  return{date:`${g('year')}-${g('month')}-${g('day')}`,time:`${g('hour')==='24'?'00':g('hour')}:${g('minute')}`,ms:d.getTime()}}
-const LIST_AREA=[[/expense|💳|가계|돈|지출/i,'money'],[/atelier|project|focus|푸가|작업|시나리오|cinematheque|screening|upcoming|archive|on screen/i,'make'],[/book|music|podcast|youtube|exhibition|stroke|note/i,'mind'],[/limen|운동|health/i,'body']];
-function ttAnalyze(text){
-  const all=parseCSV(text.replace(/^﻿/,''));const hi=all.findIndex(r=>r[0]==='Folder Name');if(hi<0)throw new Error('틱틱 백업 CSV가 아니에요');
-  const H=all[hi],rows=all.slice(hi+1).filter(r=>r.length>=H.length-2).map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]||''])));
-  const hist={};rows.forEach(r=>{if(r.Status==='2'){const k=r.Title.trim();const c=(r['Completed Time']||'').slice(0,10);const o=hist[k]=hist[k]||{n:0,last:''};o.n++;if(c>o.last)o.last=c}});
-  const lists={};rows.forEach(r=>{const k=r['List Name']||'Inbox';const o=lists[k]=lists[k]||{name:k,folder:r['Folder Name']||'',open:0,all:0};o.all++;if(r.Status==='0')o.open++});
-  const open=rows.filter(r=>r.Status==='0');
-  return{rows,open,lists:Object.values(lists).sort((a,b)=>b.open-a.open),hist,done:rows.filter(r=>r.Status==='2').length};
-}
-function ttConvert(A,pickLists){
-  const have=new Set(Object.values(TASKS).map(t=>t.ttid).filter(Boolean));
-  const byId={};A.rows.forEach(r=>byId[r.taskId]=r);
-  const listMap={};const out=[];
-  const ensureList=(name,folder)=>{if(name==='Inbox'||!name)return 'inbox';if(listMap[name])return listMap[name];
-    let l=C.lists.find(x=>x.name===name)||(lnorm(name)?C.lists.find(x=>lnorm(x.name)===lnorm(name)):null);if(!l){const area=(LIST_AREA.find(([re])=>re.test(name+' '+folder))||[0,'life'])[1];l={id:'l'+uid(),name,folder:folder||'',area};C.lists.push(l)}
-    return listMap[name]=l.id};
-  const subsFrom=(content,kind)=>{const subs=[];let note=[];String(content||'').split('\n').forEach(line=>{let m=line.match(/^\s*[-*]\s\[( |x|X)\]\s?(.*)$/);if(m){if(m[2].trim())subs.push({t:m[2].trim(),done:m[1]!==' '});return}
-      m=line.match(/^\s*([▫▪])(.*)$/);if(m&&kind==='CHECKLIST'){if(m[2].trim())subs.push({t:m[2].trim(),done:m[1]==='▪'});return}note.push(line)});
-    return{subs,note:note.join('\n').replace(/\n{3,}/g,'\n\n').trim()}};
-  A.open.forEach(r=>{
-    if(!pickLists.has(r['List Name']||'Inbox'))return;if(have.has(r.taskId))return;
-    if(r.parentId&&byId[r.parentId]&&byId[r.parentId].Status==='0')return; // 부모 안의 하위 할 일로
-    const tz=r.Timezone||'Asia/Seoul',allDay=r['Is All Day']==='true';const sd=ttLocal(r['Start Date'],tz),dd=ttLocal(r['Due Date'],tz);
-    const{subs,note}=subsFrom(r.Content,r.Kind);
-    A.rows.filter(c=>c.parentId===r.taskId&&c.Status!=='-1').forEach(c=>subs.push({t:c.Title.trim(),done:c.Status==='2'}));
-    const tags=(r.Tags||'').split(',').map(x=>x.trim()).filter(Boolean);
-    const p={title:r.Title.trim()||'(제목 없음)',note,subs,tags,prio:+r.Priority||0,list:ensureList(r['List Name'],r['Folder Name']),ttid:r.taskId,rep:parseRRule(r.Repeat)};
-    if(sd){p.due=sd.date;if(!allDay){p.time=sd.time;if(dd&&dd.ms>sd.ms)p.dur=Math.round((dd.ms-sd.ms)/60000)}}
-    if(tags.some(x=>/중요/.test(x))&&!p.prio)p.prio=3;
-    if(r['Column Name']&&!/^(Not Sectioned|Inbox)$/.test(r['Column Name']))p.sec=r['Column Name'];
-    const h=A.hist[r.Title.trim()];if(h)p.hist=h;
-    if(p.rep&&!p.due)p.due=dateKey();
-    const t=newTask(p);t.created=(r['Created Time']||'').slice(0,10)||dateKey();t.order=+r.Order||Date.now();out.push(t);
-  });
-  return out;
-}
-let ttPending=null;
-function importBoxHTML(){
-  if(!ttPending)return `<p class="help">틱틱 → 설정 → 계정 → 백업 생성으로 받은 <b>CSV 파일</b>을 고르면, 아직 안 끝낸 할 일을 목록·태그·반복·하위 할 일·시간까지 그대로 가져와요. 끝낸 기록은 '틱틱에서 N번 완료'로만 붙어요(XP는 안 줘요). 여러 번 가져와도 같은 할 일은 겹치지 않아요.</p><div class="row"><button class="btn sm" id="ttPick">틱틱 CSV 고르기</button><input type="file" id="ttFile" accept=".csv,text/csv" hidden></div>`;
-  const A=ttPending;
-  return `<div class="imp"><div class="sum"><div class="tile"><span>열린 할 일</span><b class="num">${A.open.length}</b></div><div class="tile"><span>완료 기록</span><b class="num">${A.done}</b></div><div class="tile"><span>목록</span><b class="num">${A.lists.length}</b></div><div class="tile"><span>반복</span><b class="num">${A.open.filter(r=>r.Repeat).length}</b></div></div>
-    <div class="small muted">가져올 목록 (열린 할 일이 있는 것만):</div>
-    <div class="lists">${A.lists.filter(l=>l.open).map(l=>`<label><input type="checkbox" data-ttl="${esc(l.name)}" checked> ${esc(l.folder?l.folder+' / ':'')}${esc(l.name)} <b class="num">${l.open}</b></label>`).join('')}</div>
-    <div class="row"><button class="btn sm" id="ttGo">가져오기</button><button class="btn ghost sm" id="ttCancel">취소</button></div></div>`;
-}
-async function ttImport(){
-  const pick=new Set([...document.querySelectorAll('[data-ttl]:checked')].map(x=>x.dataset.ttl));
-  const ts=ttConvert(ttPending,pick);
-  ts.forEach(t=>{TASKS[t.id]=t});
-  save('config');
-  if(mode==='db'&&window.HQ_READY){try{const api=await window.HQ_READY;if(api.putTasks){await api.putTasks(ts)}else ts.forEach(t=>saveTask(t))}catch(e){console.error(e);ts.forEach(t=>saveTask(t))}}else{ts.forEach(t=>tDirty.add(t.id));save('local')}
-  ttPending=null;renderMore();render();toast(`할 일 ${ts.length}개를 가져왔어요`);
-  if(ts.length){C.ui.tasks.sel='today';location.hash='tasks'}
-}
 /* ================= v5: 알림 (앱이 열려 있을 때) ================= */
 const notified=new Set();
 function checkReminders(){
@@ -7514,9 +7470,6 @@ document.addEventListener('click',e=>{
     Object.values(TASKS).forEach(t=>{if(t.list===id){t.list='inbox';saveTask(t)}});C.lists=C.lists.filter(l=>l.id!==id);save('config');render();return}
   if(d.sheetmode){C.ui.sheet=d.sheetmode;save('config');renderEdit();return}
   // 가져오기
-  if(b.id==='ttPick'){$('ttFile').click();return}
-  if(b.id==='ttGo'){ttImport();return}
-  if(b.id==='ttCancel'){ttPending=null;renderMore();return}
 });
 document.addEventListener('change',async e=>{
   const t=e.target,d=t.dataset;
@@ -7535,7 +7488,6 @@ document.addEventListener('change',async e=>{
   if(d.rt){const r=C.routines.find(x=>x.id===d.rt);if(!r)return;let v=t.value;if(d.f==='xp'||d.f==='gold')v=Math.max(0,parseInt(v)||0);if(d.f==='name'&&!v.trim())return;r[d.f]=v;save('config');t.blur();renderEdit();toast('바꿨어요');return}
   if(d.rs){const r=C.routines.find(x=>x.id===d.rs);if(!r)return;const s=r.steps[+d.i];let v=t.value;if(d.f==='min')v=Math.max(0,parseInt(v)||0);if(d.f==='name'&&!v.trim())return;s[d.f]=v;if(d.f==='aid'&&v&&v!=='@weigh'&&(s.name==='새 단계'||s.name==='첫 단계')){const a=C.actions.find(x=>x.id===v);if(a){s.name=a.name;if(a.dur)s.min=a.dur}}save('config');t.blur();renderEdit();return}
   if(d.ls){const l=C.lists.find(x=>x.id===d.ls);if(!l)return;let v=t.value;if(d.f==='name'&&!v.trim())return;if(d.f==='folder'||d.f==='desc')v=v.trim();if(d.f==='marble'&&!v){delete l.marble}else l[d.f]=v;save('config');t.blur();render();toast('바꿨어요');return}
-  if(t.id==='ttFile'){const f=t.files&&t.files[0];if(!f)return;try{ttPending=ttAnalyze(await f.text());renderMore()}catch(err){console.error(err);toast(err.message||'읽지 못했어요')}t.value='';return}
 });
 document.addEventListener('input',e=>{
   const t=e.target;
@@ -12657,7 +12609,7 @@ function rtDoneGo64(r){
 // 기록하기 화면: 오늘·어제·그저께 + 📅 아무 날 · 지난 날이면 띠
 render=(function(prev){return function(){const x=prev.apply(this,arguments);
   try{const dc=$('dayChips');if(dc&&!dc.querySelector('#off69')){const k=curDay().date,far=ui.off>2;
-      dc.querySelector('.muted.num')?.insertAdjacentHTML('beforebegin',`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(k)):'다른 날'}<input type="date" id="off69" max="${dateKey()}" value="${k}" aria-label="기록할 날짜"></label>`)}
+      dc.querySelector('.muted.num')?.insertAdjacentHTML('beforebegin',`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(k)):'날짜'}<input type="date" id="off69" max="${dateKey()}" value="${k}" aria-label="기록할 날짜"></label>`)}
     if(ui.off>0){const lb=$('lateBar'),lt=$('logTitle'),k=curDay().date,l=d69lbl(k);if(lb)lb.innerHTML=`<div class="latebar">📅 <b>${esc(l)}</b>(${esc(k.slice(5).replace('-','/'))}) 기록을 적는 중이에요. 여기서 누르는 행동·식사·몸무게는 이날로 들어가요. <button class="chipbtn" data-off="0">오늘로</button></div>`;if(lt)lt.textContent=l+' 한 일'}}catch(e){}
   return x}})(render);
 
@@ -12668,7 +12620,7 @@ window.__swNew69=function(){if(document.hidden){location.reload();return}let b=$
 
 /* ---- 7) 안내·기능 지도 ---- */
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
-  ['📅 지난 날 기록','기록하기 → 📅 다른 날 · 행동 창 · 루틴 체크 창 · 스낵바 📅','어제 한 일도 그날로 기록 · 그날 적으면 ✍ 보너스',()=>{location.hash='log'},'어제 날짜 지난 기록 늦게 그저께'],
+  ['📅 지난 날 기록','기록하기 → 📅 날짜 · 행동 창 · 루틴 체크 창 · 스낵바 📅','어제 한 일도 그날로 기록 · 그날 적으면 ✍ 보너스',()=>{location.hash='log'},'어제 날짜 지난 기록 늦게 그저께'],
   ['✍ 그날 기록 보너스','자동','그날 한 걸 그날 적으면 ✨+2 (하루 최대 ✨20) · 나쁜 행동도 솔직하게 적으면',()=>{location.hash='log'},'보너스 그날 기록 미루지']])}})(F67);
 
 /* ---- 8) 빠르게: 한 번 그릴 때 같은 계산을 수백 번 하던 것 줄이기 ----
@@ -20705,7 +20657,7 @@ function dcApply133(){const l=$('log'),p=l&&l.closest('.panel');if(!p)return;con
   let bar=p.querySelector(':scope>.dc133');if(!bar){bar=document.createElement('div');bar.className='dc133 daychips';const h=p.querySelector(':scope>.ptitle');if(h)h.after(bar);else p.prepend(bar)}
   const sig=off+'|'+cur+'|'+td;if(bar.dataset.sig===sig)return;bar.dataset.sig=sig;
   bar.innerHTML=[0,1,2].map(o=>`<button type="button" class="chipbtn" data-off="${o}" aria-pressed="${off===o}">${['오늘','어제','그저께'][o]}</button>`).join('')
-    +`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(cur)):'날짜 고르기'}<input type="date" id="off133" max="${td}" value="${cur}" aria-label="기록 날짜 고르기"></label>`}
+    +`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(cur)):'날짜'}<input type="date" id="off133" max="${td}" value="${cur}" aria-label="기록 날짜 고르기"></label>`}
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{dcApply133()}catch(e){console.error(e)}return r}})(renderLog);
 addEventListener('change',e=>{const i=e.target;if(!i||i.id!=='off133')return;e.stopPropagation();const v=i.value;if(v&&v<=dateKey()){ui.off=Math.max(0,diffDays(dateKey(),v));render()}},true);
 addEventListener('click',e=>{const i=e.target;if(i&&i.id==='off133'){try{i.showPicker&&i.showPicker()}catch(_){}}},true);
@@ -20723,7 +20675,7 @@ card121=(function(prev){return function(){const h=prev.apply(this,arguments);try
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['↔ 할 일 줄 스와이프','홈 → 오늘 칸 또는 할 일 화면의 줄을 왼쪽으로 밀기(폰)','미루기(내일로)·날짜 바꾸기(모레·주말·다음 주·직접)·열기·더 보기 메뉴가 떠요. 관리·루틴은 원래 메뉴',()=>{location.hash='home'},'스와이프 미루기 날짜 변경'],
   ['📌 자주 쓰는 행동 고정','기록하기 → 행동/습관 칸에서 행동 이름 누르기 → 📌 기록하기 맨 위에 고정','샤워·설거지처럼 자주 누르는 행동을 행동 칸 맨 위 📌 칸에 모아 둬요. 같은 메뉴에서 풀어요',()=>{location.hash='log'},'즐겨찾기 고정 상단 자주'],
-  ['📅 오늘 한 일 날짜 고르기','기록하기 → 오늘 한 일 칸 위 [오늘][어제][그저께][📅 날짜 고르기]','위 날짜 줄과 같아요 — 고르면 행동·식사·몸무게가 그 날로 들어가요',()=>{location.hash='log'},'어제 그저께 날짜 선택 늦게 기록'],
+  ['📅 오늘 한 일 날짜 고르기','기록하기 → 오늘 한 일 칸 위 [오늘][어제][그저께][📅 날짜]','위 날짜 줄과 같아요 — 고르면 행동·식사·몸무게가 그 날로 들어가요',()=>{location.hash='log'},'어제 그저께 날짜 선택 늦게 기록'],
   ['📆 모두 내일로 길게 누르기','할 일 → 오늘 → ⏳ 밀린 칩 펼치기 → 📆 모두 내일로를 길게 누르기(PC는 우클릭)','내일·모레·주말·다음 주·날짜 중 골라 한꺼번에 옮겨요(☠ 안 셈)',()=>{location.hash='tasks'},'밀린 주말로 다음 주로'],
   ['📅 ⚠ 달력에서 그날 했어요','할 일·관리 줄의 ⚠ n일째 누르기 → 안 한 날(테두리 칸) 누르기','늦게 한 걸 그 날짜로 바로 적어요(경보 날수가 맞춰져요). 알림에서 되돌릴 수 있어요',()=>{location.hash='tasks'},'지난 날 그날 했어요 경보']])}})(F67);
 
@@ -25925,7 +25877,7 @@ function renderTr(){const v=document.querySelector('[data-view="body"]');if(!v||
 renderBody67=(function(prev){return function(){const r=prev.apply(this,arguments);try{renderTr()}catch(e){console.error(e)}return r}})(renderBody67);
 // 몸무게 추세 칸: 목표 = 그 자리에서
 renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const st=$('wStats');if(st){const c=st.children[3];if(c){const v=c.lastElementChild||c;const g=C.weight.goal,sp=window.wSpeed192(),a=weightAvg7(dateKey());
-  v.innerHTML=`<button type="button" class="linkbtn wg192" data-wg192="1">${g?f1(g)+' kg ✎':'🎯 정하기'}</button>${g&&a!=null?`<span class="tiny muted" style="display:block">${a-g>0.05?`남은 ${f1(a-g)}kg${sp!=null&&sp<-0.03?` · 약 ${Math.ceil((a-g)/Math.abs(sp))}주`:''}`:'도착 ✓'}</span>`:''}`}}}catch(e){console.error(e)}return r}})(renderBody);
+  v.innerHTML=`<button type="button" class="linkbtn wg192${g?'':' wg276e'}" data-wg192="1">${g?f1(g)+' kg ✎':'🎯 정하기'}</button>${g&&a!=null?`<span class="tiny muted" style="display:block">${a-g>0.05?`남은 ${f1(a-g)}kg${sp!=null&&sp<-0.03?` · 약 ${Math.ceil((a-g)/Math.abs(sp))}주`:''}`:'도착 ✓'}</span>`:''}`}}}catch(e){console.error(e)}return r}})(renderBody);
 function goalSheet(){const g=C.weight.goal||'',a=weightAvg7(dateKey());openSheet(`<div class="sh"><h3>🎯 목표 몸무게</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   <label class="e191">목표 <input type="number" id="wg192i" step="0.1" min="30" max="250" inputmode="decimal" value="${g}"> <span class="muted small">kg${a!=null?` · 지금 7일 평균 ${f1(a)}kg`:''}</span></label>
   <p class="tiny muted">그래프에 목표선이 그어지고, 지금 속도로 언제쯤 닿을지 보여 줘요. 이번 주 목표는 '주 평균'(🎯 이번 주 몸 목표 ✎)으로 따로 정해요. 비우고 저장하면 목표를 지워요.</p>
@@ -31640,6 +31592,49 @@ slSheet102=(function(prev){return function(k){const r=prev.apply(this,arguments)
   return r}})(slSheet102);
 addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-sl275]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   if(!(sheetCtx&&sheetCtx.sl102))return;const k=b.dataset.sl275;if(k)setTimeout(()=>{try{if(sheetCtx&&sheetCtx.sl102)slSheet102(k)}catch(x){console.error(x)}},0)},true);
+})();
+
+/* v13.241 (w276): 전반 검토 A 묶음 — 화면 오류 바로잡기(설계·점수 그대로)
+   A1·A2·A3·A4·A7은 v276.css(+ w192 `wg276e` 한 단어), A6은 v5z·w133 글자 직접.
+   A5 더보기 → 게임 방법: 글이 v8.4(11월 중순)에서 멈춰 지금 없는 기능을 안내하던 것 → renderGuide 뒤 DOM 글자만 고침.
+     · 버전 소식 접이(🆕 v5.4~v8.4 '지금 버전/지난 버전', v5.3) 지움 — 소식은 CHANGELOG에 있음
+     · 아침 에너지(v10.2에서 없앰)·기록 탭 맨 아래 ＋(v13.83에서 영역 제목 옆 ＋로)·HP 합 규칙(v13.62부터 몸·마음 평균)·틱틱 가져오기(v13.241 삭제) 문구
+   renderGuide는 base44 하나(감싼 곳 없음) — 글을 또 고치려면 여기 FIX에 한 줄. */
+(function(){
+const VER=/^\s*(🆕\s*)?v\d+\.\d+\b/;
+function fixGuide276(){
+  const G=document.getElementById('guideBody');if(!G||G.dataset.g276===G.innerHTML.length+'')return;
+  // ① 버전 소식 접이 지우기(요약 첫머리가 'v6.9 ·'처럼 버전, 또는 꼬리 글이 '지금 버전/지난 버전/v5.x')
+  G.querySelectorAll('details.acc').forEach(d=>{const sm=d.querySelector('summary');if(!sm)return;const sub=(sm.querySelector('.sub')||{}).textContent||'';
+    const head=sm.textContent.replace(sub,'');if(VER.test(head)||/^(지금 버전|지난 버전|v\d+\.\d+)$/.test(sub.trim()))d.remove()});
+  // ② 한눈에 보기 HP 칸
+  G.querySelectorAll('.flow .res').forEach(r=>{const t=r.querySelector('.t');if(!t||!/HP/.test(t.textContent))return;const s=r.querySelector('.tiny.muted');
+    if(s)s.textContent=`몸·마음 막대 평균 · 매일 ${C.dayStart}시 새 하루`});
+  // ③ 하루 이렇게 놀아요
+  G.querySelectorAll('ol.steps li').forEach(li=>{const x=li.textContent;
+    if(/아침 에너지/.test(x))li.innerHTML='<span><b>아침:</b> 홈 위 <b>😴 어젯밤 잠?</b> 칩으로 잠을 적어요. 잠·술이 오늘 몸 막대의 최대를 정해요.</span>';
+    else if(/^틈틈이/.test(x.trim()))li.innerHTML='<span><b>틈틈이:</b> 기록하기 탭에서 한 카드의 <b>왼쪽 네모</b>를 눌러요. 영역 제목 옆 <b>＋</b>로 바로 추가하고, 이름을 누르면 설명·편집이에요. 용기 낸 일이 있으면 ⚔ 용기부터.</span>'});
+  // ④ 자세한 규칙 — 컨디션(HP)
+  const fl=document.querySelector('#g-flow .bd');
+  if(fl&&!fl.dataset.g276){fl.dataset.g276=1;fl.innerHTML=`<ul>
+    <li><b>HP = 🔋 컨디션 영역(몸·마음) 막대 값의 평균</b>이에요. 📈 진척(작품·성장)·💰 경제·🧺 생활 영역은 HP와 따로 봐요.</li>
+    <li>막대마다 하루 시작값에서 출발해 그 영역 기록·식사·방치 경보를 더하고 0~100으로 잘라요. 매일 ${C.dayStart}시에 새 하루가 시작되고, 어제 몸 상태 일부가 이어져요.</li>
+    <li>몸은 어젯밤 <b>잠·술</b>로 그날 <b>몸 최대</b>가 정해져요. 늦게 자거나 술을 마신 날은 몸 막대가 그 위로 못 올라가요.</li>
+    <li>영역끼리는 서로 메꿔지지 않아요. 운동을 많이 해도 과음의 몸 페널티는 그대로예요.</li>
+    <li>아바타 표정: 75↑ 활기, 55↑ 괜찮음, 35↑ 지침, 그 아래 바닥. 홈 HP 숫자를 누르면 오늘 계산을 자세히 볼 수 있어요.</li>
+    <li>"지금 하면 좋은 것"은 방치 경보, 이번 주 용기, 남은 일퀘, 가장 낮은 영역을 보고 골라줘요.</li></ul>`}
+  // ⑤ 낱말 고치기(틱틱·옛 화면 이름)
+  const sub=(id,txt)=>{const e=document.querySelector('#'+id+' summary .sub');if(e)e.textContent=txt};
+  sub('g-tasks','목록·반복·캘린더');sub('g-keys','키보드로 빠르게');
+  const FIX=[[/할 일<\/b> 탭은 틱틱처럼 써요:/,'할 일</b> 탭:'],[/\s*틱틱 기록은 더보기 → 틱틱에서 가져오기\.?/,''],
+    [/＋기록 탭 위에서 어제·그저께를 고르면/,'기록하기 탭 맨 위에서 어제·그저께·📅 날짜를 고르면'],[/기록 탭에 늘 있어요/,'기록하기 탭에 늘 있어요'],
+    [/월·주·3일·일정 보기/,'하루·2일·3일·주·월·목록 보기']];
+  G.querySelectorAll('details.acc .bd li').forEach(li=>{let h=li.innerHTML,h0=h;FIX.forEach(([a,b])=>{h=h.replace(a,b)});if(h!==h0){if(!h.replace(/<[^>]+>/g,'').trim())li.remove();else li.innerHTML=h}});
+  G.dataset.g276=G.innerHTML.length+'';
+}
+window.fixGuide276=fixGuide276;
+{const _g=renderGuide;renderGuide=function(){const r=_g.apply(this,arguments);try{fixGuide276()}catch(e){console.error(e)}return r}}
+try{fixGuide276()}catch(e){}
 })();
 
 route();boot();

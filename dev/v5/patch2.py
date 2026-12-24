@@ -148,7 +148,7 @@ rep('<select id="addActOnce" aria-label="반복"><option value="1">한 번</opti
 rep('<select id="addCourageOnce" aria-label="반복"><option value="1">한 번</option><option value="">반복</option></select>','<select id="addCourageOnce" aria-label="반복"><option value="">반복</option><option value="1">한 번 → 할 일</option></select>')
 rep("  if(k==='act'){const filt=C.ui.list.filter,","  if(k==='act'&&$('addActOnce').value){addTaskFrom(name,{due:dateKey()});inp.value='';inp.blur();return}\n  if(k==='courage'&&$('addCourageOnce').value){addTaskFrom('⚡'+name,{due:dateKey()});inp.value='';inp.blur();return}\n  if(k==='act'){const filt=C.ui.list.filter,")
 # 더보기
-rep("  if(!$('acctBox').contains(document.activeElement))$('acctBox').innerHTML=acctBoxHTML();","  if(!$('acctBox').contains(document.activeElement))$('acctBox').innerHTML=acctBoxHTML();\n  if(!$('ttBox').contains(document.activeElement))$('ttBox').innerHTML=importBoxHTML();")
+rep("  if(!$('acctBox').contains(document.activeElement))$('acctBox').innerHTML=acctBoxHTML();","  if(!$('acctBox').contains(document.activeElement))$('acctBox').innerHTML=acctBoxHTML();")
 rep("$('shopList').innerHTML","$('gold2').textContent='🪙'+P.gold.toLocaleString();$('shopList').innerHTML")
 rep("$('gold2').textContent=P.gold.toLocaleString()+' G';","")
 # 검색

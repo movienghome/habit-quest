@@ -97,9 +97,6 @@ document.addEventListener('click',e=>{
     Object.values(TASKS).forEach(t=>{if(t.list===id){t.list='inbox';saveTask(t)}});C.lists=C.lists.filter(l=>l.id!==id);save('config');render();return}
   if(d.sheetmode){C.ui.sheet=d.sheetmode;save('config');renderEdit();return}
   // 가져오기
-  if(b.id==='ttPick'){$('ttFile').click();return}
-  if(b.id==='ttGo'){ttImport();return}
-  if(b.id==='ttCancel'){ttPending=null;renderMore();return}
 });
 document.addEventListener('change',async e=>{
   const t=e.target,d=t.dataset;
@@ -118,7 +115,6 @@ document.addEventListener('change',async e=>{
   if(d.rt){const r=C.routines.find(x=>x.id===d.rt);if(!r)return;let v=t.value;if(d.f==='xp'||d.f==='gold')v=Math.max(0,parseInt(v)||0);if(d.f==='name'&&!v.trim())return;r[d.f]=v;save('config');t.blur();renderEdit();toast('바꿨어요');return}
   if(d.rs){const r=C.routines.find(x=>x.id===d.rs);if(!r)return;const s=r.steps[+d.i];let v=t.value;if(d.f==='min')v=Math.max(0,parseInt(v)||0);if(d.f==='name'&&!v.trim())return;s[d.f]=v;if(d.f==='aid'&&v&&v!=='@weigh'&&(s.name==='새 단계'||s.name==='첫 단계')){const a=C.actions.find(x=>x.id===v);if(a){s.name=a.name;if(a.dur)s.min=a.dur}}save('config');t.blur();renderEdit();return}
   if(d.ls){const l=C.lists.find(x=>x.id===d.ls);if(!l)return;let v=t.value;if(d.f==='name'&&!v.trim())return;if(d.f==='folder'||d.f==='desc')v=v.trim();if(d.f==='marble'&&!v){delete l.marble}else l[d.f]=v;save('config');t.blur();render();toast('바꿨어요');return}
-  if(t.id==='ttFile'){const f=t.files&&t.files[0];if(!f)return;try{ttPending=ttAnalyze(await f.text());renderMore()}catch(err){console.error(err);toast(err.message||'읽지 못했어요')}t.value='';return}
 });
 document.addEventListener('input',e=>{
   const t=e.target;

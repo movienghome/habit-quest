@@ -31,9 +31,7 @@ rep('  <section class="view" data-view="edit" hidden>',rd('views.html')+'\n  <se
 rep('<div class="toast" id="toast" role="status" aria-live="polite"></div>','<div class="toast" id="toast" role="status" aria-live="polite"></div>\n'+rd('overlays.html'))
 rep('<span class="pill g num" id="hudGold" data-info="gold">0G</span>','<span class="pill g num" id="hudGold" data-info="gold">🪙0</span>')
 rep('<span class="pill g num" id="gold2">0 G</span>','<span class="pill g num" id="gold2">🪙0</span>')
-# 더보기: 틱틱 가져오기
-rep('''    <div class="panel"><div class="ptitle"><h2>계정 · 백업</h2></div>''','''    <div class="panel"><div class="ptitle"><h2>✅ 틱틱에서 가져오기</h2></div><div id="ttBox"></div></div>
-    <div class="panel"><div class="ptitle"><h2>계정 · 백업</h2></div>''')
+# 더보기: 틱틱 가져오기 칸 — v13.241에서 코드째 삭제(사용자 12/6 '안 써, 없애도 돼')
 # ---------- 기본값 ----------
 rep("areas:[{id:'body',name:'몸'},{id:'mind',name:'마음'},{id:'make',name:'창작'},{id:'life',name:'생활'}],","areas:[{id:'body',name:'몸'},{id:'mind',name:'마음'},{id:'make',name:'작품'},{id:'grow',name:'성장'},{id:'life',name:'생활'},{id:'money',name:'경제'}],")
 rep("{id:'g13',name:'가계부 기록',type:'good',area:'life',cond:4,gold:5,xp:6,marble:''},","{id:'g13',name:'가계부 기록',type:'good',area:'money',cond:4,gold:5,xp:6,marble:''},")
@@ -387,5 +385,6 @@ exec(open(V+'patch319.py',encoding='utf-8').read())
 exec(open(V+'patch320.py',encoding='utf-8').read())
 exec(open(V+'patch321.py',encoding='utf-8').read())
 exec(open(V+'patch322.py',encoding='utf-8').read())
+exec(open(V+'patch323.py',encoding='utf-8').read())
 open(DST,'w',encoding='utf-8').write(s)
 print('ok',len(s))

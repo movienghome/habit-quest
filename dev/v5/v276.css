@@ -1,0 +1,23 @@
+/* v13.241 (w276): 전반 검토 A 묶음 — 화면 오류 바로잡기(설계 그대로) */
+/* A1 구름 인디고 폰 캘린더: 보기 단추(일·2일·3일·주·월·목록·⋯) 줄에 ⚲·▣·🧽·⋯ 설정이 한 줄로 들어가게 —
+   보기 묶음이 남는 폭만 쓰고(줄이 넘치면 먼저 이 묶음이 줄어듦) 아이콘 단추는 30px */
+:root[data-skin="cloud"] body.cal62 .calbar2{gap:4px}
+:root[data-skin="cloud"] body.cal62 #calModes{flex:1 1 150px;min-width:0}
+:root[data-skin="cloud"] body.cal62 #calModes button{flex:1 1 0;min-width:0;padding:6px 3px;white-space:nowrap}
+:root[data-skin="cloud"] body.cal62 #calFilterBtn,:root[data-skin="cloud"] body.cal62 #calTrayBtn,:root[data-skin="cloud"] body.cal62 .deck127b,:root[data-skin="cloud"] body.cal62 #cal62m{flex:0 0 30px;width:30px;min-width:30px;padding:0;justify-content:center}
+/* A2 돌아보기 → 전투 기록 거르기 단추: 폭이 모자라면 글자가 한 자씩 꺾이던 것 → 한 줄, 넘치면 가로로 밀기 */
+.seg3:has(>[data-x58bk]){display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg3:has(>[data-x58bk])::-webkit-scrollbar{display:none}
+.seg3>[data-x58bk]{flex:0 0 auto;white-space:nowrap}
+/* A3 몸무게 추세 '🎯 정하기'(목표 없음)가 숫자용 큰 글씨로 뜨던 것 */
+.wg192.wg276e{font-size:14px;font-weight:700}
+/* A4 상점 정렬 단추: 브라우저 기본 단추 → 다른 화면과 같은 알약 묶음(.seg3 모양) */
+.seg:has(>[data-shop71]){display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.seg>[data-shop71]{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.seg>[data-shop71][aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+/* A7 손가락으로 누르는 기기에서 작은 단추의 누르는 영역만 넓히기(보이는 크기는 그대로) */
+@media (pointer:coarse){
+  .lfb59,.linkbtn,.ptitle a.small,.c76h.f106{position:relative}
+  .lfb59::after,.c76h.f106::after{content:'';position:absolute;inset:-12px -10px}
+  .linkbtn::after,.ptitle a.small::after{content:'';position:absolute;inset:-8px -2px}
+}

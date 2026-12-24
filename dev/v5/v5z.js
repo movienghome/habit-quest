@@ -352,7 +352,7 @@ function rtDoneGo64(r){
 // 기록하기 화면: 오늘·어제·그저께 + 📅 아무 날 · 지난 날이면 띠
 render=(function(prev){return function(){const x=prev.apply(this,arguments);
   try{const dc=$('dayChips');if(dc&&!dc.querySelector('#off69')){const k=curDay().date,far=ui.off>2;
-      dc.querySelector('.muted.num')?.insertAdjacentHTML('beforebegin',`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(k)):'다른 날'}<input type="date" id="off69" max="${dateKey()}" value="${k}" aria-label="기록할 날짜"></label>`)}
+      dc.querySelector('.muted.num')?.insertAdjacentHTML('beforebegin',`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(k)):'날짜'}<input type="date" id="off69" max="${dateKey()}" value="${k}" aria-label="기록할 날짜"></label>`)}
     if(ui.off>0){const lb=$('lateBar'),lt=$('logTitle'),k=curDay().date,l=d69lbl(k);if(lb)lb.innerHTML=`<div class="latebar">📅 <b>${esc(l)}</b>(${esc(k.slice(5).replace('-','/'))}) 기록을 적는 중이에요. 여기서 누르는 행동·식사·몸무게는 이날로 들어가요. <button class="chipbtn" data-off="0">오늘로</button></div>`;if(lt)lt.textContent=l+' 한 일'}}catch(e){}
   return x}})(render);
 
@@ -363,7 +363,7 @@ window.__swNew69=function(){if(document.hidden){location.reload();return}let b=$
 
 /* ---- 7) 안내·기능 지도 ---- */
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
-  ['📅 지난 날 기록','기록하기 → 📅 다른 날 · 행동 창 · 루틴 체크 창 · 스낵바 📅','어제 한 일도 그날로 기록 · 그날 적으면 ✍ 보너스',()=>{location.hash='log'},'어제 날짜 지난 기록 늦게 그저께'],
+  ['📅 지난 날 기록','기록하기 → 📅 날짜 · 행동 창 · 루틴 체크 창 · 스낵바 📅','어제 한 일도 그날로 기록 · 그날 적으면 ✍ 보너스',()=>{location.hash='log'},'어제 날짜 지난 기록 늦게 그저께'],
   ['✍ 그날 기록 보너스','자동','그날 한 걸 그날 적으면 ✨+2 (하루 최대 ✨20) · 나쁜 행동도 솔직하게 적으면',()=>{location.hash='log'},'보너스 그날 기록 미루지']])}})(F67);
 
 /* ---- 8) 빠르게: 한 번 그릴 때 같은 계산을 수백 번 하던 것 줄이기 ----

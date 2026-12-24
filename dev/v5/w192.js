@@ -82,7 +82,7 @@ function renderTr(){const v=document.querySelector('[data-view="body"]');if(!v||
 renderBody67=(function(prev){return function(){const r=prev.apply(this,arguments);try{renderTr()}catch(e){console.error(e)}return r}})(renderBody67);
 // 몸무게 추세 칸: 목표 = 그 자리에서
 renderBody=(function(prev){return function(){const r=prev.apply(this,arguments);try{const st=$('wStats');if(st){const c=st.children[3];if(c){const v=c.lastElementChild||c;const g=C.weight.goal,sp=window.wSpeed192(),a=weightAvg7(dateKey());
-  v.innerHTML=`<button type="button" class="linkbtn wg192" data-wg192="1">${g?f1(g)+' kg ✎':'🎯 정하기'}</button>${g&&a!=null?`<span class="tiny muted" style="display:block">${a-g>0.05?`남은 ${f1(a-g)}kg${sp!=null&&sp<-0.03?` · 약 ${Math.ceil((a-g)/Math.abs(sp))}주`:''}`:'도착 ✓'}</span>`:''}`}}}catch(e){console.error(e)}return r}})(renderBody);
+  v.innerHTML=`<button type="button" class="linkbtn wg192${g?'':' wg276e'}" data-wg192="1">${g?f1(g)+' kg ✎':'🎯 정하기'}</button>${g&&a!=null?`<span class="tiny muted" style="display:block">${a-g>0.05?`남은 ${f1(a-g)}kg${sp!=null&&sp<-0.03?` · 약 ${Math.ceil((a-g)/Math.abs(sp))}주`:''}`:'도착 ✓'}</span>`:''}`}}}catch(e){console.error(e)}return r}})(renderBody);
 function goalSheet(){const g=C.weight.goal||'',a=weightAvg7(dateKey());openSheet(`<div class="sh"><h3>🎯 목표 몸무게</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   <label class="e191">목표 <input type="number" id="wg192i" step="0.1" min="30" max="250" inputmode="decimal" value="${g}"> <span class="muted small">kg${a!=null?` · 지금 7일 평균 ${f1(a)}kg`:''}</span></label>
   <p class="tiny muted">그래프에 목표선이 그어지고, 지금 속도로 언제쯤 닿을지 보여 줘요. 이번 주 목표는 '주 평균'(🎯 이번 주 몸 목표 ✎)으로 따로 정해요. 비우고 저장하면 목표를 지워요.</p>

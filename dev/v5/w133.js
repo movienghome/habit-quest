@@ -114,7 +114,7 @@ function dcApply133(){const l=$('log'),p=l&&l.closest('.panel');if(!p)return;con
   let bar=p.querySelector(':scope>.dc133');if(!bar){bar=document.createElement('div');bar.className='dc133 daychips';const h=p.querySelector(':scope>.ptitle');if(h)h.after(bar);else p.prepend(bar)}
   const sig=off+'|'+cur+'|'+td;if(bar.dataset.sig===sig)return;bar.dataset.sig=sig;
   bar.innerHTML=[0,1,2].map(o=>`<button type="button" class="chipbtn" data-off="${o}" aria-pressed="${off===o}">${['오늘','어제','그저께'][o]}</button>`).join('')
-    +`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(cur)):'날짜 고르기'}<input type="date" id="off133" max="${td}" value="${cur}" aria-label="기록 날짜 고르기"></label>`}
+    +`<label class="chipbtn d69p" aria-pressed="${far}">📅 ${far?esc(d69lbl(cur)):'날짜'}<input type="date" id="off133" max="${td}" value="${cur}" aria-label="기록 날짜 고르기"></label>`}
 renderLog=(function(prev){return function(){const r=prev.apply(this,arguments);try{dcApply133()}catch(e){console.error(e)}return r}})(renderLog);
 addEventListener('change',e=>{const i=e.target;if(!i||i.id!=='off133')return;e.stopPropagation();const v=i.value;if(v&&v<=dateKey()){ui.off=Math.max(0,diffDays(dateKey(),v));render()}},true);
 addEventListener('click',e=>{const i=e.target;if(i&&i.id==='off133'){try{i.showPicker&&i.showPicker()}catch(_){}}},true);
@@ -132,6 +132,6 @@ card121=(function(prev){return function(){const h=prev.apply(this,arguments);try
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
   ['↔ 할 일 줄 스와이프','홈 → 오늘 칸 또는 할 일 화면의 줄을 왼쪽으로 밀기(폰)','미루기(내일로)·날짜 바꾸기(모레·주말·다음 주·직접)·열기·더 보기 메뉴가 떠요. 관리·루틴은 원래 메뉴',()=>{location.hash='home'},'스와이프 미루기 날짜 변경'],
   ['📌 자주 쓰는 행동 고정','기록하기 → 행동/습관 칸에서 행동 이름 누르기 → 📌 기록하기 맨 위에 고정','샤워·설거지처럼 자주 누르는 행동을 행동 칸 맨 위 📌 칸에 모아 둬요. 같은 메뉴에서 풀어요',()=>{location.hash='log'},'즐겨찾기 고정 상단 자주'],
-  ['📅 오늘 한 일 날짜 고르기','기록하기 → 오늘 한 일 칸 위 [오늘][어제][그저께][📅 날짜 고르기]','위 날짜 줄과 같아요 — 고르면 행동·식사·몸무게가 그 날로 들어가요',()=>{location.hash='log'},'어제 그저께 날짜 선택 늦게 기록'],
+  ['📅 오늘 한 일 날짜 고르기','기록하기 → 오늘 한 일 칸 위 [오늘][어제][그저께][📅 날짜]','위 날짜 줄과 같아요 — 고르면 행동·식사·몸무게가 그 날로 들어가요',()=>{location.hash='log'},'어제 그저께 날짜 선택 늦게 기록'],
   ['📆 모두 내일로 길게 누르기','할 일 → 오늘 → ⏳ 밀린 칩 펼치기 → 📆 모두 내일로를 길게 누르기(PC는 우클릭)','내일·모레·주말·다음 주·날짜 중 골라 한꺼번에 옮겨요(☠ 안 셈)',()=>{location.hash='tasks'},'밀린 주말로 다음 주로'],
   ['📅 ⚠ 달력에서 그날 했어요','할 일·관리 줄의 ⚠ n일째 누르기 → 안 한 날(테두리 칸) 누르기','늦게 한 걸 그 날짜로 바로 적어요(경보 날수가 맞춰져요). 알림에서 되돌릴 수 있어요',()=>{location.hash='tasks'},'지난 날 그날 했어요 경보']])}})(F67);
