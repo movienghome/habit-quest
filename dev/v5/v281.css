@@ -1,0 +1,19 @@
+/* v13.250 (w281): 기록하기 카드 아이콘 칸 + 이름 14px. 모든 스킨 같은 배치, 색은 아이콘마다 --c */
+:is(#actGroups,#braveActs).t96 .act .n{font-size:14px}
+:is(#actGroups,#braveActs).t96 .act.hi281{grid-template-columns:30px 34px minmax(0,1fr) auto auto!important;grid-template-areas:"c i n a p" "c i s m m"!important;gap:0 9px!important}
+:is(#actGroups,#braveActs).t96 .act.hi281>.ico281{grid-area:i}
+.ico281{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;align-self:center;background:color-mix(in srgb,var(--c,var(--muted)) 16%,var(--panel))}
+.ico281 svg{width:22px;height:22px;fill:color-mix(in srgb,var(--c,var(--muted)) 38%,var(--panel));stroke:color-mix(in srgb,var(--c,var(--muted)) 72%,var(--ink));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ico281.em281{font-size:19px;line-height:1}
+.ico281.sm281{width:30px;height:30px;border-radius:10px}.ico281.sm281 svg{width:19px;height:19px}
+.g281{display:flex;flex-wrap:wrap;gap:6px}
+.pk281{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:2px;cursor:pointer;min-width:34px;min-height:34px;display:grid;place-items:center}
+.pk281[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.auto281{font-size:12px;font-weight:700;padding:0 6px;color:var(--muted)}
+.em281i{max-width:240px}
+:is(#actGroups,#braveActs).t96 .act.hi281 .mxs>*{overflow:visible;text-overflow:clip}
+.ic281pk{border:1px solid var(--line);border-radius:14px;padding:6px 10px;margin:8px 0;background:var(--panel)}
+.ic281pk>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:600;font-size:14px;min-height:40px}
+.ic281pk>summary::-webkit-details-marker{display:none}
+.ic281pk[open]>.g281{margin:8px 0}
+.cur281{display:inline-flex}
