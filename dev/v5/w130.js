@@ -46,7 +46,7 @@ careMenu76=careMenu130;window.careMenu76=careMenu130;
 
 /* ---------- 할 일 우클릭(폰 꾹): ⏩ 미루기… (같은 날짜 부품) · 관리는 관리 메뉴 ---------- */
 let MT130=null;
-taskMenu61=(function(prev){return function(t,x,y){if(t&&isCare76(t)&&t.status===0){careMenu130(t,x,y);return}MT130={t,x,y};try{return prev.apply(this,arguments)}finally{MT130=null}}})(taskMenu61);
+taskMenu61=(function(prev){return function(t,x,y){if(t&&isCare76(t)&&t.status===0){careMenu76(t,x,y);return}MT130={t,x,y};try{return prev.apply(this,arguments)}finally{MT130=null}}})(taskMenu61);
 menu61=(function(prev){return function(x,y,title,items){
   try{const m=MT130;if(m&&Array.isArray(items)){const t=m.t,rep=!!(t.rep&&t.rep.f),open=t.status===0,td=td130();
     const pp={k130:1,l:`⏩ ${rep?'이번 차례 ':''}미루기… <small class="muted">내일·다음 주·날짜</small>`,dis:!open,keep:1,
