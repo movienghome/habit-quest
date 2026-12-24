@@ -13,7 +13,6 @@ const durTxt=m=>!m?'':m<60?m+'분':(m%60?Math.floor(m/60)+'시간 '+(m%60)+'분'
 function nowHour(){const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<(C.dayStart||0))h+=24;return h}
 function listOfTask(t){return C.lists.find(l=>l.id===t.list)||null}
 function listName(id){const l=C.lists.find(x=>x.id===id);return l?l.name:'받은함'}
-function areaOfTask(t){const a=t.aid&&C.actions.find(x=>x.id===t.aid);return t.area||tagArea(t)||(a&&a.area)||null}
 function effortOf(t){
   if(t.effort)return t.effort;
   const tg=(t.tags||[]).join(' ');

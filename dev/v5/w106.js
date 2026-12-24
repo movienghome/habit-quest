@@ -41,11 +41,6 @@ function careToggle76(t){if(!t)return;const on=!t.care76,pt=(typeof lastPt==='ob
     toastAct(on?`🧽 '${t.title}' 관리로 (${repLabel(t.rep)}) · 오늘 목록·캘린더 종일 칸에서 빠지고 관리 줄에 떠요 · 원래 목록에도 그대로 있어요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{if(on){setCare76(t,false);t.rep=bak.rep;t.due=bak.due;saveTask(t)}else setCare76(t,true);render()})};
   if(on&&!(t.rep&&t.rep.f)){cycleMenu77(t,pt.x,pt.y,go);return}
   go(0)}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:`↻ 주기 바꾸기 (지금 ${esc(repLabel(t.rep))})`,f:()=>cycleMenu77(t,x,y,n=>{t.rep=(n&&typeof n==='object')?clone(n):{f:'d',i:n};saveTask(t);render();toast(`'${t.title}' ${repLabel(t.rep)}`)})},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 // 입력칸 옆 🧽: 누르면 입력에 ' %'를 붙여 관리로 등록(미리보기 칩에 '🧽 관리'가 뜸). 새 줄을 늘리지 않고 같은 줄에 작게.
 function addBtn106(){if(curView()!=='tasks')return;const f=document.querySelector('form[data-taddform="tasks"]');if(!f||f.querySelector('.c106b'))return;
   const row=f.querySelector('.in')||f;const b=document.createElement('button');b.type='button';b.className='c106b';b.textContent='🧽';b.title='관리로 등록 — 집안일·몸 돌봄처럼 때 되면 하는 것 (입력에 % 붙이기. 입력 중에 직접 %7 처럼 적어도 돼요)';b.setAttribute('aria-label','관리로 등록');
@@ -129,10 +124,6 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p106
 /* ---- ⑤ 캘린더: 주 N회 자리를 끝내면 그 시각에 ✓ 블록 ---- */
 function tm106(t,k){return t.time||(t.sl91&&t.sl91[k])||(t.cs126&&t.cs126.d===k&&t.cs126.m)||''}   // v12.8: 관리를 놓은 시각(t.cs126)도
 function repDone106(t,k){return t.status===0&&t.rep&&t.rep.f&&(t.due!==k||t.rep.f==='x')}
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||isStep62(t))return;const tm=tm106(t,k);if(!tm)return;
-    const once=t.status===2&&t.doneAt===k,rep=repDone106(t,k);if(!once&&!rep)return;seen.add(t.id);out.push({t:tm===t.time?t:Object.assign({},t,{time:tm}),e,once})});
-  return out}
 function doneTasks84(k,noSpan){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
   const seen=new Set(),out=[];
   es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||t.ml80||isStep62(t))return;
@@ -141,13 +132,6 @@ function doneTasks84(k,noSpan){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}
     seen.add(t.id);out.push({t,e,once})});
   if(!noSpan&&typeof doneSpans119==='function')doneSpans119().forEach(t=>{if(!seen.has(t.id)&&t.due<=k&&k<=t.end71){seen.add(t.id);out.push({t,e:null,once:true})}});   // v12.1: 며칠 일정은 끝낸 뒤에도 기간 날마다 끝낸 칩(종일 칸)
   return {list:out,raw:es.length}}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t})=>!tm106(t,k));
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 
 /* ---- ⑥ '✓ 오늘 한 단계' 줄: 기본 접힘(궁금할 때만 펴기) ---- */
 var DN106=new Set();

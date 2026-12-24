@@ -9,10 +9,6 @@
 
 /* ================= ② 지난 날 끝낸 일 ================= */
 const ctOf105=(t,e)=>e&&e.ct105!==undefined?e.ct105:(t.time||'');
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||!ctOf105(t,e)||t.cb76||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return out}
 function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const cs=C.ui.cal||{},byList=cs.color==='list',W=cs.actual!==false?82:100;
   pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);
     col.querySelectorAll('.blk.done').forEach(x=>x.remove());
@@ -23,13 +19,6 @@ function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const
     col.querySelectorAll('.blk').forEach(b=>{const ht=parseFloat(b.style.height)||0;b.classList.toggle('sm77',ht<30);b.classList.toggle('xs77',ht<18);
       if(ht>=44)b.style.setProperty('--tl77',Math.min(4,Math.max(1,Math.floor((ht-18)/14))));else b.style.removeProperty('--tl77')})});
   const bs=[...pane.querySelectorAll('.tgcol .blk')],ws=bs.map(b=>b.offsetWidth);bs.forEach((b,i)=>b.classList.toggle('nw77',ws[i]>0&&ws[i]<76))}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t,e})=>!ctOf105(t,e));
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84').replace('<div class="cchip','<div data-drag="done105:'+t.id+'" data-dragmode="hold" class="cchip')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 // 끝낸 블록·칩이 놓인 날(열) 찾기
 function d105(el){const c=el&&el.closest&&el.closest('[data-drop]');const dv=c&&c.dataset.drop;if(!dv)return null;const k=dv.slice(dv.indexOf(':')+1);return /^\d{4}-\d\d-\d\d$/.test(k)?k:null}
 function entOf105(k,tid){const p=CAL77;CAL77=1;try{return doneOn(k).find(e=>e.tid===tid)||null}finally{CAL77=p}}

@@ -26,7 +26,6 @@ function ensure117(r){
   if(dirty)sched117();
   return r.ps117}
 function schedP117(d,L){const q=typeof sit118==='function'?sit118(d):null;if(!q||!q.name)return null;const k=String(q.name).trim().toLowerCase();return L.find(p=>String(p.n).trim().toLowerCase()===k)||null}
-function pset117(r,d){const L=ensure117(r);if(!L.length)return null;d=d||gk76();const id=(r.pd117||{})[d];return L.find(p=>p.id===id)||schedP117(d,L)||L.find(p=>p.id===r.pf117)||L[0]}
 function pmin118(p,s){const m=p&&p.m&&p.m[s.id];return m!=null&&m!==''?(+m||0):(+s.min||0)}
 function effSteps117(r,d){if(!r)return [];const p=pset117(r,d);const st=r.steps||[];if(!p)return st.slice();
   const by={};st.forEach(s=>{by[s.id]=s});return p.s.map(i=>{const s=by[i];if(!s)return null;const m=p.m&&p.m[i];return m!=null&&m!==''&&(+m||0)!==(+s.min||0)?Object.assign({},s,{min:+m||0}):s}).filter(Boolean)}
@@ -45,8 +44,6 @@ function kidSort62(h){const r=rtOfT62(h);if(!r)return taskSorter('due');const ix
 function rtMin83(r,k){if(!r||!r.steps)return 0;const g={};let n=0;
   effSteps117(r,k||gk76()).forEach(s=>{const m=+s.min||0;if(s.g71)g[s.g71]=Math.max(g[s.g71]||0,m);else n+=m});
   return n+Object.values(g).reduce((a,b)=>a+b,0)}
-function view83(t,k){if(!t||!t.rid)return t;const r=(C.routines||[]).find(x=>x.id===t.rid),tot=rtMin83(r,k),x=t.tx83&&t.tx83.d===k&&t.due===k?t.tx83.m:null;
-  if(!tot&&!x)return t;if(t.dur===tot&&!x)return t;const c=Object.assign({},t);if(tot)c.dur=tot;if(x)c.time=x;return c}
 rtSum62=(function(prev){return function(r){const d=CTX117||gk76();return prev.call(this,r&&r.steps?{...r,steps:effSteps117(r,d)}:r)}})(rtSum62);
 // ---- 목록 줄: ⏱ n단계 · m분 글자가 프리셋 단추 ----
 taskRow=(function(prev){return function(t,o){
@@ -75,20 +72,6 @@ addEventListener('click',e=>{const b=e.target.closest('[data-pk117]');if(!b)retu
 addEventListener('click',e=>{const b=e.target.closest('[data-ed117]');if(!b)return;e.preventDefault();e.stopPropagation();
   const r=(C.routines||[]).find(x=>x.id===b.dataset.ed117);if(!r)return;O117['o'+r.id]=1;closeSheet();setTimeout(()=>openRt61(r.id),30)},true);
 // ---- 루틴 카드: 맨 위 '오늘/내일' 줄 + 프리셋 편집 접힘 ----
-function blk114(r){
-  const L=ensure117(r),e=(O117[r.id]&&L.find(p=>p.id===O117[r.id]))||pset117(r),td=gk76(),h=rtT(r),nx=h&&h.due&&h.due>td?h.due:null,dfl=r.pf117||L[0].id;
-  const rowOf=(d,lab)=>{const on=pset117(r,d);return `<div class="row pr114row pt116 pt117" style="gap:6px;flex-wrap:wrap"><span class="tiny muted pd117">${esc(lab)}</span>${L.map(p=>chip117(r,d,p,p===on)).join('')}${typeof srcChip118==='function'?srcChip118(r,d):''}</div>`};
-  const live=(r.steps||[]).filter(s=>TASKS[s.tid]),by={};live.forEach(s=>{by[s.id]=s});
-  const inc=e.s.map(i=>by[i]).filter(Boolean),exc=live.filter(s=>e.s.indexOf(s.id)<0);
-  const stRow=(s,i,on)=>`<div class="pe117r ${on?'':'off'}"><label><input type="checkbox" data-pcs117="${r.id}|${e.id}|${s.id}" ${on?'checked':''}> <span class="nm">${on?`<span class="no">${i+1}</span> `:''}${esc(stName61(s))}</span> ${on?`<label class="mn118" title="이 프리셋에서 이 단계에 쓰는 분 (비우면 공통 ${s.min||0}분)"><input type="number" min="0" max="240" inputmode="numeric" data-pmin118="${r.id}|${e.id}|${s.id}" value="${pmin118(e,s)}" class="${e.m&&e.m[s.id]!=null?'ov':''}" aria-label="${esc(stName61(s))} 분">분</label>`:`<span class="tiny muted">${s.min||0}분</span>`}</label>${on?`<span class="ops"><button type="button" class="ib" data-pm117="${r.id}|${e.id}|${s.id}|up" ${i?'':'disabled'} aria-label="위로">↑</button><button type="button" class="ib" data-pm117="${r.id}|${e.id}|${s.id}|dn" ${i<inc.length-1?'':'disabled'} aria-label="아래로">↓</button></span>`:''}</div>`;
-  const sum=L.length>1?`${L.length}개 · 오늘은 ${preN117(pset117(r,td))}`:'지금은 하나(일반) — ＋로 출근·외근처럼 늘려요';
-  return rowOf(td,'오늘')+(nx?rowOf(nx,lbl117(nx)):'')+`<details class="pe117" data-r="${r.id}" ${O117['o'+r.id]?'open':''}><summary class="small"><b>🧭 상황 프리셋 편집·추가</b> <span class="tiny muted">${esc(sum)}</span></summary>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${L.map(p=>`<button type="button" class="chipbtn" data-pt117="${r.id}|${p.id}" aria-pressed="${p===e}">${esc(preN117(p))}${p===e?' ✎':''}${L.length>1&&p.id===dfl?' ·기본':''}</button>`).join('')}<button type="button" class="chipbtn" data-pn117="${r.id}|${e.id}">＋ 새 프리셋</button></div>
-    <div class="row pe117h" style="gap:6px;flex-wrap:wrap;margin-top:8px"><input class="pe117i" data-pf117="${r.id}|${e.id}|ic" value="${esc(e.ic||'')}" maxlength="4" aria-label="아이콘" style="width:3.2em;text-align:center"><input class="pe117n" data-pf117="${r.id}|${e.id}|n" value="${esc(e.n)}" maxlength="12" aria-label="프리셋 이름" style="flex:1;min-width:6em">
-      <button type="button" class="btn sm ghost" data-pdef117="${r.id}|${e.id}" ${L.length>1&&e.id!==dfl?'':'disabled'}>기본으로</button><button type="button" class="btn sm ghost" data-pdup117="${r.id}|${e.id}">복제</button><button type="button" class="btn sm ghost" data-pdel117="${r.id}|${e.id}" ${L.length>1?'':'disabled'}>삭제</button></div>
-    <p class="tiny muted" style="margin:6px 0 2px"><b>${esc(preN117(e))}</b>에서 할 단계 · ${inc.length}단계 ${sumMin117(inc.map(s=>({min:pmin118(e,s)})))}분 <span>(체크 = 함, ↑↓ = 순서, 분 = 이 프리셋만)</span></p>
-    <div class="pe117l">${inc.map((s,i)=>stRow(s,i,true)).join('')||'<span class="tiny muted">단계가 없어요</span>'}${exc.length?`<div class="tiny muted" style="margin:6px 0 2px">이 프리셋에서 안 하는 단계</div>${exc.map(s=>stRow(s,0,false)).join('')}`:''}</div>
-    <p class="tiny muted" style="margin:4px 0 0">단계 이름·점수는 위 단계 목록에서 고쳐요(모든 프리셋 공통). 분은 여기서 프리셋마다 따로 정할 수 있고, 안 바꾼 단계는 공통 분이에요. 새로 넣은 단계는 모든 프리셋 맨 뒤에 붙어요. 아무것도 안 골랐으면 '기본' 프리셋으로 해요. 고른 건 날짜별로 기억해요.</p></details>`}
 // ---- 프리셋 편집 동작 ----
 function pOf117(s){const [rid,pid,...x]=s.split('|'),r=(C.routines||[]).find(z=>z.id===rid);return {r,p:r&&ensure117(r).find(z=>z.id===pid),x}}
 function done117(r,keep){save('config');if(keep)O117['o'+r.id]=1;redraw117(r);render()}

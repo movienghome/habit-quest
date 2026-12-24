@@ -71,37 +71,6 @@ routinesEditHTML=(function(prev){return function(){const h=prev.apply(this,argum
 
 /* ---- 2) 루틴: 타이머 없이 체크 ----
    루틴 머리 할 일의 ○를 누르면(목록·캘린더·홈·일퀘) 고르는 창: 한 단계에 체크 → 기록. 다 하면 완주 보너스. */
-function rtDone64(r){
-  if(!r)return;sync62(r);const head=rtH62(r,false),td=dateKey(),day=DAYS[td];
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),full=day&&(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  sheetCtx={rt64:r.id};
-  const row=(s,i)=>{const t=TASKS[s.tid],dn=stDone62(t),w=s.aid==='@weigh',p=stPts62(s);
-    return `<label class="d64r ${dn?'ok':''}"><input type="checkbox" data-d64="${s.tid}" ${dn?'checked disabled':'checked'}><span class="no">${dn?'✓':i+1}</span><span class="nm">${esc(stName61(s))}${dn?' <small class="muted">오늘 함</small>':''}</span>
-      ${w&&!dn?`<input class="w64" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="kg" value="${day&&day.weight?day.weight:''}" aria-label="몸무게">`:''}<span class="tiny muted pt">${pts62(p,{zero:''})}</span></label>`};
-  openSheet(`<div class="sh"><h3>✓ ${esc(r.name)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-    <p class="help" style="margin:0 0 8px">타이머 없이 한 걸 체크해요. 체크한 단계 점수가 들어가고, <b>모든 단계를 하면 완주 보너스</b> ${pts62({xp:r.xp,gold:r.gold},{zero:'0'})}도 받아요.${full?' <b>오늘은 이미 완주했어요</b>(보너스는 하루 한 번).':''}</p>
-    <div class="row" style="gap:6px;margin-bottom:6px"><button type="button" class="chipbtn" data-d64all="1">모두 체크</button><button type="button" class="chipbtn" data-d64all="0">모두 해제</button><span style="flex:1"></span><span class="tiny muted">${st.filter(s=>stDone62(TASKS[s.tid])).length}/${st.length} 오늘 함</span></div>
-    <div class="d64s">${st.map(row).join('')||'<div class="empty">단계가 없어요</div>'}</div>
-    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn go" data-d64go="${r.id}">✓ 체크한 것 기록</button><button class="btn ghost" data-rrun="${r.id}">⏱ 타이머로 하기</button><span style="flex:1"></span>${head?`<button class="btn ghost sm" data-x60task="${head.id}">✎ 루틴 열기</button>`:''}</div>`)}
-function rtDoneGo64(r){
-  if(!guard())return;const td=dateKey();const box=$('sheetC');let did=0,got={xp:0,gold:0};
-  const sel=[...box.querySelectorAll('[data-d64]')].filter(c=>c.checked&&!c.disabled).map(c=>c.dataset.d64);
-  ui.off=0;
-  sel.forEach(tid=>{const s=(r.steps||[]).find(x=>x.tid===tid),t=TASKS[tid];if(!s||!t)return;
-    if(s.aid==='@weigh'){const v=(box.querySelector(`[data-d64="${tid}"]`).closest('.d64r').querySelector('.w64')||{}).value;if(v&&!wSave63(v))return;t.last=td;t.cnt=(t.cnt||0)+1;saveTask(t);did++;return}
-    if(t.status!==0)return;const p=taskBase(t);got.xp+=+p.xp||0;got.gold+=+p.gold||0;
-    completeTask(t,{direct:true});if(t.status===2){t.status=0;delete t.doneAt}t.last=td;saveTask(t);did++});
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),all=st.length&&st.every(s=>stDone62(TASKS[s.tid]));
-  const day=today(),full=(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  let bonus=0;
-  if(all&&!full){let xp=+r.xp||0;if(recoveryActive())xp=Math.round(xp*C.recovery.mult);
-    const e={kind:'routine',type:'good',name:r.name+' 완주',area:r.area||'life',cond:0,xp,gold:+r.gold||0,rid:r.id,full:1,note:'타이머 없이 체크'};
-    if(gachaMatch('routine',r.id)){e.xp=Math.round(e.xp*(C.gacha.mult||1.5));e.gq=1}
-    commit(()=>applyEntry(today(),e));try{afterGacha(e)}catch(x){}bonus=e.xp;
-    const h=rtH62(r,false);if(h){if(h.rep&&h.rep.f){if(h.due&&h.due<=td){let nx=nextDue(h.rep,h.due);while(nx&&nx<=td)nx=nextDue(h.rep,nx);if(nx)h.due=nx}}else h.due=null;delete h.skull;h.last=td;h.cnt=(h.cnt||0)+1;saveTask(h)}}
-  closeSheet();render();
-  if(!did&&!bonus){toast('체크한 단계가 없어요');return}
-  popup(all?'루틴 완주':'루틴 기록','✓',`<b>${esc(r.name)}</b> · ${did}단계 기록${got.xp?` · ✨${got.xp}`:''}${got.gold?` 💰${got.gold}`:''}<br>${bonus?`<b>완주 보너스 +${bonus} XP</b>`:all?'<span class="muted">오늘 완주 보너스는 이미 받았어요</span>':`<span class="muted">남은 ${st.filter(s=>!stDone62(TASKS[s.tid])).length}단계를 마저 하면 완주 보너스</span>`}`,all?'완주':'수고했어요')}
 addEventListener('click',e=>{const b=e.target.closest('[data-d64all],[data-d64go],[data-rt64done]');if(!b)return;e.preventDefault();e.stopPropagation();
   if(b.dataset.d64all!=null){$('sheetC').querySelectorAll('[data-d64]:not(:disabled)').forEach(c=>c.checked=b.dataset.d64all==='1');return}
   const r=(C.routines||[]).find(x=>x.id===(b.dataset.d64go||b.dataset.rt64done));if(!r)return;

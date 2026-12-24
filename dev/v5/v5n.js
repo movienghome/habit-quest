@@ -125,7 +125,6 @@ document.addEventListener('change',e=>{
 var HAB_LIST='Lhabit';
 function habT(a){if(!a)return null;for(const k in TASKS){const t=TASKS[k];if(t&&t.hab&&t.aid===a.id&&t.status===0&&t.rep&&t.rep.f)return t}return null}
 function habList(){if(!C.lists.some(l=>l.id===HAB_LIST)){C.lists.push({id:HAB_LIST,name:'🔁 습관',area:'',folder:''});save('config')}return HAB_LIST}
-function doneToday(a){const d=DAYS[dateKey()];return !!(d&&(d.entries||[]).some(e=>e.kind==='act'&&e.aid===a.id))}
 function habDue(a,rep){const td=dateKey();let d=firstDue(rep,td);if(d===td&&doneToday(a))d=nextDue(rep,td)||d;return d}
 function setRhythm(a,rep,opt={}){
   let t=habT(a);
@@ -309,16 +308,6 @@ function dopaMig(){
 HOME_BLOCKS.dopa='🍬 지금 어때? (도파민 메뉴)';
 function dopaFit(a,st){const f=((C.dopaFit||{})[a.id]||{})[st];return f?f:{g:0,n:0}}
 function dopaScore(a,st){const f=dopaFit(a,st);return (f.g+1)/(f.n+2)-(f.b||0)*0.15}
-function dopaPicks(st,shift){
-  const S=DSTATE.find(x=>x[0]===st);if(!S)return [];const recent=new Set();const d=DAYS[dateKey()];
-  (d&&d.entries||[]).forEach(e=>{if(e.kind==='act'&&e.aid&&e.t&&toMin(stamp())-toMin(e.t)<90)recent.add(e.aid)});
-  const pool=C.actions.filter(a=>a.type==='good'&&!a.doneAt&&S[3].includes(a.dopa)&&!recent.has(a.id));
-  // 점수 높은 순 + 같은 점수는 날마다 다르게
-  const seed=dateKey()+st;const h=x=>{let v=0;for(const c of x+seed)v=(v*31+c.charCodeAt(0))|0;return (v>>>0)%1000/1000};
-  const sorted=pool.sort((x,y)=>(dopaScore(y,st)+h(y.id)*.08)-(dopaScore(x,st)+h(x.id)*.08));
-  if(!sorted.length)return [];const n=Math.min(3,sorted.length),k=((shift||0)*n)%sorted.length;
-  const out=[...sorted.slice(k),...sorted.slice(0,k)].slice(0,n);return out.sort((x,y)=>(x.dopa==='dessert'||x.dopa==='special'?1:0)-(y.dopa==='dessert'||y.dopa==='special'?1:0));
-}
 function dopaNowHTML(compact){
   const st=ui.dst||'';
   return `<div class="dnow"><div class="dstates">${DSTATE.map(([k,l])=>`<button class="dst" data-x57dst="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div></div>`;
@@ -453,14 +442,6 @@ function calKey(t){const by=(C.ui.cal||{}).color;if(by==='area'){const i=C.areas
 document.addEventListener('change',e=>{if(e.target.id!=='cal57Color')return;e.stopPropagation();C.ui.cal.color=e.target.value;save('config');renderCal()},true);
 
 /* ================= 2단계: 행동/습관 칸반 보드 (영역 칸 · 끌어서 영역 바꾸기) ================= */
-function actBoardHTML(){
-  const q=(ui.ae&&ui.ae.q||'').toLowerCase(),ty=(ui.ae&&ui.ae.type)||'all';
-  const ok=a=>(!q||a.name.toLowerCase().includes(q))&&(ty==='all'||ty==='habit'?(ty!=='habit'||isHabit(a)):ty==='brave'?!!a.brave:a.type===ty)&&!a.doneAt;
-  const show=aeShow().filter(k=>k!=='area'&&k!=='n30');
-  const chip=a=>`<div class="dchip bchip ${a.type}" data-drag="act:${a.id}" data-dragmode="hold" role="button" tabindex="0"><span class="bn"><b>${a.type==='good'?'▲':'▼'}</b> <button class="nm57" data-aedit="${a.id}">${esc(a.name)}</button></span><span class="mxs">${metaChips(a,null,show)}</span></div>`;
-  return `<p class="tiny muted" style="margin:0 0 6px">카드를 꾹 눌러(PC는 끌어서) 다른 영역 칸에 놓으면 영역이 바뀌어요. 이름을 누르면 편집. ▲ 좋은 · ▼ 나쁜.</p>
-  <div class="dedit board57">${C.areas.map(ar=>{const its=C.actions.filter(a=>a.area===ar.id&&ok(a));return `<div class="dcol" data-drop="dopa:@a:${ar.id}"><div class="dh"><b>${esc(ar.name)}</b><span class="tiny muted">${its.length}개</span></div>${its.map(chip).join('')||'<span class="tiny muted">비어 있어요</span>'}</div>`}).join('')}</div>`;
-}
 {const _aeh=actionsEditHTML;actionsEditHTML=function(){
   const tog=`<div class="row" style="gap:6px;margin-bottom:6px"><span class="seg"><button data-x57board="" aria-pressed="${!ui.aeBoard}">▤ 목록</button><button data-x57board="1" aria-pressed="${!!ui.aeBoard}">▦ 보드 (영역 칸)</button></span></div>`;
   const h=_aeh();if(!ui.aeBoard)return tog+h;

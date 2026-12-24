@@ -804,8 +804,6 @@ const ICONS={
 const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const NAV_ITEMS=[['home','홈','오늘 한눈에'],['log','기록','용기·행동·식사·몸무게'],['jars','유리병','구슬 넣기·병 보기'],['stats','통계','횟수·달력·영역 평균'],['journey','여정','레벨 로드맵·업적·아이디어'],['shop','상점','골드로 현실 보상·보상함'],['body','몸 기록','몸무게 추세·컨디션 흐름'],['edit','편집','행동·용기·병·일퀘·규칙·화면'],['guide','게임 방법','규칙·성장 팁·처음 안내']];
 const SKINS=[['forest','숲','#2f7a4a','#e1f1e6'],['mint','민트','#127f74','#dcf2ef'],['sand','모래','#94642a','#ecf0d8'],['sunset','노을','#c4513d','#ddf0ea'],['rose','장미','#b23e6c','#e1f1e6'],['lavender','라벤더','#6a4bc4','#e6e6fa'],['ink','먹','#2b2f38','#e4e5e8'],['blue','파랑','#3550b8','#e2e9fb']];
-function applyTheme(){const r=document.documentElement;r.dataset.skin=C.ui.skin;if(C.ui.mode==='system')delete r.dataset.theme;else r.dataset.theme=C.ui.mode;
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(r).getPropertyValue('--panel').trim()||'#ffffff'}
 const HOME_BLOCKS={profile:'캐릭터·컨디션',brave:'⚡ 용기 버튼',quick:'빠른 기록 · 할 일',sugg:'지금 하면 좋은 것',quests:'오늘의 일퀘',week:'이번 주 (보스·용기 목표)',alerts:'경보판',todaylog:'오늘 한 일',journey:'여정 (다음 보상)',jars:'유리병 미리보기',stats:'최근 7일 요약',body:'몸무게',tip:'오늘의 팁'};
 
 /* ================= 상태 ================= */
@@ -818,7 +816,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function dateKey(off=0){const d=new Date(Date.now()-(C.dayStart||0)*3600e3+off*864e5);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 const toUTC=k=>{const[y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const diffDays=(a,b)=>Math.round((toUTC(a)-toUTC(b))/864e5);
 const addDays=(k,n)=>{const d=new Date(toUTC(k)+n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
@@ -944,18 +941,6 @@ function watchTarget(id){
   return null;
 }
 function actionDoneOn(day,aid){const t=watchTarget(aid);return t?t.done(day):false}
-function daysSince(id,date){
-  const t=watchTarget(id);if(!t)return 0;
-  for(let i=0;i<=400;i++){const k=addDays(date,-i);if(DAYS[k]&&t.done(DAYS[k]))return i}
-  const f=firstDataDate();if(!f||f>date)return 0;return diffDays(date,f);
-}
-function neglectList(date){
-  const out=[];
-  C.watches.forEach(w=>{const t=watchTarget(w.action);if(!t||!w.days)return;
-    const s=daysSince(w.action,date);
-    if(s>w.days){const over=s-w.days;out.push({w,t,since:s,pen:Math.round((+w.penalty||0)*Math.min(4,over))})}});
-  return out.sort((a,b)=>b.since-a.since);
-}
 function foodDelta(day){
   const out={};
   C.food.forEach(f=>{const v=+((day.food||{})[f.id]||0);if(!v)return;const pts=+f.points||0;
@@ -993,12 +978,6 @@ function isClean(day){if(!hasData(day))return false;if((day.entries||[]).some(e=
 function cleanStreak(){let n=0,k=addDays(dateKey(),-1);while(DAYS[k]&&isClean(DAYS[k])){n++;k=addDays(k,-1)}return{past:n,today:isClean(today())}}
 const marblesOf=jid=>P.marbles[jid]||[];
 const typeOf=(j,tid)=>j.types.find(t=>t.id===tid)||j.types.find(t=>t.id==='etc')||j.types[0];
-function jarLayout(j){
-  const list=marblesOf(j.id),cap=Math.max(5,+C.jarCap||40);let acc=0,start=0,full=0;
-  list.forEach((tid,i)=>{const w=SZW[typeOf(j,tid).size]||1;if(acc+w>cap+1e-9&&acc>0){full++;acc=0;start=i}acc+=w});
-  return{cur:list.slice(start),acc,full,cap,total:list.length};
-}
-function weekStart(k){const d=new Date(toUTC(k)).getUTCDay();return addDays(k,-((d+6)%7))}
 function weekKeys(k){const s=weekStart(k);return [0,1,2,3,4,5,6].map(i=>addDays(s,i))}
 function weekEntries(k){const out=[];weekKeys(k).forEach(x=>{const d=DAYS[x];if(d)(d.entries||[]).forEach(e=>out.push({e,day:x}))});return out}
 function bossOf(k){const n=Math.floor(toUTC(weekStart(k))/(7*864e5));const b=BOSSES[((n%BOSSES.length)+BOSSES.length)%BOSSES.length];return{name:b[0],color:b[1]}}
@@ -1165,23 +1144,6 @@ function faceCells(mood,eyes){
   else{[l,r].forEach(e=>c.push([e-1,ey],[e,ey+1],[e+1,ey]));c.push([mx,my],[mx+1,my],[mx-1,my+1],[mx+2,my+1])}
   return c.map(([x,y])=>[x,y,K]);
 }
-function spriteSVG(kind,mood,outfit,{level=1,fx=true}={}){
-  const sp=SPRITES[kind]||SPRITES.director, pal={...BASEPAL,...sp.pal,C:outfit};
-  const ox=4,oy=3;let px='';
-  sp.rows.forEach((row,y)=>{for(let x=0;x<16;x++){const ch=row[x];if(!ch||ch==='.')continue;px+=`<rect x="${x+ox}" y="${y+oy}" width="1.02" height="1.02" fill="${pal[ch]||'#888'}"/>`}});
-  faceCells(mood,sp.eyes).forEach(([x,y,f])=>px+=`<rect x="${x+ox}" y="${y+oy}" width="1.02" height="1.02" fill="${f}"/>`);
-  const tier=Math.min(4,Math.floor((level-1)/5));
-  let stage='';for(let i=0;i<tier;i++){const w=10+i*2;stage+=`<rect x="${12-w/2}" y="${24-tier+i}" width="${w}" height="1" fill="var(--glass)"/>`}
-  let eff='';
-  if(fx){
-    if(mood==='happy')eff=[[2,5],[21,4],[20,13],[3,14]].map(([x,y],i)=>`<g class="tw" style="animation-delay:${i*.3}s"><rect x="${x}" y="${y-1}" width="1" height="3" fill="#f2c230"/><rect x="${x-1}" y="${y}" width="3" height="1" fill="#f2c230"/></g>`).join('');
-    if(mood==='tired')eff=`<rect x="19" y="6" width="1" height="2" fill="#6f9dff"/><rect x="18.5" y="7" width="2" height="1" fill="#6f9dff"/>`;
-    if(mood==='low')eff=`<g fill="#8b93a7"><rect x="6" y="0" width="12" height="1.5"/><rect x="5" y="1" width="14" height="1.5"/></g>`+[7,11,15].map((x,i)=>`<rect class="drop" style="animation-delay:${i*.35}s" x="${x}" y="2.6" width="1" height="1.5" fill="#6f9dff"/>`).join('');
-  }
-  return `<svg viewBox="0 0 24 26" shape-rendering="crispEdges" role="img" aria-label="${esc(sp.name)} 아바타, ${MOOD_NAME[mood]}">
-    <ellipse cx="12" cy="${24.6-tier}" rx="7" ry=".8" fill="var(--track)"/>${eff}
-    <g transform="translate(0 ${3-tier})"><g class="sp ${fx?mood:''}">${px}</g></g>${stage}</svg>`;
-}
 function bossSVG(color,dead){
   const rows=['....KKKKKKKK....','..KKCCCCCCCCKK..','.KCCCCCCCCCCCCK.','KCCWWKCCCCWWKCCK','KCCWKKCCCCWKKCCK','KCCCCCCCCCCCCCCK','KCCCKWKWKWKCCCCK','KCCCCKKKKKKCCCCK','.KCCCCCCCCCCCCK.','..KCCK.KK.KCCK..','...KK......KK...'];
   let px='';rows.forEach((r,y)=>{for(let x=0;x<16;x++){const ch=r[x];if(ch==='.')continue;px+=`<rect x="${x+4}" y="${y+7}" width="1.02" height="1.02" fill="${ch==='K'?'#1d2130':ch==='W'?'#fff':color}"/>`}});
@@ -1202,24 +1164,6 @@ function shapePath(kind,x,y,r){
   if(kind==='hex'){for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;p+=(i?'L':'M')+(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1)}return `<path d="${p}Z"/>`}
   for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.5:r*1.15;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}
   return `<path d="${p}Z"/>`;
-}
-function jarSVG(j,anim){
-  const L=jarLayout(j),xl=20,xr=100,yb=188;let m='',x=xl,y=yb,rowH=0,first=true;
-  L.cur.forEach((tid,i)=>{
-    const t=typeOf(j,tid),r=SZR[t.size]||6.2,d=r*2+1;
-    if(!first&&x+d>xr){x=xl+((i*7)%5);y-=rowH*.86;rowH=0}
-    first=false;const cx=x+r,cy=y-r-((i*13)%4)*.3;x+=d;rowH=Math.max(rowH,d);
-    if(cy<44)return;
-    const isNew=anim&&ui.newMarble===j.id&&i===L.cur.length-1;
-    m+=`<g class="${isNew?'newm':''}" fill="var(--${t.color})" stroke="var(--panel)" stroke-width="1.1">${shapePath(t.shape,cx.toFixed(1),cy.toFixed(1),r)}</g>`;
-  });
-  return `<svg viewBox="0 0 120 200" aria-hidden="true">
-    <rect x="38" y="6" width="44" height="12" rx="3" fill="var(--track)" stroke="var(--glass)" stroke-width="2"/>
-    <path d="M42 18 L42 30 Q14 38 14 62 L14 180 Q14 194 28 194 L92 194 Q106 194 106 180 L106 62 Q106 38 78 30 L78 18" fill="color-mix(in srgb,var(--glass) 18%,transparent)" stroke="var(--glass)" stroke-width="3"/>
-    <g>${m}</g>
-    <path d="M22 70 L22 170" stroke="var(--panel)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-    ${L.full>0?`<text x="60" y="56" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">선반 ×${L.full}</text>`:''}
-  </svg>`;
 }
 const mGlyph=t=>t?`<span class="mg" style="color:var(--${t.color});font-size:${SZF[t.size]||'1em'}">${SYM[t.shape]||'●'}</span>`:'';
 const jarGlyph=j=>mGlyph(j.types[0]);
@@ -1508,10 +1452,6 @@ function renderNav(){
   if($('side').innerHTML!==sd)$('side').innerHTML=sd;
   const hidden=NAV_ITEMS.filter(n=>!nav.includes(n[0]));
   $('moreGrid').innerHTML=(hidden.length?hidden:NAV_ITEMS).map(([id,l,d])=>`<a class="moretile" href="#${id}"><span class="i" style="color:var(--accent)">${ic(id)}</span><b>${l}</b><span>${d}</span></a>`).join('');
-}
-function applyHome(){
-  const g=$('homeGrid');
-  C.ui.home.forEach(([id,on])=>{const el=g.querySelector(`[data-hid="${id}"]`);if(!el)return;el.hidden=!on;el.classList.toggle('collapsed',!!C.ui.collapsed[id]);g.appendChild(el)});
 }
 function renderMore(){
   $('acctHelp').textContent=(ACCOUNT?ACCOUNT+'로 로그인돼 있어요. ':'')+'백업 파일은 이 기기에 JSON으로 저장돼요. 복원하면 지금 기록을 백업 내용으로 바꿔요.';

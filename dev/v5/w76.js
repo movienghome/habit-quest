@@ -13,7 +13,6 @@ function cfg76(){if(!C.care76||typeof C.care76!=='object'||Array.isArray(C.care7
 function gk76(){const p=MODE68;MODE68='game';try{return dateKey()}finally{MODE68=p}}
 function isCare76(t){return !!(t&&t.care76&&t.rep&&t.rep.f&&!t.rid&&!t.cb76&&!isStep62(t))}
 function qHide76(t){return !!(t&&t.quest&&!t.care76&&t.rep&&t.rep.f&&!t.rid&&!isStep62(t)&&cfg76().q!==0)}
-function hid76(t){return !!(t&&t.status===0&&(isCare76(t)||qHide76(t)))}
 function careAll76(){return Object.values(TASKS).filter(t=>t.status===0&&isCare76(t))}
 function careDue76(k){k=k||midKey68();return careAll76().filter(t=>t.due&&t.due<=k).sort((a,b)=>String(a.due).localeCompare(String(b.due))||(a.order||0)-(b.order||0))}
 function questDue76(){const k=gk76();return Object.values(TASKS).filter(t=>t.status===0&&qHide76(t)&&t.due&&t.due<=k).sort((a,b)=>(a.order||0)-(b.order||0))}
@@ -26,15 +25,6 @@ function setCare76(t,on){if(!t)return;
   if(on){t.care76=1;if(t.time){t.ct76=t.time;t.time=null}delete t.skull}
   else{delete t.care76;if(t.ct76){if(!t.time)t.time=t.ct76;delete t.ct76}}
   saveTask(t)}
-function careToggle76(t){if(!t)return;const on=!t.care76;
-  if(on&&!(t.rep&&t.rep.f)){toast('관리는 반복 할 일만 돼요 · 먼저 반복(며칠마다)을 정해요');return}
-  setCare76(t,on);cfg76().seen=1;if(on&&cfg76().blk==null)cfg76().blk=30;save('config');render();
-  toastAct(on?`🧽 '${t.title}' 관리로 옮겼어요 · 할 일 목록·캘린더 종일 칸에서 빠져요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{setCare76(t,!on);render()})}
-function carePick76(){const c=careCand76();if(!c.length){toast('옮길 반복 할 일이 없어요 · 할 일에 반복(며칠마다)을 먼저 정해요');return}
-  openPicker61({title:'🧽 관리로 옮길 것 (집안일·몸 돌봄처럼 때 되면 하는 것)',multi:true,tabs:[{k:'task',label:'📋 반복 할 일',
-    items:c.sort((a,b)=>String(a.title).localeCompare(String(b.title),'ko')).map(t=>({id:t.id,label:t.title,sub:repLabel(t.rep)+(t.time?' · '+t.time:''),grp:listName(t.list||'inbox')}))}],
-    onPick:sel=>{let n=0;sel.forEach(({id})=>{const t=TASKS[id];if(t&&t.rep&&t.rep.f){setCare76(t,true);n++}});cfg76().seen=1;if(n&&cfg76().blk==null)cfg76().blk=30;save('config');render();
-      if(n)toast(`🧽 ${n}개를 관리로 옮겼어요 · 홈 '오늘' 칸 맨 아래 관리 줄에서 체크해요`)}})}
 // 우클릭 메뉴
 menu61=(function(prev){return function(x,y,title,items){try{const t=MT65;if(t&&t.status===0&&!t.rid&&!t.cb76&&!isStep62(t)&&Array.isArray(items)){items=items.slice();
     const i=items.findIndex(it=>it&&typeof it.l==='string'&&/^☑ 일퀘/.test(it.l));
@@ -107,10 +97,6 @@ function careSheet76(k){const td=midKey68();k=(k&&k>=td)?k:td;const c=cfg76(),du
     <div class="row c76o"><span class="small">🗓 캘린더 관리 블록</span><span class="seg3 sm">${[[0,'없음'],[30,'30분'],[60,'1시간']].map(([v,l])=>`<button type="button" data-c76blk="${v}" aria-pressed="${(+c.blk||0)===v}">${l}</button>`).join('')}</span></div>
     <label class="row small c76o"><input type="checkbox" data-c76q="1" ${c.q!==0?'checked':''} style="width:auto"> ☑ 일퀘 할 일도 목록·종일 칸에서 빼고 관리 줄에 칩으로</label>
     <p class="help" style="margin:6px 0 0">관리 = 반복 할 일 중 🧽 표시한 것. 할 일 목록·캘린더 종일 칸에 안 뜨고, 늦어도 ☠ 없이 '때 지남'으로만 보여요. 'n일마다'는 한 날부터 다시 세요. 블록을 켜면 차례가 있는 날 종일 칸에 <b>🧽 관리</b> 하나가 생겨요 — 시간표에 끌어다 놓으면 그 시간이 관리 시간.</p>`)}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-c76open]'))){e.preventDefault();e.stopPropagation();lastPt={x:e.clientX,y:e.clientY};careSheet76();return}
   if((b=T.closest('[data-c76pick]'))){e.preventDefault();e.stopPropagation();carePick76();return}
@@ -142,8 +128,6 @@ render=(function(prev){return function(){try{blkEnsure76()}catch(e){console.erro
 /* ---- 6) 시간표 = 하루 예산 ---- */
 function bud76(){if(!C.bud76||typeof C.bud76!=='object'||Array.isArray(C.bud76))C.bud76={h:8,d:{}};if(!C.bud76.d||typeof C.bud76.d!=='object')C.bud76.d={};if(!(+C.bud76.h>0))C.bud76.h=8;return C.bud76}
 function budOf76(k){const b=bud76();return b.d[k]!=null?+b.d[k]:+b.h}
-function placed76(k){let m=0;tasksOn(k).forEach(t=>{if(t.time&&t.status===0)m+=(+t.dur||30)});return m}
-function loose76(k){const a=tasksOn(k).filter(t=>!t.time&&t.status===0&&!t.cb76);return {n:a.length,m:a.reduce((s,t)=>s+(+t.dur||0),0),nd:a.filter(t=>!t.dur).length}}
 function hm76(m){const h=Math.floor(m/60),r=m%60;return h?(r?`${h}:${String(r).padStart(2,'0')}`:`${h}h`):`${r}분`}
 function hmK76(m){const h=Math.floor(m/60),r=m%60;return (h?h+'시간':'')+(r?(h?' ':'')+r+'분':'')||'0분'}
 function calAfter76(){const pane=$('calPane');if(!pane)return;const td=midKey68();

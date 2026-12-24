@@ -7,21 +7,8 @@ function hr72(){return new Date().getHours()}
 /* ---- 1) 캘린더 거르기: 숨긴 일정 알려 주기 · 새 목록은 거르기에 안 걸리게 (A2) ----
    '고른 것만 보이기' 거르기를 켜 둔 뒤에 생긴 목록(예: 기본 목록 Personal)이나 영역 없는 할 일은 캘린더에서 통째로 사라졌어요.
    f.known72 = 거르기를 바꿀 때 있던 목록들. 그 뒤에 생긴 목록은 거르지 않아요. */
-function calPass(t){const f=(C.ui.cal||{}).filter||{},L=t.list||'inbox';
-  if(f.lists&&f.lists.length&&!f.lists.includes(L)&&!(f.known72&&!f.known72.includes(L)))return false;
-  if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;
-  if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
 addEventListener('click',e=>{const b=e.target.closest('[data-cff]');if(!b||!b.dataset||b.dataset.cff!=='lists')return;try{const f=C.ui.cal.filter;if(f){f.known72=['inbox',...C.lists.map(l=>l.id)];save('config')}}catch(x){}});
 function calBases72(){let b=null;try{b=calBase68()}catch(e){}if(!b)b=(C.ui||{}).cal;return b?[b,b._t].filter(x=>x&&typeof x==='object'):[]}
-function passWith72(cfg,t){const f=(cfg||{}).filter||{},L=t.list||'inbox';
-  if(f.lists&&f.lists.length&&!f.lists.includes(L)&&!(f.known72&&!f.known72.includes(L)))return false;
-  if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;
-  if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
-function calUnhide72(t){let n=0;calBases72().forEach(c=>{const f=c.filter;if(!f||passWith72(c,t))return;const L=t.list||'inbox',ar=areaOfTask(t);
-    if(f.lists&&f.lists.length&&!f.lists.includes(L)){f.lists.push(L);n++}
-    if(f.areas&&f.areas.length&&!f.areas.includes(ar)){if(ar)f.areas.push(ar);else f.areas=[];n++}
-    if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x))){f.tags=[];n++}});
-  save('config');return n}
 renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const m=$('calMain');if(!m)return r;
   // 끌 때 '어느 날 칩을 잡았는지' (여러 날 일정은 그 날만큼 옮겨요)
@@ -97,16 +84,6 @@ render=(function(prev){return function(){const r=prev.apply(this,arguments);try{
 
 /* ---- 5) 루틴 단계: 오늘 한 단계는 할 일 목록에서 빼기 (A6) ----
    루틴 체크 창·일퀘·홈에서 체크하면 t.last만 바뀌고(status 0) 목록엔 그대로 남아 있었어요. */
-function stDoneHide72(k){return !!(k&&isRtKid71(k)&&k.status===0&&k.last===dateKey())}
-function nestRows(arr,opt,whole){
-  const inList=new Set((whole||arr).map(t=>t.id));
-  return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).filter(t=>!stDoneHide72(t)).map(t=>{
-    const kids=kidsOf(t.id).filter(k=>k.status===0&&!stDoneHide72(k));let h=taskRow(t,opt);
-    if(!kids.length||t.status!==0)return h;
-    const shut=tShut63(t);
-    return h+(shut?'':`<div class="tkids" data-drop="reorder:kids" data-grp="${t.id}">${kids.sort(kidSort71(t)).map(k=>taskRow(k,{...opt,nested:1})).join('')}</div>`);
-  }).join('');
-}
 taskMatches=(function(prev){return function(t,sel){if(stDoneHide72(t)&&sel!=='routine'&&sel!=='done')return false;return prev.apply(this,arguments)}})(taskMatches);
 
 /* ---- 6) 몸무게 단계 (A7) ----

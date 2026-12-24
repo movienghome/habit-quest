@@ -60,14 +60,6 @@ function taskMatches(t,sel){
   return false;
 }
 function selTitle(sel){const s=SMART.find(x=>x[0]===sel);if(s)return s[1];if(sel.startsWith('l:'))return listName(sel.slice(2));if(sel.startsWith('f:'))return '📁 '+sel.slice(2);if(sel.startsWith('#'))return sel;return ''}
-function taskSorter(by){
-  const pr=t=>-(t.prio||0),du=t=>(t.due||'9999')+(t.time||'99:99');
-  if(by==='prio')return (a,b)=>pr(a)-pr(b)||du(a).localeCompare(du(b));
-  if(by==='title')return (a,b)=>a.title.localeCompare(b.title,'ko');
-  if(by==='manual')return (a,b)=>(a.order||0)-(b.order||0);
-  if(by==='created')return (a,b)=>(b.created||'').localeCompare(a.created||'');
-  return (a,b)=>du(a).localeCompare(du(b))||pr(a)-pr(b)||(a.order||0)-(b.order||0);
-}
 function dateBucket(t){const td=dateKey();if(!t.due)return['9','날짜 없음'];if(t.due<td)return['0','지난 할 일'];if(t.due===td)return['1','오늘'];if(t.due===addDays(td,1))return['2','내일'];if(t.due<=addDays(td,7))return['3','다음 7일'];return['4','나중에']}
 function taskRow(t,{showList=true,compact=false}={}){
   const td=dateKey(),late=t.status===0&&t.due&&t.due<td,b=taskBase(t);

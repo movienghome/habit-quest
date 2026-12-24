@@ -19,13 +19,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cl59go],[d
 
 /* ---- 2) 행동/습관 화면: 칸 접기 · 순서 · 왼쪽/오른쪽 · 숨기기 (⚡ 용기는 처음엔 접힘) ---- */
 var LAY59_NAME={brave:'⚡ 용기',acts:'행동/습관',food:'식사 · 몸무게',log:'오늘 한 일'};
-function lay59(){
-  let L=Array.isArray(C.logLay59)?C.logLay59.filter(x=>Array.isArray(x)&&LAY59_NAME[x[0]]):[];
-  [['brave','L',1,0],['acts','L',0,0],['food','R',0,0],['log','R',0,0]].forEach(d=>{if(!L.some(x=>x[0]===d[0]))L.push([...d])});
-  C.logLay59=L;return L;
-}
-function logPanels59(){const g=(id,f)=>{const el=$(id);return el?(f?el.closest('.panel'):el):null};
-  const v=document.querySelector('[data-view="log"]');return {brave:g('bravePanel'),acts:g('actGroups',1),food:v&&v.querySelector('.panel.food'),log:g('log',1)}}
 function applyLog59(){
   const v=document.querySelector('[data-view="log"]');if(!v||!C||!C.actions)return;const st=v.querySelectorAll(':scope>.grid2>.stack');if(st.length<2)return;
   const P=logPanels59(),L=lay59(),ed=!!ui.lay59;
@@ -150,11 +143,7 @@ function navNew59(){return C.nav59!=='old'}
   RV59_HIDE.forEach(id=>{const a=sd.querySelector(`a[href="#${id}"]`);if(a)a.remove()});
   const r=sd.querySelector('a[href="#review"]');if(r&&RV59_FAM.includes(cur))r.setAttribute('aria-current','page');
 }catch(e){console.error(e)}}}
-function rvTabs59(){const cur=curView();return `<nav class="rvtabs59" aria-label="돌아보기">${[['review','📅 이번 주'],['stats','📊 통계'],['journey','🗺 여정 · 📜 전투 기록'],['body','⚖ 몸 기록']].map(([v,l])=>`<a href="#${v}" aria-current="${cur===v?'page':'false'}">${l}</a>`).join('')}</nav>`}
 function placeTabs59(){RV59_FAM.forEach(v=>{const s=document.querySelector(`.view[data-view="${v}"]`);if(!s)return;let n=s.querySelector(':scope>.rvtabs59');const h=rvTabs59();if(!n){s.insertAdjacentHTML('afterbegin',h)}else if(n.outerHTML!==h)n.outerHTML=h})}
-function habRows59(){return openTasks().filter(t=>t.hab&&t.aid&&t.rep&&t.rep.f).map(t=>[t,C.actions.find(a=>a.id===t.aid)]).filter(x=>x[1])}
-function sched59(t,k){const r=t.rep;if(r.until&&k>r.until)return false;if(r.f==='d')return (+r.i||1)===1?true:((diffDays(k,t.created||k)%(+r.i||1))===0);if(r.f==='w')return (r.wd&&r.wd.length?r.wd:[dowOf(t.due||k)]).includes(dowOf(k));if(r.f==='m')return (r.md||[]).includes(+k.slice(8))||((r.md||[]).includes(-1)&&addDays(k,1).slice(8)==='01');if(r.f==='x')return false;return false}
-function did59(t,a,k){const d=DAYS[k];if(!d)return false;if(a.link)return linkMet(a,d);return (d.entries||[]).some(e=>e.aid===a.id||e.tid===t.id)}
 function wk59(ws){let xp=0,gold=0,cond=0,brave=0,bpts=0,bad=0,good=0,act=0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];(d&&d.entries||[]).forEach(e=>{xp+=e.xp||0;if(e.kind!=='buy')gold+=e.gold||0;cond+=e.cond||0;if(isBrave(e)){brave++;bpts+=e.pts||0}if(e.kind==='act'&&e.type==='bad')bad++;if((e.kind==='act'&&e.type==='good')||e.kind==='task'||e.kind==='free')good++})}return {xp,gold,cond,brave,bpts,bad,good}}
 function reviewHTML59(){
   const off=ui.rv59||0,td=dateKey(),ws=addDays(weekStart(td),-7*off),pw=addDays(ws,-7),W=wk59(ws),Pw=wk59(pw),days=[...Array(7)].map((_,i)=>addDays(ws,i));
@@ -193,7 +182,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rv59],[dat
   if(b.dataset.rv59){ui.rv59=Math.max(0,(ui.rv59||0)+(+b.dataset.rv59));renderReview59();return}
   if(b.dataset.nav59)nav59Set(b.dataset.nav59)},true);
 document.addEventListener('input',e=>{if(e.target.id!=='wn59')return;const ws=e.target.dataset.wk;C.wnote59=C.wnote59||{};const v=e.target.value.trim();if(v)C.wnote59[ws]=v;else delete C.wnote59[ws];clearTimeout(ui.wn59T);ui.wn59T=setTimeout(()=>save('config'),600)});
-function mig59(){if(!ready||C.mig59)return;C.mig59=1;if(C.nav59==null)nav59Set('new');else save('config')}
 
 /* ---- 6) 보드 공용 부품: 행동/습관 보드와 도파민 메뉴 보드가 같은 칩 · 칸 안 순서 끌기 ---- */
 function kbChip59(a,o){
@@ -213,19 +201,6 @@ function actBoardHTML(){
   const selOn=!!E.selOn,sel=new Set(E.sel||[]),cols=C.areas.filter(ar=>!E.area||ar.id===E.area);
   return `<p class="tiny muted" style="margin:0 0 6px">${selOn?'카드를 눌러 고른 뒤 위에서 한꺼번에 바꿔요.':`카드를 꾹 눌러(PC는 끌어서) 다른 칸에 놓으면 영역이 바뀌어요.${manual?' 같은 칸 안에서 놓으면 순서가 바뀌어요.':' (정렬 중이라 칸 안 순서는 못 바꿔요 · 정렬을 \'기본 순서\'로)'}`} 이름을 누르면 편집. ▲ 좋은 · ▼ 나쁜.</p>
   <div class="dedit board57">${cols.map(ar=>{const its=pool.filter(a=>a.area===ar.id);return `<div class="dcol" data-drop="dopa:@a:${ar.id}" data-kb59="${manual?'act':''}"><div class="dh"><b>${esc(ar.name)}</b><span class="tiny muted">${its.length}개</span></div>${its.map(a=>kbChip59(a,{st,sel,selOn,noDrag:selOn})).join('')||'<span class="tiny muted">없어요</span>'}</div>`}).join('')}</div>`;
-}
-function dopaEditHTML(){
-  const q=normN(ui.dq||''),S=ui.dsel||(ui.dsel=new Set()),st=listStats(),srt=ui.dsort59||'manual',manual=srt==='manual';
-  const sorted=l=>manual?l:sortList(l,st,srt);const show=aeShow().filter(k=>k!=='area');
-  const pool=sorted(C.actions.filter(a=>a.type==='good'&&!a.dopa&&!a.doneAt&&(!q||normN(a.name).includes(q))));
-  const cs=dopaC(),inQ=a=>!q||normN(a.name).includes(q);
-  return `<p class="help">행동/습관 보드와 같은 칩이에요. <b>눌러서 여러 개 고른 뒤</b> 아래 막대로 한꺼번에 옮기거나 빼요. 끌어도 돼요(폰은 꾹 눌러 끌기). ${manual?'같은 코스 안에서 놓으면 순서가 바뀌어요. ':''}이름을 누르면 편집, 코스 이름·설명은 바로 고쳐 써요.</p>
-  <div class="toolbar" style="margin-bottom:6px"><input id="dopaQ" type="search" placeholder="🔍 찾기 (모든 칸)" value="${esc(ui.dq||'')}" autocomplete="off" style="max-width:220px">
-    <select id="dsort59" aria-label="칸 안 정렬">${SORTS.map(([v,l])=>`<option value="${v}" ${srt===v?'selected':''}>${l}</option>`).join('')}</select></div>
-  ${S.size?`<div class="bulkbar dbar"><b>☑ ${S.size}개</b><select id="dselMove" aria-label="코스로 옮기기"><option value="">코스로 옮기기…</option>${cs.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn ghost sm" data-dselact="out">메뉴에서 빼기</button><button class="btn ghost sm" data-dselact="all">이 화면 모두</button><button class="btn ghost sm" data-dselact="clear">해제</button></div>`:''}
-  <div class="dedit board57">${cs.map(([co,nm,ds])=>{const its=sorted(C.actions.filter(a=>a.dopa===co&&inQ(a)));return `<div class="dcol" data-drop="dopa:${co}" data-kb59="${manual?'dopa':''}"><div class="dh"><input class="dcoin" data-dco="${co}" data-f="name" value="${esc(nm)}" aria-label="코스 이름"><input class="dcoin tiny" data-dco="${co}" data-f="desc" value="${esc(ds)}" placeholder="설명" aria-label="코스 설명"><span class="tiny muted">${its.length}개</span></div>${its.map(a=>kbChip59(a,{st,sel:S,dopa:true,show})).join('')||'<span class="tiny muted">여기로 끌어 놓기</span>'}<div class="row" style="gap:4px;margin-top:auto"><button class="btn sm ghost" data-dopanew="${co}">＋ 새 항목</button><span style="flex:1"></span><button class="btn sm ghost" data-dcodel="${co}" title="코스 지우기 (항목은 습관 칸으로)">코스 지우기</button></div></div>`}).join('')}
-    <div class="dcol add"><button class="btn ghost" data-dcoadd="1" style="margin:auto">＋ 코스 추가</button></div>
-    <div class="dcol pool" data-drop="dopa:"><div class="dh"><b>▲ 코스에 안 든 좋은 행동</b><span class="tiny muted">${pool.length}개</span></div>${pool.map(a=>kbChip59(a,{st,sel:S,dopa:true,show})).join('')}</div></div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id!=='dsort59')return;e.stopPropagation();ui.dsort59=e.target.value;reEdit()},true);
 // 칸 안 순서: 끌 때 칩 사이에 줄을 그리고, 놓으면 C.actions 순서를 바꿈 (그다음 원래 처리: 영역·코스 바꾸기)

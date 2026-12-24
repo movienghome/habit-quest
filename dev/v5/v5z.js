@@ -314,41 +314,6 @@ var RD69=null;
 function stOn69(t,k){if(!t)return false;if(k===dateKey())return stDone62(t);const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.tid===t.id))}
 function rd69Set(k){if(!k)return;if(k>dateKey())k=dateKey();RD69=k;const r=(C.routines||[]).find(x=>x.id===(sheetCtx||{}).rt64);if(r)rtDone64(r,true)}
 addEventListener('click',e=>{const b=e.target.closest('[data-rd69]');if(!b)return;e.preventDefault();e.stopPropagation();rd69Set(b.dataset.rd69)},true);
-function rtDone64(r,keepDay){
-  if(!r)return;if(!keepDay)RD69=curDay().date;const D=RD69||dateKey(),isT=D===dateKey(),lbl=isT?'오늘':d69lbl(D);
-  sync62(r);const head=rtH62(r,false),day=DAYS[D];
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),full=day&&(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  sheetCtx={rt64:r.id};
-  const row=(s,i)=>{const t=TASKS[s.tid],w=s.aid==='@weigh',dn=w?!!(day&&day.weight):stOn69(t,D),p=stPts62(s);
-    return `<label class="d64r ${dn?'ok':''}"><input type="checkbox" data-d64="${s.tid}" ${dn?'checked disabled':'checked'}><span class="no">${dn?'✓':i+1}</span><span class="nm">${esc(stName61(s))}${dn?` <small class="muted">${esc(lbl)} 함</small>`:''}</span>
-      ${w&&!dn?`<input class="w64" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="kg" value="${day&&day.weight?day.weight:''}" aria-label="몸무게">`:''}<span class="tiny muted pt">${pts62(p,{zero:''})}</span></label>`};
-  openSheet(`<div class="sh"><h3>✓ ${esc(r.name)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>${dayRow69(D,'rd69')}
-    <p class="help" style="margin:0 0 8px">타이머 없이 한 걸 체크해요. 체크한 단계 점수가 들어가고, <b>모든 단계를 하면 완주 보너스</b> ${pts62({xp:r.xp,gold:r.gold},{zero:'0'})}도 받아요.${full?` <b>${esc(lbl)}은 이미 완주했어요</b>(보너스는 하루 한 번).`:''}</p>
-    <div class="row" style="gap:6px;margin-bottom:6px"><button type="button" class="chipbtn" data-d64all="1">모두 체크</button><button type="button" class="chipbtn" data-d64all="0">모두 해제</button><span style="flex:1"></span><span class="tiny muted">${st.filter(s=>s.aid==='@weigh'?!!(day&&day.weight):stOn69(TASKS[s.tid],D)).length}/${st.length} ${esc(lbl)} 함</span></div>
-    <div class="d64s">${st.map(row).join('')||'<div class="empty">단계가 없어요</div>'}</div>
-    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn go" data-d64go="${r.id}">✓ 체크한 것 기록</button>${isT?`<button class="btn ghost" data-rrun="${r.id}">⏱ 타이머로 하기</button>`:''}<span style="flex:1"></span>${head?`<button class="btn ghost sm" data-x60task="${head.id}">✎ 루틴 열기</button>`:''}</div>`)}
-function rtDoneGo64(r){
-  if(!guard())return;const D=RD69||dateKey(),td=dateKey();const box=$('sheetC');let did=0,got={xp:0,gold:0};
-  const sel=[...box.querySelectorAll('[data-d64]')].filter(c=>c.checked&&!c.disabled).map(c=>c.dataset.d64);
-  const keep=ui.off;ui.off=Math.max(0,diffDays(td,D));
-  try{
-  sel.forEach(tid=>{const s=(r.steps||[]).find(x=>x.tid===tid),t=TASKS[tid];if(!s||!t)return;
-    if(s.aid==='@weigh'){const v=(box.querySelector(`[data-d64="${tid}"]`).closest('.d64r').querySelector('.w64')||{}).value;if(v&&!wSave63(v,D))return;if(D>=(t.last||''))t.last=D;t.cnt=(t.cnt||0)+1;saveTask(t);did++;return}
-    if(t.status!==0)return;const p=taskBase(t);got.xp+=+p.xp||0;got.gold+=+p.gold||0;const pl=t.last;
-    completeTask(t,{direct:true});if(t.status===2){t.status=0;delete t.doneAt}t.last=pl&&pl>D?pl:D;saveTask(t);did++});
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),day=dayOf(D),all=st.length&&st.every(s=>s.aid==='@weigh'?!!day.weight:stOn69(TASKS[s.tid],D));
-  const full=(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  let bonus=0;
-  if(all&&!full){let xp=+r.xp||0;if(recoveryActive())xp=Math.round(xp*C.recovery.mult);
-    const e={kind:'routine',type:'good',name:r.name+' 완주',area:r.area||'life',cond:0,xp,gold:+r.gold||0,rid:r.id,full:1,note:'타이머 없이 체크'};
-    if(gachaMatch('routine',r.id)){e.xp=Math.round(e.xp*(C.gacha.mult||1.5));e.gq=1}
-    commit(()=>applyEntry(day,e));try{afterGacha(e)}catch(x){}bonus=e.xp;
-    const h=rtH62(r,false);if(h){if(h.rep&&h.rep.f){if(h.due&&h.due<=D){let nx=nextDue(h.rep,h.due);while(nx&&nx<=D)nx=nextDue(h.rep,nx);if(nx)h.due=nx}}else if(D===td)h.due=null;delete h.skull;if(D>=(h.last||''))h.last=D;h.cnt=(h.cnt||0)+1;saveTask(h)}}
-  closeSheet();render();
-  if(!did&&!bonus){toast('체크한 단계가 없어요');return}
-  const lbl=D===td?'':d69lbl(D)+' · ';
-  popup(all?'루틴 완주':'루틴 기록','✓',`<b>${esc(lbl+r.name)}</b> · ${did}단계 기록${got.xp?` · ✨${got.xp}`:''}${got.gold?` 💰${got.gold}`:''}<br>${bonus?`<b>완주 보너스 +${bonus} XP</b>`:all?'<span class="muted">이날 완주 보너스는 이미 받았어요</span>':`<span class="muted">남은 ${st.filter(s=>!stOn69(TASKS[s.tid],D)).length}단계를 마저 하면 완주 보너스</span>`}`,all?'완주':'수고했어요')
-  }finally{ui.off=keep}}
 // 기록하기 화면: 오늘·어제·그저께 + 📅 아무 날 · 지난 날이면 띠
 render=(function(prev){return function(){const x=prev.apply(this,arguments);
   try{const dc=$('dayChips');if(dc&&!dc.querySelector('#off69')){const k=curDay().date,far=ui.off>2;
@@ -390,8 +355,6 @@ unapplyEntry=(function(prev){return function(){nlClear69();return prev.apply(thi
 commit=(function(prev){return function(){nlClear69();return prev.apply(this,arguments)}})(commit);
 // 홈 두 칸 판단: 폭은 창 크기가 바뀔 때만 다시 잼 (매번 재면 화면 전체를 다시 계산해요)
 var HT69=null;addEventListener('resize',()=>{HT69=null});addEventListener('hashchange',()=>{HT69=null});
-function homeTwo(){const g=$('homeGrid');if(!g)return false;if(curView()!=='home')return HT69?HT69.r:(innerWidth>=960?innerWidth-260:innerWidth-32)>=760;if(HT69!=null&&HT69.v===innerWidth+'|'+document.body.className.includes('split'))return HT69.r;
-  const w=g.clientWidth||(innerWidth>=960?innerWidth-260:innerWidth-32);if(g.clientWidth)HT69={v:innerWidth+'|'+document.body.className.includes('split'),r:w>=760};return w>=760}
 // 테마: 바뀔 때만
 var TH69='';
 function applyTheme(){const r=document.documentElement,k=C.ui.skin+'|'+C.ui.mode;r.dataset.skin=C.ui.skin;if(C.ui.mode==='system')delete r.dataset.theme;else r.dataset.theme=C.ui.mode;

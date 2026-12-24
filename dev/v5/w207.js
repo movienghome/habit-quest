@@ -81,18 +81,6 @@ function flBind207(el){
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 addEventListener('resize',()=>{const el=$('pomoFl88');if(el&&!el.hidden)flPlace207(el)});
 /* ↗ 바깥 창(Document Picture-in-Picture — 크롬·엣지 PC. 항상 위에 뜸, 위치는 브라우저가 정함) */
-async function pip207(){
-  if(PIP207&&!PIP207.closed){PIP207.close();PIP207=null;return}
-  if(!('documentPictureInPicture' in window)){toast('이 브라우저는 바깥 창을 못 열어요 (PC 크롬·엣지에서 돼요) · 앱 안 플로팅을 써 보세요');return}
-  if(!PM88){toast('뽀모도로를 시작한 뒤에 바깥 창을 열 수 있어요');return}
-  try{const w=await documentPictureInPicture.requestWindow({width:300,height:170});PIP207=w;
-    let css='';[...document.styleSheets].forEach(sh=>{try{[...sh.cssRules].forEach(r=>{const t=r.cssText||'';if(/fl88/.test(t)||/^(:root|html|body|\*)/.test(r.selectorText||'')||/--/.test(r.cssText.slice(0,200))&&/:root|body\[|html\[/.test(r.selectorText||''))css+=t})}catch(e){}});
-    const st=w.document.createElement('style');st.textContent=css+'html,body{margin:0;height:100%;background:#1f1f1f;color:#fff;font-family:system-ui,"Noto Sans KR",sans-serif;overflow:hidden}#r{position:static!important;box-shadow:none!important;border-radius:0!important;width:100%;height:100%;cursor:default;display:block;padding:10px 12px;box-sizing:border-box}#r .fl88e{display:block!important}#r .fl88l{display:none}#r.xp .fl88l{display:block}#r .fl88mn{position:absolute;right:8px;top:48px}#r .fl88g{display:none}';
-    w.document.head.appendChild(st);const r=w.document.createElement('div');r.id='r';r.className='fl88';r.dataset.pip='1';r.innerHTML=flHTML207();w.document.body.appendChild(r);
-    r.querySelector('.fl88e').hidden=false;
-    r.addEventListener('click',ev=>{const b=ev.target.closest('[data-fl207]');if(!b)return;flAct207(b.dataset.fl207,r,null)});
-    w.addEventListener('pagehide',()=>{PIP207=null});const s=flState207();if(s)flPaint207(r,s,true);
-  }catch(e){console.error(e);toast('바깥 창을 열지 못했어요')}}
 /* 🛠 v13.91 전에 한 뽀모도로를 시간표에 소급: 구슬 기록(🍅 종류 N분, 기록 시각 = 끝난 시각)에서 시작 시각을 거꾸로 셈 */
 function retro207(){const hm=m=>('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2);let nj=0,nt=0;const td=gk76(),lim=addDays(td,-30);
   for(let i=0;i<=30;i++){const k=addDays(td,-i);if(k<lim)continue;const d=DAYS[k];if(!d)continue;const by={};

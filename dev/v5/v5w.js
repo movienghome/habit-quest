@@ -161,17 +161,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-j66j],[dat
 document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='j66F')return;e.preventDefault();e.stopImmediatePropagation();const n=$('j66N');addMarble66(ui.j66j,ui.j66t,(n&&n.value||'').trim());if(n)n.value=''},true);
 
 /* ---- 3) 돌아보기: 📝 한 줄 일기 · ⚖ 영역 · 점수 점검 ---- */
-function jWeek66(ws){const td=dateKey(),days=[...Array(7)].map((_,i)=>addDays(ws,i));
-  const any=days.some(k=>{const j=(DAYS[k]||{}).j65;return j&&Object.keys(j).length});
-  const mood=v=>(JM65.find(m=>m[0]===(v||{}).m)||[]);
-  const strip=days.map(k=>{const j=(DAYS[k]||{}).j65||{};return `<div class="jd66s"><span class="tiny muted">${wdOf(k)}</span>${J65.map(s=>{const v=j[s[0]],mm=mood(v);return `<span class="jdot66 ${v?'m-'+(v.m||'x'):''}" title="${esc(s[2])}${v?' · '+(mm[2]||'')+' '+esc(v.txt||''):''}">${v?(mm[1]||'✎'):''}</span>`}).join('')}</div>`}).join('');
-  const cards=days.slice().reverse().map(k=>{const j=(DAYS[k]||{}).j65||{},isT=k===td;if(k>td)return '';const has=J65.some(s=>j[s[0]]);if(!has&&!isT)return '';
-    return `<article class="jday66 ${isT?'today':''}"><header><b>${esc(fmtD(k))}</b> <span class="muted">${wdOf(k)}${isT?' · 오늘':''}</span></header><ol>${J65.map(s=>{const v=j[s[0]],mm=mood(v);
-      if(!v)return isT?`<li class="empty66"><span class="sl66">${s[1]} ${s[2]}</span><button type="button" class="linkbtn" data-j65="${s[0]}">＋ 적기</button></li>`:'';
-      return `<li class="m-${v.m||'x'}"><span class="sl66">${s[1]} ${s[2]}${v.t?` <span class="num">${esc(v.t)}</span>`:''}</span><span class="mo66" title="${esc(mm[2]||'')}">${mm[1]||''}<small>${esc(mm[2]||'')}</small></span><p>${esc(v.txt||'')}</p>${isT?`<button type="button" class="ib" data-j65="${s[0]}" aria-label="고치기">✎</button>`:''}</li>`}).join('')}</ol></article>`}).join('');
-  return `<div class="panel jw66"><div class="ptitle"><h2>📝 한 줄 일기</h2><span class="tiny muted">하루를 넷으로 나눠 쓴 것</span></div>
-    ${any?`<div class="jstrip66" aria-label="이번 주 기분 흐름"><div class="jd66s lbl"><span class="tiny muted"> </span>${J65.map(s=>`<span class="tiny muted" title="${esc(s[2])}">${s[1]}</span>`).join('')}</div>${strip}</div>`:''}
-    <div class="jcards66">${cards||'<div class="empty">이 주에는 적은 일기가 없어요. 홈 \'지금 하면 좋은 것\' 아래 📝에서 적어요.</div>'}</div></div>`}
 function areaWeek66(ws){const o={};C.areas.forEach(a=>o[a.id]={xp:0,n:0,c:0,sv:0,sp:0});for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];(d&&d.entries||[]).forEach(e=>{const x=o[e.area];if(!x)return;if(e.type!=='bad'&&(e.xp||0)>0){x.xp+=e.xp;x.n++}x.c+=e.cond||0;if(e.amt){if(e.type==='bad')x.sp+=+e.amt;else x.sv+=+e.amt}})}return o}
 function areaTotal66(){const o={};Object.values(DAYS).forEach(d=>(d.entries||[]).forEach(e=>{if(e.area&&e.type!=='bad'&&(e.xp||0)>0)o[e.area]=(o[e.area]||0)+e.xp}));return o}
 function areasHTML66(ws){const W=areaWeek66(ws),Pw=areaWeek66(addDays(ws,-7)),T=areaTotal66(),mx=Math.max(1,...C.areas.map(a=>W[a.id].xp));

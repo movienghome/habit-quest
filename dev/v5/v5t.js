@@ -19,10 +19,6 @@ rtCard61=rtCard62;
 
 /* ---- 3) 몸무게 단계: 체크 = 몸무게 입력 (사냥과 같은 점수) ---- */
 function wStep63(t){return !!t&&(C.routines||[]).some(r=>(r.steps||[]).some(s=>s.tid===t.id&&s.aid==='@weigh'))}
-function wSave63(v){
-  v=parseFloat(v);if(!(v>=30&&v<=250)){toast('30~250 사이로 적어요');return false}if(!guard())return false;
-  ui.off=0;commit(()=>{const day=today();day.weight=+v.toFixed(1);const w=day.entries.find(x=>x.kind==='weigh');if(w)w.name='몸무게 '+day.weight+'kg';else applyEntry(day,{kind:'weigh',type:'good',name:'몸무게 '+day.weight+'kg',xp:+C.weight.xp||0,gold:0})});
-  wSync63();return true}
 function wSync63(){const d=DAYS[dateKey()];if(!d||!d.weight||!tasksReady)return;(C.routines||[]).forEach(r=>(r.steps||[]).forEach(s=>{if(s.aid!=='@weigh')return;const t=TASKS[s.tid];if(t&&t.status===0&&t.last!==dateKey()){t.last=dateKey();t.cnt=(t.cnt||0)+1;saveTask(t)}}))}
 function wAsk63(t){
   const d=DAYS[dateKey()];

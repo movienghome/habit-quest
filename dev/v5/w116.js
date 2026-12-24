@@ -3,7 +3,6 @@
    · ⏱ 시작(startRun)할 때: 끈 단계가 있는 루틴(hasPre114)이고 오늘 아직 상황을 안 골랐으면 작은 창 `sitSheet116`이 먼저 뜸 → 하나 누르면 상황을 정하고(`r.pk114`) 바로 시작.
      오늘 이미 골랐으면(카드에서든 여기서든) 묻지 않고 바로 시작 — 바꾸려면 루틴 카드 맨 위 줄. 끈 단계가 하나도 없는 루틴은 상황이 의미 없어 묻지 않음.
    · 이 감쌈은 w71(🔀◌ 고르기)·w114(꺼진 단계 빼기)보다 바깥 — 상황 → 선택 단계 → 시작 순서. 다시 부를 땐 상황이 정해졌으니 다시 안 물음(`needSit116`). */
-function needSit116(r){const k=r&&r.pk114;return !!(r&&hasPre114(r)&&!(k&&k.d===gk76()&&PRE114.some(a=>a[0]===k.p)))}
 var SP116=null;
 function sitSheet116(r,o){SP116={r,o};
   const sub=id=>id==='n'?'모든 단계':(offCnt114(r,id)?`${offCnt114(r,id)}단계 쉬어요`:'쉬는 단계 없음');

@@ -6,7 +6,8 @@
 보는 것: ① beta/index.html이 소스(dev/v5)를 지금 빌드한 것과 같은가(직접 고쳤거나 빌드를 빠뜨렸는지)
         ② 본 앱(루트)과 베타 파일이 같은가(index·backend·sw — 승격 빠뜨림) ③ 인라인 스크립트 문법
         ④ patch 파일이 전부 patch.py에 이어졌는가 ⑤ sw.js 버전·베타 띠 버전·HANDOFF 버전이 같은 릴리스인가
-        ⑥ HANDOFF.md가 갑자기 줄지 않았는가(통째 덮어쓰기 사고) ⑦ 새 이모지(Emoji 13 이상)가 섞이지 않았는가
+        ⑥ HANDOFF.md·RULES.md가 갑자기 줄지 않았는가(통째 덮어쓰기 사고) ⑦ 새 이모지(Emoji 13 이상)가 섞이지 않았는가
+        ⑧ 맨 바깥 function 이름이 새로 겹치지 않았는가(같은 이름을 또 선언하면 앞 것은 한 번도 안 돌고 자리만 차지 — v13.241에서 123개·79KB 정리)
 출력 끝 `FAILS n` — 0이면 통과. 승격(루트에 복사) 전엔 ②가 실패하는 게 정상이라 `--before-promote`로 건너뜀.
 """
 import os,re,subprocess,sys,tempfile,glob
@@ -48,9 +49,18 @@ ok(hv and hv.group(1)==band==hv.group(2),'⑤ 베타 띠·HANDOFF 맨 위 버전
 ok(ver.replace('-','')[-5:-1].replace('v','')==band.replace('.','') or ('v'+band.replace('.','')) in ver,'⑤ sw.js 버전이 베타 띠와 같은 릴리스',(ver,band))
 ok(("'"+ver+"'") in sw and (ver in ho),'⑤ HANDOFF에 현재 sw 버전이 적혀 있음',ver)
 # ⑥ HANDOFF 크기
-n=len(ho.splitlines());ok(n>=200,'⑥ HANDOFF.md 줄 수 정상(>=200)',n)
+n=len(ho.splitlines());ok(n>=120,'⑥ HANDOFF.md 줄 수 정상(>=120, v13.241에 영역 규칙을 RULES.md로 옮겨 약 150줄)',n)
+n=len(rd('dev/RULES.md').splitlines());ok(n>=180,'⑥ RULES.md 줄 수 정상(>=180)',n)
 # ⑦ 새 이모지(Emoji 13+ — 사용자 기기에서 네모). 대표적인 것만
 risky=['🫠','🪫','🫥','🫤','🥹','🫶','🫰','🫡','🪩','🫧','🪭','🫨','🫎','🫏','🪿','🫚','🫛','🪻','🪼','🪇','🪈']
 found=[c for c in risky if c in beta];ok(not found,'⑦ 새 이모지 없음',found or None)
+# ⑧ 겹치는 맨 바깥 함수 이름 — 고치려면 감싸기({const _f=f;f=function(){…_f…}}) 또는 IIFE 안에 두기, 통째 바꿀 땐 앞 것을 지우기
+#    아래 17개는 base44 원본을 patch rep로 고친 뒤 모듈이 다시 선언한 것(앞 것을 지우려면 rep까지 같이 지워야 해서 남겨 둠)
+sys.path.insert(0,HERE);from jsscan import top_functions
+from collections import Counter
+OLD_DUP={'actBoardHTML','actMenu61','actionsEditHTML','areasHTML66','blogHTML','boot','braveCardsNote','cal62on','calFilterSheet','calc59','flush','listName','nestRows','renderTray','routinesEditHTML','tickPill','tsChipsHTML'}
+main=max(re.findall(r'<script>([\s\S]*?)</script>',beta),key=len)
+dup=sorted(k for k,v in Counter(top_functions(main)).items() if v>1 and k not in OLD_DUP)
+ok(not dup,'⑧ 맨 바깥 function 이름 새로 겹친 것 없음(겹치면 앞 선언은 죽은 코드)',dup or None)
 print('FAILS',len(F));[print(' -',m) for m in F]
 sys.exit(1 if F else 0)

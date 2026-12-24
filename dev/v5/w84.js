@@ -10,21 +10,9 @@ function calShown(){return curView()==='cal'||splitOn()||tt84On()}
 function splitOn(){return !FORCEOFF84&&curView()==='tasks'&&innerWidth>=1200&&C.ui.split!==false}
 
 /* ---- 1) 끝낸 일 ---- */
-function doneTasks84(k){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  const seen=new Set(),out=[];
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||t.ml80||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return {list:out,raw:es.length}}
 function chip84(t,once,cls){const cs=C.ui.cal||{},byList=cs.color==='list',l=byList?lcOf70(t):null;
   const em=byList?(listEmoji(t.list)||listName(listOk(t.list)?t.list:'inbox').replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)):'';
   return `<div class="cchip done d84 ${cls||''}${l?' lc70':''}" style="${l?`--lc70:${l.color};border-left:3px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄 · ${esc(t.title)}${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}✓ ${esc(t.title)}</div>`}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t})=>!t.time);
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 function month84(){const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(!g)return;
   g.querySelectorAll('.mc[data-calday]').forEach(mc=>{const k=mc.dataset.calday;
     mc.querySelectorAll('.dc84').forEach(x=>x.remove());

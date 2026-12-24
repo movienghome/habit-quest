@@ -69,14 +69,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x61qd],[da
 
 /* ---- 3) 행동/습관: 기록 화면과 편집 화면이 같은 거르기·같은 개수 ---- */
 function FLT61f(){return [['all','모두'],['good','▲ 좋은'],['bad','▼ 나쁜'],['dopa','🍬 도파민'],['habit','↻ 습관'],['brave','⚔ 용기']]}
-function flt61(a,k){
-  if(!a)return false;
-  if(k==='good')return a.type==='good'&&!a.dopaOnly&&!a.doneAt;
-  if(k==='bad')return a.type==='bad'&&!a.doneAt;
-  if(k==='dopa')return !!a.dopa&&!a.doneAt;
-  if(k==='habit')return isHabit(a);
-  if(k==='brave')return !!a.brave;
-  return true}
 function fltBar61(attr,cur){
   const A=(C&&C.actions)||[],n=k=>A.filter(a=>flt61(a,k)).length,dOnly=A.filter(a=>a.dopaOnly&&!a.doneAt).length;
   return `<span class="seg3 flt61">${FLT61f().map(([v,l])=>`<button data-${attr}="${v}" aria-pressed="${cur===v}">${l} <small>${n(v)}</small></button>`).join('')}</span>${cur==='good'&&dOnly?`<span class="tiny muted flt61n">· 🍬 도파민 전용 ${dOnly}개는 🍬에</span>`:''}`}
@@ -139,21 +131,6 @@ var PK61=null;
 function stUse61(aid){let n=0;const k0=addDays(dateKey(),-30);for(const k in DAYS){if(k<k0)continue;(DAYS[k].entries||[]).forEach(e=>{if(e.aid===aid)n++})}return n}
 function openPicker61(o){PK61={...o,tab:o.tab||o.tabs[0].k,q:'',sel:[]};let el=$('pk61');if(!el){el=document.createElement('div');el.id='pk61';document.body.appendChild(el)}el.hidden=false;drawPk61(true)}
 function closePicker61(){PK61=null;const el=$('pk61');if(el){el.hidden=true;el.innerHTML=''}}
-function drawPk61(focus){
-  const P=PK61,el=$('pk61');if(!P||!el)return;const T=P.tabs.find(x=>x.k===P.tab)||P.tabs[0];const q=normN(P.q||'');
-  let its=(T.items||[]).filter(x=>!q||normN(x.label+' '+(x.sub||'')+' '+(x.grp||'')).includes(q));
-  const top=!q?its.filter(x=>(x.score||0)>0).sort((a,b)=>b.score-a.score).slice(0,6):[];
-  const groups=[];if(top.length)groups.push(['⭐ 자주 쓰는 것',top]);
-  const gm=new Map();its.forEach(x=>{const g=x.grp||'';if(!gm.has(g))gm.set(g,[]);gm.get(g).push(x)});gm.forEach((v,k)=>groups.push([k,v]));
-  const isSel=id=>P.sel.some(s=>s.tab===T.k&&s.id===id);
-  const item=x=>`<button type="button" class="pk61i ${isSel(x.id)?'on':''}" data-pk61="${esc(x.id)}">${P.multi?`<span class="ck">${isSel(x.id)?'☑':'☐'}</span>`:''}<span class="tx"><b>${esc(x.label)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`;
-  el.innerHTML=`<div class="pk61box" role="dialog" aria-label="${esc(P.title)}"><div class="spread"><b>${esc(P.title)}</b><button class="x" data-pk61x="1" aria-label="닫기">×</button></div>
-    <input id="pk61q" type="search" placeholder="🔍 찾기" value="${esc(P.q)}" autocomplete="off">
-    ${P.tabs.length>1?`<div class="seg pk61t">${P.tabs.map(t=>`<button data-pk61tab="${t.k}" aria-pressed="${t.k===T.k}">${t.label} <small>${(t.items||[]).length}</small></button>`).join('')}</div>`:''}
-    <div class="pk61l">${groups.map(([g,v])=>`${g?`<div class="pk61g">${esc(g)} <small>${v.length}</small></div>`:''}${v.map(item).join('')}`).join('')||`<div class="empty">${q?'찾는 게 없어요':'고를 게 없어요'}</div>`}</div>
-    <div class="row pk61f">${T.newLabel&&P.q.trim()?`<button class="btn ghost sm" data-pk61new="1">＋ '${esc(P.q.trim())}' ${esc(T.newLabel)}</button>`:T.newLabel?`<span class="tiny muted">찾는 게 없으면 이름을 적고 '${esc(T.newLabel)}'</span>`:''}<span style="flex:1"></span>${P.multi?`<button class="btn sm" data-pk61go="1" ${P.sel.length?'':'disabled'}>넣기 ${P.sel.length||''}</button>`:''}</div></div>`;
-  if(focus)setTimeout(()=>{const i=$('pk61q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},20);
-}
 addEventListener('click',e=>{const el=$('pk61');if(!PK61||!el||el.hidden)return;if(!el.contains(e.target))return;
   const b=e.target.closest('[data-pk61],[data-pk61x],[data-pk61tab],[data-pk61go],[data-pk61new]');if(e.target===el){e.stopPropagation();closePicker61();return}if(!b)return;e.preventDefault();e.stopPropagation();const P=PK61,d=b.dataset;
   if(d.pk61x){closePicker61();return}

@@ -19,15 +19,6 @@ function taskSorter(by){
 
 /* ---- 2) 묶인 할 일: 끌어서 순서 (루틴이면 단계 순서) ---- */
 function kidSort71(h){const r=h.rid&&(C.routines||[]).find(x=>x.id===h.rid);if(r)return kidSort62(h);return (a,b)=>(a.order||0)-(b.order||0)}
-function nestRows(arr,opt,whole){
-  const inList=new Set((whole||arr).map(t=>t.id));
-  return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).map(t=>{
-    const kids=kidsOf(t.id).filter(k=>k.status===0);let h=taskRow(t,opt);
-    if(!kids.length||t.status!==0)return h;
-    const shut=tShut63(t);
-    return h+(shut?'':`<div class="tkids" data-drop="reorder:kids" data-grp="${t.id}">${kids.sort(kidSort71(t)).map(k=>taskRow(k,{...opt,nested:1})).join('')}</div>`);
-  }).join('');
-}
 dndEnd=(function(prev){return function(){
   try{const drop=DND&&DND.drop,id=DND&&DND.id;
     if(drop&&drop.type==='reorder'&&drop.col==='kids'&&DND.kind==='task'){const head=TASKS[drop.grp],t=TASKS[id];dndAbort();

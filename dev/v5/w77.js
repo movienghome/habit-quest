@@ -65,28 +65,12 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
 doneOn=(function(prev){return function(k){const a=prev.apply(this,arguments);if(!CAL77||!fOn77())return a;const inv=!!flt77().inv;return a.filter(e=>{const t=TASKS[e.tid];return t?calPass(t):inv})}})(doneOn);
 
 /* ---- 2) 끝낸 블록: 목록 색 그대로 + ✓ · 짧은 블록: 아이콘·제목 한 줄 ---- */
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||!t.time||t.cb76||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return out}
-function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const cs=C.ui.cal||{},byList=cs.color==='list',W=cs.actual!==false?82:100;
-  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);
-    col.querySelectorAll('.blk.done').forEach(x=>x.remove());
-    const h=doneBlk77(k).map(({t,e,once})=>{const s=toMin(t.time),l=byList?lcOf70(t):null;
-      const em=byList?(listEmoji(t.list)||listName(listOk(t.list)?t.list:'inbox').replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)):'';
-      return `<div class="blk done d77${l?' lc70':''}" style="top:${yOf(s)}px;height:${Math.max(14,yOf(s+(t.dur||30))-yOf(s)-2)}px;left:1px;width:calc(${W}% - 3px);${l?`--lc70:${l.color};border-left:4px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄${e.t?' '+esc(e.t):''} · ${esc(t.title)}${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}<span class="bt">✓ ${esc(t.title)}</span></div>`}).join('');
-    if(h){const first=col.querySelector('.blk,.act-lane,.nowl');if(first)first.insertAdjacentHTML('beforebegin',h);else col.insertAdjacentHTML('beforeend',h)}
-    col.querySelectorAll('.blk').forEach(b=>{const ht=parseFloat(b.style.height)||0;b.classList.toggle('sm77',ht<30);b.classList.toggle('xs77',ht<18);
-      if(ht>=44)b.style.setProperty('--tl77',Math.min(4,Math.max(1,Math.floor((ht-18)/14))));else b.style.removeProperty('--tl77')})});
-  // 아주 좁은 블록(여럿이 겹친 주 보기): 아이콘을 빼고 제목에 자리를 줌 — 폭은 한 번에 재고 그다음에 표시
-  const bs=[...pane.querySelectorAll('.tgcol .blk')],ws=bs.map(b=>b.offsetWidth);bs.forEach((b,i)=>b.classList.toggle('nw77',ws[i]>0&&ws[i]<76))}
 renderCal=(function(prev){return function(){const p=CAL77;CAL77=1;let x;try{x=prev.apply(this,arguments)}finally{CAL77=p}try{calAfter77()}catch(e){console.error(e)}return x}})(renderCal);
 
 /* ---- 3) 관리 다듬기 ---- */
 var LP77=null;menu61=(function(prev){return function(x,y){LP77={x,y};return prev.apply(this,arguments)}})(menu61);   // 우클릭 메뉴 자리 = 이어서 뜨는 '며칠마다?' 메뉴 자리
 // 제 목록(목록 하나·기본함·전체)에서는 관리·일퀘 할 일도 보임. 오늘·내일·캘린더·홈은 그대로 숨김.
 function hid76(t){return !SHOW77&&!!(t&&t.status===0&&(isCare76(t)||qHide76(t)))}
-function own77(sel){return /^l:/.test(sel||'')||sel==='inbox'||sel==='all'}
 function q77(){return !!(ui.tq71&&ui.tq71.trim()&&curView()==='tasks')}   // 찾는 중이면 관리도 찾음
 taskMatches=(function(prev){return function(t,sel){if((own77(sel)||q77())&&t&&!t.cb76){const p=SHOW77;SHOW77=1;try{return prev.apply(this,arguments)}finally{SHOW77=p}}return prev.apply(this,arguments)}})(taskMatches);
 function careMark77(){if(curView()!=='tasks')return;const L=$('tList');if(!L)return;const sel=(C.ui.tasks||{}).sel||'today';if(!own77(sel)&&!q77())return;
@@ -96,29 +80,6 @@ function careMark77(){if(curView()!=='tasks')return;const L=$('tList');if(!L)ret
 function guess77(title){const n=String(title||'');const R=[[/설거지|환기|물 주기|물주기/,1],[/빨래|세탁/,4],[/이불|침구|시트/,14],[/손톱|발톱/,10],[/환수|어항/,14],[/냉장고|필터|배수구|세탁조/,30],[/가계부|분리수거|쓰레기|청소|변기|화장실|욕실|걸레|정리/,7]];
   const m=R.find(([re])=>re.test(n));return m?m[1]:7}
 function careOn77(t,n){if(!t)return;if(n>0)t.rep={f:'d',i:n};else if(!(t.rep&&t.rep.f))t.rep={f:'d',i:guess77(t.title)};if(!t.due)t.due=midKey68();setCare76(t,true);const c=cfg76();c.seen=1;if(c.blk==null)c.blk=30}
-function cycleMenu77(t,x,y,after){const cur=t.rep&&t.rep.f==='d'?(+t.rep.i||1):0,g=guess77(t.title);
-  const opts=[[1,'매일'],[2,'2일마다'],[3,'3일마다'],[7,'7일마다 (매주)'],[10,'10일마다'],[14,'14일마다 (2주)'],[30,'30일마다 (한 달)']];
-  menu61(x,y,`↻ '${esc(t.title.length>16?t.title.slice(0,16)+'…':t.title)}' 며칠마다?`,[...opts.map(([n,l])=>({l:(cur===n?'● ':'○ ')+l+(!cur&&n===g?' ← 어림':''),f:()=>after(n)})),'-',
-    {l:'✎ 요일·날짜로 정하기 (상세 열기)',f:()=>openTaskSheet(t.id)}])}
-function careToggle76(t){if(!t)return;const on=!t.care76,pt=(typeof lastPt==='object'&&lastPt)||{x:innerWidth/2,y:innerHeight/2};
-  const go=n=>{const bak=on?{rep:t.rep?clone(t.rep):null,due:t.due||null}:null;
-    if(on)careOn77(t,n);else setCare76(t,false);save('config');render();
-    toastAct(on?`🧽 '${t.title}' 관리로 (${repLabel(t.rep)}) · 오늘 목록·캘린더 종일 칸에서 빠져요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{if(on){setCare76(t,false);t.rep=bak.rep;t.due=bak.due;saveTask(t)}else setCare76(t,true);render()})};
-  if(on&&!(t.rep&&t.rep.f)){cycleMenu77(t,pt.x,pt.y,go);return}
-  go(0)}
-function carePick76(){const ok=t=>t.status===0&&!t.care76&&!t.rid&&!t.cb76&&!isStep62(t)&&!(t.quest&&t.rep&&t.rep.f);
-  const c=Object.values(TASKS).filter(ok);if(!c.length){toast('옮길 할 일이 없어요');return}
-  const ord=(typeof listOrder74==='function'?listOrder74():[]),li=t=>{const i=ord.indexOf(t.list||'inbox');return i<0?999:i};
-  openPicker61({title:'🧽 관리로 옮길 것 (집안일·몸 돌봄처럼 때 되면 하는 것)',multi:true,tabs:[{k:'task',label:'📋 할 일',
-    items:c.sort((a,b)=>li(a)-li(b)||(!!(b.rep&&b.rep.f)-!!(a.rep&&a.rep.f))||String(a.title).localeCompare(String(b.title),'ko')).map(t=>({id:t.id,label:t.title,
-      sub:(t.rep&&t.rep.f)?repLabel(t.rep):`반복 없음 → ${guess77(t.title)}일마다로 (옮긴 뒤 바꿔요)`,grp:listName(t.list||'inbox')}))}],
-    onPick:sel=>{let n=0,g=0;sel.forEach(({id})=>{const t=TASKS[id];if(!t||!ok(t))return;if(!(t.rep&&t.rep.f))g++;careOn77(t,0);n++});save('config');render();
-      if(n)toastAct(`🧽 ${n}개를 관리로 옮겼어요${g?` · 반복이 없던 ${g}개는 주기를 어림으로 정했어요`:''}`,g?'주기 보기':'관리 창',()=>careSheet76(),7000)}})}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:`↻ 주기 바꾸기 (지금 ${esc(repLabel(t.rep))})`,f:()=>cycleMenu77(t,x,y,n=>{t.rep={f:'d',i:n};saveTask(t);render();toast(`'${t.title}' ${repLabel(t.rep)}`)})},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 // 입력: '변기청소 %14' = 관리 · 14일마다 / '%' = 관리(주기는 반복 말이 있으면 그것, 없으면 어림) / 🧽 관리 목록에서 적으면 늘 관리
 parseQuick=(function(prev){return function(raw,o){let care=null;const s=String(raw||'').replace(/(^|\s)%(\d{0,3})(?=\s|$)/,(m,a,n)=>{care=n?Math.max(1,+n):true;return a});
   const out=prev.call(this,care==null?raw:s.trim(),o);if(care!=null&&out)out.care77=care;return out}})(parseQuick);
@@ -166,11 +127,6 @@ addEventListener('compositionupdate',e=>{const i=e.target;if(!i||i.id!=='pk61q'|
 
 /* ---- 4) 홈 2단: 폭은 ResizeObserver가 알려 준 값으로(숨은 화면·그리는 순서에 따라 1단으로 굳던 것) ---- */
 var HW77=0,RO77=null,TW77=700;
-function homeTwo(){const g=$('homeGrid');if(!g)return false;
-  if(!RO77&&typeof ResizeObserver!=='undefined'){RO77=new ResizeObserver(es=>{try{const w=Math.round(es[es.length-1].contentRect.width);if(!w)return;HW77=w;
-      if((w>=TW77)!==g.classList.contains('two')&&curView()==='home'){applyHome();if(ui.homeEdit)applyHomeEdit()}}catch(e){console.error(e)}});RO77.observe(g)}
-  if(HW77)return HW77>=TW77;
-  const w=innerWidth>=960?Math.min(innerWidth,1340)-228:innerWidth-28;return Math.min(w,1072)>=TW77}
 // 화면을 옮기면 바로 3단·넓은 화면 표시를 맞춤(예전엔 다음에 다시 그릴 때까지 앞 화면 폭이 남아 홈이 넓었다 좁아졌다 했음)
 addEventListener('hashchange',()=>setTimeout(()=>{try{const on=splitOn(),B=document.body.classList;if(B.contains('split')!==on||B.contains('wideview')!==(on||curView()==='cal'))placeCal();const g=$('homeGrid');if(g&&curView()==='home'&&HW77&&(HW77>=TW77)!==g.classList.contains('two')){applyHome();if(ui.homeEdit)applyHomeEdit()}}catch(e){}},0));
 
@@ -210,13 +166,6 @@ function dopaRec77(a){if(!a||a.type!=='good'||a.doneAt)return null;const n=Strin
   if(!hit&&a.dopa==='app'&&d>=30){hit='main';why=d+'분이라'}
   if(!hit&&a.dopa==='main'&&d&&d<=10){hit='app';why=d+'분이라'}
   return hit?{c:hit,why}:null}
-function mealEnsure77(){if(!Array.isArray(C.dopaCourses)||!C.dopaCourses.length)C.dopaCourses=dopaC().map(([id,name,desc])=>({id,name,desc}));
-  if(C.dopaCourses.some(c=>c.id==='meal'))return [];
-  const i=C.dopaCourses.findIndex(c=>c.id==='dessert');C.dopaCourses.splice(i<0?C.dopaCourses.length:i,0,{id:'meal',name:'🍽 식사 친구',desc:'밥 먹을 때 곁들이는 것 · 끝이 있는 한 편'});
-  const added=[],at=C.actions.findIndex(a=>a.type==='bad');let k=at<0?C.actions.length:at;const ar=C.areas.some(x=>x.id==='mind')?'mind':(C.areas[0]||{}).id;
-  MEAL77.forEach(([n,min],j)=>{const id='dm77'+'abcd'[j];if(C.actions.some(a=>a.name===n||a.id===id))return;   // 정해진 id: 두 기기가 같이 돌아도 두 배가 안 됨
-    C.actions.splice(k++,0,{id,name:n,type:'good',area:ar,cond:1,gold:0,xp:2,marble:'',dur:min,dopa:'meal',dopaOnly:1,effort:'quick'});added.push(id)});
-  return added}
 // 다시 추천해서 반영(백업 C.dopaBak77 → 되돌리기). 사용자가 만든 코스에 넣어 둔 카드는 안 건드림.
 function dopaReapply77(){const added=mealEnsure77(),cs=new Set(dopaC().map(c=>c[0])),m={},ch=[];
   C.actions.forEach(a=>{if(a.type!=='good'||a.doneAt||added.includes(a.id))return;if(a.dopa&&!STD77.includes(a.dopa))return;const r=dopaRec77(a);if(!r||!cs.has(r.c)||r.c===(a.dopa||''))return;
@@ -258,7 +207,6 @@ function tasksBar77(){if(curView()!=='tasks')return;const box=$('ts71'),g=$('tGr
 
 /* ---- 7) 한 번 하는 것들 · 안내 ---- */
 // 새벽(0시~하루 시작): 단계의 t.last는 점수 날짜인데 목록은 자정 날짜로 견줘서, 새벽에 한 루틴 단계가 목록에 남았음 → 점수 날짜로
-function stDoneHide72(k){return !!(k&&isRtKid71(k)&&k.status===0&&k.last===gk76())}
 render=(function(prev){return function(){try{dopaMig77();flt77()}catch(e){console.error(e)}const x=prev.apply(this,arguments);
   try{if(NEED77&&ready72()){NEED77=0;save('config')}}catch(e){console.error(e)}return x}})(render);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([

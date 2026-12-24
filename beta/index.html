@@ -4984,8 +4984,6 @@ const ICONS={
 const ic=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
 const NAV_ITEMS=[['home','홈','오늘 한눈에'],['tasks','할 일','틱틱처럼 목록·반복·하위 할 일'],['cal','캘린더','월·주 보기, 끌어다 놓기'],['gacha','뽑기','가챠로 할 일 정하기·루틴 사냥'],['log','습관 모음','습관 꺼내 쓰기·편집 · 용기 · 식사·몸무게'],['jars','유리병','구슬 넣기·병 보기'],['stats','통계','횟수·달력·영역 평균'],['journey','여정','📜 전투 기록·레벨 로드맵·업적'],['shop','상점','골드로 현실 보상·보상함'],['body','몸 기록','몸무게 추세·컨디션 흐름'],['edit','편집','행동·용기·병·일퀘·규칙·화면'],['guide','게임 방법','규칙·성장 팁·처음 안내']];
 const SKINS=[['forest','숲','#2f7a4a','#e1f1e6'],['mint','민트','#127f74','#dcf2ef'],['sand','모래','#94642a','#ecf0d8'],['sunset','노을','#c4513d','#ddf0ea'],['rose','장미','#b23e6c','#e1f1e6'],['lavender','라벤더','#6a4bc4','#e6e6fa'],['ink','먹','#2b2f38','#e4e5e8'],['blue','파랑','#3550b8','#e2e9fb'],['paper','종이 노트','#b8532f','#f5eddc'],['plum','밤의 플럼','#f2b53c','#2a1f38'],['moss','이끼 숲','#2f6b45','#e4ebdb'],['dusk','노을 크림','#a63d5c','#ffe2b8'],['cloud','구름 인디고','#4f5bd5','#f5f6fb']];
-function applyTheme(){const r=document.documentElement;r.dataset.skin=C.ui.skin;if(C.ui.mode==='system')delete r.dataset.theme;else r.dataset.theme=C.ui.mode;
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(r).getPropertyValue('--panel').trim()||'#ffffff'}
 const HOME_BLOCKS={profile:'캐릭터·컨디션',battle:'👾 전투 (보스·쫄따구)',brave:'⚔️ 용기 버튼',today:'오늘 (할 일·습관)',gacha:'🎲 뽑기 · ⏱ 사냥',quick:'빠른 기록',sugg:'지금 하면 좋은 것',quests:'오늘의 일퀘',week:'이번 주 (보스·용기 목표)',alerts:'경보판',todaylog:'오늘 한 일',journey:'여정 (다음 보상)',jars:'유리병 미리보기',stats:'최근 7일 요약',body:'몸무게',tip:'오늘의 팁'};
 
 /* ================= 상태 ================= */
@@ -4998,7 +4996,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function dateKey(off=0){const d=new Date(Date.now()-(C.dayStart||0)*3600e3+off*864e5);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 const UTC69=new Map(),AD69=new Map();
 const toUTC=k=>{let v=UTC69.get(k);if(v===undefined){const[y,m,d]=String(k).split('-').map(Number);v=Date.UTC(y,m-1,d);if(UTC69.size>5000)UTC69.clear();UTC69.set(k,v)}return v};
 const diffDays=(a,b)=>Math.round((toUTC(a)-toUTC(b))/864e5);
@@ -5167,18 +5164,6 @@ function watchTarget(id){
   return null;
 }
 function actionDoneOn(day,aid){const t=watchTarget(aid);return t?t.done(day):false}
-function daysSince(id,date){
-  const t=watchTarget(id);if(!t)return 0;
-  for(let i=0;i<=400;i++){const k=addDays(date,-i);if(DAYS[k]&&t.done(DAYS[k]))return i}
-  const f=firstDataDate();if(!f||f>date)return 0;return diffDays(date,f);
-}
-function neglectList(date){
-  const out=[];
-  C.watches.forEach(w=>{const t=watchTarget(w.action);if(!t||!w.days)return;
-    const s=daysSince(w.action,date);
-    if(s>w.days){const over=s-w.days;out.push({w,t,since:s,pen:Math.round((+w.penalty||0)*Math.min(4,over))})}});
-  return out.sort((a,b)=>b.since-a.since);
-}
 function foodDelta(day){
   const out={};
   C.food.forEach(f=>{const v=+((day.food||{})[f.id]||0);if(!v)return;const pts=+f.points||0;
@@ -5222,12 +5207,6 @@ function isClean(day){if(!hasData(day))return false;if((day.entries||[]).some(e=
 function cleanStreak(){let n=0,k=addDays(dateKey(),-1);while(DAYS[k]&&isClean(DAYS[k])){n++;k=addDays(k,-1)}return{past:n,today:isClean(today())}}
 const marblesOf=jid=>P.marbles[jid]||[];
 const typeOf=(j,tid)=>j.types.find(t=>t.id===tid)||j.types.find(t=>t.id==='etc')||j.types[0];
-function jarLayout(j){
-  const list=marblesOf(j.id),cap=Math.max(5,+C.jarCap||40);let acc=0,start=0,full=0;
-  list.forEach((tid,i)=>{const w=SZW[typeOf(j,tid).size]||1;if(acc+w>cap+1e-9&&acc>0){full++;acc=0;start=i}acc+=w});
-  return{cur:list.slice(start),acc,full,cap,total:list.length};
-}
-function weekStart(k){const d=new Date(toUTC(k)).getUTCDay();return addDays(k,-((d+6)%7))}
 function weekKeys(k){const s=weekStart(k);return [0,1,2,3,4,5,6].map(i=>addDays(s,i))}
 function weekEntries(k){const out=[];weekKeys(k).forEach(x=>{const d=DAYS[x];if(d)(d.entries||[]).forEach(e=>out.push({e,day:x}))});return out}
 function bossOf(k){const n=Math.floor(toUTC(weekStart(k))/(7*864e5));const b=BOSSES[((n%BOSSES.length)+BOSSES.length)%BOSSES.length];return{name:b[0],color:b[1]}}
@@ -5389,23 +5368,6 @@ function faceCells(mood,eyes){
   else{[l,r].forEach(e=>c.push([e-1,ey],[e,ey+1],[e+1,ey]));c.push([mx,my],[mx+1,my],[mx-1,my+1],[mx+2,my+1])}
   return c.map(([x,y])=>[x,y,K]);
 }
-function spriteSVG(kind,mood,outfit,{level=1,fx=true}={}){
-  const sp=SPRITES[kind]||SPRITES.director, pal={...BASEPAL,...sp.pal,C:outfit};
-  const ox=4,oy=3;let px='';
-  sp.rows.forEach((row,y)=>{for(let x=0;x<16;x++){const ch=row[x];if(!ch||ch==='.')continue;px+=`<rect x="${x+ox}" y="${y+oy}" width="1.02" height="1.02" fill="${pal[ch]||'#888'}"/>`}});
-  faceCells(mood,sp.eyes).forEach(([x,y,f])=>px+=`<rect x="${x+ox}" y="${y+oy}" width="1.02" height="1.02" fill="${f}"/>`);
-  const tier=Math.min(4,Math.floor((level-1)/5));
-  let stage='';for(let i=0;i<tier;i++){const w=10+i*2;stage+=`<rect x="${12-w/2}" y="${24-tier+i}" width="${w}" height="1" fill="var(--glass)"/>`}
-  let eff='';
-  if(fx){
-    if(mood==='happy')eff=[[2,5],[21,4],[20,13],[3,14]].map(([x,y],i)=>`<g class="tw" style="animation-delay:${i*.3}s"><rect x="${x}" y="${y-1}" width="1" height="3" fill="#f2c230"/><rect x="${x-1}" y="${y}" width="3" height="1" fill="#f2c230"/></g>`).join('');
-    if(mood==='tired')eff=`<rect x="19" y="6" width="1" height="2" fill="#6f9dff"/><rect x="18.5" y="7" width="2" height="1" fill="#6f9dff"/>`;
-    if(mood==='low')eff=`<g fill="#8b93a7"><rect x="6" y="0" width="12" height="1.5"/><rect x="5" y="1" width="14" height="1.5"/></g>`+[7,11,15].map((x,i)=>`<rect class="drop" style="animation-delay:${i*.35}s" x="${x}" y="2.6" width="1" height="1.5" fill="#6f9dff"/>`).join('');
-  }
-  return `<svg viewBox="0 0 24 26" shape-rendering="crispEdges" role="img" aria-label="${esc(sp.name)} 아바타, ${MOOD_NAME[mood]}">
-    <ellipse cx="12" cy="${24.6-tier}" rx="7" ry=".8" fill="var(--track)"/>${eff}
-    <g transform="translate(0 ${3-tier})"><g class="sp ${fx?mood:''}">${px}</g></g>${stage}</svg>`;
-}
 function bossSVG(color,dead){
   const rows=['....KKKKKKKK....','..KKCCCCCCCCKK..','.KCCCCCCCCCCCCK.','KCCWWKCCCCWWKCCK','KCCWKKCCCCWKKCCK','KCCCCCCCCCCCCCCK','KCCCKWKWKWKCCCCK','KCCCCKKKKKKCCCCK','.KCCCCCCCCCCCCK.','..KCCK.KK.KCCK..','...KK......KK...'];
   let px='';rows.forEach((r,y)=>{for(let x=0;x<16;x++){const ch=r[x];if(ch==='.')continue;px+=`<rect x="${x+4}" y="${y+7}" width="1.02" height="1.02" fill="${ch==='K'?'#1d2130':ch==='W'?'#fff':color}"/>`}});
@@ -5426,24 +5388,6 @@ function shapePath(kind,x,y,r){
   if(kind==='hex'){for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;p+=(i?'L':'M')+(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1)}return `<path d="${p}Z"/>`}
   for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.5:r*1.15;p+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}
   return `<path d="${p}Z"/>`;
-}
-function jarSVG(j,anim){
-  const L=jarLayout(j),xl=20,xr=100,yb=188;let m='',x=xl,y=yb,rowH=0,first=true;
-  L.cur.forEach((tid,i)=>{
-    const t=typeOf(j,tid),r=SZR[t.size]||6.2,d=r*2+1;
-    if(!first&&x+d>xr){x=xl+((i*7)%5);y-=rowH*.86;rowH=0}
-    first=false;const cx=x+r,cy=y-r-((i*13)%4)*.3;x+=d;rowH=Math.max(rowH,d);
-    if(cy<44)return;
-    const isNew=anim&&ui.newMarble===j.id&&i===L.cur.length-1;
-    m+=`<g class="${isNew?'newm':''}" fill="var(--${t.color})" stroke="var(--panel)" stroke-width="1.1">${shapePath(t.shape,cx.toFixed(1),cy.toFixed(1),r)}</g>`;
-  });
-  return `<svg viewBox="0 0 120 200" aria-hidden="true">
-    <rect x="38" y="6" width="44" height="12" rx="3" fill="var(--track)" stroke="var(--glass)" stroke-width="2"/>
-    <path d="M42 18 L42 30 Q14 38 14 62 L14 180 Q14 194 28 194 L92 194 Q106 194 106 180 L106 62 Q106 38 78 30 L78 18" fill="color-mix(in srgb,var(--glass) 18%,transparent)" stroke="var(--glass)" stroke-width="3"/>
-    <g>${m}</g>
-    <path d="M22 70 L22 170" stroke="var(--panel)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-    ${L.full>0?`<text x="60" y="56" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">선반 ×${L.full}</text>`:''}
-  </svg>`;
 }
 const mGlyph=t=>t?`<span class="mg" style="color:var(--${t.color});font-size:${SZF[t.size]||'1em'}">${SYM[t.shape]||'●'}</span>`:'';
 const jarGlyph=j=>mGlyph(j.types[0]);
@@ -5743,10 +5687,6 @@ function renderNav(){
   if($('side').innerHTML!==sd)$('side').innerHTML=sd;
   const hidden=NAV_ITEMS.filter(n=>!nav.includes(n[0])&&!(C.ui.hide||[]).includes(n[0]));
   $('moreGrid').innerHTML=(hidden.length?hidden:NAV_ITEMS).map(([id,l,d])=>`<a class="moretile" href="#${id}"><span class="i" style="color:var(--accent)">${ic(id)}</span><b>${l}</b><span>${d}</span></a>`).join('');
-}
-function applyHome(){
-  const g=$('homeGrid');
-  C.ui.home.forEach(([id,on])=>{const el=g.querySelector(`[data-hid="${id}"]`);if(!el)return;el.hidden=!on;el.classList.toggle('collapsed',!!C.ui.collapsed[id]);g.appendChild(el)});
 }
 function renderMore(){
   $('acctHelp').textContent=(ACCOUNT?ACCOUNT+'로 로그인돼 있어요. ':'')+'백업 파일은 이 기기에 JSON으로 저장돼요. 복원하면 지금 기록을 백업 내용으로 바꿔요.';
@@ -6288,7 +6228,6 @@ const durTxt=m=>!m?'':m<60?m+'분':(m%60?Math.floor(m/60)+'시간 '+(m%60)+'분'
 function nowHour(){const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<(C.dayStart||0))h+=24;return h}
 function listOfTask(t){return C.lists.find(l=>l.id===t.list)||null}
 function listName(id){const l=C.lists.find(x=>x.id===id);return l?l.name:'기본함'}
-function areaOfTask(t){const a=t.aid&&C.actions.find(x=>x.id===t.aid);return t.area||tagArea(t)||(a&&a.area)||null}
 function effortOf(t){
   if(t.effort)return t.effort;
   const tg=(t.tags||[]).join(' ');
@@ -6486,7 +6425,6 @@ function actEntry(a,{vid,n=1,amt,date,exceptId,mult:forced}={}){
   if(amt)e.amt=Math.round(+amt);
   return e;
 }
-function needsSheet(a){return (a.opts&&a.opts.length)||C.ui.sheet==='always'||(a.money&&C.ui.sheet!=='never')}
 function doAction(a,ctx={}){
   if(!guard())return;
   if(a.link){linkGo(a);return}
@@ -6706,14 +6644,6 @@ function taskMatches(t,sel){
   return false;
 }
 function selTitle(sel){const s=SMART.find(x=>x[0]===sel);if(s)return s[1];if(sel.startsWith('l:'))return listName(sel.slice(2));if(sel.startsWith('f:'))return '📁 '+sel.slice(2);if(sel.startsWith('#'))return sel;return ''}
-function taskSorter(by){
-  const pr=t=>-(t.prio||0),du=t=>(t.due||'9999')+(t.time||'99:99');
-  if(by==='prio')return (a,b)=>pr(a)-pr(b)||du(a).localeCompare(du(b));
-  if(by==='title')return (a,b)=>a.title.localeCompare(b.title,'ko');
-  if(by==='manual')return (a,b)=>(a.order||0)-(b.order||0);
-  if(by==='created')return (a,b)=>(b.created||'').localeCompare(a.created||'');
-  return (a,b)=>du(a).localeCompare(du(b))||pr(a)-pr(b)||(a.order||0)-(b.order||0);
-}
 function dateBucket(t){const td=dateKey();if(!t.due)return['9','날짜 없음'];if(t.due<td)return['0','지난 할 일'];if(t.due===td)return['1','오늘'];if(t.due===addDays(td,1))return['2','내일'];if(t.due<=addDays(td,7))return['3','다음 7일'];return['4','나중에']}
 function taskRow(t,{showList=true,compact=false}={}){
   const td=dateKey(),late=t.status===0&&t.due&&t.due<td,b=taskBase(t);
@@ -6881,8 +6811,6 @@ const PXM=0.8; // 1분 = 0.8px (1시간 48px)
 function calState(){const c=C.ui.cal||(C.ui.cal={mode:'month',actual:true});if(!ui.calAnchor)ui.calAnchor=dateKey();if(!ui.calSel)ui.calSel=dateKey();return c}
 function monthKey(k){return k.slice(0,7)+'-01'}
 function addMonths(k,n){const[y,m]=k.split('-').map(Number);const mm0=m-1+n;const yy=y+Math.floor(mm0/12),mm=((mm0%12)+12)%12+1;return ymd(yy,mm,1)}
-function calPass(t){const f=(C.ui.cal||{}).filter||{};if(f.lists&&f.lists.length&&!f.lists.includes(t.list||'inbox'))return false;if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
-function calFilterN(){const f=(C.ui.cal||{}).filter||{};return (f.lists||[]).length+(f.areas||[]).length+(f.tags||[]).length}
 function tasksOn(k){return openTasks().filter(t=>t.due===k&&calPass(t))}
 // 시간 접기: 0~F시는 얇은 띠로
 const FOLDB=26;
@@ -6890,7 +6818,6 @@ function foldH(){const c=C.ui.cal||{};return c.foldOn===false?0:(+c.fold||0)}
 function yOf(m){const F=foldH()*60;if(!F)return m*PXM;return m<F?m/F*FOLDB:FOLDB+(m-F)*PXM}
 function mOf(y){const F=foldH()*60;if(!F)return y/PXM;return y<FOLDB?y/FOLDB*F:F+(y-FOLDB)/PXM}
 function gridH(){const F=foldH()*60;return F?FOLDB+(1440-F)*PXM:1440*PXM}
-function calShown(){return curView()==='cal'||splitOn()}
 function doneOn(k){const d=DAYS[k];return d?(d.entries||[]).filter(e=>e.tid):[]}
 function marksOn(k){const out=[];openTasks().forEach(t=>{if(!calPass(t))return;if(t.deadline===k)out.push(`<div class="cchip dl" data-ctask="${t.id}" title="마감: ${esc(t.title)}">⏳ ${esc(t.title)}</div>`);(t.checks||[]).forEach(c=>{if(c.d===k&&!c.ok)out.push(`<div class="cchip ck" data-ctask="${t.id}" title="중간 점검: ${esc(t.title)}">◇ ${esc(c.n||t.title)}</div>`)})});return out}
 function cchip(t,k){const late=t.due<dateKey();return `<div class="cchip p${t.prio||0} ${late?'late':''} ${t.brave?'brave':''}" data-drag="task:${t.id}" data-dragmode="hold" data-ctask="${t.id}" title="${esc(t.title)}">${t.time?`<b>${t.time}</b> `:''}${esc(t.title)}</div>`}
@@ -7193,8 +7120,6 @@ function minimizeHunt(){$('hunt').hidden=true;document.body.style.overflow='';re
 function tickPill(){if(!RUN){$('huntPill').hidden=true;clearInterval(runIv);document.title=docTitle();return}const el=Math.floor(runElapsed());$('huntPill').hidden=false;$('huntPill').textContent=`🏹 ${RUN.kind==='routine'?(RUN.steps[RUN.si]||{}).name||RUN.name:RUN.name} ${mmss(el)}${RUN.pauseAt?' ⏸':''}`;document.title=`🏹 ${mmss(el)} · ${RUN.name}`}
 const docTitle=()=>location.pathname.includes('/beta/')?'씩씩 β':'씩씩';
 const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+pad(m):m)+':'+pad(s%60)};
-function speedOf(elapsed,targetMin,baseXP){const tgt=Math.max(1,targetMin)*60,r=elapsed/tgt;
-  if(r<=.5)return{tier:'번개 처치',bonus:Math.max(2,Math.round(baseXP*.6)),r};if(r<=.8)return{tier:'빠른 처치',bonus:Math.max(1,Math.round(baseXP*.35)),r};if(r<=1)return{tier:'제시간 처치',bonus:Math.max(1,Math.round(baseXP*.15)),r};return{tier:'처치',bonus:0,r}}
 function runBaseXP(){if(!RUN)return 0;if(RUN.kind==='task'){const t=TASKS[RUN.id];return t?taskBase(t).xp:10}if(RUN.kind==='act'){const a=C.actions.find(x=>x.id===RUN.id);return a?+a.xp||0:10}if(RUN.kind==='routine'){const r=(C.routines||[]).find(x=>x.id===RUN.id);return r?+r.xp||0:20}return 10}
 function drawHunt(full){
   if(!RUN){$('hunt').hidden=true;return}
@@ -7532,14 +7457,6 @@ function snapLoad(){try{const s=JSON.parse(localStorage.getItem(SNAPK));if(s&&s.
 let snapT=null;
 function snapSave(){if(!ready||mode!=='db')return;clearTimeout(snapT);snapT=setTimeout(()=>{try{const D={};lastNDates(14).forEach(k=>{if(DAYS[k])D[k]=DAYS[k]});const T={};openTasks().forEach(t=>{T[t.id]=t});localStorage.setItem(SNAPK,JSON.stringify({C,P,D,T,at:Date.now()}))}catch(e){}},1500)}
 /* ---- 3단 화면 ---- */
-function splitOn(){return curView()==='tasks'&&innerWidth>=1200&&C.ui.split!==false}
-function placeCal(){
-  const pane=$('calPane');if(!pane)return;const on=splitOn();
-  const want=on?$('tCalSlot'):document.querySelector('[data-view="cal"]');
-  if(pane.parentElement!==want){want.appendChild(pane);ui.calKeepScroll=false}
-  document.body.classList.toggle('split',on);document.body.classList.toggle('wideview',on||curView()==='cal');
-  if(C.ui.listW)document.documentElement.style.setProperty('--listw',C.ui.listW+'px');
-}
 addEventListener('resize',()=>{clearTimeout(ui.rsT);ui.rsT=setTimeout(()=>{const was=document.body.classList.contains('split');if(was!==splitOn())render()},200)});
 (()=>{let sx=0,sw=0,on=false;const el=$('tSplit');if(!el)return;
   el.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;const li=document.querySelector('[data-view="tasks"] .tlayout>.stack');sw=li?li.getBoundingClientRect().width:420;el.setPointerCapture(e.pointerId);document.body.classList.add('dragging')});
@@ -7718,27 +7635,7 @@ addEventListener('keydown',e=>{
   if(k==='t'&&curView()==='cal'){ui.calAnchor=dateKey();renderCal();return}
 });
 /* ---- 홈 배치 편집 (홈 화면에서 바로 끌기) ---- */
-function homeEditOn(on){document.body.classList.toggle('homeedit',on);ui.homeEdit=on;applyHomeEdit();toast(on?'칸을 ⋮⋮로 끌어서 옮기고, 👁로 숨겨요. 다 하면 "배치 끝"':'배치를 저장했어요')}
-function applyHomeEdit(){
-  document.querySelectorAll('#homeGrid>.hblock').forEach(el=>{const id=el.dataset.hid;el.dataset.rowid=id;
-    let h=el.querySelector(':scope>.hedit');if(ui.homeEdit){if(!h){h=document.createElement('div');h.className='hedit';el.prepend(h)}
-      const on=(C.ui.home.find(x=>x[0]===id)||[0,1])[1];h.innerHTML=`<span class="hand" data-drag="row:${id}" data-dragmode="now" aria-label="끌어서 옮기기">⋮⋮</span><b>${esc(HOME_BLOCKS[id]||id)}</b><button class="x" data-hvis="${id}" aria-label="보이기·숨기기">${on?'👁':'🚫'}</button>`;el.hidden=false;el.classList.toggle('hoff',!on)}
-    else{if(h)h.remove();el.classList.remove('hoff')}});
-  $('homeGrid').dataset.drop=ui.homeEdit?'reorder:home':'';
-  const hb=$('homeEditBtn');if(hb)hb.textContent=ui.homeEdit?'✓ 배치 끝':'✎ 홈 배치';
-}
 /* ---- 도파민 메뉴 편집 (끌어다 코스에 넣기) ---- */
-function dopaEditHTML(){
-  const q=normN(ui.dq||'');const pool=C.actions.filter(a=>a.type==='good'&&!a.dopa&&(!q||normN(a.name).includes(q)));
-  const S=ui.dsel||(ui.dsel=new Set());
-  const chip=a=>`<div class="dchip ${S.has(a.id)?'on':''}" data-drag="act:${a.id}" data-dragmode="hold" data-dselchip="${a.id}" role="button" tabindex="0" aria-pressed="${S.has(a.id)}"><span><span class="dck">${S.has(a.id)?'☑':'☐'}</span> ${esc(a.name)}</span><span class="row" style="gap:4px"><span class="tiny muted">${a.dur?a.dur+'분 · ':''}+${a.xp}</span><button class="x" data-aeditchip="${a.id}" title="편집" aria-label="${esc(a.name)} 편집">✎</button></span></div>`;
-  const cs=dopaC();
-  return `<p class="help">항목을 <b>눌러 여러 개 고른 뒤</b> 아래 막대에서 한꺼번에 옮기거나 빼요. 끌어도 돼요(폰은 꾹 눌러 끌기, 고른 게 있으면 같이 움직여요). ✎는 습관 편집. 코스 이름·설명은 바로 고쳐 써요.</p>
-  ${S.size?`<div class="bulkbar dbar"><b>☑ ${S.size}개</b><select id="dselMove" aria-label="코스로 옮기기"><option value="">코스로 옮기기…</option>${cs.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn ghost sm" data-dselact="out">메뉴에서 빼기</button><button class="btn ghost sm" data-dselact="all">이 화면 모두</button><button class="btn ghost sm" data-dselact="clear">해제</button></div>`:''}
-  <div class="dedit">${cs.map(([co,nm,ds])=>`<div class="dcol" data-drop="dopa:${co}"><div class="dh"><input class="dcoin" data-dco="${co}" data-f="name" value="${esc(nm)}" aria-label="코스 이름"><input class="dcoin tiny" data-dco="${co}" data-f="desc" value="${esc(ds)}" placeholder="설명" aria-label="코스 설명"></div>${C.actions.filter(a=>a.dopa===co).map(chip).join('')||'<span class="tiny muted">여기로 끌어 놓기</span>'}<div class="row" style="gap:4px;margin-top:auto"><button class="btn sm ghost" data-dopanew="${co}">＋ 새 항목</button><span style="flex:1"></span><button class="btn sm ghost" data-dcodel="${co}" title="코스 지우기 (항목은 습관 칸으로)">코스 지우기</button></div></div>`).join('')}
-    <div class="dcol add"><button class="btn ghost" data-dcoadd="1" style="margin:auto">＋ 코스 추가</button></div>
-    <div class="dcol pool" data-drop="dopa:"><div class="dh"><b>▲ 습관</b><span class="tiny muted">코스에 안 들어간 좋은 습관</span></div><input id="dopaQ" type="search" placeholder="찾기" value="${esc(ui.dq||'')}" autocomplete="off">${pool.map(chip).join('')}</div></div>`;
-}
 /* ---- 이벤트 ---- */
 document.addEventListener('click',e=>{
   if(lpFired)return;const b=e.target.closest('button,[data-aeditchip]');if(!b)return;const d=b.dataset;
@@ -7772,12 +7669,6 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 /* ================= v5.3: 오늘 하나로 · 습관 모음 · 여러 개 고르기 · 언제 했나요 ================= */
 function ampm(hhmm){if(!hhmm)return '';const[h0,m]=hhmm.split(':').map(Number);const h=((h0%24)+24)%24;return `${h<12?'오전':'오후'} ${h%12||12}시${m?` ${m}분`:''}`}
 function atHour(at){if(!at)return nowHour();const[h,m]=at.split(':').map(Number);let x=h+(m||0)/60;if(x<(C.dayStart||0))x+=24;return x}
-function whenHTML(S){
-  const k=S.atK||'now',a=S.a;
-  const chips=[['now','방금'],['1h','1시간 전'],['am','아침에'],['pick','직접']];
-  const v=a&&a.opts&&a.opts.length?pickVariant(a,atHour(S.at)):null;
-  return `<div class="when"><span class="small muted">언제 했나요?</span>${k==='run'?`<button class="chipbtn" data-sat="run" aria-pressed="true">⏱ 시작 ${esc(S.at)}</button>`:''}${chips.map(([x,l])=>`<button class="chipbtn" data-sat="${x}" aria-pressed="${k===x}">${l}</button>`).join('')}${k==='pick'?`<input type="time" id="sxAt" value="${esc(S.at||stamp())}" style="width:auto" aria-label="한 시각">`:''}<span class="tiny muted">${S.at?esc(ampm(S.at))+'에 한 걸로':'지금 '+esc(ampm(stamp()))}${v&&!S.vidMan?` → '${esc(v.name)}' 골라 둠`:''}</span></div>`;
-}
 function setAt(k,val){const S=sheetCtx;if(!S)return;sheetRead();
   if(k==='run'){return}
   S.atK=k;
@@ -8140,8 +8031,6 @@ var APP_V='v5.5';
 function aeShowAll(){return [['area','영역'],['xp','✨ XP'],['gold','💰 골드'],['cond','🔋 컨디션'],['rhythm','↻ 반복'],['brave','⚔️ 용기'],['opts','옵션 수'],['dur','⏱ 목표 시간'],['n30','30일 횟수']]}
 function aeShow(){const s=C.ui&&C.ui.aeShow;return Array.isArray(s)?s:['area','xp','gold','cond','rhythm','brave','n30']}
 // 습관 = 반복(매일·요일·고정)이 있는 행동
-function isHabit(a){return !!(a&&(a.daily||(a.wd||[]).length||a.pin))}
-function rhythmOf(a){if(a.daily)return '☑ 매일';if((a.wd||[]).length)return '📅 '+[1,2,3,4,5,6,0].filter(w=>a.wd.includes(w)).map(w=>WDK[w]).join('');if(a.pin)return '📌 고정';return ''}
 function metaChips(a,st,show){
   show=show||aeShow();const ar=C.areas.find(x=>x.id===a.area),good=a.type==='good',out=[];
   const c=(k,cls,txt,tip)=>{if(show.includes(k)&&txt)out.push(`<span class="mx ${cls}" title="${esc(tip||'')}">${txt}</span>`)};
@@ -8192,17 +8081,6 @@ function actionsEditHTML(){
     <div class="kv"><label>같은 행동 7일 안에 한 번마다 +<input id="r-pensame" data-rule="penalty.same" type="number" step="0.05" min="0" max="2" value="${C.penalty.same}"></label><label>나쁜 날이 이어진 하루마다 +<input id="r-penchain" data-rule="penalty.chain" type="number" step="0.05" min="0" max="2" value="${C.penalty.chain}"></label><label>최대 배수<input id="r-penmax" data-rule="penalty.max" type="number" step="0.5" min="1" max="6" value="${C.penalty.max}"></label><label>흐름 끊기 보상 XP (연쇄 하루당)<input id="r-chxp" data-rule="chain.xp" type="number" min="0" value="${C.chain.xp}"></label><label>흐름 끊기 보상 골드 (하루당)<input id="r-chg" data-rule="chain.gold" type="number" min="0" value="${C.chain.gold}"></label></div>`+presetsEditHTML()+scoreBakHTML();
 }
 // 지우기 (되돌리기 가능)
-function delActs(ids){
-  ids=new Set(ids);if(!ids.size)return;
-  const snap={actions:clone(C.actions),watches:clone(C.watches),dailies:clone(C.dailies)};
-  const names=C.actions.filter(a=>ids.has(a.id)).map(a=>a.name);
-  C.actions=C.actions.filter(a=>!ids.has(a.id));
-  const left=new Set([...C.actions.map(x=>x.id),...C.courage.map(x=>x.id)]);
-  C.watches=C.watches.filter(w=>w.action==='@courage'||left.has(w.action));
-  syncDailies(C);if(ui.ae&&ui.ae.sel)ui.ae.sel=ui.ae.sel.filter(id=>!ids.has(id));
-  save('config');render();
-  toastAct(names.length===1?`'${names[0]}' 지웠어요`:`${names.length}개 지웠어요`,'되돌리기',()=>{Object.assign(C,snap);syncDailies(C);save('config');render();toast('되돌렸어요')});
-}
 // 버튼이 달린 알림
 function toastAct(m,label,fn,ms=5200){
   const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=m+' ';t.appendChild(s);
@@ -8272,7 +8150,6 @@ function todayTaskAids(){const td=dateKey();return new Set(openTasks().filter(t=
 /* ================= v5.6: 홈 좌우 배치 · 할 일 묶음 · 타이머 방식 · 상세 화면 간단히 ================= */
 
 /* ---- 홈: 왼쪽·오른쪽 칸을 직접 정하기 (폰은 순서만) ---- */
-function homeTwo(){const g=$('homeGrid');if(!g)return false;const w=g.clientWidth||(innerWidth>=960?innerWidth-260:innerWidth-32);return w>=760}
 function homeCols(){
   const h=C.ui.home;if(h.some(x=>x[2]!=='L'&&x[2]!=='R')){const n=h.length;h.forEach((x,i)=>{if(x[2]!=='L'&&x[2]!=='R')x[2]=i<Math.ceil(n/2)?'L':'R'})}
 }
@@ -8284,18 +8161,6 @@ function applyHome(){
   if(two){g.appendChild(L);g.appendChild(R)}
   C.ui.home.forEach(([id,on,col])=>{const el=g.querySelector(`[data-hid="${id}"]`);if(!el)return;el.hidden=!on;el.classList.toggle('collapsed',!!C.ui.collapsed[id]);(two?(col==='R'?R:L):g).appendChild(el)});
   if(!two){L.remove();R.remove()}
-}
-function applyHomeEdit(){
-  const two=homeTwo();
-  document.querySelectorAll('#homeGrid .hblock').forEach(el=>{const id=el.dataset.hid;el.dataset.rowid=id;
-    let h=el.querySelector(':scope>.hedit');if(ui.homeEdit){if(!h){h=document.createElement('div');h.className='hedit';el.prepend(h)}
-      const it=C.ui.home.find(x=>x[0]===id)||[0,1,'L'];const on=it[1];
-      h.innerHTML=`<span class="hand" data-drag="row:${id}" data-dragmode="now" aria-label="끌어서 옮기기">⋮⋮</span><b>${esc(HOME_BLOCKS[id]||id)}</b>${two?`<button class="x" data-x56hcol="${id}" title="${it[2]==='R'?'왼쪽 칸으로':'오른쪽 칸으로'}" aria-label="다른 칸으로">${it[2]==='R'?'⇠':'⇢'}</button>`:''}<button class="x" data-hvis="${id}" aria-label="보이기·숨기기">${on?'👁':'🚫'}</button>`;el.hidden=false;el.classList.toggle('hoff',!on)}
-    else{if(h)h.remove();el.classList.remove('hoff')}});
-  const g=$('homeGrid');
-  ['hcolL','hcolR'].forEach(k=>{const c=$(k);if(c)c.dataset.drop=ui.homeEdit&&two?'reorder:home':''});
-  g.dataset.drop=ui.homeEdit&&!two?'reorder:home':'';
-  const hb=$('homeEditBtn');if(hb)hb.textContent=ui.homeEdit?'✓ 배치 끝':'✎ 홈 배치';
 }
 // 끌어서 놓은 칸(왼쪽/오른쪽)으로 옮기기
 function homeDrop(id,drop){
@@ -8596,7 +8461,6 @@ document.addEventListener('change',e=>{
 var HAB_LIST='Lhabit';
 function habT(a){if(!a)return null;for(const k in TASKS){const t=TASKS[k];if(t&&t.hab&&t.aid===a.id&&t.status===0&&t.rep&&t.rep.f)return t}return null}
 function habList(){if(!C.lists.some(l=>l.id===HAB_LIST)){C.lists.push({id:HAB_LIST,name:'↻ 습관',area:'',folder:''});save('config')}return HAB_LIST}
-function doneToday(a){const d=DAYS[dateKey()];return !!(d&&(d.entries||[]).some(e=>e.kind==='act'&&e.aid===a.id))}
 function habDue(a,rep){const td=dateKey();let d=firstDue(rep,td);if(d===td&&doneToday(a))d=nextDue(rep,td)||d;return d}
 function setRhythm(a,rep,opt={}){
   let t=habT(a);
@@ -8780,16 +8644,6 @@ function dopaMig(){
 HOME_BLOCKS.dopa='🍬 지금 어때? (도파민 메뉴)';
 function dopaFit(a,st){const f=((C.dopaFit||{})[a.id]||{})[st];return f?f:{g:0,n:0}}
 function dopaScore(a,st){const f=dopaFit(a,st);return (f.g+1)/(f.n+2)-(f.b||0)*0.15}
-function dopaPicks(st,shift){
-  const S=DSTATE.find(x=>x[0]===st);if(!S)return [];const recent=new Set();const d=DAYS[dateKey()];
-  (d&&d.entries||[]).forEach(e=>{if(e.kind==='act'&&e.aid&&e.t&&toMin(stamp())-toMin(e.t)<90)recent.add(e.aid)});
-  const pool=C.actions.filter(a=>a.type==='good'&&!a.doneAt&&S[3].includes(a.dopa)&&!recent.has(a.id));
-  // 점수 높은 순 + 같은 점수는 날마다 다르게
-  const seed=dateKey()+st;const h=x=>{let v=0;for(const c of x+seed)v=(v*31+c.charCodeAt(0))|0;return (v>>>0)%1000/1000};
-  const sorted=pool.sort((x,y)=>(dopaScore(y,st)+h(y.id)*.08)-(dopaScore(x,st)+h(x.id)*.08));
-  if(!sorted.length)return [];const n=Math.min(3,sorted.length),k=((shift||0)*n)%sorted.length;
-  const out=[...sorted.slice(k),...sorted.slice(0,k)].slice(0,n);return out.sort((x,y)=>(x.dopa==='dessert'||x.dopa==='special'?1:0)-(y.dopa==='dessert'||y.dopa==='special'?1:0));
-}
 function dopaNowHTML(compact){
   const st=ui.dst||'';
   return `<div class="dnow"><div class="dstates">${DSTATE.map(([k,l])=>`<button class="dst" data-x57dst="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div></div>`;
@@ -8924,14 +8778,6 @@ function calKey(t){const by=(C.ui.cal||{}).color;if(by==='area'){const i=C.areas
 document.addEventListener('change',e=>{if(e.target.id!=='cal57Color')return;e.stopPropagation();C.ui.cal.color=e.target.value;save('config');renderCal()},true);
 
 /* ================= 2단계: 행동/습관 칸반 보드 (영역 칸 · 끌어서 영역 바꾸기) ================= */
-function actBoardHTML(){
-  const q=(ui.ae&&ui.ae.q||'').toLowerCase(),ty=(ui.ae&&ui.ae.type)||'all';
-  const ok=a=>(!q||a.name.toLowerCase().includes(q))&&(ty==='all'||ty==='habit'?(ty!=='habit'||isHabit(a)):ty==='brave'?!!a.brave:a.type===ty)&&!a.doneAt;
-  const show=aeShow().filter(k=>k!=='area'&&k!=='n30');
-  const chip=a=>`<div class="dchip bchip ${a.type}" data-drag="act:${a.id}" data-dragmode="hold" role="button" tabindex="0"><span class="bn"><b>${a.type==='good'?'▲':'▼'}</b> <button class="nm57" data-aedit="${a.id}">${esc(a.name)}</button></span><span class="mxs">${metaChips(a,null,show)}</span></div>`;
-  return `<p class="tiny muted" style="margin:0 0 6px">카드를 꾹 눌러(PC는 끌어서) 다른 영역 칸에 놓으면 영역이 바뀌어요. 이름을 누르면 편집. ▲ 좋은 · ▼ 나쁜.</p>
-  <div class="dedit board57">${C.areas.map(ar=>{const its=C.actions.filter(a=>a.area===ar.id&&ok(a));return `<div class="dcol" data-drop="dopa:@a:${ar.id}"><div class="dh"><b>${esc(ar.name)}</b><span class="tiny muted">${its.length}개</span></div>${its.map(chip).join('')||'<span class="tiny muted">비어 있어요</span>'}</div>`}).join('')}</div>`;
-}
 {const _aeh=actionsEditHTML;actionsEditHTML=function(){
   const tog=`<div class="row" style="gap:6px;margin-bottom:6px"><span class="seg"><button data-x57board="" aria-pressed="${!ui.aeBoard}">▤ 목록</button><button data-x57board="1" aria-pressed="${!!ui.aeBoard}">▦ 보드 (영역 칸)</button></span></div>`;
   const h=_aeh();if(!ui.aeBoard)return tog+h;
@@ -9037,21 +8883,6 @@ function blogPass(e,k){if(k==='all')return true;if(k==='act')return e.kind==='ac
   if(k==='bonus')return BLOG_BONUS.includes(e.kind)||!!(e.spd||e.mult||e.gq);if(k==='bad')return e.type==='bad';return true}
 function blogBonusTxt(e){const o=[];if(e.kind==='chest')o.push('일퀘 상자');if(e.kind==='boss')o.push('보스 처치');if(e.kind==='wbrave')o.push('주간 용기 목표');if(e.kind==='badge')o.push('업적');if(e.kind==='chain')o.push('나쁜 흐름 끊기');
   if(e.kind==='routine')o.push('루틴 완주');if(e.spd)o.push('속도 '+e.spd);if(e.mult&&e.type==='bad')o.push('누적 페널티 ×'+e.mult);if(e.gq)o.push('뽑기 배수');if(isBrave(e))o.push('용기');return o}
-function blogHTML(){
-  const B=ui.blog||(ui.blog={k:'all',r:7,n:10});
-  const keys=(B.r==='all'?Object.keys(DAYS):lastNDates(B.r)).filter(k=>DAYS[k]&&(DAYS[k].entries||[]).length).sort().reverse();
-  let tx=0,tg=0,tc=0,tb=0;const days=[];
-  keys.forEach(k=>{const es=(DAYS[k].entries||[]).filter(e=>blogPass(e,B.k));if(!es.length)return;days.push([k,es]);es.forEach(e=>{tx+=e.xp||0;tg+=e.gold||0;tc+=e.cond||0;if(blogBonusTxt(e).length)tb++})});
-  const row=(k,e)=>{let h=logRow(k,e).replace(/<button class="x" data-rm="[^"]*" data-date="[^"]*"[^>]*>×<\/button>/,'<span></span>').replace(/data-entry="[^"]*" style="cursor:pointer" title="눌러서 고치기"/,'');
-    const bt=blogBonusTxt(e);return bt.length?h.replace(/<\/li>$/,`<span class="b58">⤷ 보너스: ${esc(bt.join(' · '))}</span></li>`):h};
-  const sum=es=>{const x=es.reduce((s,e)=>s+(e.xp||0),0),g=es.reduce((s,e)=>s+(e.gold||0),0);return `XP +${x}${g?' · '+gtx(g):''}`};
-  return `<div class="toolbar"><span class="seg3">${BLOG_KIND.map(([v,l])=>`<button data-x58bk="${v}" aria-pressed="${B.k===v}">${l}</button>`).join('')}</span>
-    <span class="seg3">${[[7,'7일'],[30,'30일'],['all','전체']].map(([v,l])=>`<button data-x58br="${v}" aria-pressed="${String(B.r)===String(v)}">${l}</button>`).join('')}</span></div>
-    <p class="small" style="margin:4px 0 8px"><b>합계</b> · XP +${tx} · ${gtx(tg)} · 컨디션 ${tc>=0?'+':'−'}${Math.abs(tc)} · 보너스 붙은 기록 ${tb}개 <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
-    ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
-    <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '기록' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
-}
 function renderBlog(){const b=$('blog58');if(!b||curView()!=='journey')return;b.innerHTML=blogHTML()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x58bk],[data-x58br],[data-x58bmore]');if(!b)return;e.preventDefault();e.stopPropagation();const B=ui.blog||(ui.blog={k:'all',r:7,n:10});const d=b.dataset;
   if(d.x58bk)B.k=d.x58bk;if(d.x58br)B.r=d.x58br==='all'?'all':+d.x58br;if(d.x58br||d.x58bk)B.n=10;if(d.x58bmore)B.n+=10;renderBlog()},true);
@@ -9130,13 +8961,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cl59go],[d
 
 /* ---- 2) 행동/습관 화면: 칸 접기 · 순서 · 왼쪽/오른쪽 · 숨기기 (⚔️ 용기는 처음엔 접힘) ---- */
 var LAY59_NAME={brave:'⚔️ 용기',acts:'행동/습관',food:'식사 · 몸무게',log:'오늘 한 일'};
-function lay59(){
-  let L=Array.isArray(C.logLay59)?C.logLay59.filter(x=>Array.isArray(x)&&LAY59_NAME[x[0]]):[];
-  [['brave','L',1,0],['acts','L',0,0],['food','R',0,0],['log','R',0,0]].forEach(d=>{if(!L.some(x=>x[0]===d[0]))L.push([...d])});
-  C.logLay59=L;return L;
-}
-function logPanels59(){const g=(id,f)=>{const el=$(id);return el?(f?el.closest('.panel'):el):null};
-  const v=document.querySelector('[data-view="log"]');return {brave:g('bravePanel'),acts:g('actGroups',1),food:v&&v.querySelector('.panel.food'),log:g('log',1)}}
 function applyLog59(){
   const v=document.querySelector('[data-view="log"]');if(!v||!C||!C.actions)return;const st=v.querySelectorAll(':scope>.grid2>.stack');if(st.length<2)return;
   const P=logPanels59(),L=lay59(),ed=!!ui.lay59;
@@ -9261,11 +9085,7 @@ function navNew59(){return C.nav59!=='old'}
   RV59_HIDE.forEach(id=>{const a=sd.querySelector(`a[href="#${id}"]`);if(a)a.remove()});
   const r=sd.querySelector('a[href="#review"]');if(r&&RV59_FAM.includes(cur))r.setAttribute('aria-current','page');
 }catch(e){console.error(e)}}}
-function rvTabs59(){const cur=curView();return `<nav class="rvtabs59" aria-label="돌아보기">${[['review','📅 이번 주'],['stats','📊 통계'],['journey','🗺 여정 · 📜 전투 기록'],['body','⚖ 몸 기록']].map(([v,l])=>`<a href="#${v}" aria-current="${cur===v?'page':'false'}">${l}</a>`).join('')}</nav>`}
 function placeTabs59(){RV59_FAM.forEach(v=>{const s=document.querySelector(`.view[data-view="${v}"]`);if(!s)return;let n=s.querySelector(':scope>.rvtabs59');const h=rvTabs59();if(!n){s.insertAdjacentHTML('afterbegin',h)}else if(n.outerHTML!==h)n.outerHTML=h})}
-function habRows59(){return openTasks().filter(t=>t.hab&&t.aid&&t.rep&&t.rep.f).map(t=>[t,C.actions.find(a=>a.id===t.aid)]).filter(x=>x[1])}
-function sched59(t,k){const r=t.rep;if(r.until&&k>r.until)return false;if(r.f==='d')return (+r.i||1)===1?true:((diffDays(k,t.created||k)%(+r.i||1))===0);if(r.f==='w')return (r.wd&&r.wd.length?r.wd:[dowOf(t.due||k)]).includes(dowOf(k));if(r.f==='m')return (r.md||[]).includes(+k.slice(8))||((r.md||[]).includes(-1)&&addDays(k,1).slice(8)==='01');if(r.f==='x')return false;return false}
-function did59(t,a,k){const d=DAYS[k];if(!d)return false;if(a.link)return linkMet(a,d);return (d.entries||[]).some(e=>e.aid===a.id||e.tid===t.id)}
 function wk59(ws){let xp=0,gold=0,cond=0,brave=0,bpts=0,bad=0,good=0,act=0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];(d&&d.entries||[]).forEach(e=>{xp+=e.xp||0;if(e.kind!=='buy')gold+=e.gold||0;cond+=e.cond||0;if(isBrave(e)){brave++;bpts+=e.pts||0}if(e.kind==='act'&&e.type==='bad')bad++;if((e.kind==='act'&&e.type==='good')||e.kind==='task'||e.kind==='free')good++})}return {xp,gold,cond,brave,bpts,bad,good}}
 function reviewHTML59(){
   const off=ui.rv59||0,td=dateKey(),ws=addDays(weekStart(td),-7*off),pw=addDays(ws,-7),W=wk59(ws),Pw=wk59(pw),days=[...Array(7)].map((_,i)=>addDays(ws,i));
@@ -9304,7 +9124,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rv59],[dat
   if(b.dataset.rv59){ui.rv59=Math.max(0,(ui.rv59||0)+(+b.dataset.rv59));renderReview59();return}
   if(b.dataset.nav59)nav59Set(b.dataset.nav59)},true);
 document.addEventListener('input',e=>{if(e.target.id!=='wn59')return;const ws=e.target.dataset.wk;C.wnote59=C.wnote59||{};const v=e.target.value.trim();if(v)C.wnote59[ws]=v;else delete C.wnote59[ws];clearTimeout(ui.wn59T);ui.wn59T=setTimeout(()=>save('config'),600)});
-function mig59(){if(!ready||C.mig59)return;C.mig59=1;if(C.nav59==null)nav59Set('new');else save('config')}
 
 /* ---- 6) 보드 공용 부품: 행동/습관 보드와 도파민 메뉴 보드가 같은 칩 · 칸 안 순서 끌기 ---- */
 function kbChip59(a,o){
@@ -9324,19 +9143,6 @@ function actBoardHTML(){
   const selOn=!!E.selOn,sel=new Set(E.sel||[]),cols=C.areas.filter(ar=>!E.area||ar.id===E.area);
   return `<p class="tiny muted" style="margin:0 0 6px">${selOn?'카드를 눌러 고른 뒤 위에서 한꺼번에 바꿔요.':`카드를 꾹 눌러(PC는 끌어서) 다른 칸에 놓으면 영역이 바뀌어요.${manual?' 같은 칸 안에서 놓으면 순서가 바뀌어요.':' (정렬 중이라 칸 안 순서는 못 바꿔요 · 정렬을 \'기본 순서\'로)'}`} 이름을 누르면 편집. ▲ 좋은 · ▼ 나쁜.</p>
   <div class="dedit board57">${cols.map(ar=>{const its=pool.filter(a=>a.area===ar.id);return `<div class="dcol" data-drop="dopa:@a:${ar.id}" data-kb59="${manual?'act':''}"><div class="dh"><b>${esc(ar.name)}</b><span class="tiny muted">${its.length}개</span></div>${its.map(a=>kbChip59(a,{st,sel,selOn,noDrag:selOn})).join('')||'<span class="tiny muted">없어요</span>'}</div>`}).join('')}</div>`;
-}
-function dopaEditHTML(){
-  const q=normN(ui.dq||''),S=ui.dsel||(ui.dsel=new Set()),st=listStats(),srt=ui.dsort59||'manual',manual=srt==='manual';
-  const sorted=l=>manual?l:sortList(l,st,srt);const show=aeShow().filter(k=>k!=='area');
-  const pool=sorted(C.actions.filter(a=>a.type==='good'&&!a.dopa&&!a.doneAt&&(!q||normN(a.name).includes(q))));
-  const cs=dopaC(),inQ=a=>!q||normN(a.name).includes(q);
-  return `<p class="help">행동/습관 보드와 같은 칩이에요. <b>눌러서 여러 개 고른 뒤</b> 아래 막대로 한꺼번에 옮기거나 빼요. 끌어도 돼요(폰은 꾹 눌러 끌기). ${manual?'같은 코스 안에서 놓으면 순서가 바뀌어요. ':''}이름을 누르면 편집, 코스 이름·설명은 바로 고쳐 써요.</p>
-  <div class="toolbar" style="margin-bottom:6px"><input id="dopaQ" type="search" placeholder="🔍 찾기 (모든 칸)" value="${esc(ui.dq||'')}" autocomplete="off" style="max-width:220px">
-    <select id="dsort59" aria-label="칸 안 정렬">${SORTS.map(([v,l])=>`<option value="${v}" ${srt===v?'selected':''}>${l}</option>`).join('')}</select></div>
-  ${S.size?`<div class="bulkbar dbar"><b>☑ ${S.size}개</b><select id="dselMove" aria-label="코스로 옮기기"><option value="">코스로 옮기기…</option>${cs.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn ghost sm" data-dselact="out">메뉴에서 빼기</button><button class="btn ghost sm" data-dselact="all">이 화면 모두</button><button class="btn ghost sm" data-dselact="clear">해제</button></div>`:''}
-  <div class="dedit board57">${cs.map(([co,nm,ds])=>{const its=sorted(C.actions.filter(a=>a.dopa===co&&inQ(a)));return `<div class="dcol" data-drop="dopa:${co}" data-kb59="${manual?'dopa':''}"><div class="dh"><input class="dcoin" data-dco="${co}" data-f="name" value="${esc(nm)}" aria-label="코스 이름"><input class="dcoin tiny" data-dco="${co}" data-f="desc" value="${esc(ds)}" placeholder="설명" aria-label="코스 설명"><span class="tiny muted">${its.length}개</span></div>${its.map(a=>kbChip59(a,{st,sel:S,dopa:true,show})).join('')||'<span class="tiny muted">여기로 끌어 놓기</span>'}<div class="row" style="gap:4px;margin-top:auto"><button class="btn sm ghost" data-dopanew="${co}">＋ 새 항목</button><span style="flex:1"></span><button class="btn sm ghost" data-dcodel="${co}" title="코스 지우기 (항목은 습관 칸으로)">코스 지우기</button></div></div>`}).join('')}
-    <div class="dcol add"><button class="btn ghost" data-dcoadd="1" style="margin:auto">＋ 코스 추가</button></div>
-    <div class="dcol pool" data-drop="dopa:"><div class="dh"><b>▲ 코스에 안 든 좋은 행동</b><span class="tiny muted">${pool.length}개</span></div>${pool.map(a=>kbChip59(a,{st,sel:S,dopa:true,show})).join('')}</div></div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id!=='dsort59')return;e.stopPropagation();ui.dsort59=e.target.value;reEdit()},true);
 // 칸 안 순서: 끌 때 칩 사이에 줄을 그리고, 놓으면 C.actions 순서를 바꿈 (그다음 원래 처리: 영역·코스 바꾸기)
@@ -9887,14 +9693,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x61qd],[da
 
 /* ---- 3) 행동/습관: 기록 화면과 편집 화면이 같은 거르기·같은 개수 ---- */
 function FLT61f(){return [['all','모두'],['good','▲ 좋은'],['bad','▼ 나쁜'],['dopa','🍬 도파민'],['habit','↻ 습관'],['brave','⚔️ 용기']]}
-function flt61(a,k){
-  if(!a)return false;
-  if(k==='good')return a.type==='good'&&!a.dopaOnly&&!a.doneAt;
-  if(k==='bad')return a.type==='bad'&&!a.doneAt;
-  if(k==='dopa')return !!a.dopa&&!a.doneAt;
-  if(k==='habit')return isHabit(a);
-  if(k==='brave')return !!a.brave;
-  return true}
 function fltBar61(attr,cur){
   const A=(C&&C.actions)||[],n=k=>A.filter(a=>flt61(a,k)).length,dOnly=A.filter(a=>a.dopaOnly&&!a.doneAt).length;
   return `<span class="seg3 flt61">${FLT61f().map(([v,l])=>`<button data-${attr}="${v}" aria-pressed="${cur===v}">${l} <small>${n(v)}</small></button>`).join('')}</span>${cur==='good'&&dOnly?`<span class="tiny muted flt61n">· 🍬 도파민 전용 ${dOnly}개는 🍬에</span>`:''}`}
@@ -9957,21 +9755,6 @@ var PK61=null;
 function stUse61(aid){let n=0;const k0=addDays(dateKey(),-30);for(const k in DAYS){if(k<k0)continue;(DAYS[k].entries||[]).forEach(e=>{if(e.aid===aid)n++})}return n}
 function openPicker61(o){PK61={...o,tab:o.tab||o.tabs[0].k,q:'',sel:[]};let el=$('pk61');if(!el){el=document.createElement('div');el.id='pk61';document.body.appendChild(el)}el.hidden=false;drawPk61(true)}
 function closePicker61(){PK61=null;const el=$('pk61');if(el){el.hidden=true;el.innerHTML=''}}
-function drawPk61(focus){
-  const P=PK61,el=$('pk61');if(!P||!el)return;const T=P.tabs.find(x=>x.k===P.tab)||P.tabs[0];const q=normN(P.q||'');
-  let its=(T.items||[]).filter(x=>!q||normN(x.label+' '+(x.sub||'')+' '+(x.grp||'')).includes(q));
-  const top=!q?its.filter(x=>(x.score||0)>0).sort((a,b)=>b.score-a.score).slice(0,6):[];
-  const groups=[];if(top.length)groups.push(['⭐ 자주 쓰는 것',top]);
-  const gm=new Map();its.forEach(x=>{const g=x.grp||'';if(!gm.has(g))gm.set(g,[]);gm.get(g).push(x)});gm.forEach((v,k)=>groups.push([k,v]));
-  const isSel=id=>P.sel.some(s=>s.tab===T.k&&s.id===id);
-  const item=x=>`<button type="button" class="pk61i ${isSel(x.id)?'on':''}" data-pk61="${esc(x.id)}">${P.multi?`<span class="ck">${isSel(x.id)?'☑':'☐'}</span>`:''}<span class="tx"><b>${esc(x.label)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`;
-  el.innerHTML=`<div class="pk61box" role="dialog" aria-label="${esc(P.title)}"><div class="spread"><b>${esc(P.title)}</b><button class="x" data-pk61x="1" aria-label="닫기">×</button></div>
-    <input id="pk61q" type="search" placeholder="🔍 찾기" value="${esc(P.q)}" autocomplete="off">
-    ${P.tabs.length>1?`<div class="seg pk61t">${P.tabs.map(t=>`<button data-pk61tab="${t.k}" aria-pressed="${t.k===T.k}">${t.label} <small>${(t.items||[]).length}</small></button>`).join('')}</div>`:''}
-    <div class="pk61l">${groups.map(([g,v])=>`${g?`<div class="pk61g">${esc(g)} <small>${v.length}</small></div>`:''}${v.map(item).join('')}`).join('')||`<div class="empty">${q?'찾는 게 없어요':'고를 게 없어요'}</div>`}</div>
-    <div class="row pk61f">${T.newLabel&&P.q.trim()?`<button class="btn ghost sm" data-pk61new="1">＋ '${esc(P.q.trim())}' ${esc(T.newLabel)}</button>`:T.newLabel?`<span class="tiny muted">찾는 게 없으면 이름을 적고 '${esc(T.newLabel)}'</span>`:''}<span style="flex:1"></span>${P.multi?`<button class="btn sm" data-pk61go="1" ${P.sel.length?'':'disabled'}>넣기 ${P.sel.length||''}</button>`:''}</div></div>`;
-  if(focus)setTimeout(()=>{const i=$('pk61q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},20);
-}
 addEventListener('click',e=>{const el=$('pk61');if(!PK61||!el||el.hidden)return;if(!el.contains(e.target))return;
   const b=e.target.closest('[data-pk61],[data-pk61x],[data-pk61tab],[data-pk61go],[data-pk61new]');if(e.target===el){e.stopPropagation();closePicker61();return}if(!b)return;e.preventDefault();e.stopPropagation();const P=PK61,d=b.dataset;
   if(d.pk61x){closePicker61();return}
@@ -10539,22 +10322,12 @@ applyEntry=(function(prev){return function(day,e){const r=prev.apply(this,argume
 unapplyEntry=(function(prev){return function(day,e){prev.apply(this,arguments);try{if(e&&e.htid62){const ht=TASKS[e.htid62];if(ht){ht.due=e.hprev62;ht.cnt=e.hcnt62||0;saveTask(ht)}}}catch(x){console.error(x)}}})(unapplyEntry);
 
 /* ---- 6) 캘린더: 폰에서 화면 가득 (틱틱처럼) ---- */
-function calN62(){return document.body.classList.contains('cal62')?14:3}
 function cal62on(){return curView()==='cal'&&innerWidth<760&&!splitOn()}
-function cal62tog(){document.body.classList.toggle('cal62',cal62on())}
 function cal62bar(){
   const bar=document.querySelector('#calPane .calbar2');if(!bar)return;
   if(!$('cal62v')){const m=$('calModes');const v=document.createElement('button');v.id='cal62v';v.className='ib wide cal62only';v.type='button';v.title='보기 바꾸기';m.before(v);
     const o=document.createElement('button');o.id='cal62m';o.className='ib cal62only';o.type='button';o.title='설정';o.setAttribute('aria-label','캘린더 설정');o.innerHTML='⋯';bar.appendChild(o)}
   const mode=(C.ui.cal||{}).mode||'month';$('cal62v').textContent=(({week:'주',month:'월',agenda:'일정'})[mode]||(ndayOf(mode)+'일'))+' ▾'}
-function cal62fit(){
-  if(!document.body.classList.contains('cal62'))return;const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(!g)return;
-  const nav=document.querySelector('.bnav'),nh=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
-  const rows=Math.ceil((g.querySelectorAll('.mc').length)/7)||5,top=g.getBoundingClientRect().top;
-  const H=Math.max(360,Math.floor(innerHeight-top-nh-6));g.style.height=H+'px';g.style.gridTemplateRows=`auto repeat(${rows},minmax(0,1fr))`;
-  g.querySelectorAll('.mc').forEach(mc=>{const cap=mc.clientHeight,chips=[...mc.querySelectorAll('.cchip')],mr=mc.querySelector('.more');if(mc.dataset.b62==null)mc.dataset.b62=mr?(parseInt(mr.textContent.replace(/\D/g,''))||0):0;let base=+mc.dataset.b62,hid=0;
-    chips.forEach(c=>{c.hidden=false});chips.forEach(c=>{if(c.offsetTop+c.offsetHeight>cap-14){c.hidden=true;hid++}});
-    if(hid||base){let m=mr;if(!m){m=document.createElement('span');m.className='more';mc.appendChild(m)}m.textContent='+'+(hid+base)}else if(mr)mr.remove()})}
 renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,arguments);try{
   if(!calShown())return x;cal62bar();
   if(document.body.classList.contains('cal62')&&(C.ui.cal||{}).mode==='month'){const m=monthKey(ui.calAnchor),[y,mo]=m.split('-').map(Number);$('calTitle').textContent=(y===+dateKey().slice(0,4)?'':y+'년 ')+mo+'월'}
@@ -10577,17 +10350,6 @@ addEventListener('click',e=>{const nb=e.target.closest('[data-calnmore]');if(nb)
 
 /* ---- 7) 이번 주 용기 한 가지 (선택) ---- */
 function wone62(){const ws=weekStart(dateKey()),id=(C.wone62||{})[ws],t=id&&TASKS[id];return{ws,t}}
-function woneHTML62(){const {t}=wone62();
-  if(!t)return `<div class="wone62"><button type="button" class="chipbtn" data-w62="set" title="하고 싶다면 하나만 · 안 정해도 괜찮아요">⚔️ 이번 주 용기 한 가지 정하기 <span class="tiny muted">(선택)</span></button></div>`;
-  return `<div class="wone62 ${t.status===2?'ok':''}"><span class="tiny muted">⚔️ 이번 주 한 가지</span> <button type="button" class="chipbtn" data-x60task="${t.id}">${t.status===2?'✓ ':''}${esc(t.title)}</button>${t.status===2?' <span class="tiny">해냈어요</span>':` <button type="button" class="chipbtn" data-w62="change" title="바꾸기">✎</button>`}</div>`}
-function woneSet62(){const {ws,t}=wone62(),end=addDays(ws,6);
-  const cards=C.actions.filter(a=>a.brave&&a.type==='good'&&!a.doneAt),tasks=openTasks().filter(x=>(x.brave||((C.actions.find(a=>a.id===x.aid)||{}).brave))&&(!t||x.id!==t.id));
-  openPicker61({title:'⚔️ 이번 주 용기 한 가지',tabs:[{k:'new',label:'✎ 새로 적기',newLabel:'이걸로',onNew:v=>pick({title:v}),items:[]},
-      {k:'task',label:'⚔️ 용기 할 일',items:tasks.map(x=>({id:x.id,label:x.title,sub:x.due?dueLabel(x.due):'날짜 없음'}))},
-      {k:'card',label:'⚔️ 용기 카드',items:cards.map(a=>({id:a.id,label:a.name,sub:'카드 점수로 기록'}))}],
-    onPick:([s])=>{if(s.tab==='task'){const x=TASKS[s.id];if(x&&(!x.due||x.due>end)){x.due=end;saveTask(x)}set(x)}else{const a=C.actions.find(z=>z.id===s.id);if(a)pick({title:a.name,aid:a.id})}}});
-  function pick(p){const x=newTask({title:p.title,aid:p.aid,brave:p.aid?undefined:1,due:end,list:'inbox'});saveTask(x);set(x)}
-  function set(x){if(!x)return;C.wone62=C.wone62||{};Object.keys(C.wone62).forEach(k=>{if(k<addDays(ws,-63))delete C.wone62[k]});C.wone62[ws]=x.id;save('config');render();toast(`이번 주 한 가지: '${x.title}' · 일요일까지, 안 돼도 괜찮아요`,4500)}}
 addEventListener('click',e=>{const b=e.target.closest('[data-w62]');if(!b)return;e.preventDefault();e.stopPropagation();woneSet62()},true);
 reviewHTML59=(function(prev){return function(){const h=prev.apply(this,arguments);try{return h.replace(/(<h2>⚔️? 용기<\/h2><\/div>)/,'$1'+woneHTML62())}catch(e){return h}}})(reviewHTML59);
 
@@ -10665,7 +10427,6 @@ deleteTask=(function(prev){return function(id){const r=prev.apply(this,arguments
 undoTaskFrom=(function(prev){return function(e){const r=prev.apply(this,arguments);try{const t=TASKS[e.tid];if(t&&isStep62(t)&&t.last===dateKey()){const more=Object.values(DAYS).some(d=>d.date===dateKey()&&(d.entries||[]).some(x=>x!==e&&x.tid===t.id));if(!more){t.last=null;saveTask(t)}}}catch(x){console.error(x)}return r}})(undoTaskFrom);
 // 목록에서 단계 줄에 '오늘 함'
 taskRow=(function(prev){return function(t,o){let h=prev.apply(this,arguments);try{if(t&&t.status===0&&isStep62(t)&&t.last===dateKey())h=h.replace(/(<span class="tt">)/,'$1<span class="sd62">✓ 오늘</span> ')}catch(e){}return h}})(taskRow);
-function kidSort62(h){const r=rtOfT62(h);if(!r)return taskSorter('due');const ix={};(r.steps||[]).forEach((s,i)=>ix[s.tid]=i);return (a,b)=>(ix[a.id]??999)-(ix[b.id]??999)}
 // 루틴 머리 줄: '📦 0/8' 대신 '⏱ 8단계 · 76분'
 taskRow=(function(prev){return function(t,o){let h=prev.apply(this,arguments);try{const r=t&&t.status===0&&rtOfT62(t);if(r&&C.mig62){const S=rtSum62(r),dn=(r.steps||[]).filter(s=>stDone62(TASKS[s.tid])).length;h=h.replace(/📦 \d+\/\d+/,`⏱ ${(r.steps||[]).length}단계 · ${S.min}분${dn?` · 오늘 ${dn}개`:''}`)}}catch(e){}return h}})(taskRow);
 
@@ -10690,10 +10451,6 @@ rtCard61=rtCard62;
 
 /* ---- 3) 몸무게 단계: 체크 = 몸무게 입력 (사냥과 같은 점수) ---- */
 function wStep63(t){return !!t&&(C.routines||[]).some(r=>(r.steps||[]).some(s=>s.tid===t.id&&s.aid==='@weigh'))}
-function wSave63(v){
-  v=parseFloat(v);if(!(v>=30&&v<=250)){toast('30~250 사이로 적어요');return false}if(!guard())return false;
-  ui.off=0;commit(()=>{const day=today();day.weight=+v.toFixed(1);const w=day.entries.find(x=>x.kind==='weigh');if(w)w.name='몸무게 '+day.weight+'kg';else applyEntry(day,{kind:'weigh',type:'good',name:'몸무게 '+day.weight+'kg',xp:+C.weight.xp||0,gold:0})});
-  wSync63();return true}
 function wSync63(){const d=DAYS[dateKey()];if(!d||!d.weight||!tasksReady)return;(C.routines||[]).forEach(r=>(r.steps||[]).forEach(s=>{if(s.aid!=='@weigh')return;const t=TASKS[s.tid];if(t&&t.status===0&&t.last!==dateKey()){t.last=dateKey();t.cnt=(t.cnt||0)+1;saveTask(t)}}))}
 function wAsk63(t){
   const d=DAYS[dateKey()];
@@ -10862,37 +10619,6 @@ routinesEditHTML=(function(prev){return function(){const h=prev.apply(this,argum
 
 /* ---- 2) 루틴: 타이머 없이 체크 ----
    루틴 머리 할 일의 ○를 누르면(목록·캘린더·홈·일퀘) 고르는 창: 한 단계에 체크 → 기록. 다 하면 완주 보너스. */
-function rtDone64(r){
-  if(!r)return;sync62(r);const head=rtH62(r,false),td=dateKey(),day=DAYS[td];
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),full=day&&(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  sheetCtx={rt64:r.id};
-  const row=(s,i)=>{const t=TASKS[s.tid],dn=stDone62(t),w=s.aid==='@weigh',p=stPts62(s);
-    return `<label class="d64r ${dn?'ok':''}"><input type="checkbox" data-d64="${s.tid}" ${dn?'checked disabled':'checked'}><span class="no">${dn?'✓':i+1}</span><span class="nm">${esc(stName61(s))}${dn?' <small class="muted">오늘 함</small>':''}</span>
-      ${w&&!dn?`<input class="w64" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="kg" value="${day&&day.weight?day.weight:''}" aria-label="몸무게">`:''}<span class="tiny muted pt">${pts62(p,{zero:''})}</span></label>`};
-  openSheet(`<div class="sh"><h3>✓ ${esc(r.name)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
-    <p class="help" style="margin:0 0 8px">타이머 없이 한 걸 체크해요. 체크한 단계 점수가 들어가고, <b>모든 단계를 하면 완주 보너스</b> ${pts62({xp:r.xp,gold:r.gold},{zero:'0'})}도 받아요.${full?' <b>오늘은 이미 완주했어요</b>(보너스는 하루 한 번).':''}</p>
-    <div class="row" style="gap:6px;margin-bottom:6px"><button type="button" class="chipbtn" data-d64all="1">모두 체크</button><button type="button" class="chipbtn" data-d64all="0">모두 해제</button><span style="flex:1"></span><span class="tiny muted">${st.filter(s=>stDone62(TASKS[s.tid])).length}/${st.length} 오늘 함</span></div>
-    <div class="d64s">${st.map(row).join('')||'<div class="empty">단계가 없어요</div>'}</div>
-    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn go" data-d64go="${r.id}">✓ 체크한 것 기록</button><button class="btn ghost" data-rrun="${r.id}">⏱ 타이머로 하기</button><span style="flex:1"></span>${head?`<button class="btn ghost sm" data-x60task="${head.id}">✎ 루틴 열기</button>`:''}</div>`)}
-function rtDoneGo64(r){
-  if(!guard())return;const td=dateKey();const box=$('sheetC');let did=0,got={xp:0,gold:0};
-  const sel=[...box.querySelectorAll('[data-d64]')].filter(c=>c.checked&&!c.disabled).map(c=>c.dataset.d64);
-  ui.off=0;
-  sel.forEach(tid=>{const s=(r.steps||[]).find(x=>x.tid===tid),t=TASKS[tid];if(!s||!t)return;
-    if(s.aid==='@weigh'){const v=(box.querySelector(`[data-d64="${tid}"]`).closest('.d64r').querySelector('.w64')||{}).value;if(v&&!wSave63(v))return;t.last=td;t.cnt=(t.cnt||0)+1;saveTask(t);did++;return}
-    if(t.status!==0)return;const p=taskBase(t);got.xp+=+p.xp||0;got.gold+=+p.gold||0;
-    completeTask(t,{direct:true});if(t.status===2){t.status=0;delete t.doneAt}t.last=td;saveTask(t);did++});
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),all=st.length&&st.every(s=>stDone62(TASKS[s.tid]));
-  const day=today(),full=(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  let bonus=0;
-  if(all&&!full){let xp=+r.xp||0;if(recoveryActive())xp=Math.round(xp*C.recovery.mult);
-    const e={kind:'routine',type:'good',name:r.name+' 완주',area:r.area||'life',cond:0,xp,gold:+r.gold||0,rid:r.id,full:1,note:'타이머 없이 체크'};
-    if(gachaMatch('routine',r.id)){e.xp=Math.round(e.xp*(C.gacha.mult||1.5));e.gq=1}
-    commit(()=>applyEntry(today(),e));try{afterGacha(e)}catch(x){}bonus=e.xp;
-    const h=rtH62(r,false);if(h){if(h.rep&&h.rep.f){if(h.due&&h.due<=td){let nx=nextDue(h.rep,h.due);while(nx&&nx<=td)nx=nextDue(h.rep,nx);if(nx)h.due=nx}}else h.due=null;delete h.skull;h.last=td;h.cnt=(h.cnt||0)+1;saveTask(h)}}
-  closeSheet();render();
-  if(!did&&!bonus){toast('체크한 단계가 없어요');return}
-  popup(all?'루틴 완주':'루틴 기록','✓',`<b>${esc(r.name)}</b> · ${did}단계 기록${got.xp?` · ✨${got.xp}`:''}${got.gold?` 💰${got.gold}`:''}<br>${bonus?`<b>완주 보너스 +${bonus} XP</b>`:all?'<span class="muted">오늘 완주 보너스는 이미 받았어요</span>':`<span class="muted">남은 ${st.filter(s=>!stDone62(TASKS[s.tid])).length}단계를 마저 하면 완주 보너스</span>`}`,all?'완주':'수고했어요')}
 addEventListener('click',e=>{const b=e.target.closest('[data-d64all],[data-d64go],[data-rt64done]');if(!b)return;e.preventDefault();e.stopPropagation();
   if(b.dataset.d64all!=null){$('sheetC').querySelectorAll('[data-d64]:not(:disabled)').forEach(c=>c.checked=b.dataset.d64all==='1');return}
   const r=(C.routines||[]).find(x=>x.id===(b.dataset.d64go||b.dataset.rt64done));if(!r)return;
@@ -11233,8 +10959,6 @@ var J65=[['m','🌅','아침',5,11],['a','☀','이른 오후',11,15],['e','🌇
 var JM65=[['g','😊','좋음'],['o','🙂','괜찮음'],['s','😐','그냥'],['t','😮‍💨','지침'],['h','😣','힘듦']];
 function jSlot65(){const h=new Date().getHours(),x=h<5?h+24:h;return (J65.find(s=>x>=s[3]&&x<s[4])||J65[0])[0]}
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&raw.j65&&typeof raw.j65==='object')d.j65=clone(raw.j65)}catch(e){}return d}})(normDay);
-function jRow65(){const d=DAYS[dateKey()]||{},j=d.j65||{},cur=jSlot65();
-  return `<div class="j65"><span class="tiny muted">📝 한 줄 일기</span>${J65.map(([k,ic,n])=>{const v=j[k];return `<button type="button" class="j65b ${k===cur?'now':''} ${v?'ok':''}" data-j65="${k}" title="${n}${v?' · '+esc(v.txt||''):''}">${ic} ${n}${v?` ${(JM65.find(m=>m[0]===v.m)||[])[1]||'✓'}`:''}</button>`}).join('')}</div>`}
 function jSheet65(slot){slot=slot||jSlot65();const td=dateKey(),d=DAYS[td]||{},j=d.j65||{},v=j[slot]||{},S=J65.find(s=>s[0]===slot);ui.j65={slot,m:v.m||''};sheetCtx={j65:slot};
   openSheet(`<div class="sh"><h3>${S[1]} ${S[2]} 한 줄</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   ${J65.filter(s=>s[0]!==slot&&j[s[0]]).map(s=>`<p class="tiny muted" style="margin:0 0 4px">${s[1]} ${s[2]} ${(JM65.find(m=>m[0]===j[s[0]].m)||[])[1]||''} · ${esc(j[s[0]].txt||'')}</p>`).join('')}
@@ -11254,10 +10978,6 @@ reviewHTML59=(function(prev){return function(){const h=prev.apply(this,arguments
   return h+`<div class="card"><h2>📝 나눠 쓴 한 줄 일기 <span class="tiny muted">최근 7일</span></h2>${days.map(([k,j])=>`<div class="j65d"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b>${J65.filter(s=>j[s[0]]).map(s=>`<div class="small">${s[1]} ${(JM65.find(m=>m[0]===j[s[0]].m)||[])[1]||''} ${esc(j[s[0]].txt||'')}</div>`).join('')}</div>`).join('')}</div>`}catch(e){console.error(e);return h}}})(reviewHTML59);
 
 /* ---- 8) ⏳ 대기 모드 깨기: 나중에 약속이 있으면 그 전까지 아무것도 못 하는 함정 ---- */
-function wait65(){const td=dateKey(),nm=nowMinutes();if(ui.w65x===td)return '';
-  const nx=openTasks().filter(t=>t.due===td&&t.time&&toMin(t.time)>nm+60).sort((a,b)=>a.time.localeCompare(b.time))[0];if(!nx)return '';
-  const gap=toMin(nx.time)-nm,others=openTasks().filter(t=>t.id!==nx.id&&t.due&&t.due<=td&&!t.time).length;if(!others)return '';
-  return `<div class="w65"><span>⏳ <b>${esc(nx.time)}</b> '${esc(nx.title)}'까지 ${gap>=60?Math.floor(gap/60)+'시간 ':''}${gap%60?gap%60+'분':''} · 기다리기만 하면 아까워요</span><span class="row" style="gap:4px"><button type="button" class="btn sm ghost" data-w65="pick">⚡ 짧은 것 하나</button><button type="button" class="ib" data-w65="x" aria-label="오늘은 그만 보기" title="오늘은 그만 보기">×</button></span></div>`}
 addEventListener('click',e=>{const b=e.target.closest('[data-w65]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.w65==='x'){ui.w65x=dateKey();render();return}openHuntPicker()},true);
 
 /* ---- 9) 렌더 앞뒤 ---- */
@@ -11432,17 +11152,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-j66j],[dat
 document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='j66F')return;e.preventDefault();e.stopImmediatePropagation();const n=$('j66N');addMarble66(ui.j66j,ui.j66t,(n&&n.value||'').trim());if(n)n.value=''},true);
 
 /* ---- 3) 돌아보기: 📝 한 줄 일기 · ⚖ 영역 · 점수 점검 ---- */
-function jWeek66(ws){const td=dateKey(),days=[...Array(7)].map((_,i)=>addDays(ws,i));
-  const any=days.some(k=>{const j=(DAYS[k]||{}).j65;return j&&Object.keys(j).length});
-  const mood=v=>(JM65.find(m=>m[0]===(v||{}).m)||[]);
-  const strip=days.map(k=>{const j=(DAYS[k]||{}).j65||{};return `<div class="jd66s"><span class="tiny muted">${wdOf(k)}</span>${J65.map(s=>{const v=j[s[0]],mm=mood(v);return `<span class="jdot66 ${v?'m-'+(v.m||'x'):''}" title="${esc(s[2])}${v?' · '+(mm[2]||'')+' '+esc(v.txt||''):''}">${v?(mm[1]||'✎'):''}</span>`}).join('')}</div>`}).join('');
-  const cards=days.slice().reverse().map(k=>{const j=(DAYS[k]||{}).j65||{},isT=k===td;if(k>td)return '';const has=J65.some(s=>j[s[0]]);if(!has&&!isT)return '';
-    return `<article class="jday66 ${isT?'today':''}"><header><b>${esc(fmtD(k))}</b> <span class="muted">${wdOf(k)}${isT?' · 오늘':''}</span></header><ol>${J65.map(s=>{const v=j[s[0]],mm=mood(v);
-      if(!v)return isT?`<li class="empty66"><span class="sl66">${s[1]} ${s[2]}</span><button type="button" class="linkbtn" data-j65="${s[0]}">＋ 적기</button></li>`:'';
-      return `<li class="m-${v.m||'x'}"><span class="sl66">${s[1]} ${s[2]}${v.t?` <span class="num">${esc(v.t)}</span>`:''}</span><span class="mo66" title="${esc(mm[2]||'')}">${mm[1]||''}<small>${esc(mm[2]||'')}</small></span><p>${esc(v.txt||'')}</p>${isT?`<button type="button" class="ib" data-j65="${s[0]}" aria-label="고치기">✎</button>`:''}</li>`}).join('')}</ol></article>`}).join('');
-  return `<div class="panel jw66"><div class="ptitle"><h2>📝 한 줄 일기</h2><span class="tiny muted">하루를 넷으로 나눠 쓴 것</span></div>
-    ${any?`<div class="jstrip66" aria-label="이번 주 기분 흐름"><div class="jd66s lbl"><span class="tiny muted"> </span>${J65.map(s=>`<span class="tiny muted" title="${esc(s[2])}">${s[1]}</span>`).join('')}</div>${strip}</div>`:''}
-    <div class="jcards66">${cards||'<div class="empty">이 주에는 적은 일기가 없어요. 홈 \'지금 하면 좋은 것\' 아래 📝에서 적어요.</div>'}</div></div>`}
 function areaWeek66(ws){const o={};C.areas.forEach(a=>o[a.id]={xp:0,n:0,c:0,sv:0,sp:0});for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];(d&&d.entries||[]).forEach(e=>{const x=o[e.area];if(!x)return;if(e.type!=='bad'&&(e.xp||0)>0){x.xp+=e.xp;x.n++}x.c+=e.cond||0;if(e.amt){if(e.type==='bad')x.sp+=+e.amt;else x.sv+=+e.amt}})}return o}
 function areaTotal66(){const o={};Object.values(DAYS).forEach(d=>(d.entries||[]).forEach(e=>{if(e.area&&e.type!=='bad'&&(e.xp||0)>0)o[e.area]=(o[e.area]||0)+e.xp}));return o}
 function areasHTML66(ws){const W=areaWeek66(ws),Pw=areaWeek66(addDays(ws,-7)),T=areaTotal66(),mx=Math.max(1,...C.areas.map(a=>W[a.id].xp));
@@ -11733,18 +11442,6 @@ function aLevel67(xp){let lv=1,rem=Math.max(0,xp||0);while(rem>=aNeed67(lv)&&lv<
 function aCum67(lv){let s=0;for(let l=1;l<lv;l++)s+=aNeed67(l);return s}
 function aTitle67(id,lv){const T=K67().TITLES[id]||K67().GEN,i=K67().TIER.reduce((k,t,j)=>lv>=t?j:k,0);return T[i]||T[T.length-1]}
 function aGold67(lv){return lv*10}
-function aMile67(){
-  if(!ready||!C||!C.areas)return;if(typeof mode!=='undefined'&&mode==='db'&&typeof SRV59!=='undefined'&&!SRV59.c)return;
-  if(!T67)T67=Date.now();if(Date.now()-T67<6000)return; // 기록이 다 올라온 뒤에
-  if(aMile67.t&&Date.now()-aMile67.t<20000)return;aMile67.t=Date.now();
-  const T=areaTotal66();let first=!C.amile67;if(first)C.amile67={};let ch=first;
-  C.areas.forEach(a=>{const L=aLevel67(T[a.id]||0),got=+C.amile67[a.id]||0;
-    if(first||got===0&&!(a.id in C.amile67)){C.amile67[a.id]=L.lv;ch=true;return}  // 처음엔 지금 레벨을 기준점으로(보상 없이)
-    const hit=K67().AMS.filter(m=>m>got&&m<=L.lv);
-    if(L.lv>got){C.amile67[a.id]=L.lv;ch=true}
-    hit.forEach(m=>{const g=aGold67(m),e={kind:'amile67',type:'good',name:`🧭 ${a.name} Lv.${m} · ${aTitle67(a.id,m)}`,area:'',xp:0,gold:g,cond:0,lv67:m,ar67:a.id};
-      commit(()=>applyEntry(today(),e));later(()=>popup('영역 마일스톤','🧭',`<b>${esc(a.name)} Lv.${m}</b><br>칭호: <b>${esc(aTitle67(a.id,m))}</b><br><span style="color:var(--gold)">+💰${g}</span>`,'Lv.'+m))})});
-  if(ch)save('config')}
 function aJourney67(id){const a=C.areas.find(x=>x.id===id);if(!a)return;const T=areaTotal66(),xp=T[id]||0,L=aLevel67(xp);sheetCtx={aj67:id};
   const W=areaWeek66(weekStart(dateKey()));let pace=0;{let s=0,n=0;lastNDates(28).forEach(k=>{const d=DAYS[k];if(!d||!hasData(d))return;n++;(d.entries||[]).forEach(e=>{if(e.area===id&&e.type!=='bad'&&(e.xp||0)>0)s+=e.xp})});pace=n?s/n:0}
   const rows=K67().AMS.map(m=>{const need=Math.max(0,aCum67(m)-xp),done=L.lv>=m,days=!done&&pace>0?Math.ceil(need/pace):null;
@@ -12084,19 +11781,9 @@ function calColSync68(){const b=calBase68();if(b&&b._t&&b._t.color!==b.color)b._
 addEventListener('change',e=>{if(!e.target||e.target.id!=='cal57Color')return;const b=calBase68();if(b){b.color=e.target.value;if(b._t)b._t.color=b.color}},true);
 renderCal=(function(prev){return function(){try{calColSync68()}catch(e){}const x=prev.apply(this,arguments);try{
   if((C.ui.cal||{}).color==='list')document.querySelectorAll('#calPane [data-ctask]').forEach(el=>{const t=TASKS[el.dataset.ctask],l=t&&C.lists.find(z=>z.id===(t.list||'inbox'));if(!l||!l.color)return;el.style.borderLeft=`3px solid ${l.color}`;el.style.background=`color-mix(in srgb,${l.color} 16%,var(--panel))`;const s=el.querySelector('.ck57');if(s)s.style.borderColor=l.color})}catch(e){console.error(e)}return x}})(renderCal);
-function rowCols68(){const sel=((C.ui.tasks||{}).sel)||'';const one=/^l:/.test(sel);
-  document.querySelectorAll('.trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task],l=t&&C.lists.find(z=>z.id===(t.list||'inbox'));const c=l&&l.color;
-    el.classList.toggle('lc68',!!c&&!(one&&el.closest('#tList')));if(c)el.style.setProperty('--lc68',c);else el.style.removeProperty('--lc68');if(c&&!el.title)el.title='목록: '+(l.name||'')})}
 // 고를 수 있는 목록 색 더하기 (파랑 없음)
 (function(){try{[['#7aa83a','연두'],['#e8956b','살구'],['#9b3a6e','자주'],['#8d8a3a','올리브']].forEach(c=>{if(!LCOL61.some(x=>x[0]===c[0]))LCOL61.push(c)})}catch(e){}})();
 // 목록마다 색 정하기 (한 번). 이름으로 어울리는 색, 겹치면 다음 색. 예전 색은 C.lcolBak68에 두고 되돌리기.
-function lcolPlan68(){const R=[[/fixed|고정|일정|약속/,'#d64545'],[/atelier|작품|작업|창작|시나리오|영화/,'#e07a10'],[/project|프로젝트/,'#8a5cc7'],[/personal|개인|볼일|errand|잡무/,'#8a6a4a'],[/limen|경계|eos|vesper|lethe/,'#c9a227'],
-    [/습관|habit/,'#3f9a4a'],[/루틴|routine/,'#d14f92'],[/inbox|기본/,'#7d8594'],[/공부|독서|책|성장|study/,'#7aa83a'],[/집|생활|살림|home/,'#e8956b'],[/돈|경제|가계|money/,'#8d8a3a'],[/사람|모임|관계|친구/,'#9b3a6e']];
-  const PAL=LCOL61.map(x=>x[0]).filter(Boolean),used=new Set(),out={};
-  const ls=C.lists.slice().sort((a,b)=>(a.id==='Lhabit'||a.id==='Lrt')-(b.id==='Lhabit'||b.id==='Lrt'));
-  const want=l=>{if(l.id==='Lhabit')return '#3f9a4a';if(l.id==='Lrt')return '#d14f92';const n=lnorm(l.name)+' '+String(l.id||'').toLowerCase();const m=R.find(([re])=>re.test(n));return m?m[1]:null};
-  ls.forEach(l=>{const w=want(l);if(w&&!used.has(w)){out[l.id]=w;used.add(w)}});
-  ls.forEach(l=>{if(out[l.id])return;const c=PAL.find(p=>!used.has(p))||PAL[Object.keys(out).length%PAL.length];out[l.id]=c;used.add(c)});return out}
 function lcolMig68(){if(C.mig68col||!C.lists||!C.lists.length)return;const plan=lcolPlan68();C.lcolBak68={at:Date.now(),c:Object.fromEntries(C.lists.map(l=>[l.id,l.color||'']))};
   C.lists.forEach(l=>{if(plan[l.id])l.color=plan[l.id]});C.mig68col=1;const b=calBase68();if(b&&!b.color){b.color='list';if(b._t)b._t.color='list'}save('config');
   C.lcolSeen68=C.lists.map(l=>l.id);
@@ -12571,41 +12258,6 @@ var RD69=null;
 function stOn69(t,k){if(!t)return false;if(k===dateKey())return stDone62(t);const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.tid===t.id))}
 function rd69Set(k){if(!k)return;if(k>dateKey())k=dateKey();RD69=k;const r=(C.routines||[]).find(x=>x.id===(sheetCtx||{}).rt64);if(r)rtDone64(r,true)}
 addEventListener('click',e=>{const b=e.target.closest('[data-rd69]');if(!b)return;e.preventDefault();e.stopPropagation();rd69Set(b.dataset.rd69)},true);
-function rtDone64(r,keepDay){
-  if(!r)return;if(!keepDay)RD69=curDay().date;const D=RD69||dateKey(),isT=D===dateKey(),lbl=isT?'오늘':d69lbl(D);
-  sync62(r);const head=rtH62(r,false),day=DAYS[D];
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),full=day&&(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  sheetCtx={rt64:r.id};
-  const row=(s,i)=>{const t=TASKS[s.tid],w=s.aid==='@weigh',dn=w?!!(day&&day.weight):stOn69(t,D),p=stPts62(s);
-    return `<label class="d64r ${dn?'ok':''}"><input type="checkbox" data-d64="${s.tid}" ${dn?'checked disabled':'checked'}><span class="no">${dn?'✓':i+1}</span><span class="nm">${esc(stName61(s))}${dn?` <small class="muted">${esc(lbl)} 함</small>`:''}</span>
-      ${w&&!dn?`<input class="w64" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="kg" value="${day&&day.weight?day.weight:''}" aria-label="몸무게">`:''}<span class="tiny muted pt">${pts62(p,{zero:''})}</span></label>`};
-  openSheet(`<div class="sh"><h3>✓ ${esc(r.name)}</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>${dayRow69(D,'rd69')}
-    <p class="help" style="margin:0 0 8px">타이머 없이 한 걸 체크해요. 체크한 단계 점수가 들어가고, <b>모든 단계를 하면 완주 보너스</b> ${pts62({xp:r.xp,gold:r.gold},{zero:'0'})}도 받아요.${full?` <b>${esc(lbl)}은 이미 완주했어요</b>(보너스는 하루 한 번).`:''}</p>
-    <div class="row" style="gap:6px;margin-bottom:6px"><button type="button" class="chipbtn" data-d64all="1">모두 체크</button><button type="button" class="chipbtn" data-d64all="0">모두 해제</button><span style="flex:1"></span><span class="tiny muted">${st.filter(s=>s.aid==='@weigh'?!!(day&&day.weight):stOn69(TASKS[s.tid],D)).length}/${st.length} ${esc(lbl)} 함</span></div>
-    <div class="d64s">${st.map(row).join('')||'<div class="empty">단계가 없어요</div>'}</div>
-    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn go" data-d64go="${r.id}">✓ 체크한 것 기록</button>${isT?`<button class="btn ghost" data-rrun="${r.id}">⏱ 타이머로 하기</button>`:''}<span style="flex:1"></span>${head?`<button class="btn ghost sm" data-x60task="${head.id}">✎ 루틴 열기</button>`:''}</div>`)}
-function rtDoneGo64(r){
-  if(!guard())return;const D=RD69||dateKey(),td=dateKey();const box=$('sheetC');let did=0,got={xp:0,gold:0};
-  const sel=[...box.querySelectorAll('[data-d64]')].filter(c=>c.checked&&!c.disabled).map(c=>c.dataset.d64);
-  const keep=ui.off;ui.off=Math.max(0,diffDays(td,D));
-  try{
-  sel.forEach(tid=>{const s=(r.steps||[]).find(x=>x.tid===tid),t=TASKS[tid];if(!s||!t)return;
-    if(s.aid==='@weigh'){const v=(box.querySelector(`[data-d64="${tid}"]`).closest('.d64r').querySelector('.w64')||{}).value;if(v&&!wSave63(v,D))return;if(D>=(t.last||''))t.last=D;t.cnt=(t.cnt||0)+1;saveTask(t);did++;return}
-    if(t.status!==0)return;const p=taskBase(t);got.xp+=+p.xp||0;got.gold+=+p.gold||0;const pl=t.last;
-    completeTask(t,{direct:true});if(t.status===2){t.status=0;delete t.doneAt}t.last=pl&&pl>D?pl:D;saveTask(t);did++});
-  const st=(r.steps||[]).filter(s=>TASKS[s.tid]),day=dayOf(D),all=st.length&&st.every(s=>s.aid==='@weigh'?!!day.weight:stOn69(TASKS[s.tid],D));
-  const full=(day.entries||[]).some(e=>e.kind==='routine'&&e.rid===r.id&&e.full);
-  let bonus=0;
-  if(all&&!full){let xp=+r.xp||0;if(recoveryActive())xp=Math.round(xp*C.recovery.mult);
-    const e={kind:'routine',type:'good',name:r.name+' 완주',area:r.area||'life',cond:0,xp,gold:+r.gold||0,rid:r.id,full:1,note:'타이머 없이 체크'};
-    if(gachaMatch('routine',r.id)){e.xp=Math.round(e.xp*(C.gacha.mult||1.5));e.gq=1}
-    commit(()=>applyEntry(day,e));try{afterGacha(e)}catch(x){}bonus=e.xp;
-    const h=rtH62(r,false);if(h){if(h.rep&&h.rep.f){if(h.due&&h.due<=D){let nx=nextDue(h.rep,h.due);while(nx&&nx<=D)nx=nextDue(h.rep,nx);if(nx)h.due=nx}}else if(D===td)h.due=null;delete h.skull;if(D>=(h.last||''))h.last=D;h.cnt=(h.cnt||0)+1;saveTask(h)}}
-  closeSheet();render();
-  if(!did&&!bonus){toast('체크한 단계가 없어요');return}
-  const lbl=D===td?'':d69lbl(D)+' · ';
-  popup(all?'루틴 완주':'루틴 기록','✓',`<b>${esc(lbl+r.name)}</b> · ${did}단계 기록${got.xp?` · ✨${got.xp}`:''}${got.gold?` 💰${got.gold}`:''}<br>${bonus?`<b>완주 보너스 +${bonus} XP</b>`:all?'<span class="muted">이날 완주 보너스는 이미 받았어요</span>':`<span class="muted">남은 ${st.filter(s=>!stOn69(TASKS[s.tid],D)).length}단계를 마저 하면 완주 보너스</span>`}`,all?'완주':'수고했어요')
-  }finally{ui.off=keep}}
 // 기록하기 화면: 오늘·어제·그저께 + 📅 아무 날 · 지난 날이면 띠
 render=(function(prev){return function(){const x=prev.apply(this,arguments);
   try{const dc=$('dayChips');if(dc&&!dc.querySelector('#off69')){const k=curDay().date,far=ui.off>2;
@@ -12647,8 +12299,6 @@ unapplyEntry=(function(prev){return function(){nlClear69();return prev.apply(thi
 commit=(function(prev){return function(){nlClear69();return prev.apply(this,arguments)}})(commit);
 // 홈 두 칸 판단: 폭은 창 크기가 바뀔 때만 다시 잼 (매번 재면 화면 전체를 다시 계산해요)
 var HT69=null;addEventListener('resize',()=>{HT69=null});addEventListener('hashchange',()=>{HT69=null});
-function homeTwo(){const g=$('homeGrid');if(!g)return false;if(curView()!=='home')return HT69?HT69.r:(innerWidth>=960?innerWidth-260:innerWidth-32)>=760;if(HT69!=null&&HT69.v===innerWidth+'|'+document.body.className.includes('split'))return HT69.r;
-  const w=g.clientWidth||(innerWidth>=960?innerWidth-260:innerWidth-32);if(g.clientWidth)HT69={v:innerWidth+'|'+document.body.className.includes('split'),r:w>=760};return w>=760}
 // 테마: 바뀔 때만
 var TH69='';
 function applyTheme(){const r=document.documentElement,k=C.ui.skin+'|'+C.ui.mode;r.dataset.skin=C.ui.skin;if(C.ui.mode==='system')delete r.dataset.theme;else r.dataset.theme=C.ui.mode;
@@ -12892,15 +12542,6 @@ function taskSorter(by){
 
 /* ---- 2) 묶인 할 일: 끌어서 순서 (루틴이면 단계 순서) ---- */
 function kidSort71(h){const r=h.rid&&(C.routines||[]).find(x=>x.id===h.rid);if(r)return kidSort62(h);return (a,b)=>(a.order||0)-(b.order||0)}
-function nestRows(arr,opt,whole){
-  const inList=new Set((whole||arr).map(t=>t.id));
-  return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).map(t=>{
-    const kids=kidsOf(t.id).filter(k=>k.status===0);let h=taskRow(t,opt);
-    if(!kids.length||t.status!==0)return h;
-    const shut=tShut63(t);
-    return h+(shut?'':`<div class="tkids" data-drop="reorder:kids" data-grp="${t.id}">${kids.sort(kidSort71(t)).map(k=>taskRow(k,{...opt,nested:1})).join('')}</div>`);
-  }).join('');
-}
 dndEnd=(function(prev){return function(){
   try{const drop=DND&&DND.drop,id=DND&&DND.id;
     if(drop&&drop.type==='reorder'&&drop.col==='kids'&&DND.kind==='task'){const head=TASKS[drop.grp],t=TASKS[id];dndAbort();
@@ -13317,21 +12958,8 @@ function hr72(){return new Date().getHours()}
 /* ---- 1) 캘린더 거르기: 숨긴 일정 알려 주기 · 새 목록은 거르기에 안 걸리게 (A2) ----
    '고른 것만 보이기' 거르기를 켜 둔 뒤에 생긴 목록(예: 기본 목록 Personal)이나 영역 없는 할 일은 캘린더에서 통째로 사라졌어요.
    f.known72 = 거르기를 바꿀 때 있던 목록들. 그 뒤에 생긴 목록은 거르지 않아요. */
-function calPass(t){const f=(C.ui.cal||{}).filter||{},L=t.list||'inbox';
-  if(f.lists&&f.lists.length&&!f.lists.includes(L)&&!(f.known72&&!f.known72.includes(L)))return false;
-  if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;
-  if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
 addEventListener('click',e=>{const b=e.target.closest('[data-cff]');if(!b||!b.dataset||b.dataset.cff!=='lists')return;try{const f=C.ui.cal.filter;if(f){f.known72=['inbox',...C.lists.map(l=>l.id)];save('config')}}catch(x){}});
 function calBases72(){let b=null;try{b=calBase68()}catch(e){}if(!b)b=(C.ui||{}).cal;return b?[b,b._t].filter(x=>x&&typeof x==='object'):[]}
-function passWith72(cfg,t){const f=(cfg||{}).filter||{},L=t.list||'inbox';
-  if(f.lists&&f.lists.length&&!f.lists.includes(L)&&!(f.known72&&!f.known72.includes(L)))return false;
-  if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;
-  if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
-function calUnhide72(t){let n=0;calBases72().forEach(c=>{const f=c.filter;if(!f||passWith72(c,t))return;const L=t.list||'inbox',ar=areaOfTask(t);
-    if(f.lists&&f.lists.length&&!f.lists.includes(L)){f.lists.push(L);n++}
-    if(f.areas&&f.areas.length&&!f.areas.includes(ar)){if(ar)f.areas.push(ar);else f.areas=[];n++}
-    if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x))){f.tags=[];n++}});
-  save('config');return n}
 renderCal=(function(prev){return function(){const r=prev.apply(this,arguments);try{
   const m=$('calMain');if(!m)return r;
   // 끌 때 '어느 날 칩을 잡았는지' (여러 날 일정은 그 날만큼 옮겨요)
@@ -13407,16 +13035,6 @@ render=(function(prev){return function(){const r=prev.apply(this,arguments);try{
 
 /* ---- 5) 루틴 단계: 오늘 한 단계는 할 일 목록에서 빼기 (A6) ----
    루틴 체크 창·일퀘·홈에서 체크하면 t.last만 바뀌고(status 0) 목록엔 그대로 남아 있었어요. */
-function stDoneHide72(k){return !!(k&&isRtKid71(k)&&k.status===0&&k.last===dateKey())}
-function nestRows(arr,opt,whole){
-  const inList=new Set((whole||arr).map(t=>t.id));
-  return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).filter(t=>!stDoneHide72(t)).map(t=>{
-    const kids=kidsOf(t.id).filter(k=>k.status===0&&!stDoneHide72(k));let h=taskRow(t,opt);
-    if(!kids.length||t.status!==0)return h;
-    const shut=tShut63(t);
-    return h+(shut?'':`<div class="tkids" data-drop="reorder:kids" data-grp="${t.id}">${kids.sort(kidSort71(t)).map(k=>taskRow(k,{...opt,nested:1})).join('')}</div>`);
-  }).join('');
-}
 taskMatches=(function(prev){return function(t,sel){if(stDoneHide72(t)&&sel!=='routine'&&sel!=='done')return false;return prev.apply(this,arguments)}})(taskMatches);
 
 /* ---- 6) 몸무게 단계 (A7) ----
@@ -13594,8 +13212,6 @@ quitAsk62=(function(prev){return function(){const r=prev.apply(this,arguments);t
 /* ---- 5) '늦게 잠' 카드 (A′5) ----
    v7.2는 이름이 '늦게 잠/늦게 자…'인 카드만 고쳤는데, 기본 카드 이름은 '새벽 3시 넘어 잠'(id b2)이라 안 바뀌었을 수 있어요.
    이번엔 id b2 이거나 '…시 넘어 잠'·'새벽 … 잠'·'밤샘'인 나쁜 카드도 찾고, 이름을 '🌙 늦게 잠'으로(되돌리기 있음). 늦잠(늦게 일어남)은 안 건드려요. */
-function sleepCard73(){const bad=C.actions.filter(a=>a.type==='bad');
-  return bad.find(a=>/늦게\s*(잠|자)/.test(a.name||''))||bad.find(a=>a.id==='b2')||bad.find(a=>/시\s*넘어\s*(잠|자)|새벽.*(잠|자)|밤샘/.test(a.name||'')&&!/늦잠/.test(a.name||''))}
 function migSleep73(){if(C.mig73sleep||!ready72())return;C.mig73sleep=1;const a=sleepCard73();if(!a){save('config');return}
   const done72=a.morn72&&a.opts&&a.opts.length===5&&a.opts[0].id==='s0';
   if(done72&&/늦게\s*(잠|자)/.test(a.name||'')){save('config');return}
@@ -13847,9 +13463,6 @@ function tickPill(){if(!RUN){$('huntPill').hidden=true;clearInterval(runIv);docu
 
 /* ---- 3) 목록: 루틴 머리 밑 '✓ 오늘 한 단계' 칩 (누르면 되돌리기) ----
    체크한 단계는 목록에서 빠져서(v7.2) 되돌릴 길이 머리의 작은 '오늘 n개 ↶'뿐이었어요. nestRows를 다시 선언(w72 것 + 칩 줄). */
-function dn75(t){try{const r=t&&t.status===0&&C.mig62&&rtOfT62(t);if(!r)return '';const D=dateKey();
-  const st=(r.steps||[]).filter(s=>{const k=TASKS[s.tid];return k&&k.status!==-1&&k.last===D&&stDone62(k)});if(!st.length)return '';
-  return `<div class="dn75" role="group" aria-label="오늘 한 단계"><span class="lb">✓ 오늘 한 단계 <small>누르면 되돌려요</small></span>${st.map(s=>`<button type="button" class="chipbtn" data-u74s="${s.tid}" data-u74r="${r.id}" title="'${esc(stName61(s))}' 체크 되돌리기">${esc(stName61(s))} ↶</button>`).join('')}</div>`}catch(e){return ''}}
 function nestRows(arr,opt,whole){
   const inList=new Set((whole||arr).map(t=>t.id));
   return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).filter(t=>!stDoneHide72(t)).map(t=>{
@@ -13951,7 +13564,6 @@ function cfg76(){if(!C.care76||typeof C.care76!=='object'||Array.isArray(C.care7
 function gk76(){const p=MODE68;MODE68='game';try{return dateKey()}finally{MODE68=p}}
 function isCare76(t){return !!(t&&t.care76&&t.rep&&t.rep.f&&!t.rid&&!t.cb76&&!isStep62(t))}
 function qHide76(t){return !!(t&&t.quest&&!t.care76&&t.rep&&t.rep.f&&!t.rid&&!isStep62(t)&&cfg76().q!==0)}
-function hid76(t){return !!(t&&t.status===0&&(isCare76(t)||qHide76(t)))}
 function careAll76(){return Object.values(TASKS).filter(t=>t.status===0&&isCare76(t))}
 function careDue76(k){k=k||midKey68();return careAll76().filter(t=>t.due&&t.due<=k).sort((a,b)=>String(a.due).localeCompare(String(b.due))||(a.order||0)-(b.order||0))}
 function questDue76(){const k=gk76();return Object.values(TASKS).filter(t=>t.status===0&&qHide76(t)&&t.due&&t.due<=k).sort((a,b)=>(a.order||0)-(b.order||0))}
@@ -13964,15 +13576,6 @@ function setCare76(t,on){if(!t)return;
   if(on){t.care76=1;if(t.time){t.ct76=t.time;t.time=null}delete t.skull}
   else{delete t.care76;if(t.ct76){if(!t.time)t.time=t.ct76;delete t.ct76}}
   saveTask(t)}
-function careToggle76(t){if(!t)return;const on=!t.care76;
-  if(on&&!(t.rep&&t.rep.f)){toast('관리는 반복 할 일만 돼요 · 먼저 반복(며칠마다)을 정해요');return}
-  setCare76(t,on);cfg76().seen=1;if(on&&cfg76().blk==null)cfg76().blk=30;save('config');render();
-  toastAct(on?`🧽 '${t.title}' 관리로 옮겼어요 · 할 일 목록·캘린더 종일 칸에서 빠져요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{setCare76(t,!on);render()})}
-function carePick76(){const c=careCand76();if(!c.length){toast('옮길 반복 할 일이 없어요 · 할 일에 반복(며칠마다)을 먼저 정해요');return}
-  openPicker61({title:'🧽 관리로 옮길 것 (집안일·몸 돌봄처럼 때 되면 하는 것)',multi:true,tabs:[{k:'task',label:'📋 반복 할 일',
-    items:c.sort((a,b)=>String(a.title).localeCompare(String(b.title),'ko')).map(t=>({id:t.id,label:t.title,sub:repLabel(t.rep)+(t.time?' · '+t.time:''),grp:listName(t.list||'inbox')}))}],
-    onPick:sel=>{let n=0;sel.forEach(({id})=>{const t=TASKS[id];if(t&&t.rep&&t.rep.f){setCare76(t,true);n++}});cfg76().seen=1;if(n&&cfg76().blk==null)cfg76().blk=30;save('config');render();
-      if(n)toast(`🧽 ${n}개를 관리로 옮겼어요 · 홈 '오늘' 칸 맨 아래 관리 줄에서 체크해요`)}})}
 // 우클릭 메뉴
 menu61=(function(prev){return function(x,y,title,items){try{const t=MT65;if(t&&t.status===0&&!t.rid&&!t.cb76&&!isStep62(t)&&Array.isArray(items)){items=items.slice();
     const i=items.findIndex(it=>it&&typeof it.l==='string'&&/^☑ 일퀘/.test(it.l));
@@ -14045,10 +13648,6 @@ function careSheet76(k){const td=midKey68();k=(k&&k>=td)?k:td;const c=cfg76(),du
     <div class="row c76o"><span class="small">🗓 캘린더 관리 블록</span><span class="seg3 sm">${[[0,'없음'],[30,'30분'],[60,'1시간']].map(([v,l])=>`<button type="button" data-c76blk="${v}" aria-pressed="${(+c.blk||0)===v}">${l}</button>`).join('')}</span></div>
     <label class="row small c76o"><input type="checkbox" data-c76q="1" ${c.q!==0?'checked':''} style="width:auto"> ☑ 일퀘 할 일도 목록·종일 칸에서 빼고 관리 줄에 칩으로</label>
     <p class="help" style="margin:6px 0 0">관리 = 반복 할 일 중 🧽 표시한 것. 할 일 목록·캘린더 종일 칸에 안 뜨고, 늦어도 ☠ 없이 '때 지남'으로만 보여요. 'n일마다'는 한 날부터 다시 세요. 블록을 켜면 차례가 있는 날 종일 칸에 <b>🧽 관리</b> 하나가 생겨요 — 시간표에 끌어다 놓으면 그 시간이 관리 시간.</p>`)}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-c76open]'))){e.preventDefault();e.stopPropagation();lastPt={x:e.clientX,y:e.clientY};careSheet76();return}
   if((b=T.closest('[data-c76pick]'))){e.preventDefault();e.stopPropagation();carePick76();return}
@@ -14080,8 +13679,6 @@ render=(function(prev){return function(){try{blkEnsure76()}catch(e){console.erro
 /* ---- 6) 시간표 = 하루 예산 ---- */
 function bud76(){if(!C.bud76||typeof C.bud76!=='object'||Array.isArray(C.bud76))C.bud76={h:8,d:{}};if(!C.bud76.d||typeof C.bud76.d!=='object')C.bud76.d={};if(!(+C.bud76.h>0))C.bud76.h=8;return C.bud76}
 function budOf76(k){const b=bud76();return b.d[k]!=null?+b.d[k]:+b.h}
-function placed76(k){let m=0;tasksOn(k).forEach(t=>{if(t.time&&t.status===0)m+=(+t.dur||30)});return m}
-function loose76(k){const a=tasksOn(k).filter(t=>!t.time&&t.status===0&&!t.cb76);return {n:a.length,m:a.reduce((s,t)=>s+(+t.dur||0),0),nd:a.filter(t=>!t.dur).length}}
 function hm76(m){const h=Math.floor(m/60),r=m%60;return h?(r?`${h}:${String(r).padStart(2,'0')}`:`${h}h`):`${r}분`}
 function hmK76(m){const h=Math.floor(m/60),r=m%60;return (h?h+'시간':'')+(r?(h?' ':'')+r+'분':'')||'0분'}
 function calAfter76(){const pane=$('calPane');if(!pane)return;const td=midKey68();
@@ -14221,28 +13818,12 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
 doneOn=(function(prev){return function(k){const a=prev.apply(this,arguments);if(!CAL77||!fOn77())return a;const inv=!!flt77().inv;return a.filter(e=>{const t=TASKS[e.tid];return t?calPass(t):inv})}})(doneOn);
 
 /* ---- 2) 끝낸 블록: 목록 색 그대로 + ✓ · 짧은 블록: 아이콘·제목 한 줄 ---- */
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||!t.time||t.cb76||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return out}
-function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const cs=C.ui.cal||{},byList=cs.color==='list',W=cs.actual!==false?82:100;
-  pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);
-    col.querySelectorAll('.blk.done').forEach(x=>x.remove());
-    const h=doneBlk77(k).map(({t,e,once})=>{const s=toMin(t.time),l=byList?lcOf70(t):null;
-      const em=byList?(listEmoji(t.list)||listName(listOk(t.list)?t.list:'inbox').replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)):'';
-      return `<div class="blk done d77${l?' lc70':''}" style="top:${yOf(s)}px;height:${Math.max(14,yOf(s+(t.dur||30))-yOf(s)-2)}px;left:1px;width:calc(${W}% - 3px);${l?`--lc70:${l.color};border-left:4px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄${e.t?' '+esc(e.t):''} · ${esc(t.title)}${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}<span class="bt">✓ ${esc(t.title)}</span></div>`}).join('');
-    if(h){const first=col.querySelector('.blk,.act-lane,.nowl');if(first)first.insertAdjacentHTML('beforebegin',h);else col.insertAdjacentHTML('beforeend',h)}
-    col.querySelectorAll('.blk').forEach(b=>{const ht=parseFloat(b.style.height)||0;b.classList.toggle('sm77',ht<30);b.classList.toggle('xs77',ht<18);
-      if(ht>=44)b.style.setProperty('--tl77',Math.min(4,Math.max(1,Math.floor((ht-18)/14))));else b.style.removeProperty('--tl77')})});
-  // 아주 좁은 블록(여럿이 겹친 주 보기): 아이콘을 빼고 제목에 자리를 줌 — 폭은 한 번에 재고 그다음에 표시
-  const bs=[...pane.querySelectorAll('.tgcol .blk')],ws=bs.map(b=>b.offsetWidth);bs.forEach((b,i)=>b.classList.toggle('nw77',ws[i]>0&&ws[i]<76))}
 renderCal=(function(prev){return function(){const p=CAL77;CAL77=1;let x;try{x=prev.apply(this,arguments)}finally{CAL77=p}try{calAfter77()}catch(e){console.error(e)}return x}})(renderCal);
 
 /* ---- 3) 관리 다듬기 ---- */
 var LP77=null;menu61=(function(prev){return function(x,y){LP77={x,y};return prev.apply(this,arguments)}})(menu61);   // 우클릭 메뉴 자리 = 이어서 뜨는 '며칠마다?' 메뉴 자리
 // 제 목록(목록 하나·기본함·전체)에서는 관리·일퀘 할 일도 보임. 오늘·내일·캘린더·홈은 그대로 숨김.
 function hid76(t){return !SHOW77&&!!(t&&t.status===0&&(isCare76(t)||qHide76(t)))}
-function own77(sel){return /^l:/.test(sel||'')||sel==='inbox'||sel==='all'}
 function q77(){return !!(ui.tq71&&ui.tq71.trim()&&curView()==='tasks')}   // 찾는 중이면 관리도 찾음
 taskMatches=(function(prev){return function(t,sel){if((own77(sel)||q77())&&t&&!t.cb76){const p=SHOW77;SHOW77=1;try{return prev.apply(this,arguments)}finally{SHOW77=p}}return prev.apply(this,arguments)}})(taskMatches);
 function careMark77(){if(curView()!=='tasks')return;const L=$('tList');if(!L)return;const sel=(C.ui.tasks||{}).sel||'today';if(!own77(sel)&&!q77())return;
@@ -14252,29 +13833,6 @@ function careMark77(){if(curView()!=='tasks')return;const L=$('tList');if(!L)ret
 function guess77(title){const n=String(title||'');const R=[[/설거지|환기|물 주기|물주기/,1],[/빨래|세탁/,4],[/이불|침구|시트/,14],[/손톱|발톱/,10],[/환수|어항/,14],[/냉장고|필터|배수구|세탁조/,30],[/가계부|분리수거|쓰레기|청소|변기|화장실|욕실|걸레|정리/,7]];
   const m=R.find(([re])=>re.test(n));return m?m[1]:7}
 function careOn77(t,n){if(!t)return;if(n>0)t.rep={f:'d',i:n};else if(!(t.rep&&t.rep.f))t.rep={f:'d',i:guess77(t.title)};if(!t.due)t.due=midKey68();setCare76(t,true);const c=cfg76();c.seen=1;if(c.blk==null)c.blk=30}
-function cycleMenu77(t,x,y,after){const cur=t.rep&&t.rep.f==='d'?(+t.rep.i||1):0,g=guess77(t.title);
-  const opts=[[1,'매일'],[2,'2일마다'],[3,'3일마다'],[7,'7일마다 (매주)'],[10,'10일마다'],[14,'14일마다 (2주)'],[30,'30일마다 (한 달)']];
-  menu61(x,y,`↻ '${esc(t.title.length>16?t.title.slice(0,16)+'…':t.title)}' 며칠마다?`,[...opts.map(([n,l])=>({l:(cur===n?'● ':'○ ')+l+(!cur&&n===g?' ← 어림':''),f:()=>after(n)})),'-',
-    {l:'✎ 요일·날짜로 정하기 (상세 열기)',f:()=>openTaskSheet(t.id)}])}
-function careToggle76(t){if(!t)return;const on=!t.care76,pt=(typeof lastPt==='object'&&lastPt)||{x:innerWidth/2,y:innerHeight/2};
-  const go=n=>{const bak=on?{rep:t.rep?clone(t.rep):null,due:t.due||null}:null;
-    if(on)careOn77(t,n);else setCare76(t,false);save('config');render();
-    toastAct(on?`🧽 '${t.title}' 관리로 (${repLabel(t.rep)}) · 오늘 목록·캘린더 종일 칸에서 빠져요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{if(on){setCare76(t,false);t.rep=bak.rep;t.due=bak.due;saveTask(t)}else setCare76(t,true);render()})};
-  if(on&&!(t.rep&&t.rep.f)){cycleMenu77(t,pt.x,pt.y,go);return}
-  go(0)}
-function carePick76(){const ok=t=>t.status===0&&!t.care76&&!t.rid&&!t.cb76&&!isStep62(t)&&!(t.quest&&t.rep&&t.rep.f);
-  const c=Object.values(TASKS).filter(ok);if(!c.length){toast('옮길 할 일이 없어요');return}
-  const ord=(typeof listOrder74==='function'?listOrder74():[]),li=t=>{const i=ord.indexOf(t.list||'inbox');return i<0?999:i};
-  openPicker61({title:'🧽 관리로 옮길 것 (집안일·몸 돌봄처럼 때 되면 하는 것)',multi:true,tabs:[{k:'task',label:'📋 할 일',
-    items:c.sort((a,b)=>li(a)-li(b)||(!!(b.rep&&b.rep.f)-!!(a.rep&&a.rep.f))||String(a.title).localeCompare(String(b.title),'ko')).map(t=>({id:t.id,label:t.title,
-      sub:(t.rep&&t.rep.f)?repLabel(t.rep):`반복 없음 → ${guess77(t.title)}일마다로 (옮긴 뒤 바꿔요)`,grp:listName(t.list||'inbox')}))}],
-    onPick:sel=>{let n=0,g=0;sel.forEach(({id})=>{const t=TASKS[id];if(!t||!ok(t))return;if(!(t.rep&&t.rep.f))g++;careOn77(t,0);n++});save('config');render();
-      if(n)toastAct(`🧽 ${n}개를 관리로 옮겼어요${g?` · 반복이 없던 ${g}개는 주기를 어림으로 정했어요`:''}`,g?'주기 보기':'관리 창',()=>careSheet76(),7000)}})}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:`↻ 주기 바꾸기 (지금 ${esc(repLabel(t.rep))})`,f:()=>cycleMenu77(t,x,y,n=>{t.rep={f:'d',i:n};saveTask(t);render();toast(`'${t.title}' ${repLabel(t.rep)}`)})},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 // 입력: '변기청소 %14' = 관리 · 14일마다 / '%' = 관리(주기는 반복 말이 있으면 그것, 없으면 어림) / 🧽 관리 목록에서 적으면 늘 관리
 parseQuick=(function(prev){return function(raw,o){let care=null;const s=String(raw||'').replace(/(^|\s)%(\d{0,3})(?=\s|$)/,(m,a,n)=>{care=n?Math.max(1,+n):true;return a});
   const out=prev.call(this,care==null?raw:s.trim(),o);if(care!=null&&out)out.care77=care;return out}})(parseQuick);
@@ -14322,11 +13880,6 @@ addEventListener('compositionupdate',e=>{const i=e.target;if(!i||i.id!=='pk61q'|
 
 /* ---- 4) 홈 2단: 폭은 ResizeObserver가 알려 준 값으로(숨은 화면·그리는 순서에 따라 1단으로 굳던 것) ---- */
 var HW77=0,RO77=null,TW77=700;
-function homeTwo(){const g=$('homeGrid');if(!g)return false;
-  if(!RO77&&typeof ResizeObserver!=='undefined'){RO77=new ResizeObserver(es=>{try{const w=Math.round(es[es.length-1].contentRect.width);if(!w)return;HW77=w;
-      if((w>=TW77)!==g.classList.contains('two')&&curView()==='home'){applyHome();if(ui.homeEdit)applyHomeEdit()}}catch(e){console.error(e)}});RO77.observe(g)}
-  if(HW77)return HW77>=TW77;
-  const w=innerWidth>=960?Math.min(innerWidth,1340)-228:innerWidth-28;return Math.min(w,1072)>=TW77}
 // 화면을 옮기면 바로 3단·넓은 화면 표시를 맞춤(예전엔 다음에 다시 그릴 때까지 앞 화면 폭이 남아 홈이 넓었다 좁아졌다 했음)
 addEventListener('hashchange',()=>setTimeout(()=>{try{const on=splitOn(),B=document.body.classList;if(B.contains('split')!==on||B.contains('wideview')!==(on||curView()==='cal'))placeCal();const g=$('homeGrid');if(g&&curView()==='home'&&HW77&&(HW77>=TW77)!==g.classList.contains('two')){applyHome();if(ui.homeEdit)applyHomeEdit()}}catch(e){}},0));
 
@@ -14366,13 +13919,6 @@ function dopaRec77(a){if(!a||a.type!=='good'||a.doneAt)return null;const n=Strin
   if(!hit&&a.dopa==='app'&&d>=30){hit='main';why=d+'분이라'}
   if(!hit&&a.dopa==='main'&&d&&d<=10){hit='app';why=d+'분이라'}
   return hit?{c:hit,why}:null}
-function mealEnsure77(){if(!Array.isArray(C.dopaCourses)||!C.dopaCourses.length)C.dopaCourses=dopaC().map(([id,name,desc])=>({id,name,desc}));
-  if(C.dopaCourses.some(c=>c.id==='meal'))return [];
-  const i=C.dopaCourses.findIndex(c=>c.id==='dessert');C.dopaCourses.splice(i<0?C.dopaCourses.length:i,0,{id:'meal',name:'🍽 식사 친구',desc:'밥 먹을 때 곁들이는 것 · 끝이 있는 한 편'});
-  const added=[],at=C.actions.findIndex(a=>a.type==='bad');let k=at<0?C.actions.length:at;const ar=C.areas.some(x=>x.id==='mind')?'mind':(C.areas[0]||{}).id;
-  MEAL77.forEach(([n,min],j)=>{const id='dm77'+'abcd'[j];if(C.actions.some(a=>a.name===n||a.id===id))return;   // 정해진 id: 두 기기가 같이 돌아도 두 배가 안 됨
-    C.actions.splice(k++,0,{id,name:n,type:'good',area:ar,cond:1,gold:0,xp:2,marble:'',dur:min,dopa:'meal',dopaOnly:1,effort:'quick'});added.push(id)});
-  return added}
 // 다시 추천해서 반영(백업 C.dopaBak77 → 되돌리기). 사용자가 만든 코스에 넣어 둔 카드는 안 건드림.
 function dopaReapply77(){const added=mealEnsure77(),cs=new Set(dopaC().map(c=>c[0])),m={},ch=[];
   C.actions.forEach(a=>{if(a.type!=='good'||a.doneAt||added.includes(a.id))return;if(a.dopa&&!STD77.includes(a.dopa))return;const r=dopaRec77(a);if(!r||!cs.has(r.c)||r.c===(a.dopa||''))return;
@@ -14414,7 +13960,6 @@ function tasksBar77(){if(curView()!=='tasks')return;const box=$('ts71'),g=$('tGr
 
 /* ---- 7) 한 번 하는 것들 · 안내 ---- */
 // 새벽(0시~하루 시작): 단계의 t.last는 점수 날짜인데 목록은 자정 날짜로 견줘서, 새벽에 한 루틴 단계가 목록에 남았음 → 점수 날짜로
-function stDoneHide72(k){return !!(k&&isRtKid71(k)&&k.status===0&&k.last===gk76())}
 render=(function(prev){return function(){try{dopaMig77();flt77()}catch(e){console.error(e)}const x=prev.apply(this,arguments);
   try{if(NEED77&&ready72()){NEED77=0;save('config')}}catch(e){console.error(e)}return x}})(render);
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
@@ -15116,11 +14661,6 @@ document.addEventListener('pointerleave',()=>{if(PL83)PL83.hidden=true},true);
    시간표에서 시각을 옮겨 놓으면(dndEnd) 바로 안 바꾸고 창을 띄움: 이 날만(= t.tx83 {d:날짜,m:시각}, 그 날 블록만 옮겨 그림, 루틴 ⏰ 몇 시쯤은 그대로)
    · 앞으로 이 시간(= 머리 t.time 바꿈 = 루틴 편집의 ⏰와 같은 값) · 취소. tx83은 t.due가 다른 날이 되면 저절로 안 쓰임.
    루틴 블록의 길이 손잡이(.rz)는 뺌(길이 = 단계 합. 바꾸려면 루틴 편집). */
-function rtMin83(r){if(!r||!r.steps)return 0;const g={};let n=0;
-  r.steps.forEach(s=>{const m=+s.min||0;if(s.g71)g[s.g71]=Math.max(g[s.g71]||0,m);else n+=m});
-  return n+Object.values(g).reduce((a,b)=>a+b,0)}
-function view83(t,k){if(!t||!t.rid)return t;const r=(C.routines||[]).find(x=>x.id===t.rid),tot=rtMin83(r),x=t.tx83&&t.tx83.d===k&&t.due===k?t.tx83.m:null;
-  if(!tot&&!x)return t;if(t.dur===tot&&!x)return t;const c=Object.assign({},t);if(tot)c.dur=tot;if(x)c.time=x;return c}
 tasksOn=(function(prev){return function(k){return prev.apply(this,arguments).map(t=>view83(t,k))}})(tasksOn);
 function rtMove83(t,date,min){
   sheetCtx={rm83:{id:t.id,date,min}};const tm=hm(min),cur=(t.tx83&&t.tx83.d===t.due?t.tx83.m:t.time)||'',same=date===t.due;
@@ -15165,21 +14705,9 @@ function calShown(){return curView()==='cal'||splitOn()||tt84On()}
 function splitOn(){return !FORCEOFF84&&curView()==='tasks'&&innerWidth>=1200&&C.ui.split!==false}
 
 /* ---- 1) 끝낸 일 ---- */
-function doneTasks84(k){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  const seen=new Set(),out=[];
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||t.ml80||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return {list:out,raw:es.length}}
 function chip84(t,once,cls){const cs=C.ui.cal||{},byList=cs.color==='list',l=byList?lcOf70(t):null;
   const em=byList?(listEmoji(t.list)||listName(listOk(t.list)?t.list:'inbox').replace(/^[^\p{L}\p{N}]+/u,'').slice(0,2)):'';
   return `<div class="cchip done d84 ${cls||''}${l?' lc70':''}" style="${l?`--lc70:${l.color};border-left:3px solid ${l.color};background:color-mix(in srgb,${l.color} 13%,var(--panel))`:''}" data-ctask="${t.id}" title="✓ 끝냄 · ${esc(t.title)}${l?' · '+esc(l.name||''):''}">${em?`<span class="ck58">${esc(em)}</span>`:''}✓ ${esc(t.title)}</div>`}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t})=>!t.time);
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 function month84(){const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(!g)return;
   g.querySelectorAll('.mc[data-calday]').forEach(mc=>{const k=mc.dataset.calday;
     mc.querySelectorAll('.dc84').forEach(x=>x.remove());
@@ -15267,9 +14795,6 @@ function areaOfTask(t){
    · 이번 주 횟수 wkCnt91 = 그 주 기록 중 이 할 일(tid) 또는 같은 카드(aid)로 한 것 → 같은 카드로 이은 '하나 그리고 둘' 기록도 시나리오 5회에 포함.
    · 카운터: 목록 줄 🔁 n/N(v5c) · 캘린더 위 줄 .wk91. 월 칸은 슬롯 안 그림(기본 자리 그대로). */
 function wx91(t){return !!(t&&t.status===0&&t.rep&&t.rep.f==='x')}
-function wkCnt91(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];if(!d)continue;
-  (d.entries||[]).forEach(e=>{if(e.tid===t.id||(t.aid&&e.aid===t.aid&&e.tid!=null))n++})}
-  return n}
 function slotKeys91(t,ws){return Object.keys(t.sl91||{}).filter(k=>weekStart(k)===ws).sort()}
 function slotTxt91(t,ws){const ks=slotKeys91(t,ws);return ks.length?' · '+ks.map(k=>wdOf(k)).join('')+(ks.some(k=>t.sl91[k])?'':'') :''}
 function slotDoneOn91(t,k){const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.tid===t.id))}
@@ -15304,14 +14829,6 @@ dndEnd=(function(prev){return function(x,y){
   return prev.apply(this,arguments)}})(dndEnd);
 
 /* 캘린더 위 '이번 주 n/N' 줄 */
-function strip91(){const m=$('calMain');if(!m||!m.parentElement)return;
-  const old=m.parentElement.querySelector(':scope > .wk91');if(old)old.remove();
-  const md=(C.ui.cal||{}).mode,td=midKey68();
-  const ws=weekStart(md==='month'||md==='agenda'?td:(ui.calAnchor||td)),L=openTasks().filter(t=>wx91(t));if(!L.length)return;
-  const chips=L.slice(0,4).map(t=>{const n=wkCnt91(t,ws),N=+t.rep.n||3,ks=slotKeys91(t,ws);
-    return `<span class="c91${n>=N?' ok':''}" title="이번 주 ${n}/${N}회${ks.length?' · 정해 둔 날 '+ks.map(k=>fmtD(k)+(t.sl91[k]?' '+t.sl91[k]:'')).join(', '):''}">${n>=N?'✓':'🔁'} ${esc(t.title)} <b>${n}/${N}</b>${ks.length?`<i>정한 날 ${ks.length}</i>`:''}</span>`}).join('');
-  const d=document.createElement('div');d.className='wk91';d.innerHTML=chips+(L.length>4?`<span class="c91">+${L.length-4}</span>`:'');
-  m.parentElement.insertBefore(d,m)}
 renderCal=(function(prev){return function(){const x=prev.apply(this,arguments);try{if(calShown())strip91()}catch(e){console.error(e)}return x}})(renderCal);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
@@ -16819,11 +16336,6 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
    ③ 캘린더 위 줄 .wk91: strip91을 다시 선언 — 이번 주 점 7개(● 한 날 · ◐ 10분만 · ○ 안 한 지난 날 · ◇ 정해 둔 자리 · · 앞으로) + 여유 일수 + 🤝 n회.
    ④ 하그둘: 상세 ⋯ → '🤝 하그둘 꼬리표 켜기'(주 N회 할 일만). 켠 할 일을 끝내면 아래 알림에 🤝 단추 → 그 기록만 만남으로 표시(다시 누르면 뺌).
       같은 카드로 이은 '정해진 일정(fixed)' 할 일(하그둘 만남)을 끝내면 저절로 만남 표시. 인증 꼬리표는 따로 안 만듦(사용자 11/13). */
-function dayCnt99(t,k){const d=DAYS[k];let n=0,tr=0;if(!d||!t)return{n:0,tr:0};
-  (d.entries||[]).forEach(e=>{
-    if(e.tid===t.id||(t.aid&&e.aid===t.aid&&e.tid!=null))n++;
-    else if(e.kind==='start65'&&e.t65){const x=TASKS[e.t65];if(e.t65===t.id||(t.aid&&x&&x.aid===t.aid))tr=1}});
-  return{n,tr}}
 function wkCnt91(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const c=dayCnt99(t,addDays(ws,i));n+=c.n||c.tr}return n}
 function hgCnt99(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];if(!d)continue;
   (d.entries||[]).forEach(e=>{if(e.hg99&&(e.tid===t.id||(t.aid&&e.aid===t.aid)))n++})}return n}
@@ -16945,7 +16457,6 @@ const AK101={c:['🔋','컨디션'],p:['📈','진척'],m:['💰','경제']};
 function on101(){return !!(C&&C.f1from101)&&C.f101off!==1}
 function new101(day){if(F101===1)return false;if(F101===2)return true;return on101()&&!!day&&String(day.date||'')>=C.f1from101}
 function hpb101(){const v=C.hpb101;return (v!=null&&v!==''&&isFinite(+v))?clamp(Math.round(+v),0,100):((C.energyBase||[])[2]??60)}
-function hpBase101(day){return new101(day)?hpb101():((C.energyBase||[])[((day&&day.energy)||3)-1]??60)}
 function hpLbl101(day){return new101(day)?'하루 시작값':(ENERGY_LBL[((day&&day.energy)||3)-1]||'보통')}
 function akGuess101(a){const id=a.id,n=a.name||'';
   if(id==='money'||/경제|돈|재정|금전|수입|지출/.test(n))return 'm';
@@ -16960,10 +16471,6 @@ function inHP101(e){
   const a=e.aid&&C.actions.find(x=>x.id===e.aid),h=hkOf101(a);
   if(h==='c')return true;if(h==='x')return false;
   return akOf101(e.area)==='c'}
-function hpParts101(day){ // 새 규칙으로 나눠 보기(설명 창·시험용)
-  const base=hpb101();let inn=0,out=0;
-  (day.entries||[]).forEach(e=>{if(!e.cond||!e.area)return;if(inHP101(e))inn+=e.cond;else if(C.areas.some(a=>a.id===e.area))out+=e.cond});
-  return{base,inn,out}}
 {
   const ov0=overallOf;
   overallOf=function(day){
@@ -16996,11 +16503,6 @@ function lastAct101(){const o={},ks=Object.keys(DAYS).sort().reverse(),want=new 
   for(const k of ks){if(!want.size)break;((DAYS[k]||{}).entries||[]).forEach(e=>{if(want.has(e.area)&&e.type!=='bad'&&(e.xp||0)>0){o[e.area]=k;want.delete(e.area)}})}
   return o}
 function stall101(){const v=+C.stall101;return v>0?Math.round(v):7}
-function prog101(){
-  const ps=C.areas.filter(a=>akOf101(a.id)!=='c');if(!ps.length)return '';
-  const W=areaWeek66(weekStart(gk76())),T=areaTotal66(),la=lastAct101(),td=gk76(),sn=stall101();
-  return `<div class="pg101" role="group" aria-label="진척·경제 영역 (HP와 따로)">${ps.map(a=>{const k=akOf101(a.id),L=aLevel67(T[a.id]||0),wx=(W[a.id]||{}).xp||0,lk=la[a.id],gap=lk?diffDays(td,lk):null,st=gap!=null&&gap>=sn;
-    return `<button type="button" class="pc101${st?' st101':''}" data-aj67="${esc(a.id)}" title="${esc(a.name)} · ${AK101[k][1]} — HP에 안 들어가요. 누르면 영역 여정${lk?` · 마지막 ${fmtD(lk)}`:''}">${AK101[k][0]} ${esc(a.name)} <b class="num">Lv.${L.lv}</b> <small class="num">${wx?'이번 주 ✨'+wx:'이번 주 —'}</small>${st?` <small class="st">⏸ ${gap}일째</small>`:''}</button>`}).join('')}</div>`}
 renderHome=(function(prev){return function(day,av){const r=prev.apply(this,arguments);
   try{if(on101()){const el=$('areaBars');if(el){
     const base=hpBase101(day),neg=neglectList(day.date);
@@ -17057,9 +16559,6 @@ openActionEditor=(function(prev){return function(id){const r=prev.apply(this,arg
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('select.hk101'))t.classList.toggle('def95',!t.value)});
 
 /* ---- 설명 창: HP(새 규칙 + 옛/새 비교) · 영역(종류 칩) ---- */
-function cmp101(){const td=gk76(),rows=[];
-  for(let i=0;i<7;i++){const k=addDays(td,-i),d=DAYS[k];if(!d||!hasData(d))continue;rows.push(`<span>${esc(wdOf(k))} ${esc(fmtD(k))}</span><span class="num">${ovOld101(d)}</span><span>→</span><b class="num">${ovNew101(d)}</b>`)}
-  return rows.length?`<div class="cm101"><span class="tiny muted">날짜</span><span class="tiny muted">옛 규칙</span><span></span><span class="tiny muted">새 규칙</span>${rows.join('')}</div><p class="tiny muted" style="margin:4px 0 0">옛 규칙 = 그날 고른 아침 에너지 + 모든 영역 · 새 규칙 = 시작값 ${hpb101()} + 🔋 영역(+⚔ 용기)만. 지난 날 홈·통계에는 옛 값이 그대로 남아요 — 여기서만 비교해요.</p>`:''}
 infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   try{if(r&&on101()&&k==='hp'){const day=curDay(),p=hpParts101(day),cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
       const top=`<p>오늘 몸·마음 상태(0~100). <b>새 규칙</b>: 하루 시작값 <b>${p.base}</b> + 🔋 컨디션 영역(${cs||'—'})의 컨디션 변화${C.bv101!==0?' + ⚔ 용기 기록':''} + 그 영역 식사·방치. ${ps?`<b>${ps}</b>은 HP에 안 들어가요(진척·경제).`:''}</p><p class="small">오늘: 시작 ${p.base} · 들어간 변화 ${p.inn>=0?'+':'−'}${Math.abs(p.inn)}${p.out?` · 안 들어간 변화 ${p.out>0?'+':'−'}${Math.abs(p.out)}`:''}</p>`;
@@ -17107,8 +16606,6 @@ function bodyDelta102(day,onlyHP){const b=bodyA102();let v=0;if(!b||!day)return 
   neglectList(day.date).forEach(n=>{if(n.t&&n.t.area===b)v-=n.pen});return v}
 function yEnd102(day){const y=DAYS[addDays(day.date,-1)];if(!y||!hasData(y)||!bodyA102())return null;   // 어제 몸 끝값(어제 이월은 뺌)
   return clamp(Math.min(hpb101()+bodyDelta102(y,false),cap102(y).cap),0,100)}
-function st102(day){const o=bs102(),hb=hpb101(),ye=yEnd102(day),cr=ye==null?0:Math.round((ye-hb)*o.carry/100),K=cap102(day);
-  return{start:clamp(Math.min(hb+cr,K.cap),0,100),carry:cr,ye,cap:K.cap,why:K.why,hb}}
 // 시작값: aid를 주면 그 영역, 안 주면 HP(=몸 시작). 옛 규칙·조각 1 날은 그대로.
 function hpBase101(day,aid){
   if(new102(day)){const S=st102(day),b=bodyA102();return (aid&&aid!==b)?S.hb:S.start}
@@ -17159,10 +16656,6 @@ function yHint102(k){const y=DAYS[addDays(k,-1)],r={dr:0,ln:0};if(!y)return r;
 function lastSl102(k){const ks=Object.keys(DAYS).filter(x=>x<k).sort().reverse();for(const x of ks){const s=DAYS[x]&&DAYS[x].sl102;if(s&&s.b&&s.w)return s}return null}
 
 /* ---- 🛏 칩(전투 카드 기분 줄) ---- */
-function slChip102(){const day=today();if(!new102(day))return '';const s=day.sl102,m=slMin102(s),S=st102(day);
-  const has=!!(s&&(m!=null||s.dr||s.ln));
-  const tip=has?`어젯밤 ${m!=null?hm102(m):'잠 —'}${s.dr?' · 술':''}${s.ln?' · 야식':''} → 몸 최대 ${S.cap} · 몸 시작 ${S.start}. 눌러서 고치기`:'어젯밤 몇 시에 자고 일어났는지 적으면 오늘 몸 최대가 정해져요(안 적어도 돼요)';
-  return `<button type="button" class="sl102${has?'':' no102'}" data-sl102="1" title="${esc(tip)}" aria-label="${esc(tip)}">🛏 ${has?`<span class="num">${m!=null?hmS102(m):'—'}</span>${s.dr?' 🍺':''}${s.ln?' 🌙':''}${S.cap<100?` <small class="num">몸≤${S.cap}</small>`:''}`:'<small>어젯밤?</small>'}</button>`}
 
 /* ---- 🛏 창 ---- */
 const SL102={};
@@ -17227,30 +16720,6 @@ renderBattle=(function(prev){return function(){const r=prev.apply(this,arguments
   return r}})(renderBattle);
 
 /* ---- HP 창: 몸 출발점 줄 + 7일 비교에 이유 ---- */
-function why102(d){
-  const ob=(C.energyBase||[])[((d.energy)||3)-1]??60,ol=ENERGY_LBL[((d.energy)||3)-1]||'보통',n2=new102(d),S=n2?st102(d):null,nb=S?S.start:hpb101();
-  const ex={},ids=new Set(C.areas.map(a=>a.id));let exS=0;
-  (d.entries||[]).forEach(e=>{if(!e.cond||!ids.has(e.area)||inHP101(e))return;(ex[e.area]=ex[e.area]||[]).push(e);exS+=e.cond});
-  const fd=foodDelta(d);let fS=0;const fx=[];for(const k in fd)if(ids.has(k)&&akOf101(k)!=='c'&&fd[k]){fS+=fd[k];fx.push([k,fd[k]])}
-  let nS=0;neglectList(d.date).forEach(n=>{const ar=n.t&&n.t.area;if(ar&&ids.has(ar)&&akOf101(ar)!=='c')nS+=n.pen});
-  const b=bodyA102(),cut=S&&b?Math.max(0,S.start+bodyDelta102(d,true)-S.cap):0;
-  const sg=v=>`<b class="num">${v>0?'+':v<0?'−':'±'}${Math.abs(v)}</b>`,an=id=>{const a=C.areas.find(x=>x.id===id);return a?a.name:id};
-  const L=[];
-  if(nb!==ob)L.push(`<li>🌅 시작: 옛 = 아침 에너지 '${esc(ol)}' ${ob} → 새 = ${S&&S.carry?`하루 시작값 ${S.hb} ${S.carry>0?'+':'−'} 어제 몸 이월 ${Math.abs(S.carry)} = ${nb}`:`하루 시작값 ${nb}`} ${sg(nb-ob)}</li>`);
-  else L.push(`<li class="muted">🌅 시작: 둘 다 ${nb}${d.energy?` (옛 아침 에너지 '${esc(ol)}')`:''}</li>`);
-  Object.keys(ex).forEach(id=>{const es=ex[id],s=es.reduce((t,e)=>t+e.cond,0),k=akOf101(id),nm=es.slice(0,4).map(e=>`${esc(e.name||'')} ${e.cond>0?'+':'−'}${Math.abs(e.cond)}`).join(', ');
-    L.push(`<li>${k==='c'?'○':AK101[k][0]} ${esc(an(id))} 기록 ${es.length}개는 HP에서 뺌 ${sg(-s)} <span class="tiny muted">— ${nm}${es.length>4?` 외 ${es.length-4}개`:''}${k==='c'?' (카드에서 HP 빼기)':''}</span></li>`)});
-  if(fS)L.push(`<li>🍽 진척·경제 영역 식사 칸 ${sg(-fS)} <span class="tiny muted">— ${fx.map(x=>esc(an(x[0]))).join('·')}</span></li>`);
-  if(nS)L.push(`<li>⚠ 진척·경제 영역 방치 페널티는 HP에서 안 깎음 ${sg(nS)}</li>`);
-  if(cut)L.push(`<li>🛏 몸 최대 ${S.cap}에 걸려 덜 오름 ${sg(-cut)} <span class="tiny muted">— ${S.why.map(w=>esc(w[1])).join(' · ')}</span></li>`);
-  const old=ovOld101(d),nw=ovNew101(d),exp=(nb-ob)-exS-fS+nS-cut;
-  if(Object.keys(ex).length===0&&!fS&&!nS&&!cut&&nb===ob)L.push('<li class="muted">달라진 것 없음 — 이날 기록은 모두 🔋 영역이었어요</li>');
-  if(exp!==nw-old)L.push(`<li class="tiny muted">HP는 0~100에서 잘려서 위 합(${exp>0?'+':''}${exp})과 실제 차이(${nw-old>0?'+':''}${nw-old})가 다를 수 있어요</li>`);
-  return `<ul class="wl102">${L.join('')}</ul>`}
-function cmp101(){const td=gk76(),rows=[];
-  for(let i=0;i<7;i++){const k=addDays(td,-i),d=DAYS[k];if(!d||!hasData(d))continue;const o=ovOld101(d),n=ovNew101(d),df=n-o;
-    rows.push(`<details class="cw102"><summary><span>${esc(wdOf(k))} ${esc(fmtD(k))}</span><span class="num">${o}</span><span aria-hidden="true">→</span><b class="num">${n}</b><small class="num">${df?(df>0?'+':'−')+Math.abs(df):'같음'}</small></summary>${why102(d)}</details>`)}
-  return rows.length?`<div class="cm102"><div class="cw102h tiny muted"><span>날짜</span><span>옛</span><span></span><span>새</span><span>차이 · 눌러서 이유</span></div>${rows.join('')}</div><p class="tiny muted" style="margin:4px 0 0">옛 규칙 = 그날 고른 아침 에너지 + 모든 영역 · 새 규칙 = 하루 시작값 ${hpb101()}${on102()?'(+ 어제 몸 이월, 몸 최대)':''} + 🔋 영역${C.bv101!==0?'(+⚔ 용기)':''}만. 지난 날 홈·통계는 그날 규칙 그대로예요 — 여기서만 비교해요.</p>`:''}
 infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   try{if(r&&k==='hp'&&new102(today())){const day=today(),p=hpParts101(day),S=p.S;
     const ln=`<p class="small">🛏 몸 출발점: 몸 시작 <b>${S.start}</b>${S.ye==null?' (어제 기록 없음 → 하루 시작값)':` (어제 몸 끝 ${S.ye}의 ${bs102().carry}% 이월 ${S.carry>=0?'+':'−'}${Math.abs(S.carry)})`} · 몸 최대 <b>${S.cap}</b>${S.why.length?' ('+S.why.map(w=>esc(w[1])+' −'+Math.abs(w[2])).join(' · ')+')':''}${p.cut?` · 최대에 걸려 HP에 안 들어간 몸 변화 −${p.cut}`:''} <button type="button" class="linkbtn" data-sl102="1">${(today().sl102)?'고치기':'어젯밤 적기'}</button></p>`;
@@ -17477,11 +16946,6 @@ renderCal=(function(prev){return function(){const x=prev.apply(this,arguments);t
 const SPD104=50;
 function spPct104(){const v=+((C.bs102||{}).sp);return isFinite(v)&&(C.bs102||{}).sp!=null?clamp(Math.round(v),0,100):SPD104}
 // 그날(또는 어제) 따로 기록한 카드: 술·야식·늦게 잠 — 그 몫은 시작값에서 안 뺌
-function sep104(k){const r={dr:0,ln:0,sl:0};[addDays(k,-1),k].forEach(d=>{const y=DAYS[d];if(!y)return;
-  (y.entries||[]).forEach(e=>{if(e.type!=='bad')return;const n=String(e.name||'')+' '+String(e.opt||'');
-    if(e.aid==='b1'||/술|음주|과음|혼술|맥주|소주|와인/.test(n))r.dr=1;
-    if(/야식|폭식|과식/.test(n)&&!/참/.test(n))r.ln=1;
-    if(/늦게\s*잠|늦잠|밤샘|새벽\s*\d*시?\s*잠/.test(n))r.sl=1})});return r}
 function spPen104(day,K){const p=spPct104(),why=[];if(!p||!day||!K||!K.why.length)return{pen:0,why};const s=sep104(day.date);
   K.why.forEach(w=>{const sk=(w[0]==='🍺'&&s.dr)||(w[0]==='🌙'&&s.ln)||(w[0]==='🛏'&&s.sl);
     const v=Math.round(Math.abs(w[2])*p/100);if(v)why.push([w[0],w[1],sk?0:-v,sk])});
@@ -17588,10 +17052,6 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
 
 /* ================= ② 지난 날 끝낸 일 ================= */
 const ctOf105=(t,e)=>e&&e.ct105!==undefined?e.ct105:(t.time||'');
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||!ctOf105(t,e)||t.cb76||isStep62(t))return;
-    const once=t.status===2&&t.doneAt===k,rep=t.status===0&&t.rep&&t.rep.f&&t.due!==k;if(!once&&!rep)return;seen.add(t.id);out.push({t,e,once})});
-  return out}
 function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const cs=C.ui.cal||{},byList=cs.color==='list',W=cs.actual!==false?82:100;
   pane.querySelectorAll('.tgcol[data-drop^="col:"]').forEach(col=>{const k=col.dataset.drop.slice(4);
     col.querySelectorAll('.blk.done').forEach(x=>x.remove());
@@ -17602,13 +17062,6 @@ function calAfter77(){const pane=$('calPane');if(!pane||!calShown())return;const
     col.querySelectorAll('.blk').forEach(b=>{const ht=parseFloat(b.style.height)||0;b.classList.toggle('sm77',ht<30);b.classList.toggle('xs77',ht<18);
       if(ht>=44)b.style.setProperty('--tl77',Math.min(4,Math.max(1,Math.floor((ht-18)/14))));else b.style.removeProperty('--tl77')})});
   const bs=[...pane.querySelectorAll('.tgcol .blk')],ws=bs.map(b=>b.offsetWidth);bs.forEach((b,i)=>b.classList.toggle('nw77',ws[i]>0&&ws[i]<76))}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t,e})=>!ctOf105(t,e));
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84').replace('<div class="cchip','<div data-drag="done105:'+t.id+'" data-dragmode="hold" class="cchip')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 // 끝낸 블록·칩이 놓인 날(열) 찾기
 function d105(el){const c=el&&el.closest&&el.closest('[data-drop]');const dv=c&&c.dataset.drop;if(!dv)return null;const k=dv.slice(dv.indexOf(':')+1);return /^\d{4}-\d\d-\d\d$/.test(k)?k:null}
 function entOf105(k,tid){const p=CAL77;CAL77=1;try{return doneOn(k).find(e=>e.tid===tid)||null}finally{CAL77=p}}
@@ -17781,11 +17234,6 @@ function careToggle76(t){if(!t)return;const on=!t.care76,pt=(typeof lastPt==='ob
     toastAct(on?`🧽 '${t.title}' 관리로 (${repLabel(t.rep)}) · 오늘 목록·캘린더 종일 칸에서 빠지고 관리 줄에 떠요 · 원래 목록에도 그대로 있어요`:`'${t.title}' 관리에서 뺐어요 · 다시 할 일 목록에`,'되돌리기',()=>{if(on){setCare76(t,false);t.rep=bak.rep;t.due=bak.due;saveTask(t)}else setCare76(t,true);render()})};
   if(on&&!(t.rep&&t.rep.f)){cycleMenu77(t,pt.x,pt.y,go);return}
   go(0)}
-function careMenu76(t,x,y){menu61(x,y,`🧽 ${esc(t.title.length>22?t.title.slice(0,22)+'…':t.title)}`,[
-  {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},
-  {l:`↻ 주기 바꾸기 (지금 ${esc(repLabel(t.rep))})`,f:()=>cycleMenu77(t,x,y,n=>{t.rep=(n&&typeof n==='object')?clone(n):{f:'d',i:n};saveTask(t);render();toast(`'${t.title}' ${repLabel(t.rep)}`)})},
-  {l:'⏭ 이번엔 건너뛰기 (다음 차례로)',dis:!(t.due&&t.due<=midKey68()),f:()=>skipToday61(t)},
-  '-',{l:'🧽 관리에서 빼기 (할 일 목록으로)',f:()=>careToggle76(t)}])}
 // 입력칸 옆 🧽: 누르면 입력에 ' %'를 붙여 관리로 등록(미리보기 칩에 '🧽 관리'가 뜸). 새 줄을 늘리지 않고 같은 줄에 작게.
 function addBtn106(){if(curView()!=='tasks')return;const f=document.querySelector('form[data-taddform="tasks"]');if(!f||f.querySelector('.c106b'))return;
   const row=f.querySelector('.in')||f;const b=document.createElement('button');b.type='button';b.className='c106b';b.textContent='🧽';b.title='관리로 등록 — 집안일·몸 돌봄처럼 때 되면 하는 것 (입력에 % 붙이기. 입력 중에 직접 %7 처럼 적어도 돼요)';b.setAttribute('aria-label','관리로 등록');
@@ -17869,10 +17317,6 @@ addEventListener('change',e=>{const s=e.target;if(!s||!s.dataset||s.dataset.p106
 /* ---- ⑤ 캘린더: 주 N회 자리를 끝내면 그 시각에 ✓ 블록 ---- */
 function tm106(t,k){return t.time||(t.sl91&&t.sl91[k])||(t.cs126&&t.cs126.d===k&&t.cs126.m)||''}   // v12.8: 관리를 놓은 시각(t.cs126)도
 function repDone106(t,k){return t.status===0&&t.rep&&t.rep.f&&(t.due!==k||t.rep.f==='x')}
-function doneBlk77(k){const out=[],seen=new Set(),p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
-  es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||isStep62(t))return;const tm=tm106(t,k);if(!tm)return;
-    const once=t.status===2&&t.doneAt===k,rep=repDone106(t,k);if(!once&&!rep)return;seen.add(t.id);out.push({t:tm===t.time?t:Object.assign({},t,{time:tm}),e,once})});
-  return out}
 function doneTasks84(k,noSpan){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}finally{CAL77=p}
   const seen=new Set(),out=[];
   es.forEach(e=>{const t=TASKS[e.tid];if(!t||seen.has(t.id)||t.cb76||t.ml80||isStep62(t))return;
@@ -17881,13 +17325,6 @@ function doneTasks84(k,noSpan){const p=CAL77;CAL77=1;let es=[];try{es=doneOn(k)}
     seen.add(t.id);out.push({t,e,once})});
   if(!noSpan&&typeof doneSpans119==='function')doneSpans119().forEach(t=>{if(!seen.has(t.id)&&t.due<=k&&k<=t.end71){seen.add(t.id);out.push({t,e:null,once:true})}});   // v12.1: 며칠 일정은 끝낸 뒤에도 기간 날마다 끝낸 칩(종일 칸)
   return {list:out,raw:es.length}}
-function allday84(){const pane=$('calPane');if(!pane||!calShown())return;
-  let most=0;
-  pane.querySelectorAll('.tgall [data-drop^="allday:"]').forEach(c=>{const k=c.dataset.drop.slice(7);c.querySelectorAll('.dd84').forEach(x=>x.remove());
-    const ds=doneTasks84(k).list.filter(({t})=>!tm106(t,k));
-    if(ds.length)c.insertAdjacentHTML('beforeend',ds.map(({t,once})=>chip84(t,once,'dd84')).join(''));
-    most=Math.max(most,c.querySelectorAll('.cchip').length)});
-  const tg=pane.querySelector('.alltog');if(tg&&most>3&&!/[▾▴]/.test(tg.textContent))tg.textContent='종일 '+(ui.allOpen?'▴':'▾')}
 
 /* ---- ⑥ '✓ 오늘 한 단계' 줄: 기본 접힘(궁금할 때만 펴기) ---- */
 var DN106=new Set();
@@ -18454,19 +17891,7 @@ F67=(function(prev){return function(){return prev.apply(this,arguments).concat([
    · 새 단계를 끄고 켜는 새 길은 `r.pre114`만 바꾸고 `save('config')` 뒤 `redrawRt61()`·`render()`. 단계를 읽는 새 코드가 '오늘 해야 할 단계'를 셀 땐 `pOff114`를 거칠 것. */
 var PRE114=[['n','🌿','일반'],['w','🚗','출근'],['o','🎬','외근']],O114={};
 function preN114(p){const x=PRE114.find(a=>a[0]===p);return x?x[1]+' '+x[2]:''}
-function pk114(r){const k=r&&r.pk114;return k&&k.d===gk76()&&PRE114.some(a=>a[0]===k.p)?k.p:'n'}
-function pOff114(r,s){if(!r||!s||!s.id)return false;const p=pk114(r);if(p==='n')return false;const L=r.pre114&&r.pre114[p];return !!(L&&L.indexOf(s.id)>=0)}
-function offTid114(tid){if(!tid)return false;const rs=C.routines||[];for(let i=0;i<rs.length;i++){const r=rs[i];if(!r.pre114||pk114(r)==='n')continue;const ss=r.steps||[];for(let j=0;j<ss.length;j++)if(ss[j].tid===tid)return pOff114(r,ss[j])}return false}
-function hasPre114(r){return !!(r&&r.pre114&&Object.keys(r.pre114).some(k=>(r.pre114[k]||[]).length))}
 function offCnt114(r,p){const L=(r.pre114&&r.pre114[p])||[];return (r.steps||[]).filter(s=>s.id&&L.indexOf(s.id)>=0&&TASKS[s.tid]).length}
-function pChips114(r){const p=pk114(r);return PRE114.map(([id,ic,n])=>`<button type="button" class="chipbtn pr114" data-pk114="${r.id}|${id}" aria-pressed="${p===id}">${ic} ${n}${p===id?' ✓':''}</button>`).join('')}
-function blk114(r){
-  const e=O114[r.id]||'w',on=pk114(r),live=(r.steps||[]).filter(s=>TASKS[s.tid]);live.forEach(s=>{if(!s.id)s.id=uid()});
-  const off=(r.pre114&&r.pre114[e])||[],sum=on==='n'?'오늘은 🌿 일반 · 모든 단계':`오늘은 ${preN114(on)} · ${offCnt114(r,on)}단계 쉬어요`;
-  return `<div class="row pr114row pt116" style="gap:6px;flex-wrap:wrap"><span class="tiny muted">오늘은</span>${pChips114(r)}</div><details class="pe114" data-r="${r.id}" ${O114['o'+r.id]?'open':''}><summary class="small"><b>🧭 상황별 쉬는 단계 정하기</b> <span class="tiny muted">${esc(sum)}</span></summary>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><span class="tiny muted">하는 단계 고르기</span>${PRE114.slice(1).map(([id,ic,n])=>`<button type="button" class="chipbtn" data-pe114="${r.id}|${id}" aria-pressed="${e===id}">${ic} ${n}${e===id?' ✓':''}</button>`).join('')}</div>
-    <div class="pe114l">${live.map(s=>`<label class="pe114r"><input type="checkbox" data-pc114="${r.id}|${s.id}|${e}" ${off.indexOf(s.id)>=0?'':'checked'}> <span>${esc(stName61(s))}</span></label>`).join('')||'<span class="tiny muted">단계가 없어요</span>'}</div>
-    <p class="tiny muted" style="margin:4px 0 0">체크를 끈 단계는 ${esc(preN114(e))}인 날 목록·타이머·체크 창에서 빠지고, 완주는 켜진 단계로 따져요(완주 보너스는 그대로). 🌿 일반은 늘 모든 단계예요. 하루가 지나면 일반으로 돌아와요.</p></details>`}
 // 루틴 카드: 단계 목록·추가 줄 아래, 합계 줄 위에 접힘 한 칸
 (function(prev){rtCard61=function(r){let h=prev.apply(this,arguments);try{const m='<div class="sum62">',i=h.indexOf(m);if(i>=0)h=h.slice(0,i)+blk114(r)+h.slice(i)}catch(x){console.error(x)}return h}})(rtCard61);
 // 루틴 체크 창: 상황을 정한 루틴이면 위에 한 줄
@@ -18516,7 +17941,6 @@ taskRow=(function(prev){return function(t,o){let h=prev.apply(this,arguments);tr
    · ⏱ 시작(startRun)할 때: 끈 단계가 있는 루틴(hasPre114)이고 오늘 아직 상황을 안 골랐으면 작은 창 `sitSheet116`이 먼저 뜸 → 하나 누르면 상황을 정하고(`r.pk114`) 바로 시작.
      오늘 이미 골랐으면(카드에서든 여기서든) 묻지 않고 바로 시작 — 바꾸려면 루틴 카드 맨 위 줄. 끈 단계가 하나도 없는 루틴은 상황이 의미 없어 묻지 않음.
    · 이 감쌈은 w71(🔀◌ 고르기)·w114(꺼진 단계 빼기)보다 바깥 — 상황 → 선택 단계 → 시작 순서. 다시 부를 땐 상황이 정해졌으니 다시 안 물음(`needSit116`). */
-function needSit116(r){const k=r&&r.pk114;return !!(r&&hasPre114(r)&&!(k&&k.d===gk76()&&PRE114.some(a=>a[0]===k.p)))}
 var SP116=null;
 function sitSheet116(r,o){SP116={r,o};
   const sub=id=>id==='n'?'모든 단계':(offCnt114(r,id)?`${offCnt114(r,id)}단계 쉬어요`:'쉬는 단계 없음');
@@ -18559,7 +17983,6 @@ function ensure117(r){
   if(dirty)sched117();
   return r.ps117}
 function schedP117(d,L){const q=typeof sit118==='function'?sit118(d):null;if(!q||!q.name)return null;const k=String(q.name).trim().toLowerCase();return L.find(p=>String(p.n).trim().toLowerCase()===k)||null}
-function pset117(r,d){const L=ensure117(r);if(!L.length)return null;d=d||gk76();const id=(r.pd117||{})[d];return L.find(p=>p.id===id)||schedP117(d,L)||L.find(p=>p.id===r.pf117)||L[0]}
 function pmin118(p,s){const m=p&&p.m&&p.m[s.id];return m!=null&&m!==''?(+m||0):(+s.min||0)}
 function effSteps117(r,d){if(!r)return [];const p=pset117(r,d);const st=r.steps||[];if(!p)return st.slice();
   const by={};st.forEach(s=>{by[s.id]=s});return p.s.map(i=>{const s=by[i];if(!s)return null;const m=p.m&&p.m[i];return m!=null&&m!==''&&(+m||0)!==(+s.min||0)?Object.assign({},s,{min:+m||0}):s}).filter(Boolean)}
@@ -18578,8 +18001,6 @@ function kidSort62(h){const r=rtOfT62(h);if(!r)return taskSorter('due');const ix
 function rtMin83(r,k){if(!r||!r.steps)return 0;const g={};let n=0;
   effSteps117(r,k||gk76()).forEach(s=>{const m=+s.min||0;if(s.g71)g[s.g71]=Math.max(g[s.g71]||0,m);else n+=m});
   return n+Object.values(g).reduce((a,b)=>a+b,0)}
-function view83(t,k){if(!t||!t.rid)return t;const r=(C.routines||[]).find(x=>x.id===t.rid),tot=rtMin83(r,k),x=t.tx83&&t.tx83.d===k&&t.due===k?t.tx83.m:null;
-  if(!tot&&!x)return t;if(t.dur===tot&&!x)return t;const c=Object.assign({},t);if(tot)c.dur=tot;if(x)c.time=x;return c}
 rtSum62=(function(prev){return function(r){const d=CTX117||gk76();return prev.call(this,r&&r.steps?{...r,steps:effSteps117(r,d)}:r)}})(rtSum62);
 // ---- 목록 줄: ⏱ n단계 · m분 글자가 프리셋 단추 ----
 taskRow=(function(prev){return function(t,o){
@@ -18608,20 +18029,6 @@ addEventListener('click',e=>{const b=e.target.closest('[data-pk117]');if(!b)retu
 addEventListener('click',e=>{const b=e.target.closest('[data-ed117]');if(!b)return;e.preventDefault();e.stopPropagation();
   const r=(C.routines||[]).find(x=>x.id===b.dataset.ed117);if(!r)return;O117['o'+r.id]=1;closeSheet();setTimeout(()=>openRt61(r.id),30)},true);
 // ---- 루틴 카드: 맨 위 '오늘/내일' 줄 + 프리셋 편집 접힘 ----
-function blk114(r){
-  const L=ensure117(r),e=(O117[r.id]&&L.find(p=>p.id===O117[r.id]))||pset117(r),td=gk76(),h=rtT(r),nx=h&&h.due&&h.due>td?h.due:null,dfl=r.pf117||L[0].id;
-  const rowOf=(d,lab)=>{const on=pset117(r,d);return `<div class="row pr114row pt116 pt117" style="gap:6px;flex-wrap:wrap"><span class="tiny muted pd117">${esc(lab)}</span>${L.map(p=>chip117(r,d,p,p===on)).join('')}${typeof srcChip118==='function'?srcChip118(r,d):''}</div>`};
-  const live=(r.steps||[]).filter(s=>TASKS[s.tid]),by={};live.forEach(s=>{by[s.id]=s});
-  const inc=e.s.map(i=>by[i]).filter(Boolean),exc=live.filter(s=>e.s.indexOf(s.id)<0);
-  const stRow=(s,i,on)=>`<div class="pe117r ${on?'':'off'}"><label><input type="checkbox" data-pcs117="${r.id}|${e.id}|${s.id}" ${on?'checked':''}> <span class="nm">${on?`<span class="no">${i+1}</span> `:''}${esc(stName61(s))}</span> ${on?`<label class="mn118" title="이 프리셋에서 이 단계에 쓰는 분 (비우면 공통 ${s.min||0}분)"><input type="number" min="0" max="240" inputmode="numeric" data-pmin118="${r.id}|${e.id}|${s.id}" value="${pmin118(e,s)}" class="${e.m&&e.m[s.id]!=null?'ov':''}" aria-label="${esc(stName61(s))} 분">분</label>`:`<span class="tiny muted">${s.min||0}분</span>`}</label>${on?`<span class="ops"><button type="button" class="ib" data-pm117="${r.id}|${e.id}|${s.id}|up" ${i?'':'disabled'} aria-label="위로">↑</button><button type="button" class="ib" data-pm117="${r.id}|${e.id}|${s.id}|dn" ${i<inc.length-1?'':'disabled'} aria-label="아래로">↓</button></span>`:''}</div>`;
-  const sum=L.length>1?`${L.length}개 · 오늘은 ${preN117(pset117(r,td))}`:'지금은 하나(일반) — ＋로 출근·외근처럼 늘려요';
-  return rowOf(td,'오늘')+(nx?rowOf(nx,lbl117(nx)):'')+`<details class="pe117" data-r="${r.id}" ${O117['o'+r.id]?'open':''}><summary class="small"><b>🧭 상황 프리셋 편집·추가</b> <span class="tiny muted">${esc(sum)}</span></summary>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${L.map(p=>`<button type="button" class="chipbtn" data-pt117="${r.id}|${p.id}" aria-pressed="${p===e}">${esc(preN117(p))}${p===e?' ✎':''}${L.length>1&&p.id===dfl?' ·기본':''}</button>`).join('')}<button type="button" class="chipbtn" data-pn117="${r.id}|${e.id}">＋ 새 프리셋</button></div>
-    <div class="row pe117h" style="gap:6px;flex-wrap:wrap;margin-top:8px"><input class="pe117i" data-pf117="${r.id}|${e.id}|ic" value="${esc(e.ic||'')}" maxlength="4" aria-label="아이콘" style="width:3.2em;text-align:center"><input class="pe117n" data-pf117="${r.id}|${e.id}|n" value="${esc(e.n)}" maxlength="12" aria-label="프리셋 이름" style="flex:1;min-width:6em">
-      <button type="button" class="btn sm ghost" data-pdef117="${r.id}|${e.id}" ${L.length>1&&e.id!==dfl?'':'disabled'}>기본으로</button><button type="button" class="btn sm ghost" data-pdup117="${r.id}|${e.id}">복제</button><button type="button" class="btn sm ghost" data-pdel117="${r.id}|${e.id}" ${L.length>1?'':'disabled'}>삭제</button></div>
-    <p class="tiny muted" style="margin:6px 0 2px"><b>${esc(preN117(e))}</b>에서 할 단계 · ${inc.length}단계 ${sumMin117(inc.map(s=>({min:pmin118(e,s)})))}분 <span>(체크 = 함, ↑↓ = 순서, 분 = 이 프리셋만)</span></p>
-    <div class="pe117l">${inc.map((s,i)=>stRow(s,i,true)).join('')||'<span class="tiny muted">단계가 없어요</span>'}${exc.length?`<div class="tiny muted" style="margin:6px 0 2px">이 프리셋에서 안 하는 단계</div>${exc.map(s=>stRow(s,0,false)).join('')}`:''}</div>
-    <p class="tiny muted" style="margin:4px 0 0">단계 이름·점수는 위 단계 목록에서 고쳐요(모든 프리셋 공통). 분은 여기서 프리셋마다 따로 정할 수 있고, 안 바꾼 단계는 공통 분이에요. 새로 넣은 단계는 모든 프리셋 맨 뒤에 붙어요. 아무것도 안 골랐으면 '기본' 프리셋으로 해요. 고른 건 날짜별로 기억해요.</p></details>`}
 // ---- 프리셋 편집 동작 ----
 function pOf117(s){const [rid,pid,...x]=s.split('|'),r=(C.routines||[]).find(z=>z.id===rid);return {r,p:r&&ensure117(r).find(z=>z.id===pid),x}}
 function done117(r,keep){save('config');if(keep)O117['o'+r.id]=1;redraw117(r);render()}
@@ -18728,7 +18135,6 @@ function blk114(r){
     <div class="pe117l">${inc.map((s,i)=>stRow(s,i,true)).join('')||'<span class="tiny muted">🛌 단계가 없어요 — 이 상황인 날은 쉬는 날이라 루틴을 자동으로 건너뛰어요(미룸 아님)</span>'}${exc.length?`<div class="tiny muted" style="margin:6px 0 2px">이 프리셋에서 안 하는 단계</div>${exc.map(s=>stRow(s,0,false)).join('')}`:''}</div>
     <p class="tiny muted" style="margin:4px 0 0">단계 이름·점수는 위 단계 목록에서 고쳐요(모든 프리셋 공통). 분은 여기서 프리셋마다 따로 정할 수 있고, 안 바꾼 단계는 공통 분이에요. 새로 넣은 단계는 쉬는 날이 아닌 모든 프리셋 맨 뒤에 붙어요. 단계를 다 빼면 쉬는 날(건너뜀)이 돼요. 아무것도 안 골랐으면 '기본' 프리셋으로 해요.</p></details>`}
 // ---- 카드·상세 루틴 칸 맨 위에 상황 줄 ----
-function top119(h,r){try{if(typeof h!=='string'||h.indexOf('pbar119')>=0)return h;const m='<div class="kv">',i=h.indexOf(m);if(i>=0)return h.slice(0,i)+bar119(r)+h.slice(i)}catch(e){console.error(e)}return h}
 rtCard61=(function(prev){return function(r){return top119(prev.apply(this,arguments),r)}})(rtCard61);
 rtCard62=(function(prev){return function(r){return top119(prev.apply(this,arguments),r)}})(rtCard62);
 // 할 일 상세: 줄을 머리줄 아래(칩 줄 위)로 옮김
@@ -19475,19 +18881,6 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
 /* ---- ① 홈 ---- */
 suggestions=(function(prev){return function(){const out=prev.apply(this,arguments);try{return out.filter(s=>!(s&&s.key==='brave'&&s.label==='이번 주 용기'))}catch(e){return out}}})(suggestions);
 try{delete HOME_BLOCKS.week}catch(e){}
-function strip126(){try{const h=C.ui&&C.ui.home;if(Array.isArray(h)&&h.some(x=>x&&x[0]==='week')){C.ui.home=h.filter(x=>!(x&&x[0]==='week'));if(typeof ready!=='undefined'&&ready)save('config')}}catch(e){console.error(e)}}
-function brave126(){
-  const host=document.querySelector('.hblock[data-hid="quests"] .panel');if(!host)return;
-  host.querySelectorAll('.brv126').forEach(x=>x.remove());
-  let ws;try{ws=weekState(dateKey())}catch(e){return}
-  if(!ws||!ws.goal)return;
-  const ok=ws.brave>=ws.goal,w=wone62(),t=w&&w.t,N=Math.max(ws.goal,ws.brave);
-  const dots=N<=7?`<span class="dt" aria-hidden="true">${Array.from({length:N},(_,i)=>i<ws.brave?'●':'○').join('')}</span>`:'';
-  const one=!t?`<button type="button" class="chipbtn o" data-w62="set" title="하고 싶다면 하나만 · 안 정해도 괜찮아요">한 가지 정하기</button>`
-    :`<span class="one"><button type="button" class="chipbtn o${t.status===2?' ok':''}" data-x60task="${t.id}" title="이번 주 한 가지">${t.status===2?'✓ ':''}${esc(t.title)}</button>${t.status===2?'':'<button type="button" class="ib" data-w62="change" title="바꾸기" aria-label="이번 주 한 가지 바꾸기">✎</button>'}</span>`;
-  const h=`<div class="brv126${ok?' done':''}"><button type="button" class="b" data-sugbrave="1" title="용기 카드를 골라 바로 기록해요${ok?'':' · 채우면 +'+(+C.weekly.courageGold||0)+'골드'}"><span aria-hidden="true">⚔</span><b>이번 주 용기</b>${dots}<span class="n num">${ws.brave}/${ws.goal}${ok?' ✓':''}</span>${ok?'':`<small class="muted">· 채우면 +💰${+C.weekly.courageGold||0}</small>`}</button>${one}</div>`;
-  const tt=host.querySelector(':scope > .ptitle');
-  if(tt)tt.insertAdjacentHTML('afterend',h);else host.insertAdjacentHTML('afterbegin',h)}
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{strip126();brave126()}catch(e){console.error(e)}return r}})(renderHome);
 render=(function(prev){return function(){try{strip126()}catch(e){}return prev.apply(this,arguments)}})(render);
 
@@ -20285,39 +19678,6 @@ renderTasks=(function(prev){return function(){
   K.forEach(k=>cl[k]=false);window.FORCE131=1;let x;
   try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});window.FORCE131=0}
   try{tcBuild131(keep)}catch(e){console.error(e)}return x}})(renderTasks);
-function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
-  const grp=k=>{const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);return h?h.parentElement:null};
-  const rows=g=>g?g.querySelectorAll('.trow[data-task]').length:0;
-  const g0=grp('d0'),g1=grp('d1'),g9=grp('d9'),care=L.querySelector(':scope>.care76:not(.hint):not(.bar)'),
-    comp=L.querySelector(':scope>.tgroup.tcomp:not(.twont)'),wont=L.querySelector(':scope>.tgroup.twont');
-  const n0=rows(g0),n9=rows(g9),nd=comp?comp.querySelectorAll('.trow.done').length:0,nw=wont?wont.querySelectorAll('.trow').length:0;
-  let nc=0;if(care){const b=care.querySelector('.c76h[data-c76open] b');nc=b?+b.textContent||0:0}
-  // 관리 줄 속 일퀘 칩(☑)은 '오늘' 것 → 관리 칩으로 접지 않고 오늘 바로 밑 한 줄 .q131로(칩은 그대로라 ○ 체크·열기 같음. .care76 이름은 안 씀 — 관리 줄을 찾는 코드가 헷갈림)
-  let qrow=null;if(care){const qs=[...care.querySelectorAll(':scope>.c76c.q')];if(qs.length){qrow=document.createElement('div');qrow.className='q131';
-    qrow.innerHTML='<span class="c76h q131h" title="오늘의 일퀘">☑ 일퀘</span>';qs.forEach(x=>qrow.appendChild(x))}}
-  // 밀린 것 ≤3: 오늘 맨 위에 펼친 채(원래 접어 둔 사람은 접힌 채)
-  const inl=g0&&n0<=LATEMAX131;
-  if(inl){L.prepend(g0);if(keep.tgd0){const h=g0.querySelector(':scope>.ghead');h.classList.add('shut');[...g0.children].forEach(x=>{if(x!==h)x.remove()})}}
-  const items=[
-    !inl&&g0&&{k:'late',l:`⏳ 밀린 ${n0}`,t:'날짜가 지난 할 일',els:[g0]},
-    care&&{k:'care',l:`🧽 관리${nc?' '+nc:''}`,t:'때 되면 하는 관리 — 펼친 줄의 「🧽 관리」를 누르면 관리 창',els:[care]},
-    g9&&n9&&{k:'nd',l:`📥 날짜 없음 ${n9}`,t:'날짜 없이 마감만 있는 할 일',els:[g9]},
-    (nd||nw)&&{k:'done',l:`✓ 끝냄 ${nd}${nw?` <small>· ✕${nw}</small>`:''}`,t:'오늘 끝낸 할 일'+(nw?' · ✕ 하지 않기로 한 것':''),els:[comp,wont].filter(Boolean)}
-  ].filter(Boolean);
-  if(!items.length){if(qrow&&care)care.before(qrow);return}
-  const bar=document.createElement('div');bar.className='tc131';bar.setAttribute('role','group');bar.setAttribute('aria-label','오늘 말고 나머지');
-  bar.innerHTML=items.map(it=>`<button type="button" class="chipbtn tc131b${c[it.k]?' on':''}" data-tc131="${it.k}" aria-pressed="${!!c[it.k]}" aria-expanded="${!!c[it.k]}" title="${esc(it.t)} · 눌러서 ${c[it.k]?'접기':'펼치기'}">${it.l}<span class="ar131" aria-hidden="true">${c[it.k]?'▾':'▸'}</span></button>`).join('');
-  // 줄 자리: 오늘 묶음(없으면 맨 위 묶음·빈 안내) 바로 뒤
-  const anchor=g1||(inl?g0:null)||L.querySelector(':scope>.empty');
-  if(anchor)anchor.after(bar);else L.prepend(bar);
-  if(qrow)bar.before(qrow);
-  let at=bar;
-  items.forEach(it=>{const box=document.createElement('div');box.className='tp131';box.dataset.tp131=it.k;
-    it.els.forEach(el=>{el.remove();if(c[it.k])box.appendChild(el)});
-    if(c[it.k]&&box.childNodes.length){at.after(box);at=box}});
-  // 칩 속 묶음 머리 접기 단추는 숨김(칩이 대신) · 관리 줄 접기 ▾ 도
-  bar.parentElement.querySelectorAll('.tp131 > .tgroup > .ghead[data-tgcollapse],.tp131 .c76h.f106').forEach(h=>h.classList.add('hid131'));
-  bar.parentElement.querySelectorAll('.tp131 > .tgroup.tcomp .ghead[data-tcompl],.tp131 > .tgroup.twont .ghead[data-twont]').forEach(h=>h.classList.add('hid131'))}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tc131]');if(!b)return;e.preventDefault();e.stopPropagation();
   const c=TC131(),k=b.dataset.tc131;if(c[k])delete c[k];else c[k]=1;save('config');renderTasks()},true);
 
@@ -20379,13 +19739,8 @@ function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
   // 칩 속 묶음 머리 접기 단추는 숨김(칩이 대신) · 관리 줄 접기 ▾ 도
   L.querySelectorAll('.tp131 > .tgroup > .ghead[data-tgcollapse],.tp131 .c76h.f106').forEach(h=>h.classList.add('hid131'));
   L.querySelectorAll('.tp131 > .tgroup.tcomp .ghead[data-tcompl],.tp131 > .tgroup.twont .ghead[data-twont]').forEach(h=>h.classList.add('hid131'))}
-function ltBtn132(){return `<button type="button" class="chipbtn lt132" data-lt132="1" title="밀린 할 일을 모두 내일로 옮겨요 — ☠ 미룸으로 안 셈 (알림에서 되돌리기)">📆 모두 내일로 <small>☠ 없이</small></button>`}
 // 밀린 것 = 오늘 화면에서 '지난 할 일' 묶음에 드는 것(진행 중인 여러 날 일정·루틴 단계·관리 빼고)
 function late132(){const td=midKey68();return Object.values(TASKS).filter(t=>t&&t.status===0&&t.due&&t.due<td&&!hid76(t)&&!isRtKid71(t)&&taskMatches(t,'today')&&dateBucket(t)[0]==='0')}
-function allTmr132(){const ts=late132();if(!ts.length){toast('밀린 할 일이 없어요');return}
-  const to=addDays(midKey68(),1),sn=ts.map(t=>[t.id,t.due]);
-  ts.forEach(t=>{t.due=to;saveTask(t)});render();
-  toastAct(`📆 밀린 ${ts.length}개 → 내일 · ☠ 안 셈`,'되돌리기',()=>{sn.forEach(([id,d])=>{const t=TASKS[id];if(t&&t.status===0){t.due=d;saveTask(t)}});render()},7000)}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt132]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();allTmr132()},true);
 
 /* ---------- ② 오늘 화면의 '날짜 없음 n' 빈 칸 = 루틴 단계 → 목록에서 셈하지 않음 ---------- */
@@ -20437,19 +19792,6 @@ toastAct=(function(prev){return function(m){const r=prev.apply(this,arguments);
 /* ---------- ⑤ ⚠ n일째 꼬리표 → 그 카드를 언제 했는지 기록 달력 ---------- */
 function key132(t){const w=watch132(t);return w?w.action:(t.aid||'@t:'+t.id)}
 var RC132={id:null,m:null};
-function recCal132(id,x,y,mk){const t=TASKS[id];if(!t)return;const key=key132(t),wt=typeof watchTarget==='function'?watchTarget(key):null,w=watch132(t);
-  const did=k=>{const d=DAYS[k];if(!d)return false;try{if(wt&&wt.done(d))return true}catch(_){}return (d.entries||[]).some(e=>e.tid===t.id||(t.aid&&e.aid===t.aid))};
-  const td=gk76();mk=mk||td.slice(0,7);RC132={id,m:mk,x,y};
-  const first=mk+'-01',ws=weekStartD(first),nm=addDays(first,40).slice(0,7)+'-01';let cells='';
-  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,ok=did(k);
-    cells+=`<span class="rc132d${inm?'':' o'}${ok?' ok':''}${k===td?' td':''}${k>td?' fu':''}" title="${esc(fmtD(k))}${ok?' · 했어요':''}">${+k.slice(8)}${ok?'<i>✓</i>':''}</span>`}
-  let last=null;for(let i=0;i<=400;i++){const k=addDays(td,-i);if(did(k)){last=k;break}}
-  let n=0;for(let i=0;i<30;i++)if(did(addDays(td,-i)))n++;
-  const [yy,mm]=mk.split('-');
-  const html=`<div class="rc132"><div class="rc132h"><button type="button" class="ib" data-rc132="-1" aria-label="이전 달">‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-rc132="1" aria-label="다음 달"${mk>=td.slice(0,7)?' disabled':''}>›</button></div>
-    <div class="rc132g">${WKH71().map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div>
-    <div class="small muted rc132s">${last?`마지막: ${esc(fmtD(last))}${last===td?' (오늘)':` (${diffDays(td,last)}일 전)`}`:'아직 한 기록이 없어요'} · 최근 30일 ${n}번${w?` · 경보 ${+w.days}일`:''}</div></div>`;
-  menu61(x,y,`📅 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)} · 언제 했나`,[{html,f:()=>{}},'-',{l:'✎ 할 일 열기',f:()=>openTaskSheet(id)}])}
 addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.a131');if(!s)return;
   const h=s.closest('[data-task],[data-ctask]')||s.closest('.d128r')&&s.closest('.d128r').querySelector('[data-ctask]'),id=h&&(h.dataset.task||h.dataset.ctask);if(!id||!TASKS[id])return;
   e.preventDefault();e.stopImmediatePropagation();const r=s.getBoundingClientRect();recCal132(id,r.left,r.bottom+4)},true);
@@ -26617,18 +25959,6 @@ function flBind207(el){
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 addEventListener('resize',()=>{const el=$('pomoFl88');if(el&&!el.hidden)flPlace207(el)});
 /* ↗ 바깥 창(Document Picture-in-Picture — 크롬·엣지 PC. 항상 위에 뜸, 위치는 브라우저가 정함) */
-async function pip207(){
-  if(PIP207&&!PIP207.closed){PIP207.close();PIP207=null;return}
-  if(!('documentPictureInPicture' in window)){toast('이 브라우저는 바깥 창을 못 열어요 (PC 크롬·엣지에서 돼요) · 앱 안 플로팅을 써 보세요');return}
-  if(!PM88){toast('뽀모도로를 시작한 뒤에 바깥 창을 열 수 있어요');return}
-  try{const w=await documentPictureInPicture.requestWindow({width:300,height:170});PIP207=w;
-    let css='';[...document.styleSheets].forEach(sh=>{try{[...sh.cssRules].forEach(r=>{const t=r.cssText||'';if(/fl88/.test(t)||/^(:root|html|body|\*)/.test(r.selectorText||'')||/--/.test(r.cssText.slice(0,200))&&/:root|body\[|html\[/.test(r.selectorText||''))css+=t})}catch(e){}});
-    const st=w.document.createElement('style');st.textContent=css+'html,body{margin:0;height:100%;background:#1f1f1f;color:#fff;font-family:system-ui,"Noto Sans KR",sans-serif;overflow:hidden}#r{position:static!important;box-shadow:none!important;border-radius:0!important;width:100%;height:100%;cursor:default;display:block;padding:10px 12px;box-sizing:border-box}#r .fl88e{display:block!important}#r .fl88l{display:none}#r.xp .fl88l{display:block}#r .fl88mn{position:absolute;right:8px;top:48px}#r .fl88g{display:none}';
-    w.document.head.appendChild(st);const r=w.document.createElement('div');r.id='r';r.className='fl88';r.dataset.pip='1';r.innerHTML=flHTML207();w.document.body.appendChild(r);
-    r.querySelector('.fl88e').hidden=false;
-    r.addEventListener('click',ev=>{const b=ev.target.closest('[data-fl207]');if(!b)return;flAct207(b.dataset.fl207,r,null)});
-    w.addEventListener('pagehide',()=>{PIP207=null});const s=flState207();if(s)flPaint207(r,s,true);
-  }catch(e){console.error(e);toast('바깥 창을 열지 못했어요')}}
 /* 🛠 v13.91 전에 한 뽀모도로를 시간표에 소급: 구슬 기록(🍅 종류 N분, 기록 시각 = 끝난 시각)에서 시작 시각을 거꾸로 셈 */
 function retro207(){const hm=m=>('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2);let nj=0,nt=0;const td=gk76(),lim=addDays(td,-30);
   for(let i=0;i<=30;i++){const k=addDays(td,-i);if(k<lim)continue;const d=DAYS[k];if(!d)continue;const by={};
@@ -26876,16 +26206,6 @@ function sndNote209(ac,out,th,f,t,v){const P=SNDP209[th],F=f*P.m;
     const pk=Math.max(.0002,.16*a*v);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+P.a);g.gain.exponentialRampToValueAtTime(.0001,t+P.a+d);
     o.connect(g);g.connect(out);o.start(t);o.stop(t+P.a+d+.05)})}
 /* 사건 소리 내기. ev = 'warn' | 'work' | 'brk'. force=true면 '소리·진동 알람' 꺼짐이어도(들어보기) */
-function snd209(ev,force,acx){
-  try{const g=pget88();if(!force&&!g.snd)return 0;
-    const ac=acx||AC88||(AC88=new (window.AudioContext||window.webkitAudioContext)());if(!acx&&ac.state==='suspended')ac.resume();
-    const cf=sndCfg209(),vol=SNDV209[cf.vol],t0=ac.currentTime+.04;
-    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;lp.Q.value=.5;
-    const cp=ac.createDynamicsCompressor();cp.threshold.value=-18;cp.ratio.value=4;
-    const mg=ac.createGain();mg.gain.value=ev==='warn'?.7:1;lp.connect(cp);cp.connect(mg);mg.connect(acx?acx.destination:ac.destination);
-    const seq=SNDN209[ev]||SNDN209.work,reps=ev==='warn'?1:2,gap=ev==='warn'?0:2.7;
-    for(let k=0;k<reps;k++)seq.forEach(([f,t])=>sndNote209(ac,lp,cf.tone,f,t0+k*gap+t,vol));
-    return 1}catch(e){console.error(e);return 0}}
 function vib209(ev){try{navigator.vibrate&&navigator.vibrate(ev==='warn'?[120,90,120]:ev==='work'?[420,160,420]:[110,80,110,80,110,80,260])}catch(e){}}
 
 /* ② 설정 칸 */

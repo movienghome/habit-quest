@@ -1,12 +1,6 @@
 /* ================= v5.3: 오늘 하나로 · 습관 모음 · 여러 개 고르기 · 언제 했나요 ================= */
 function ampm(hhmm){if(!hhmm)return '';const[h0,m]=hhmm.split(':').map(Number);const h=((h0%24)+24)%24;return `${h<12?'오전':'오후'} ${h%12||12}시${m?` ${m}분`:''}`}
 function atHour(at){if(!at)return nowHour();const[h,m]=at.split(':').map(Number);let x=h+(m||0)/60;if(x<(C.dayStart||0))x+=24;return x}
-function whenHTML(S){
-  const k=S.atK||'now',a=S.a;
-  const chips=[['now','방금'],['1h','1시간 전'],['am','아침에'],['pick','직접']];
-  const v=a&&a.opts&&a.opts.length?pickVariant(a,atHour(S.at)):null;
-  return `<div class="when"><span class="small muted">언제 했나요?</span>${k==='run'?`<button class="chipbtn" data-sat="run" aria-pressed="true">⏱ 시작 ${esc(S.at)}</button>`:''}${chips.map(([x,l])=>`<button class="chipbtn" data-sat="${x}" aria-pressed="${k===x}">${l}</button>`).join('')}${k==='pick'?`<input type="time" id="sxAt" value="${esc(S.at||stamp())}" style="width:auto" aria-label="한 시각">`:''}<span class="tiny muted">${S.at?esc(ampm(S.at))+'에 한 걸로':'지금 '+esc(ampm(stamp()))}${v&&!S.vidMan?` → '${esc(v.name)}' 골라 둠`:''}</span></div>`;
-}
 function setAt(k,val){const S=sheetCtx;if(!S)return;sheetRead();
   if(k==='run'){return}
   S.atK=k;

@@ -30,7 +30,6 @@ function blk114(r){
     <div class="pe117l">${inc.map((s,i)=>stRow(s,i,true)).join('')||'<span class="tiny muted">🛌 단계가 없어요 — 이 상황인 날은 쉬는 날이라 루틴을 자동으로 건너뛰어요(미룸 아님)</span>'}${exc.length?`<div class="tiny muted" style="margin:6px 0 2px">이 프리셋에서 안 하는 단계</div>${exc.map(s=>stRow(s,0,false)).join('')}`:''}</div>
     <p class="tiny muted" style="margin:4px 0 0">단계 이름·점수는 위 단계 목록에서 고쳐요(모든 프리셋 공통). 분은 여기서 프리셋마다 따로 정할 수 있고, 안 바꾼 단계는 공통 분이에요. 새로 넣은 단계는 쉬는 날이 아닌 모든 프리셋 맨 뒤에 붙어요. 단계를 다 빼면 쉬는 날(건너뜀)이 돼요. 아무것도 안 골랐으면 '기본' 프리셋으로 해요.</p></details>`}
 // ---- 카드·상세 루틴 칸 맨 위에 상황 줄 ----
-function top119(h,r){try{if(typeof h!=='string'||h.indexOf('pbar119')>=0)return h;const m='<div class="kv">',i=h.indexOf(m);if(i>=0)return h.slice(0,i)+bar119(r)+h.slice(i)}catch(e){console.error(e)}return h}
 rtCard61=(function(prev){return function(r){return top119(prev.apply(this,arguments),r)}})(rtCard61);
 rtCard62=(function(prev){return function(r){return top119(prev.apply(this,arguments),r)}})(rtCard62);
 // 할 일 상세: 줄을 머리줄 아래(칩 줄 위)로 옮김

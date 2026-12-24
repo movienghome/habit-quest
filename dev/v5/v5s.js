@@ -259,22 +259,12 @@ applyEntry=(function(prev){return function(day,e){const r=prev.apply(this,argume
 unapplyEntry=(function(prev){return function(day,e){prev.apply(this,arguments);try{if(e&&e.htid62){const ht=TASKS[e.htid62];if(ht){ht.due=e.hprev62;ht.cnt=e.hcnt62||0;saveTask(ht)}}}catch(x){console.error(x)}}})(unapplyEntry);
 
 /* ---- 6) 캘린더: 폰에서 화면 가득 (틱틱처럼) ---- */
-function calN62(){return document.body.classList.contains('cal62')?14:3}
 function cal62on(){return curView()==='cal'&&innerWidth<760&&!splitOn()}
-function cal62tog(){document.body.classList.toggle('cal62',cal62on())}
 function cal62bar(){
   const bar=document.querySelector('#calPane .calbar2');if(!bar)return;
   if(!$('cal62v')){const m=$('calModes');const v=document.createElement('button');v.id='cal62v';v.className='ib wide cal62only';v.type='button';v.title='보기 바꾸기';m.before(v);
     const o=document.createElement('button');o.id='cal62m';o.className='ib cal62only';o.type='button';o.title='설정';o.setAttribute('aria-label','캘린더 설정');o.innerHTML='⋯';bar.appendChild(o)}
   const mode=(C.ui.cal||{}).mode||'month';$('cal62v').textContent=(({week:'주',month:'월',agenda:'일정'})[mode]||(ndayOf(mode)+'일'))+' ▾'}
-function cal62fit(){
-  if(!document.body.classList.contains('cal62'))return;const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(!g)return;
-  const nav=document.querySelector('.bnav'),nh=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
-  const rows=Math.ceil((g.querySelectorAll('.mc').length)/7)||5,top=g.getBoundingClientRect().top;
-  const H=Math.max(360,Math.floor(innerHeight-top-nh-6));g.style.height=H+'px';g.style.gridTemplateRows=`auto repeat(${rows},minmax(0,1fr))`;
-  g.querySelectorAll('.mc').forEach(mc=>{const cap=mc.clientHeight,chips=[...mc.querySelectorAll('.cchip')],mr=mc.querySelector('.more');if(mc.dataset.b62==null)mc.dataset.b62=mr?(parseInt(mr.textContent.replace(/\D/g,''))||0):0;let base=+mc.dataset.b62,hid=0;
-    chips.forEach(c=>{c.hidden=false});chips.forEach(c=>{if(c.offsetTop+c.offsetHeight>cap-14){c.hidden=true;hid++}});
-    if(hid||base){let m=mr;if(!m){m=document.createElement('span');m.className='more';mc.appendChild(m)}m.textContent='+'+(hid+base)}else if(mr)mr.remove()})}
 renderCal=(function(prev){return function(){cal62tog();const x=prev.apply(this,arguments);try{
   if(!calShown())return x;cal62bar();
   if(document.body.classList.contains('cal62')&&(C.ui.cal||{}).mode==='month'){const m=monthKey(ui.calAnchor),[y,mo]=m.split('-').map(Number);$('calTitle').textContent=(y===+dateKey().slice(0,4)?'':y+'년 ')+mo+'월'}
@@ -297,17 +287,6 @@ addEventListener('click',e=>{const nb=e.target.closest('[data-calnmore]');if(nb)
 
 /* ---- 7) 이번 주 용기 한 가지 (선택) ---- */
 function wone62(){const ws=weekStart(dateKey()),id=(C.wone62||{})[ws],t=id&&TASKS[id];return{ws,t}}
-function woneHTML62(){const {t}=wone62();
-  if(!t)return `<div class="wone62"><button type="button" class="chipbtn" data-w62="set" title="하고 싶다면 하나만 · 안 정해도 괜찮아요">⚔️ 이번 주 용기 한 가지 정하기 <span class="tiny muted">(선택)</span></button></div>`;
-  return `<div class="wone62 ${t.status===2?'ok':''}"><span class="tiny muted">⚔️ 이번 주 한 가지</span> <button type="button" class="chipbtn" data-x60task="${t.id}">${t.status===2?'✓ ':''}${esc(t.title)}</button>${t.status===2?' <span class="tiny">해냈어요</span>':` <button type="button" class="chipbtn" data-w62="change" title="바꾸기">✎</button>`}</div>`}
-function woneSet62(){const {ws,t}=wone62(),end=addDays(ws,6);
-  const cards=C.actions.filter(a=>a.brave&&a.type==='good'&&!a.doneAt),tasks=openTasks().filter(x=>(x.brave||((C.actions.find(a=>a.id===x.aid)||{}).brave))&&(!t||x.id!==t.id));
-  openPicker61({title:'⚔️ 이번 주 용기 한 가지',tabs:[{k:'new',label:'✎ 새로 적기',newLabel:'이걸로',onNew:v=>pick({title:v}),items:[]},
-      {k:'task',label:'⚔️ 용기 할 일',items:tasks.map(x=>({id:x.id,label:x.title,sub:x.due?dueLabel(x.due):'날짜 없음'}))},
-      {k:'card',label:'⚔️ 용기 카드',items:cards.map(a=>({id:a.id,label:a.name,sub:'카드 점수로 기록'}))}],
-    onPick:([s])=>{if(s.tab==='task'){const x=TASKS[s.id];if(x&&(!x.due||x.due>end)){x.due=end;saveTask(x)}set(x)}else{const a=C.actions.find(z=>z.id===s.id);if(a)pick({title:a.name,aid:a.id})}}});
-  function pick(p){const x=newTask({title:p.title,aid:p.aid,brave:p.aid?undefined:1,due:end,list:'inbox'});saveTask(x);set(x)}
-  function set(x){if(!x)return;C.wone62=C.wone62||{};Object.keys(C.wone62).forEach(k=>{if(k<addDays(ws,-63))delete C.wone62[k]});C.wone62[ws]=x.id;save('config');render();toast(`이번 주 한 가지: '${x.title}' · 일요일까지, 안 돼도 괜찮아요`,4500)}}
 addEventListener('click',e=>{const b=e.target.closest('[data-w62]');if(!b)return;e.preventDefault();e.stopPropagation();woneSet62()},true);
 reviewHTML59=(function(prev){return function(){const h=prev.apply(this,arguments);try{return h.replace(/(<h2>⚔️? 용기<\/h2><\/div>)/,'$1'+woneHTML62())}catch(e){return h}}})(reviewHTML59);
 
@@ -385,6 +364,5 @@ deleteTask=(function(prev){return function(id){const r=prev.apply(this,arguments
 undoTaskFrom=(function(prev){return function(e){const r=prev.apply(this,arguments);try{const t=TASKS[e.tid];if(t&&isStep62(t)&&t.last===dateKey()){const more=Object.values(DAYS).some(d=>d.date===dateKey()&&(d.entries||[]).some(x=>x!==e&&x.tid===t.id));if(!more){t.last=null;saveTask(t)}}}catch(x){console.error(x)}return r}})(undoTaskFrom);
 // 목록에서 단계 줄에 '오늘 함'
 taskRow=(function(prev){return function(t,o){let h=prev.apply(this,arguments);try{if(t&&t.status===0&&isStep62(t)&&t.last===dateKey())h=h.replace(/(<span class="tt">)/,'$1<span class="sd62">✓ 오늘</span> ')}catch(e){}return h}})(taskRow);
-function kidSort62(h){const r=rtOfT62(h);if(!r)return taskSorter('due');const ix={};(r.steps||[]).forEach((s,i)=>ix[s.tid]=i);return (a,b)=>(ix[a.id]??999)-(ix[b.id]??999)}
 // 루틴 머리 줄: '📦 0/8' 대신 '⏱ 8단계 · 76분'
 taskRow=(function(prev){return function(t,o){let h=prev.apply(this,arguments);try{const r=t&&t.status===0&&rtOfT62(t);if(r&&C.mig62){const S=rtSum62(r),dn=(r.steps||[]).filter(s=>stDone62(TASKS[s.tid])).length;h=h.replace(/📦 \d+\/\d+/,`⏱ ${(r.steps||[]).length}단계 · ${S.min}분${dn?` · 오늘 ${dn}개`:''}`)}}catch(e){}return h}})(taskRow);

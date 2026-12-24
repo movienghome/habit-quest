@@ -114,9 +114,6 @@ function tickPill(){if(!RUN){$('huntPill').hidden=true;clearInterval(runIv);docu
 
 /* ---- 3) 목록: 루틴 머리 밑 '✓ 오늘 한 단계' 칩 (누르면 되돌리기) ----
    체크한 단계는 목록에서 빠져서(v7.2) 되돌릴 길이 머리의 작은 '오늘 n개 ↶'뿐이었어요. nestRows를 다시 선언(w72 것 + 칩 줄). */
-function dn75(t){try{const r=t&&t.status===0&&C.mig62&&rtOfT62(t);if(!r)return '';const D=dateKey();
-  const st=(r.steps||[]).filter(s=>{const k=TASKS[s.tid];return k&&k.status!==-1&&k.last===D&&stDone62(k)});if(!st.length)return '';
-  return `<div class="dn75" role="group" aria-label="오늘 한 단계"><span class="lb">✓ 오늘 한 단계 <small>누르면 되돌려요</small></span>${st.map(s=>`<button type="button" class="chipbtn" data-u74s="${s.tid}" data-u74r="${r.id}" title="'${esc(stName61(s))}' 체크 되돌리기">${esc(stName61(s))} ↶</button>`).join('')}</div>`}catch(e){return ''}}
 function nestRows(arr,opt,whole){
   const inList=new Set((whole||arr).map(t=>t.id));
   return arr.filter(t=>!(t.parent&&inList.has(t.parent)&&TASKS[t.parent]&&TASKS[t.parent].status===0)).filter(t=>!stDoneHide72(t)).map(t=>{

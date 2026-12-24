@@ -4,8 +4,6 @@ var APP_V='v5.5';
 function aeShowAll(){return [['area','영역'],['xp','⭐ XP'],['gold','🪙 골드'],['cond','❤ 컨디션'],['rhythm','🔁 리듬'],['brave','⚔ 용기'],['opts','옵션 수'],['dur','⏱ 목표 시간'],['n30','30일 횟수']]}
 function aeShow(){const s=C.ui&&C.ui.aeShow;return Array.isArray(s)?s:['area','xp','gold','cond','rhythm','brave','n30']}
 // 습관 = 리듬(매일·요일·고정)이 있는 행동
-function isHabit(a){return !!(a&&(a.daily||(a.wd||[]).length||a.pin))}
-function rhythmOf(a){if(a.daily)return '☑ 매일';if((a.wd||[]).length)return '📅 '+[1,2,3,4,5,6,0].filter(w=>a.wd.includes(w)).map(w=>WDK[w]).join('');if(a.pin)return '📌 고정';return ''}
 function metaChips(a,st,show){
   show=show||aeShow();const ar=C.areas.find(x=>x.id===a.area),good=a.type==='good',out=[];
   const c=(k,cls,txt,tip)=>{if(show.includes(k)&&txt)out.push(`<span class="mx ${cls}" title="${esc(tip||'')}">${txt}</span>`)};
@@ -56,17 +54,6 @@ function actionsEditHTML(){
     <div class="kv"><label>같은 행동 7일 안에 한 번마다 +<input id="r-pensame" data-rule="penalty.same" type="number" step="0.05" min="0" max="2" value="${C.penalty.same}"></label><label>나쁜 날이 이어진 하루마다 +<input id="r-penchain" data-rule="penalty.chain" type="number" step="0.05" min="0" max="2" value="${C.penalty.chain}"></label><label>최대 배수<input id="r-penmax" data-rule="penalty.max" type="number" step="0.5" min="1" max="6" value="${C.penalty.max}"></label><label>흐름 끊기 보상 XP (연쇄 하루당)<input id="r-chxp" data-rule="chain.xp" type="number" min="0" value="${C.chain.xp}"></label><label>흐름 끊기 보상 골드 (하루당)<input id="r-chg" data-rule="chain.gold" type="number" min="0" value="${C.chain.gold}"></label></div>`+presetsEditHTML()+scoreBakHTML();
 }
 // 지우기 (되돌리기 가능)
-function delActs(ids){
-  ids=new Set(ids);if(!ids.size)return;
-  const snap={actions:clone(C.actions),watches:clone(C.watches),dailies:clone(C.dailies)};
-  const names=C.actions.filter(a=>ids.has(a.id)).map(a=>a.name);
-  C.actions=C.actions.filter(a=>!ids.has(a.id));
-  const left=new Set([...C.actions.map(x=>x.id),...C.courage.map(x=>x.id)]);
-  C.watches=C.watches.filter(w=>w.action==='@courage'||left.has(w.action));
-  syncDailies(C);if(ui.ae&&ui.ae.sel)ui.ae.sel=ui.ae.sel.filter(id=>!ids.has(id));
-  save('config');render();
-  toastAct(names.length===1?`'${names[0]}' 지웠어요`:`${names.length}개 지웠어요`,'되돌리기',()=>{Object.assign(C,snap);syncDailies(C);save('config');render();toast('되돌렸어요')});
-}
 // 버튼이 달린 알림
 function toastAct(m,label,fn,ms=5200){
   const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=m+' ';t.appendChild(s);

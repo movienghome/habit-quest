@@ -79,27 +79,7 @@ addEventListener('keydown',e=>{
   if(k==='t'&&curView()==='cal'){ui.calAnchor=dateKey();renderCal();return}
 });
 /* ---- 홈 배치 편집 (홈 화면에서 바로 끌기) ---- */
-function homeEditOn(on){document.body.classList.toggle('homeedit',on);ui.homeEdit=on;applyHomeEdit();toast(on?'칸을 ⋮⋮로 끌어서 옮기고, 👁로 숨겨요. 다 하면 "배치 끝"':'배치를 저장했어요')}
-function applyHomeEdit(){
-  document.querySelectorAll('#homeGrid>.hblock').forEach(el=>{const id=el.dataset.hid;el.dataset.rowid=id;
-    let h=el.querySelector(':scope>.hedit');if(ui.homeEdit){if(!h){h=document.createElement('div');h.className='hedit';el.prepend(h)}
-      const on=(C.ui.home.find(x=>x[0]===id)||[0,1])[1];h.innerHTML=`<span class="hand" data-drag="row:${id}" data-dragmode="now" aria-label="끌어서 옮기기">⋮⋮</span><b>${esc(HOME_BLOCKS[id]||id)}</b><button class="x" data-hvis="${id}" aria-label="보이기·숨기기">${on?'👁':'🚫'}</button>`;el.hidden=false;el.classList.toggle('hoff',!on)}
-    else{if(h)h.remove();el.classList.remove('hoff')}});
-  $('homeGrid').dataset.drop=ui.homeEdit?'reorder:home':'';
-  const hb=$('homeEditBtn');if(hb)hb.textContent=ui.homeEdit?'✓ 배치 끝':'✎ 홈 배치';
-}
 /* ---- 도파민 메뉴 편집 (끌어다 코스에 넣기) ---- */
-function dopaEditHTML(){
-  const q=normN(ui.dq||'');const pool=C.actions.filter(a=>a.type==='good'&&!a.dopa&&(!q||normN(a.name).includes(q)));
-  const S=ui.dsel||(ui.dsel=new Set());
-  const chip=a=>`<div class="dchip ${S.has(a.id)?'on':''}" data-drag="act:${a.id}" data-dragmode="hold" data-dselchip="${a.id}" role="button" tabindex="0" aria-pressed="${S.has(a.id)}"><span><span class="dck">${S.has(a.id)?'☑':'☐'}</span> ${esc(a.name)}</span><span class="row" style="gap:4px"><span class="tiny muted">${a.dur?a.dur+'분 · ':''}+${a.xp}</span><button class="x" data-aeditchip="${a.id}" title="편집" aria-label="${esc(a.name)} 편집">✎</button></span></div>`;
-  const cs=dopaC();
-  return `<p class="help">항목을 <b>눌러 여러 개 고른 뒤</b> 아래 막대에서 한꺼번에 옮기거나 빼요. 끌어도 돼요(폰은 꾹 눌러 끌기, 고른 게 있으면 같이 움직여요). ✎는 습관 편집. 코스 이름·설명은 바로 고쳐 써요.</p>
-  ${S.size?`<div class="bulkbar dbar"><b>☑ ${S.size}개</b><select id="dselMove" aria-label="코스로 옮기기"><option value="">코스로 옮기기…</option>${cs.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn ghost sm" data-dselact="out">메뉴에서 빼기</button><button class="btn ghost sm" data-dselact="all">이 화면 모두</button><button class="btn ghost sm" data-dselact="clear">해제</button></div>`:''}
-  <div class="dedit">${cs.map(([co,nm,ds])=>`<div class="dcol" data-drop="dopa:${co}"><div class="dh"><input class="dcoin" data-dco="${co}" data-f="name" value="${esc(nm)}" aria-label="코스 이름"><input class="dcoin tiny" data-dco="${co}" data-f="desc" value="${esc(ds)}" placeholder="설명" aria-label="코스 설명"></div>${C.actions.filter(a=>a.dopa===co).map(chip).join('')||'<span class="tiny muted">여기로 끌어 놓기</span>'}<div class="row" style="gap:4px;margin-top:auto"><button class="btn sm ghost" data-dopanew="${co}">＋ 새 항목</button><span style="flex:1"></span><button class="btn sm ghost" data-dcodel="${co}" title="코스 지우기 (항목은 습관 칸으로)">코스 지우기</button></div></div>`).join('')}
-    <div class="dcol add"><button class="btn ghost" data-dcoadd="1" style="margin:auto">＋ 코스 추가</button></div>
-    <div class="dcol pool" data-drop="dopa:"><div class="dh"><b>▲ 습관</b><span class="tiny muted">코스에 안 들어간 좋은 습관</span></div><input id="dopaQ" type="search" placeholder="찾기" value="${esc(ui.dq||'')}" autocomplete="off">${pool.map(chip).join('')}</div></div>`;
-}
 /* ---- 이벤트 ---- */
 document.addEventListener('click',e=>{
   if(lpFired)return;const b=e.target.closest('button,[data-aeditchip]');if(!b)return;const d=b.dataset;

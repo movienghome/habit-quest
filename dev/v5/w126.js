@@ -9,19 +9,6 @@
 /* ---- ① 홈 ---- */
 suggestions=(function(prev){return function(){const out=prev.apply(this,arguments);try{return out.filter(s=>!(s&&s.key==='brave'&&s.label==='이번 주 용기'))}catch(e){return out}}})(suggestions);
 try{delete HOME_BLOCKS.week}catch(e){}
-function strip126(){try{const h=C.ui&&C.ui.home;if(Array.isArray(h)&&h.some(x=>x&&x[0]==='week')){C.ui.home=h.filter(x=>!(x&&x[0]==='week'));if(typeof ready!=='undefined'&&ready)save('config')}}catch(e){console.error(e)}}
-function brave126(){
-  const host=document.querySelector('.hblock[data-hid="quests"] .panel');if(!host)return;
-  host.querySelectorAll('.brv126').forEach(x=>x.remove());
-  let ws;try{ws=weekState(dateKey())}catch(e){return}
-  if(!ws||!ws.goal)return;
-  const ok=ws.brave>=ws.goal,w=wone62(),t=w&&w.t,N=Math.max(ws.goal,ws.brave);
-  const dots=N<=7?`<span class="dt" aria-hidden="true">${Array.from({length:N},(_,i)=>i<ws.brave?'●':'○').join('')}</span>`:'';
-  const one=!t?`<button type="button" class="chipbtn o" data-w62="set" title="하고 싶다면 하나만 · 안 정해도 괜찮아요">한 가지 정하기</button>`
-    :`<span class="one"><button type="button" class="chipbtn o${t.status===2?' ok':''}" data-x60task="${t.id}" title="이번 주 한 가지">${t.status===2?'✓ ':''}${esc(t.title)}</button>${t.status===2?'':'<button type="button" class="ib" data-w62="change" title="바꾸기" aria-label="이번 주 한 가지 바꾸기">✎</button>'}</span>`;
-  const h=`<div class="brv126${ok?' done':''}"><button type="button" class="b" data-sugbrave="1" title="용기 카드를 골라 바로 기록해요${ok?'':' · 채우면 +'+(+C.weekly.courageGold||0)+'골드'}"><span aria-hidden="true">⚔</span><b>이번 주 용기</b>${dots}<span class="n num">${ws.brave}/${ws.goal}${ok?' ✓':''}</span>${ok?'':`<small class="muted">· 채우면 +💰${+C.weekly.courageGold||0}</small>`}</button>${one}</div>`;
-  const tt=host.querySelector(':scope > .ptitle');
-  if(tt)tt.insertAdjacentHTML('afterend',h);else host.insertAdjacentHTML('afterbegin',h)}
 renderHome=(function(prev){return function(){const r=prev.apply(this,arguments);try{strip126();brave126()}catch(e){console.error(e)}return r}})(renderHome);
 render=(function(prev){return function(){try{strip126()}catch(e){}return prev.apply(this,arguments)}})(render);
 

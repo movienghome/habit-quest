@@ -34,13 +34,8 @@ function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
   // 칩 속 묶음 머리 접기 단추는 숨김(칩이 대신) · 관리 줄 접기 ▾ 도
   L.querySelectorAll('.tp131 > .tgroup > .ghead[data-tgcollapse],.tp131 .c76h.f106').forEach(h=>h.classList.add('hid131'));
   L.querySelectorAll('.tp131 > .tgroup.tcomp .ghead[data-tcompl],.tp131 > .tgroup.twont .ghead[data-twont]').forEach(h=>h.classList.add('hid131'))}
-function ltBtn132(){return `<button type="button" class="chipbtn lt132" data-lt132="1" title="밀린 할 일을 모두 내일로 옮겨요 — ☠ 미룸으로 안 셈 (알림에서 되돌리기)">📆 모두 내일로 <small>☠ 없이</small></button>`}
 // 밀린 것 = 오늘 화면에서 '지난 할 일' 묶음에 드는 것(진행 중인 여러 날 일정·루틴 단계·관리 빼고)
 function late132(){const td=midKey68();return Object.values(TASKS).filter(t=>t&&t.status===0&&t.due&&t.due<td&&!hid76(t)&&!isRtKid71(t)&&taskMatches(t,'today')&&dateBucket(t)[0]==='0')}
-function allTmr132(){const ts=late132();if(!ts.length){toast('밀린 할 일이 없어요');return}
-  const to=addDays(midKey68(),1),sn=ts.map(t=>[t.id,t.due]);
-  ts.forEach(t=>{t.due=to;saveTask(t)});render();
-  toastAct(`📆 밀린 ${ts.length}개 → 내일 · ☠ 안 셈`,'되돌리기',()=>{sn.forEach(([id,d])=>{const t=TASKS[id];if(t&&t.status===0){t.due=d;saveTask(t)}});render()},7000)}
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lt132]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();allTmr132()},true);
 
 /* ---------- ② 오늘 화면의 '날짜 없음 n' 빈 칸 = 루틴 단계 → 목록에서 셈하지 않음 ---------- */
@@ -92,19 +87,6 @@ toastAct=(function(prev){return function(m){const r=prev.apply(this,arguments);
 /* ---------- ⑤ ⚠ n일째 꼬리표 → 그 카드를 언제 했는지 기록 달력 ---------- */
 function key132(t){const w=watch132(t);return w?w.action:(t.aid||'@t:'+t.id)}
 var RC132={id:null,m:null};
-function recCal132(id,x,y,mk){const t=TASKS[id];if(!t)return;const key=key132(t),wt=typeof watchTarget==='function'?watchTarget(key):null,w=watch132(t);
-  const did=k=>{const d=DAYS[k];if(!d)return false;try{if(wt&&wt.done(d))return true}catch(_){}return (d.entries||[]).some(e=>e.tid===t.id||(t.aid&&e.aid===t.aid))};
-  const td=gk76();mk=mk||td.slice(0,7);RC132={id,m:mk,x,y};
-  const first=mk+'-01',ws=weekStartD(first),nm=addDays(first,40).slice(0,7)+'-01';let cells='';
-  for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,ok=did(k);
-    cells+=`<span class="rc132d${inm?'':' o'}${ok?' ok':''}${k===td?' td':''}${k>td?' fu':''}" title="${esc(fmtD(k))}${ok?' · 했어요':''}">${+k.slice(8)}${ok?'<i>✓</i>':''}</span>`}
-  let last=null;for(let i=0;i<=400;i++){const k=addDays(td,-i);if(did(k)){last=k;break}}
-  let n=0;for(let i=0;i<30;i++)if(did(addDays(td,-i)))n++;
-  const [yy,mm]=mk.split('-');
-  const html=`<div class="rc132"><div class="rc132h"><button type="button" class="ib" data-rc132="-1" aria-label="이전 달">‹</button><b>${+yy}년 ${+mm}월</b><button type="button" class="ib" data-rc132="1" aria-label="다음 달"${mk>=td.slice(0,7)?' disabled':''}>›</button></div>
-    <div class="rc132g">${WKH71().map(d=>`<span class="rc132w">${d}</span>`).join('')}${cells}</div>
-    <div class="small muted rc132s">${last?`마지막: ${esc(fmtD(last))}${last===td?' (오늘)':` (${diffDays(td,last)}일 전)`}`:'아직 한 기록이 없어요'} · 최근 30일 ${n}번${w?` · 경보 ${+w.days}일`:''}</div></div>`;
-  menu61(x,y,`📅 ${esc(t.title.length>20?t.title.slice(0,20)+'…':t.title)} · 언제 했나`,[{html,f:()=>{}},'-',{l:'✎ 할 일 열기',f:()=>openTaskSheet(id)}])}
 addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.a131');if(!s)return;
   const h=s.closest('[data-task],[data-ctask]')||s.closest('.d128r')&&s.closest('.d128r').querySelector('[data-ctask]'),id=h&&(h.dataset.task||h.dataset.ctask);if(!id||!TASKS[id])return;
   e.preventDefault();e.stopImmediatePropagation();const r=s.getBoundingClientRect();recCal132(id,r.left,r.bottom+4)},true);

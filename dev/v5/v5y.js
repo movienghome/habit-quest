@@ -39,19 +39,9 @@ function calColSync68(){const b=calBase68();if(b&&b._t&&b._t.color!==b.color)b._
 addEventListener('change',e=>{if(!e.target||e.target.id!=='cal57Color')return;const b=calBase68();if(b){b.color=e.target.value;if(b._t)b._t.color=b.color}},true);
 renderCal=(function(prev){return function(){try{calColSync68()}catch(e){}const x=prev.apply(this,arguments);try{
   if((C.ui.cal||{}).color==='list')document.querySelectorAll('#calPane [data-ctask]').forEach(el=>{const t=TASKS[el.dataset.ctask],l=t&&C.lists.find(z=>z.id===(t.list||'inbox'));if(!l||!l.color)return;el.style.borderLeft=`3px solid ${l.color}`;el.style.background=`color-mix(in srgb,${l.color} 16%,var(--panel))`;const s=el.querySelector('.ck57');if(s)s.style.borderColor=l.color})}catch(e){console.error(e)}return x}})(renderCal);
-function rowCols68(){const sel=((C.ui.tasks||{}).sel)||'';const one=/^l:/.test(sel);
-  document.querySelectorAll('.trow[data-task]').forEach(el=>{const t=TASKS[el.dataset.task],l=t&&C.lists.find(z=>z.id===(t.list||'inbox'));const c=l&&l.color;
-    el.classList.toggle('lc68',!!c&&!(one&&el.closest('#tList')));if(c)el.style.setProperty('--lc68',c);else el.style.removeProperty('--lc68');if(c&&!el.title)el.title='목록: '+(l.name||'')})}
 // 고를 수 있는 목록 색 더하기 (파랑 없음)
 (function(){try{[['#7aa83a','연두'],['#e8956b','살구'],['#9b3a6e','자주'],['#8d8a3a','올리브']].forEach(c=>{if(!LCOL61.some(x=>x[0]===c[0]))LCOL61.push(c)})}catch(e){}})();
 // 목록마다 색 정하기 (한 번). 이름으로 어울리는 색, 겹치면 다음 색. 예전 색은 C.lcolBak68에 두고 되돌리기.
-function lcolPlan68(){const R=[[/fixed|고정|일정|약속/,'#d64545'],[/atelier|작품|작업|창작|시나리오|영화/,'#e07a10'],[/project|프로젝트/,'#8a5cc7'],[/personal|개인|볼일|errand|잡무/,'#8a6a4a'],[/limen|경계|eos|vesper|lethe/,'#c9a227'],
-    [/습관|habit/,'#3f9a4a'],[/루틴|routine/,'#d14f92'],[/inbox|기본/,'#7d8594'],[/공부|독서|책|성장|study/,'#7aa83a'],[/집|생활|살림|home/,'#e8956b'],[/돈|경제|가계|money/,'#8d8a3a'],[/사람|모임|관계|친구/,'#9b3a6e']];
-  const PAL=LCOL61.map(x=>x[0]).filter(Boolean),used=new Set(),out={};
-  const ls=C.lists.slice().sort((a,b)=>(a.id==='Lhabit'||a.id==='Lrt')-(b.id==='Lhabit'||b.id==='Lrt'));
-  const want=l=>{if(l.id==='Lhabit')return '#3f9a4a';if(l.id==='Lrt')return '#d14f92';const n=lnorm(l.name)+' '+String(l.id||'').toLowerCase();const m=R.find(([re])=>re.test(n));return m?m[1]:null};
-  ls.forEach(l=>{const w=want(l);if(w&&!used.has(w)){out[l.id]=w;used.add(w)}});
-  ls.forEach(l=>{if(out[l.id])return;const c=PAL.find(p=>!used.has(p))||PAL[Object.keys(out).length%PAL.length];out[l.id]=c;used.add(c)});return out}
 function lcolMig68(){if(C.mig68col||!C.lists||!C.lists.length)return;const plan=lcolPlan68();C.lcolBak68={at:Date.now(),c:Object.fromEntries(C.lists.map(l=>[l.id,l.color||'']))};
   C.lists.forEach(l=>{if(plan[l.id])l.color=plan[l.id]});C.mig68col=1;const b=calBase68();if(b&&!b.color){b.color='list';if(b._t)b._t.color='list'}save('config');
   C.lcolSeen68=C.lists.map(l=>l.id);

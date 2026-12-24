@@ -72,21 +72,6 @@ function blogPass(e,k){if(k==='all')return true;if(k==='act')return e.kind==='ac
   if(k==='bonus')return BLOG_BONUS.includes(e.kind)||!!(e.spd||e.mult||e.gq);if(k==='bad')return e.type==='bad';return true}
 function blogBonusTxt(e){const o=[];if(e.kind==='chest')o.push('일퀘 상자');if(e.kind==='boss')o.push('보스 처치');if(e.kind==='wbrave')o.push('주간 용기 목표');if(e.kind==='badge')o.push('업적');if(e.kind==='chain')o.push('나쁜 흐름 끊기');
   if(e.kind==='routine')o.push('루틴 완주');if(e.spd)o.push('속도 '+e.spd);if(e.mult&&e.type==='bad')o.push('누적 페널티 ×'+e.mult);if(e.gq)o.push('뽑기 배수');if(isBrave(e))o.push('용기');return o}
-function blogHTML(){
-  const B=ui.blog||(ui.blog={k:'all',r:7,n:10});
-  const keys=(B.r==='all'?Object.keys(DAYS):lastNDates(B.r)).filter(k=>DAYS[k]&&(DAYS[k].entries||[]).length).sort().reverse();
-  let tx=0,tg=0,tc=0,tb=0;const days=[];
-  keys.forEach(k=>{const es=(DAYS[k].entries||[]).filter(e=>blogPass(e,B.k));if(!es.length)return;days.push([k,es]);es.forEach(e=>{tx+=e.xp||0;tg+=e.gold||0;tc+=e.cond||0;if(blogBonusTxt(e).length)tb++})});
-  const row=(k,e)=>{let h=logRow(k,e).replace(/<button class="x" data-rm="[^"]*" data-date="[^"]*"[^>]*>×<\/button>/,'<span></span>').replace(/data-entry="[^"]*" style="cursor:pointer" title="눌러서 고치기"/,'');
-    const bt=blogBonusTxt(e);return bt.length?h.replace(/<\/li>$/,`<span class="b58">⤷ 보너스: ${esc(bt.join(' · '))}</span></li>`):h};
-  const sum=es=>{const x=es.reduce((s,e)=>s+(e.xp||0),0),g=es.reduce((s,e)=>s+(e.gold||0),0);return `XP +${x}${g?' · '+gtx(g):''}`};
-  return `<div class="toolbar"><span class="seg3">${BLOG_KIND.map(([v,l])=>`<button data-x58bk="${v}" aria-pressed="${B.k===v}">${l}</button>`).join('')}</span>
-    <span class="seg3">${[[7,'7일'],[30,'30일'],['all','전체']].map(([v,l])=>`<button data-x58br="${v}" aria-pressed="${String(B.r)===String(v)}">${l}</button>`).join('')}</span></div>
-    <p class="small" style="margin:4px 0 8px"><b>합계</b> · XP +${tx} · ${gtx(tg)} · 컨디션 ${tc>=0?'+':'−'}${Math.abs(tc)} · 보너스 붙은 기록 ${tb}개 <span class="tiny muted">(${B.r==='all'?'불러온 기록 전체':'최근 '+B.r+'일'})</span></p>
-    ${days.slice(0,B.n).map(([k,es])=>`<div class="bday58"><div class="ptitle" style="margin:8px 0 2px"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b><span class="tiny muted num">${es.length}개 · ${sum(es)}</span></div><ul class="log">${es.slice().sort((a,b)=>tk68(a).localeCompare(tk68(b))).map(e=>row(k,e)).join('')}</ul></div>`).join('')||'<div class="empty">이 조건에 맞는 기록이 없어요.</div>'}
-    ${days.length>B.n?`<button class="btn ghost sm" data-x58bmore="1" style="margin-top:8px">더 보기 (${days.length-B.n}일 남음)</button>`:''}
-    <p class="tiny muted" style="margin-top:8px">기록을 고치거나 지우는 건 '기록' 화면(오늘·어제·그저께)에서 해요. 여기는 보기 전용이에요.</p>`;
-}
 function renderBlog(){const b=$('blog58');if(!b||curView()!=='journey')return;b.innerHTML=blogHTML()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x58bk],[data-x58br],[data-x58bmore]');if(!b)return;e.preventDefault();e.stopPropagation();const B=ui.blog||(ui.blog={k:'all',r:7,n:10});const d=b.dataset;
   if(d.x58bk)B.k=d.x58bk;if(d.x58br)B.r=d.x58br==='all'?'all':+d.x58br;if(d.x58br||d.x58bk)B.n=10;if(d.x58bmore)B.n+=10;renderBlog()},true);

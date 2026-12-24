@@ -9,19 +9,7 @@
    · 새 단계를 끄고 켜는 새 길은 `r.pre114`만 바꾸고 `save('config')` 뒤 `redrawRt61()`·`render()`. 단계를 읽는 새 코드가 '오늘 해야 할 단계'를 셀 땐 `pOff114`를 거칠 것. */
 var PRE114=[['n','🌿','일반'],['w','🚗','출근'],['o','🎬','외근']],O114={};
 function preN114(p){const x=PRE114.find(a=>a[0]===p);return x?x[1]+' '+x[2]:''}
-function pk114(r){const k=r&&r.pk114;return k&&k.d===gk76()&&PRE114.some(a=>a[0]===k.p)?k.p:'n'}
-function pOff114(r,s){if(!r||!s||!s.id)return false;const p=pk114(r);if(p==='n')return false;const L=r.pre114&&r.pre114[p];return !!(L&&L.indexOf(s.id)>=0)}
-function offTid114(tid){if(!tid)return false;const rs=C.routines||[];for(let i=0;i<rs.length;i++){const r=rs[i];if(!r.pre114||pk114(r)==='n')continue;const ss=r.steps||[];for(let j=0;j<ss.length;j++)if(ss[j].tid===tid)return pOff114(r,ss[j])}return false}
-function hasPre114(r){return !!(r&&r.pre114&&Object.keys(r.pre114).some(k=>(r.pre114[k]||[]).length))}
 function offCnt114(r,p){const L=(r.pre114&&r.pre114[p])||[];return (r.steps||[]).filter(s=>s.id&&L.indexOf(s.id)>=0&&TASKS[s.tid]).length}
-function pChips114(r){const p=pk114(r);return PRE114.map(([id,ic,n])=>`<button type="button" class="chipbtn pr114" data-pk114="${r.id}|${id}" aria-pressed="${p===id}">${ic} ${n}${p===id?' ✓':''}</button>`).join('')}
-function blk114(r){
-  const e=O114[r.id]||'w',on=pk114(r),live=(r.steps||[]).filter(s=>TASKS[s.tid]);live.forEach(s=>{if(!s.id)s.id=uid()});
-  const off=(r.pre114&&r.pre114[e])||[],sum=on==='n'?'오늘은 🌿 일반 · 모든 단계':`오늘은 ${preN114(on)} · ${offCnt114(r,on)}단계 쉬어요`;
-  return `<div class="row pr114row pt116" style="gap:6px;flex-wrap:wrap"><span class="tiny muted">오늘은</span>${pChips114(r)}</div><details class="pe114" data-r="${r.id}" ${O114['o'+r.id]?'open':''}><summary class="small"><b>🧭 상황별 쉬는 단계 정하기</b> <span class="tiny muted">${esc(sum)}</span></summary>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><span class="tiny muted">하는 단계 고르기</span>${PRE114.slice(1).map(([id,ic,n])=>`<button type="button" class="chipbtn" data-pe114="${r.id}|${id}" aria-pressed="${e===id}">${ic} ${n}${e===id?' ✓':''}</button>`).join('')}</div>
-    <div class="pe114l">${live.map(s=>`<label class="pe114r"><input type="checkbox" data-pc114="${r.id}|${s.id}|${e}" ${off.indexOf(s.id)>=0?'':'checked'}> <span>${esc(stName61(s))}</span></label>`).join('')||'<span class="tiny muted">단계가 없어요</span>'}</div>
-    <p class="tiny muted" style="margin:4px 0 0">체크를 끈 단계는 ${esc(preN114(e))}인 날 목록·타이머·체크 창에서 빠지고, 완주는 켜진 단계로 따져요(완주 보너스는 그대로). 🌿 일반은 늘 모든 단계예요. 하루가 지나면 일반으로 돌아와요.</p></details>`}
 // 루틴 카드: 단계 목록·추가 줄 아래, 합계 줄 위에 접힘 한 칸
 (function(prev){rtCard61=function(r){let h=prev.apply(this,arguments);try{const m='<div class="sum62">',i=h.indexOf(m);if(i>=0)h=h.slice(0,i)+blk114(r)+h.slice(i)}catch(x){console.error(x)}return h}})(rtCard61);
 // 루틴 체크 창: 상황을 정한 루틴이면 위에 한 줄

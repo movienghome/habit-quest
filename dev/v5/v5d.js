@@ -3,8 +3,6 @@ const PXM=0.8; // 1분 = 0.8px (1시간 48px)
 function calState(){const c=C.ui.cal||(C.ui.cal={mode:'month',actual:true});if(!ui.calAnchor)ui.calAnchor=dateKey();if(!ui.calSel)ui.calSel=dateKey();return c}
 function monthKey(k){return k.slice(0,7)+'-01'}
 function addMonths(k,n){const[y,m]=k.split('-').map(Number);const mm0=m-1+n;const yy=y+Math.floor(mm0/12),mm=((mm0%12)+12)%12+1;return ymd(yy,mm,1)}
-function calPass(t){const f=(C.ui.cal||{}).filter||{};if(f.lists&&f.lists.length&&!f.lists.includes(t.list||'inbox'))return false;if(f.areas&&f.areas.length&&!f.areas.includes(areaOfTask(t)))return false;if(f.tags&&f.tags.length&&!(t.tags||[]).some(x=>f.tags.includes(x)))return false;return true}
-function calFilterN(){const f=(C.ui.cal||{}).filter||{};return (f.lists||[]).length+(f.areas||[]).length+(f.tags||[]).length}
 function tasksOn(k){return openTasks().filter(t=>t.due===k&&calPass(t))}
 // 시간 접기: 0~F시는 얇은 띠로
 const FOLDB=26;
@@ -12,7 +10,6 @@ function foldH(){const c=C.ui.cal||{};return c.foldOn===false?0:(+c.fold||0)}
 function yOf(m){const F=foldH()*60;if(!F)return m*PXM;return m<F?m/F*FOLDB:FOLDB+(m-F)*PXM}
 function mOf(y){const F=foldH()*60;if(!F)return y/PXM;return y<FOLDB?y/FOLDB*F:F+(y-FOLDB)/PXM}
 function gridH(){const F=foldH()*60;return F?FOLDB+(1440-F)*PXM:1440*PXM}
-function calShown(){return curView()==='cal'||splitOn()}
 function doneOn(k){const d=DAYS[k];return d?(d.entries||[]).filter(e=>e.tid):[]}
 function marksOn(k){const out=[];openTasks().forEach(t=>{if(!calPass(t))return;if(t.deadline===k)out.push(`<div class="cchip dl" data-ctask="${t.id}" title="마감: ${esc(t.title)}">⏳ ${esc(t.title)}</div>`);(t.checks||[]).forEach(c=>{if(c.d===k&&!c.ok)out.push(`<div class="cchip ck" data-ctask="${t.id}" title="중간 점검: ${esc(t.title)}">◇ ${esc(c.n||t.title)}</div>`)})});return out}
 function cchip(t,k){const late=t.due<dateKey();return `<div class="cchip p${t.prio||0} ${late?'late':''} ${t.brave?'brave':''}" data-drag="task:${t.id}" data-dragmode="hold" data-ctask="${t.id}" title="${esc(t.title)}">${t.time?`<b>${t.time}</b> `:''}${esc(t.title)}</div>`}

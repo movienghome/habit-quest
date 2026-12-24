@@ -25,11 +25,6 @@ renderCal=(function(prev){return function(){const x=prev.apply(this,arguments);t
 const SPD104=50;
 function spPct104(){const v=+((C.bs102||{}).sp);return isFinite(v)&&(C.bs102||{}).sp!=null?clamp(Math.round(v),0,100):SPD104}
 // 그날(또는 어제) 따로 기록한 카드: 술·야식·늦게 잠 — 그 몫은 시작값에서 안 뺌
-function sep104(k){const r={dr:0,ln:0,sl:0};[addDays(k,-1),k].forEach(d=>{const y=DAYS[d];if(!y)return;
-  (y.entries||[]).forEach(e=>{if(e.type!=='bad')return;const n=String(e.name||'')+' '+String(e.opt||'');
-    if(e.aid==='b1'||/술|음주|과음|혼술|맥주|소주|와인/.test(n))r.dr=1;
-    if(/야식|폭식|과식/.test(n)&&!/참/.test(n))r.ln=1;
-    if(/늦게\s*잠|늦잠|밤샘|새벽\s*\d*시?\s*잠/.test(n))r.sl=1})});return r}
 function spPen104(day,K){const p=spPct104(),why=[];if(!p||!day||!K||!K.why.length)return{pen:0,why};const s=sep104(day.date);
   K.why.forEach(w=>{const sk=(w[0]==='🍺'&&s.dr)||(w[0]==='🌙'&&s.ln)||(w[0]==='🛏'&&s.sl);
     const v=Math.round(Math.abs(w[2])*p/100);if(v)why.push([w[0],w[1],sk?0:-v,sk])});

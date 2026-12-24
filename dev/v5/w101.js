@@ -14,7 +14,6 @@ const AK101={c:['🔋','컨디션'],p:['📈','진척'],m:['💰','경제']};
 function on101(){return !!(C&&C.f1from101)&&C.f101off!==1}
 function new101(day){if(F101===1)return false;if(F101===2)return true;return on101()&&!!day&&String(day.date||'')>=C.f1from101}
 function hpb101(){const v=C.hpb101;return (v!=null&&v!==''&&isFinite(+v))?clamp(Math.round(+v),0,100):((C.energyBase||[])[2]??60)}
-function hpBase101(day){return new101(day)?hpb101():((C.energyBase||[])[((day&&day.energy)||3)-1]??60)}
 function hpLbl101(day){return new101(day)?'하루 시작값':(ENERGY_LBL[((day&&day.energy)||3)-1]||'보통')}
 function akGuess101(a){const id=a.id,n=a.name||'';
   if(id==='money'||/경제|돈|재정|금전|수입|지출/.test(n))return 'm';
@@ -29,10 +28,6 @@ function inHP101(e){
   const a=e.aid&&C.actions.find(x=>x.id===e.aid),h=hkOf101(a);
   if(h==='c')return true;if(h==='x')return false;
   return akOf101(e.area)==='c'}
-function hpParts101(day){ // 새 규칙으로 나눠 보기(설명 창·시험용)
-  const base=hpb101();let inn=0,out=0;
-  (day.entries||[]).forEach(e=>{if(!e.cond||!e.area)return;if(inHP101(e))inn+=e.cond;else if(C.areas.some(a=>a.id===e.area))out+=e.cond});
-  return{base,inn,out}}
 {
   const ov0=overallOf;
   overallOf=function(day){
@@ -65,11 +60,6 @@ function lastAct101(){const o={},ks=Object.keys(DAYS).sort().reverse(),want=new 
   for(const k of ks){if(!want.size)break;((DAYS[k]||{}).entries||[]).forEach(e=>{if(want.has(e.area)&&e.type!=='bad'&&(e.xp||0)>0){o[e.area]=k;want.delete(e.area)}})}
   return o}
 function stall101(){const v=+C.stall101;return v>0?Math.round(v):7}
-function prog101(){
-  const ps=C.areas.filter(a=>akOf101(a.id)!=='c');if(!ps.length)return '';
-  const W=areaWeek66(weekStart(gk76())),T=areaTotal66(),la=lastAct101(),td=gk76(),sn=stall101();
-  return `<div class="pg101" role="group" aria-label="진척·경제 영역 (HP와 따로)">${ps.map(a=>{const k=akOf101(a.id),L=aLevel67(T[a.id]||0),wx=(W[a.id]||{}).xp||0,lk=la[a.id],gap=lk?diffDays(td,lk):null,st=gap!=null&&gap>=sn;
-    return `<button type="button" class="pc101${st?' st101':''}" data-aj67="${esc(a.id)}" title="${esc(a.name)} · ${AK101[k][1]} — HP에 안 들어가요. 누르면 영역 여정${lk?` · 마지막 ${fmtD(lk)}`:''}">${AK101[k][0]} ${esc(a.name)} <b class="num">Lv.${L.lv}</b> <small class="num">${wx?'이번 주 ✨'+wx:'이번 주 —'}</small>${st?` <small class="st">⏸ ${gap}일째</small>`:''}</button>`}).join('')}</div>`}
 renderHome=(function(prev){return function(day,av){const r=prev.apply(this,arguments);
   try{if(on101()){const el=$('areaBars');if(el){
     const base=hpBase101(day),neg=neglectList(day.date);
@@ -126,9 +116,6 @@ openActionEditor=(function(prev){return function(id){const r=prev.apply(this,arg
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('select.hk101'))t.classList.toggle('def95',!t.value)});
 
 /* ---- 설명 창: HP(새 규칙 + 옛/새 비교) · 영역(종류 칩) ---- */
-function cmp101(){const td=gk76(),rows=[];
-  for(let i=0;i<7;i++){const k=addDays(td,-i),d=DAYS[k];if(!d||!hasData(d))continue;rows.push(`<span>${esc(wdOf(k))} ${esc(fmtD(k))}</span><span class="num">${ovOld101(d)}</span><span>→</span><b class="num">${ovNew101(d)}</b>`)}
-  return rows.length?`<div class="cm101"><span class="tiny muted">날짜</span><span class="tiny muted">옛 규칙</span><span></span><span class="tiny muted">새 규칙</span>${rows.join('')}</div><p class="tiny muted" style="margin:4px 0 0">옛 규칙 = 그날 고른 아침 에너지 + 모든 영역 · 새 규칙 = 시작값 ${hpb101()} + 🔋 영역(+⚔ 용기)만. 지난 날 홈·통계에는 옛 값이 그대로 남아요 — 여기서만 비교해요.</p>`:''}
 infoFor=(function(prev){return function(k){const r=prev.apply(this,arguments);
   try{if(r&&on101()&&k==='hp'){const day=curDay(),p=hpParts101(day),cs=C.areas.filter(a=>akOf101(a.id)==='c').map(a=>esc(a.name)).join('·'),ps=C.areas.filter(a=>akOf101(a.id)!=='c').map(a=>esc(a.name)).join('·');
       const top=`<p>오늘 몸·마음 상태(0~100). <b>새 규칙</b>: 하루 시작값 <b>${p.base}</b> + 🔋 컨디션 영역(${cs||'—'})의 컨디션 변화${C.bv101!==0?' + ⚔ 용기 기록':''} + 그 영역 식사·방치. ${ps?`<b>${ps}</b>은 HP에 안 들어가요(진척·경제).`:''}</p><p class="small">오늘: 시작 ${p.base} · 들어간 변화 ${p.inn>=0?'+':'−'}${Math.abs(p.inn)}${p.out?` · 안 들어간 변화 ${p.out>0?'+':'−'}${Math.abs(p.out)}`:''}</p>`;

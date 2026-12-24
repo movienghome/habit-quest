@@ -20,14 +20,6 @@ function snapLoad(){try{const s=JSON.parse(localStorage.getItem(SNAPK));if(s&&s.
 let snapT=null;
 function snapSave(){if(!ready||mode!=='db')return;clearTimeout(snapT);snapT=setTimeout(()=>{try{const D={};lastNDates(14).forEach(k=>{if(DAYS[k])D[k]=DAYS[k]});const T={};openTasks().forEach(t=>{T[t.id]=t});localStorage.setItem(SNAPK,JSON.stringify({C,P,D,T,at:Date.now()}))}catch(e){}},1500)}
 /* ---- 3단 화면 ---- */
-function splitOn(){return curView()==='tasks'&&innerWidth>=1200&&C.ui.split!==false}
-function placeCal(){
-  const pane=$('calPane');if(!pane)return;const on=splitOn();
-  const want=on?$('tCalSlot'):document.querySelector('[data-view="cal"]');
-  if(pane.parentElement!==want){want.appendChild(pane);ui.calKeepScroll=false}
-  document.body.classList.toggle('split',on);document.body.classList.toggle('wideview',on||curView()==='cal');
-  if(C.ui.listW)document.documentElement.style.setProperty('--listw',C.ui.listW+'px');
-}
 addEventListener('resize',()=>{clearTimeout(ui.rsT);ui.rsT=setTimeout(()=>{const was=document.body.classList.contains('split');if(was!==splitOn())render()},200)});
 (()=>{let sx=0,sw=0,on=false;const el=$('tSplit');if(!el)return;
   el.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;const li=document.querySelector('[data-view="tasks"] .tlayout>.stack');sw=li?li.getBoundingClientRect().width:420;el.setPointerCapture(e.pointerId);document.body.classList.add('dragging')});

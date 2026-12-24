@@ -6,11 +6,6 @@
    ③ 캘린더 위 줄 .wk91: strip91을 다시 선언 — 이번 주 점 7개(● 한 날 · ◐ 10분만 · ○ 안 한 지난 날 · ◇ 정해 둔 자리 · · 앞으로) + 여유 일수 + 🤝 n회.
    ④ 하그둘: 상세 ⋯ → '🤝 하그둘 꼬리표 켜기'(주 N회 할 일만). 켠 할 일을 끝내면 아래 알림에 🤝 단추 → 그 기록만 만남으로 표시(다시 누르면 뺌).
       같은 카드로 이은 '정해진 일정(fixed)' 할 일(하그둘 만남)을 끝내면 저절로 만남 표시. 인증 꼬리표는 따로 안 만듦(사용자 11/13). */
-function dayCnt99(t,k){const d=DAYS[k];let n=0,tr=0;if(!d||!t)return{n:0,tr:0};
-  (d.entries||[]).forEach(e=>{
-    if(e.tid===t.id||(t.aid&&e.aid===t.aid&&e.tid!=null))n++;
-    else if(e.kind==='start65'&&e.t65){const x=TASKS[e.t65];if(e.t65===t.id||(t.aid&&x&&x.aid===t.aid))tr=1}});
-  return{n,tr}}
 function wkCnt91(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const c=dayCnt99(t,addDays(ws,i));n+=c.n||c.tr}return n}
 function hgCnt99(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];if(!d)continue;
   (d.entries||[]).forEach(e=>{if(e.hg99&&(e.tid===t.id||(t.aid&&e.aid===t.aid)))n++})}return n}

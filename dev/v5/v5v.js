@@ -213,8 +213,6 @@ var J65=[['m','🌅','아침',5,11],['a','☀','이른 오후',11,15],['e','🌇
 var JM65=[['g','😊','좋음'],['o','🙂','괜찮음'],['s','😐','그냥'],['t','😮‍💨','지침'],['h','😣','힘듦']];
 function jSlot65(){const h=new Date().getHours(),x=h<5?h+24:h;return (J65.find(s=>x>=s[3]&&x<s[4])||J65[0])[0]}
 normDay=(function(prev){return function(k,raw){const d=prev.apply(this,arguments);try{if(raw&&raw.j65&&typeof raw.j65==='object')d.j65=clone(raw.j65)}catch(e){}return d}})(normDay);
-function jRow65(){const d=DAYS[dateKey()]||{},j=d.j65||{},cur=jSlot65();
-  return `<div class="j65"><span class="tiny muted">📝 한 줄 일기</span>${J65.map(([k,ic,n])=>{const v=j[k];return `<button type="button" class="j65b ${k===cur?'now':''} ${v?'ok':''}" data-j65="${k}" title="${n}${v?' · '+esc(v.txt||''):''}">${ic} ${n}${v?` ${(JM65.find(m=>m[0]===v.m)||[])[1]||'✓'}`:''}</button>`}).join('')}</div>`}
 function jSheet65(slot){slot=slot||jSlot65();const td=dateKey(),d=DAYS[td]||{},j=d.j65||{},v=j[slot]||{},S=J65.find(s=>s[0]===slot);ui.j65={slot,m:v.m||''};sheetCtx={j65:slot};
   openSheet(`<div class="sh"><h3>${S[1]} ${S[2]} 한 줄</h3><button class="x" data-sheet="close" aria-label="닫기">×</button></div>
   ${J65.filter(s=>s[0]!==slot&&j[s[0]]).map(s=>`<p class="tiny muted" style="margin:0 0 4px">${s[1]} ${s[2]} ${(JM65.find(m=>m[0]===j[s[0]].m)||[])[1]||''} · ${esc(j[s[0]].txt||'')}</p>`).join('')}
@@ -234,10 +232,6 @@ reviewHTML59=(function(prev){return function(){const h=prev.apply(this,arguments
   return h+`<div class="card"><h2>📝 나눠 쓴 한 줄 일기 <span class="tiny muted">최근 7일</span></h2>${days.map(([k,j])=>`<div class="j65d"><b class="small">${esc(fmtD(k))} (${wdOf(k)})</b>${J65.filter(s=>j[s[0]]).map(s=>`<div class="small">${s[1]} ${(JM65.find(m=>m[0]===j[s[0]].m)||[])[1]||''} ${esc(j[s[0]].txt||'')}</div>`).join('')}</div>`).join('')}</div>`}catch(e){console.error(e);return h}}})(reviewHTML59);
 
 /* ---- 8) ⏳ 대기 모드 깨기: 나중에 약속이 있으면 그 전까지 아무것도 못 하는 함정 ---- */
-function wait65(){const td=dateKey(),nm=nowMinutes();if(ui.w65x===td)return '';
-  const nx=openTasks().filter(t=>t.due===td&&t.time&&toMin(t.time)>nm+60).sort((a,b)=>a.time.localeCompare(b.time))[0];if(!nx)return '';
-  const gap=toMin(nx.time)-nm,others=openTasks().filter(t=>t.id!==nx.id&&t.due&&t.due<=td&&!t.time).length;if(!others)return '';
-  return `<div class="w65"><span>⏳ <b>${esc(nx.time)}</b> '${esc(nx.title)}'까지 ${gap>=60?Math.floor(gap/60)+'시간 ':''}${gap%60?gap%60+'분':''} · 기다리기만 하면 아까워요</span><span class="row" style="gap:4px"><button type="button" class="btn sm ghost" data-w65="pick">⚡ 짧은 것 하나</button><button type="button" class="ib" data-w65="x" aria-label="오늘은 그만 보기" title="오늘은 그만 보기">×</button></span></div>`}
 addEventListener('click',e=>{const b=e.target.closest('[data-w65]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.w65==='x'){ui.w65x=dateKey();render();return}openHuntPicker()},true);
 
 /* ---- 9) 렌더 앞뒤 ---- */

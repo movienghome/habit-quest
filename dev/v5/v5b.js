@@ -26,7 +26,6 @@ function actEntry(a,{vid,n=1,amt,date,exceptId,mult:forced}={}){
   if(amt)e.amt=Math.round(+amt);
   return e;
 }
-function needsSheet(a){return (a.opts&&a.opts.length)||C.ui.sheet==='always'||(a.money&&C.ui.sheet!=='never')}
 function doAction(a,ctx={}){
   if(!guard())return;
   if(!ctx.direct&&needsSheet(a)){openDoneSheet({a,...ctx});return}

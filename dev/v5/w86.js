@@ -5,9 +5,6 @@
    · 이번 주 횟수 wkCnt91 = 그 주 기록 중 이 할 일(tid) 또는 같은 카드(aid)로 한 것 → 같은 카드로 이은 '하나 그리고 둘' 기록도 시나리오 5회에 포함.
    · 카운터: 목록 줄 🔁 n/N(v5c) · 캘린더 위 줄 .wk91. 월 칸은 슬롯 안 그림(기본 자리 그대로). */
 function wx91(t){return !!(t&&t.status===0&&t.rep&&t.rep.f==='x')}
-function wkCnt91(t,ws){let n=0;if(!t||!ws)return 0;for(let i=0;i<7;i++){const d=DAYS[addDays(ws,i)];if(!d)continue;
-  (d.entries||[]).forEach(e=>{if(e.tid===t.id||(t.aid&&e.aid===t.aid&&e.tid!=null))n++})}
-  return n}
 function slotKeys91(t,ws){return Object.keys(t.sl91||{}).filter(k=>weekStart(k)===ws).sort()}
 function slotTxt91(t,ws){const ks=slotKeys91(t,ws);return ks.length?' · '+ks.map(k=>wdOf(k)).join('')+(ks.some(k=>t.sl91[k])?'':'') :''}
 function slotDoneOn91(t,k){const d=DAYS[k];return !!(d&&(d.entries||[]).some(e=>e.tid===t.id))}
@@ -42,14 +39,6 @@ dndEnd=(function(prev){return function(x,y){
   return prev.apply(this,arguments)}})(dndEnd);
 
 /* 캘린더 위 '이번 주 n/N' 줄 */
-function strip91(){const m=$('calMain');if(!m||!m.parentElement)return;
-  const old=m.parentElement.querySelector(':scope > .wk91');if(old)old.remove();
-  const md=(C.ui.cal||{}).mode,td=midKey68();
-  const ws=weekStart(md==='month'||md==='agenda'?td:(ui.calAnchor||td)),L=openTasks().filter(t=>wx91(t));if(!L.length)return;
-  const chips=L.slice(0,4).map(t=>{const n=wkCnt91(t,ws),N=+t.rep.n||3,ks=slotKeys91(t,ws);
-    return `<span class="c91${n>=N?' ok':''}" title="이번 주 ${n}/${N}회${ks.length?' · 정해 둔 날 '+ks.map(k=>fmtD(k)+(t.sl91[k]?' '+t.sl91[k]:'')).join(', '):''}">${n>=N?'✓':'🔁'} ${esc(t.title)} <b>${n}/${N}</b>${ks.length?`<i>정한 날 ${ks.length}</i>`:''}</span>`}).join('');
-  const d=document.createElement('div');d.className='wk91';d.innerHTML=chips+(L.length>4?`<span class="c91">+${L.length-4}</span>`:'');
-  m.parentElement.insertBefore(d,m)}
 renderCal=(function(prev){return function(){const x=prev.apply(this,arguments);try{if(calShown())strip91()}catch(e){console.error(e)}return x}})(renderCal);
 
 F67=(function(prev){return function(){return prev.apply(this,arguments).concat([

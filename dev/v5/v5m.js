@@ -1,7 +1,6 @@
 /* ================= v5.6: 홈 좌우 배치 · 할 일 묶음 · 타이머 방식 · 상세 화면 간단히 ================= */
 
 /* ---- 홈: 왼쪽·오른쪽 칸을 직접 정하기 (폰은 순서만) ---- */
-function homeTwo(){const g=$('homeGrid');if(!g)return false;const w=g.clientWidth||(innerWidth>=960?innerWidth-260:innerWidth-32);return w>=760}
 function homeCols(){
   const h=C.ui.home;if(h.some(x=>x[2]!=='L'&&x[2]!=='R')){const n=h.length;h.forEach((x,i)=>{if(x[2]!=='L'&&x[2]!=='R')x[2]=i<Math.ceil(n/2)?'L':'R'})}
 }
@@ -13,18 +12,6 @@ function applyHome(){
   if(two){g.appendChild(L);g.appendChild(R)}
   C.ui.home.forEach(([id,on,col])=>{const el=g.querySelector(`[data-hid="${id}"]`);if(!el)return;el.hidden=!on;el.classList.toggle('collapsed',!!C.ui.collapsed[id]);(two?(col==='R'?R:L):g).appendChild(el)});
   if(!two){L.remove();R.remove()}
-}
-function applyHomeEdit(){
-  const two=homeTwo();
-  document.querySelectorAll('#homeGrid .hblock').forEach(el=>{const id=el.dataset.hid;el.dataset.rowid=id;
-    let h=el.querySelector(':scope>.hedit');if(ui.homeEdit){if(!h){h=document.createElement('div');h.className='hedit';el.prepend(h)}
-      const it=C.ui.home.find(x=>x[0]===id)||[0,1,'L'];const on=it[1];
-      h.innerHTML=`<span class="hand" data-drag="row:${id}" data-dragmode="now" aria-label="끌어서 옮기기">⋮⋮</span><b>${esc(HOME_BLOCKS[id]||id)}</b>${two?`<button class="x" data-x56hcol="${id}" title="${it[2]==='R'?'왼쪽 칸으로':'오른쪽 칸으로'}" aria-label="다른 칸으로">${it[2]==='R'?'⇠':'⇢'}</button>`:''}<button class="x" data-hvis="${id}" aria-label="보이기·숨기기">${on?'👁':'🚫'}</button>`;el.hidden=false;el.classList.toggle('hoff',!on)}
-    else{if(h)h.remove();el.classList.remove('hoff')}});
-  const g=$('homeGrid');
-  ['hcolL','hcolR'].forEach(k=>{const c=$(k);if(c)c.dataset.drop=ui.homeEdit&&two?'reorder:home':''});
-  g.dataset.drop=ui.homeEdit&&!two?'reorder:home':'';
-  const hb=$('homeEditBtn');if(hb)hb.textContent=ui.homeEdit?'✓ 배치 끝':'✎ 홈 배치';
 }
 // 끌어서 놓은 칸(왼쪽/오른쪽)으로 옮기기
 function homeDrop(id,drop){

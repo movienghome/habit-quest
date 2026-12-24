@@ -94,11 +94,6 @@ document.addEventListener('pointerleave',()=>{if(PL83)PL83.hidden=true},true);
    시간표에서 시각을 옮겨 놓으면(dndEnd) 바로 안 바꾸고 창을 띄움: 이 날만(= t.tx83 {d:날짜,m:시각}, 그 날 블록만 옮겨 그림, 루틴 ⏰ 몇 시쯤은 그대로)
    · 앞으로 이 시간(= 머리 t.time 바꿈 = 루틴 편집의 ⏰와 같은 값) · 취소. tx83은 t.due가 다른 날이 되면 저절로 안 쓰임.
    루틴 블록의 길이 손잡이(.rz)는 뺌(길이 = 단계 합. 바꾸려면 루틴 편집). */
-function rtMin83(r){if(!r||!r.steps)return 0;const g={};let n=0;
-  r.steps.forEach(s=>{const m=+s.min||0;if(s.g71)g[s.g71]=Math.max(g[s.g71]||0,m);else n+=m});
-  return n+Object.values(g).reduce((a,b)=>a+b,0)}
-function view83(t,k){if(!t||!t.rid)return t;const r=(C.routines||[]).find(x=>x.id===t.rid),tot=rtMin83(r),x=t.tx83&&t.tx83.d===k&&t.due===k?t.tx83.m:null;
-  if(!tot&&!x)return t;if(t.dur===tot&&!x)return t;const c=Object.assign({},t);if(tot)c.dur=tot;if(x)c.time=x;return c}
 tasksOn=(function(prev){return function(k){return prev.apply(this,arguments).map(t=>view83(t,k))}})(tasksOn);
 function rtMove83(t,date,min){
   sheetCtx={rm83:{id:t.id,date,min}};const tm=hm(min),cur=(t.tx83&&t.tx83.d===t.due?t.tx83.m:t.time)||'',same=date===t.due;

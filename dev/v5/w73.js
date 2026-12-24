@@ -110,8 +110,6 @@ quitAsk62=(function(prev){return function(){const r=prev.apply(this,arguments);t
 /* ---- 5) '늦게 잠' 카드 (A′5) ----
    v7.2는 이름이 '늦게 잠/늦게 자…'인 카드만 고쳤는데, 기본 카드 이름은 '새벽 3시 넘어 잠'(id b2)이라 안 바뀌었을 수 있어요.
    이번엔 id b2 이거나 '…시 넘어 잠'·'새벽 … 잠'·'밤샘'인 나쁜 카드도 찾고, 이름을 '🌙 늦게 잠'으로(되돌리기 있음). 늦잠(늦게 일어남)은 안 건드려요. */
-function sleepCard73(){const bad=C.actions.filter(a=>a.type==='bad');
-  return bad.find(a=>/늦게\s*(잠|자)/.test(a.name||''))||bad.find(a=>a.id==='b2')||bad.find(a=>/시\s*넘어\s*(잠|자)|새벽.*(잠|자)|밤샘/.test(a.name||'')&&!/늦잠/.test(a.name||''))}
 function migSleep73(){if(C.mig73sleep||!ready72())return;C.mig73sleep=1;const a=sleepCard73();if(!a){save('config');return}
   const done72=a.morn72&&a.opts&&a.opts.length===5&&a.opts[0].id==='s0';
   if(done72&&/늦게\s*(잠|자)/.test(a.name||'')){save('config');return}

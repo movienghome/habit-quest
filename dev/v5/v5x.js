@@ -82,18 +82,6 @@ function aLevel67(xp){let lv=1,rem=Math.max(0,xp||0);while(rem>=aNeed67(lv)&&lv<
 function aCum67(lv){let s=0;for(let l=1;l<lv;l++)s+=aNeed67(l);return s}
 function aTitle67(id,lv){const T=K67().TITLES[id]||K67().GEN,i=K67().TIER.reduce((k,t,j)=>lv>=t?j:k,0);return T[i]||T[T.length-1]}
 function aGold67(lv){return lv*10}
-function aMile67(){
-  if(!ready||!C||!C.areas)return;if(typeof mode!=='undefined'&&mode==='db'&&typeof SRV59!=='undefined'&&!SRV59.c)return;
-  if(!T67)T67=Date.now();if(Date.now()-T67<6000)return; // 기록이 다 올라온 뒤에
-  if(aMile67.t&&Date.now()-aMile67.t<20000)return;aMile67.t=Date.now();
-  const T=areaTotal66();let first=!C.amile67;if(first)C.amile67={};let ch=first;
-  C.areas.forEach(a=>{const L=aLevel67(T[a.id]||0),got=+C.amile67[a.id]||0;
-    if(first||got===0&&!(a.id in C.amile67)){C.amile67[a.id]=L.lv;ch=true;return}  // 처음엔 지금 레벨을 기준점으로(보상 없이)
-    const hit=K67().AMS.filter(m=>m>got&&m<=L.lv);
-    if(L.lv>got){C.amile67[a.id]=L.lv;ch=true}
-    hit.forEach(m=>{const g=aGold67(m),e={kind:'amile67',type:'good',name:`🧭 ${a.name} Lv.${m} · ${aTitle67(a.id,m)}`,area:'',xp:0,gold:g,cond:0,lv67:m,ar67:a.id};
-      commit(()=>applyEntry(today(),e));later(()=>popup('영역 마일스톤','🧭',`<b>${esc(a.name)} Lv.${m}</b><br>칭호: <b>${esc(aTitle67(a.id,m))}</b><br><span style="color:var(--gold)">+💰${g}</span>`,'Lv.'+m))})});
-  if(ch)save('config')}
 function aJourney67(id){const a=C.areas.find(x=>x.id===id);if(!a)return;const T=areaTotal66(),xp=T[id]||0,L=aLevel67(xp);sheetCtx={aj67:id};
   const W=areaWeek66(weekStart(dateKey()));let pace=0;{let s=0,n=0;lastNDates(28).forEach(k=>{const d=DAYS[k];if(!d||!hasData(d))return;n++;(d.entries||[]).forEach(e=>{if(e.area===id&&e.type!=='bad'&&(e.xp||0)>0)s+=e.xp})});pace=n?s/n:0}
   const rows=K67().AMS.map(m=>{const need=Math.max(0,aCum67(m)-xp),done=L.lv>=m,days=!done&&pace>0?Math.ceil(need/pace):null;

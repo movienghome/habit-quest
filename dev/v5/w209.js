@@ -31,16 +31,6 @@ function sndNote209(ac,out,th,f,t,v){const P=SNDP209[th],F=f*P.m;
     const pk=Math.max(.0002,.16*a*v);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+P.a);g.gain.exponentialRampToValueAtTime(.0001,t+P.a+d);
     o.connect(g);g.connect(out);o.start(t);o.stop(t+P.a+d+.05)})}
 /* 사건 소리 내기. ev = 'warn' | 'work' | 'brk'. force=true면 '소리·진동 알람' 꺼짐이어도(들어보기) */
-function snd209(ev,force,acx){
-  try{const g=pget88();if(!force&&!g.snd)return 0;
-    const ac=acx||AC88||(AC88=new (window.AudioContext||window.webkitAudioContext)());if(!acx&&ac.state==='suspended')ac.resume();
-    const cf=sndCfg209(),vol=SNDV209[cf.vol],t0=ac.currentTime+.04;
-    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4000;lp.Q.value=.5;
-    const cp=ac.createDynamicsCompressor();cp.threshold.value=-18;cp.ratio.value=4;
-    const mg=ac.createGain();mg.gain.value=ev==='warn'?.7:1;lp.connect(cp);cp.connect(mg);mg.connect(acx?acx.destination:ac.destination);
-    const seq=SNDN209[ev]||SNDN209.work,reps=ev==='warn'?1:2,gap=ev==='warn'?0:2.7;
-    for(let k=0;k<reps;k++)seq.forEach(([f,t])=>sndNote209(ac,lp,cf.tone,f,t0+k*gap+t,vol));
-    return 1}catch(e){console.error(e);return 0}}
 function vib209(ev){try{navigator.vibrate&&navigator.vibrate(ev==='warn'?[120,90,120]:ev==='work'?[420,160,420]:[110,80,110,80,110,80,260])}catch(e){}}
 
 /* ② 설정 칸 */

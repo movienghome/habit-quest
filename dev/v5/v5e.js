@@ -106,8 +106,6 @@ function minimizeHunt(){$('hunt').hidden=true;document.body.style.overflow='';re
 function tickPill(){if(!RUN){$('huntPill').hidden=true;clearInterval(runIv);document.title=docTitle();return}const el=Math.floor(runElapsed());$('huntPill').hidden=false;$('huntPill').textContent=`⚔ ${RUN.kind==='routine'?(RUN.steps[RUN.si]||{}).name||RUN.name:RUN.name} ${mmss(el)}${RUN.pauseAt?' ⏸':''}`;document.title=`⚔ ${mmss(el)} · ${RUN.name}`}
 const docTitle=()=>location.pathname.includes('/beta/')?'습관 퀘스트 β':'습관 퀘스트';
 const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+pad(m):m)+':'+pad(s%60)};
-function speedOf(elapsed,targetMin,baseXP){const tgt=Math.max(1,targetMin)*60,r=elapsed/tgt;
-  if(r<=.5)return{tier:'번개 처치',bonus:Math.max(2,Math.round(baseXP*.6)),r};if(r<=.8)return{tier:'빠른 처치',bonus:Math.max(1,Math.round(baseXP*.35)),r};if(r<=1)return{tier:'제시간 처치',bonus:Math.max(1,Math.round(baseXP*.15)),r};return{tier:'처치',bonus:0,r}}
 function runBaseXP(){if(!RUN)return 0;if(RUN.kind==='task'){const t=TASKS[RUN.id];return t?taskBase(t).xp:10}if(RUN.kind==='act'){const a=C.actions.find(x=>x.id===RUN.id);return a?+a.xp||0:10}if(RUN.kind==='routine'){const r=(C.routines||[]).find(x=>x.id===RUN.id);return r?+r.xp||0:20}return 10}
 function drawHunt(full){
   if(!RUN){$('hunt').hidden=true;return}
