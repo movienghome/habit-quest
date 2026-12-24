@@ -3,7 +3,8 @@
 
 /* ---------- ① 할 일 '오늘': [⏳ 밀린] → 오늘 → ☑ 일퀘 → (경보 칸) → [🧽 관리][📥 날짜 없음][✓ 끝냄] ---------- */
 // w131 tcBuild131을 다시 선언(renderTasks 감쌈이 이름으로 부름). 밀린 칩은 맨 위 한 줄, 관리·끝냄은 맨 아래(끝냄이 마지막)
-function tcBuild131(keep){const L=$('tList');if(!L)return;const c=TC131();
+function tcBuild131(keep){const L=$('tList');if(!L)return;const c0=TC131();if(c0.done){delete c0.done;save('config')}  // v13.249: 옛 저장값 지움
+  const c=Object.assign({},c0,{done:window.DONE131?1:0});
   const grp=k=>{const h=L.querySelector(`:scope>.tgroup>.ghead[data-tgcollapse="${k}"]`);return h?h.parentElement:null};
   const rows=g=>g?g.querySelectorAll('.trow[data-task]').length:0;
   const g0=grp('d0'),g1=grp('d1'),g9=grp('d9'),care=L.querySelector(':scope>.care76:not(.hint):not(.bar)'),

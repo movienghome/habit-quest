@@ -55,7 +55,9 @@ renderTasks=(function(prev){return function(){
   try{x=prev.apply(this,arguments)}finally{K.forEach(k=>{if(keep[k]===undefined)delete cl[k];else cl[k]=keep[k]});window.FORCE131=0}
   try{tcBuild131(keep)}catch(e){console.error(e)}return x}})(renderTasks);
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tc131]');if(!b)return;e.preventDefault();e.stopPropagation();
-  const c=TC131(),k=b.dataset.tc131;if(c[k])delete c[k];else c[k]=1;save('config');renderTasks()},true);
+  const k=b.dataset.tc131;
+  if(k==='done'){window.DONE131=!window.DONE131;renderTasks();return}  // v13.249: ✓ 끝냄은 펼침을 저장하지 않음(앱을 열 때마다 접힘)
+  const c=TC131();if(c[k])delete c[k];else c[k]=1;save('config');renderTasks()},true);
 
 /* ---------- U5 (v13.14에서 뒤집음) 미루기·날짜 변경은 기본으로 ☠ 미룸에 셈 ----------
    postpone()는 v5c 원래대로(날짜가 지났거나 오늘인 걸 뒤로 옮기면 ☠+1) — 센 뒤 w72 saveTask 감쌈이 알림에
