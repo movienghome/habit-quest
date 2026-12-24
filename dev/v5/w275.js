@@ -12,15 +12,32 @@ function plan275(k,a){try{
   const ex=L.filter(t=>names.has(nm(t.title)));if(ex.length)return ex[0];
   const p3=nm(a.name).slice(0,3),pf=L.filter(t=>p3.length>=3&&nm(t.title).startsWith(p3));
   return pf.length===1?pf[0]:null}catch(e){console.error(e);return null}}
-doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments);
-  try{const td=gk76();if(k>=td)return out;const es=((DAYS[k]||{}).entries||[]).filter(e=>e&&e.late&&e.aid&&e.tm240&&!e.pk240);if(!es.length)return out;
+function syn275(k){const res=[];
+  try{const td=gk76();if(k>=td)return res;const es=((DAYS[k]||{}).entries||[]).filter(e=>e&&e.late&&e.aid&&e.tm240&&!e.pk240);if(!es.length)return res;
     const by={};es.forEach(e=>{(by[e.aid]=by[e.aid]||[]).push(e)});
     Object.keys(by).forEach(aid=>{const a=(C.actions||[]).find(x=>x&&x.id===aid);if(!a)return;
       const p=plan275(k,a);if(!p)return;
-      if(out.some(o=>o&&o.t&&nm(o.t.title)===nm(p.title)))return;   // 그날 같은 이름 ✓가 이미 있음
-      const cnt=by[aid].reduce((s,e)=>s+(+e.tm240.cnt||1),0),dur=Math.max(25,cnt*25),time=p.time||'10:00';
-      out.push({t:{id:'pm210:rc275:'+aid+':'+k,title:p.title,time,dur,list:p.list,status:2,doneAt:k,syn210:1},e:{t:time,ct105:time,cdur205:dur},once:true})})}catch(e){console.error(e)}
+      const cnt=by[aid].reduce((s,e)=>s+(+e.tm240.cnt||1),0);
+      const e0=by[aid][0];res.push({aid,p,e:e0,dur:+e0.cdur205||Math.max(25,cnt*25),time:(e0.ct105!==undefined&&e0.ct105!==null&&e0.ct105!=='')?e0.ct105:(p.time||'10:00')})})}catch(e){console.error(e)}
+  return res}
+doneBlk77=(function(prev){return function(k){const out=prev.apply(this,arguments);
+  try{syn275(k).forEach(o=>{const p=o.p;
+      if(out.some(x=>x&&x.t&&(x.t.id===p.id||nm(x.t.title)===nm(p.title))))return;   // 그날 같은 계획·같은 이름 ✓가 이미 있음
+      /* id는 계획 할 일 id — 끌기(done105)·시각 창·늘이기가 `entOf105`(아래)로 이 카드 기록의 ct105·cdur205를 고침 */
+      out.push({t:Object.assign({},p,{time:o.time,dur:o.dur,status:2,doneAt:k,syn275:1}),e:Object.assign({},o.e,{ct105:o.time,cdur205:o.dur}),once:true})})}catch(e){console.error(e)}
   return out}})(doneBlk77);
+if(typeof entOf105==='function')entOf105=(function(prev){return function(k,tid){const e=prev.apply(this,arguments);if(e)return e;
+  try{const o=syn275(k).find(x=>x.p.id===tid);if(o)return o.e}catch(x){console.error(x)}return null}})(entOf105);
+/* 월 칸 ✓ 칩(`month84`이 `doneTasks84(k,1)`로 그림 — 시간표 블록 길(doneBlk77)과 따로라 여기도 더함. 칩은 계획 할 일 id라 눌러도 그 할 일이 열림) */
+doneTasks84=(function(prev){return function(k,noSpan){const r=prev.apply(this,arguments);
+  try{if(!noSpan)return r;const L=syn275(k);if(!L.length)return r;
+    const have=new Set(r.list.map(x=>nm(x.t.title))),extra=[];
+    L.forEach(o=>{if(have.has(nm(o.p.title)))return;have.add(nm(o.p.title));extra.push({t:o.p,e:Object.assign({},o.e,{tid:o.p.id}),once:false})});
+    if(extra.length)return {list:r.list.concat(extra),raw:r.raw}}catch(e){console.error(e)}return r}})(doneTasks84);
+month84=(function(prev){return function(){const r=prev.apply(this,arguments);
+  try{const g=$('calMain')&&$('calMain').querySelector('.mgrid');if(g)g.querySelectorAll('.mc[data-calday]').forEach(mc=>{const L=syn275(mc.dataset.calday);   // 같은 계획의 열린 칩은 뺌(✓ 칩과 겹침 방지)
+      L.forEach(o=>mc.querySelectorAll('.cchip[data-ctask="'+o.p.id+'"]:not(.done)').forEach(x=>x.remove()))})}catch(e){console.error(e)}
+  return r}})(month84);
 /* ② 잠 창 날짜 */
 const rowHtml=(cur)=>{const td=gk76(),b=[];for(let i=0;i<7;i++){const k=addDays(td,-i);
   const l=i===0?'오늘':i===1?'어제':i===2?'그저께':`${fmtD(k)}(${wdOf(k)})`;
