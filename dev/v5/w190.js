@@ -273,7 +273,7 @@ addEventListener('click',e=>{const T=e.target;if(!T||!T.closest||!T.closest('.pk
   if(b.dataset.pkd){const sp=b.closest('[data-pkr]'),secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sp.dataset.pkr);if(s)s.items=s.items.filter(y=>y!==sp.dataset.pkv);pkSave(w,i,secs);return}
   if(b.dataset.pki!=null){const x=b.dataset.pki,sid=b.dataset.sec||PK.cat;
     if(PK.ed&&PK.cat){PK.tg=x;PK.rn=null;pkRepaint(w,i);return}
-    PK.tg=null;const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);
+    PK.tg=null;PK.q='';PK.focus=1;const secs=secsOf(mkey(w.dataset.pk190),val),s=secs.find(z=>z.id===sid);   // v13.238: 칩을 골라도(엔터 포함) 찾기 칸을 비우고 포커스 유지 → 바로 다음 메뉴
     if(s){const j=s.items.findIndex(y=>qb190(y)===x);if(j>=0)s.items.splice(j,1);else s.items.push(x)}
     else{const c=mc().find(z=>z.id===sid);if(c)secs.push({id:sid,n:c.n,items:[x]})}
     pkSave(w,i,secs);return}
@@ -304,7 +304,7 @@ function pkRepaintKeep(w,i){const t=document.createElement('div');t.innerHTML=pi
   if(!n||!pf||!npf||!w.querySelector('[data-pkq]'))return pkRepaint(w,i);pf.replaceWith(npf);return w}
 addEventListener('input',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.stopPropagation();PK.q=T.value;const {w,i}=pkTarget(T);if(!w)return;pkRepaintKeep(w,i)},true);
 addEventListener('compositionend',e=>{const T=e.target;if(!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;PK.q=T.value;const {w,i}=pkTarget(T);if(w)pkRepaintKeep(w,i)},true);
-addEventListener('keydown',e=>{const T=e.target;if(e.key!=='Enter'||e.isComposing||!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.preventDefault();e.stopPropagation();const w=T.closest('.pk190'),a=w&&(w.querySelector('.pif [data-pka]')||w.querySelector('.pif [data-pkn]')||w.querySelector('.pif [data-pki]'));if(a)a.click()},true);
+addEventListener('keydown',e=>{const T=e.target;if(e.key!=='Enter'||e.isComposing||!T||!T.matches||!T.matches('.pk190 [data-pkq]'))return;e.preventDefault();e.stopPropagation();const w=T.closest('.pk190'),a=w&&(w.querySelector('.pif [data-pka]')||w.querySelector('.pif [data-pkn]')||w.querySelector('.pif [data-pki]'));if(a&&a.dataset.pki!=null&&a.classList.contains('on')){PK.q='';PK.focus=1;const {i}=pkTarget(T);pkRepaint(w,i);return}if(a)a.click()},true);   // v13.238: 이미 고른 메뉴를 엔터 치면 빼지 않고 칸만 비움
 // 캘린더 끼니 창·빈 시간 식사 추가 창: w188 자주 먹는 메뉴 칩(.m188f)을 이 고르기로 바꿈
 function swap190(){try{['m80mi','m188in'].forEach(id=>{const i=document.getElementById(id);if(!i)return;const old=document.querySelector('#sheetC .m188f');
   if(document.querySelector(`#sheetC .pk190[data-pk190="${id}"]`)){if(old)old.remove();return}
