@@ -1,0 +1,10 @@
+/* v13.246 (w279): 카드 메뉴 정리 · 영역 중복 · ↻ 단추 숨김. 모든 스킨 같은 배치, 색은 변수만 */
+#m61{max-height:calc(100vh - 16px);overflow-y:auto}
+#m61 .m279d{margin:2px 0}
+#m61 .m279d>summary{list-style:none;cursor:pointer;padding:8px 14px;border-radius:8px;font-size:14px}
+#m61 .m279d>summary::-webkit-details-marker{display:none}
+#m61 .m279d>summary:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#m61 .m279d[open]>summary{font-weight:600}
+#pop [data-del="actions"]{display:none!important}
+:is(#actGroups,#braveActs) .act .pinb.rh57b{display:none!important}
+:is(#actGroups,#braveActs).t96 .act{grid-template-areas:"c n a a" "c s m m"!important}

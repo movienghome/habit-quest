@@ -17,7 +17,7 @@ with sync_playwright() as pw:
             def rc(txt):
                 pg.click(f'#homeLog>li:has-text("{txt}")',button='right',position={'x':40,'y':8});pg.wait_for_timeout(250)
                 return menu(pg)
-            m=rc(J(pg,"window.__an"));ok('고정' in m and '오늘 기록 취소' in m and '설명' in m and '편집 목록에서 보기' in m,tag+' 카드 기록 줄 → 카드 메뉴',m[:90])
+            m=rc(J(pg,"window.__an"));ok('고정' in m and '오늘 기록 취소' in m and '설명' in m,tag+' 카드 기록 줄 → 카드 메뉴',m[:90])
             ok('다른 날 보기' not in m and '편집 화면' not in m,tag+' 옛 메뉴 아님')
             pg.keyboard.press('Escape');pg.mouse.click(5,5);pg.wait_for_timeout(150)
             m=rc('카드할일');ok('기록하기' in m and '설명·통계' in m,tag+' 카드 이은 할 일 줄 → 카드 메뉴',m[:60])

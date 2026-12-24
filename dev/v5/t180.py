@@ -34,7 +34,7 @@ for W,H in((1400,900),(390,844)):
     pg.evaluate("()=>{location.hash='#log'}");pg.wait_for_timeout(800);closepops(pg)
     for ty in('good','bad'):
       pg.evaluate("(ty)=>{const m=document.getElementById('m61');m&&(m.innerHTML='');actMenu61(C.actions.find(a=>a.type===ty&&!a.doneAt),200,300)}",ty);pg.wait_for_timeout(350)
-      labs=pg.evaluate("()=>[...document.querySelectorAll('#m61 button')].map(b=>b.innerText.trim())")
+      labs=pg.evaluate("()=>[...document.querySelectorAll('#m61 button:not(.chipbtn)')].map(b=>b.innerText.trim())")
       ok(len(labs)>=6 and all(l and 'undefined' not in l for l in labs),f'[{W}] {ty} 카드 메뉴 단추 글자 정상',[l for l in labs if (not l) or 'undefined' in l] or None)
       pg.keyboard.press('Escape');pg.evaluate("()=>{const m=document.getElementById('m61');m&&m.remove()}")
     # 편집 화면의 탭을 하나씩
