@@ -1,0 +1,6 @@
+/* v13.251 (w282): 우클릭 메뉴 날짜 변경 옆 작은 메뉴 */
+#m61 .f282{position:fixed;z-index:9110;min-width:170px;display:flex;flex-direction:column;gap:1px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:6px}
+#m61 .f282>button{text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;cursor:pointer}
+#m61 .f282>button:hover:not(:disabled){background:var(--panel2)}
+#m61 .f282>button:disabled{opacity:.4;cursor:default}
+#m61 .f282>.more282{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:3px}

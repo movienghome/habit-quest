@@ -1,0 +1,45 @@
+# v13.251 카드 우클릭 메뉴: 더 보기 없앰·안 하기 첫 화면·쪼개기 바로·날짜 변경 옆 메뉴 — 폰·PC
+from h61 import *
+F=[]
+def ok(c,m,x=None):print(('PASS ' if c else 'FAIL ')+m+(' · '+str(x) if x is not None else ''));(None if c else F.append(m))
+J=lambda pg,x:pg.evaluate(x)
+for W,H in((390,844),(1400,900)):
+  with sync_playwright() as pw:
+    b,pg=run(pw,W,H);pg.wait_for_timeout(400);closepops(pg)
+    J(pg,"()=>{C.ui.fx=false;const t=addTaskFrom({title:'전기가오리 3개 읽기'});t.due=dateKey();saveTask(t);window.__id=t.id;render();taskMenu61(TASKS[t.id],120,120)}");pg.wait_for_timeout(500)
+    txt=J(pg,"()=>[...document.querySelectorAll('#m61>button')].filter(b=>!b.hidden).map(b=>b.textContent.replace(/\\s+/g,' ').trim())")
+    print(txt)
+    ok(not any('더 보기' in x for x in txt),f'[{W}] 더 보기 없음')
+    ok(any(x.startswith('🚫 안 하기') for x in txt),f'[{W}] 안 하기 첫 화면')
+    ok(not any(('일퀘' in x or '관리' in x or '루틴' in x) for x in txt),f'[{W}] 일퀘·관리·루틴 칩 없음')
+    ok(any(x.startswith('✂ 쪼개기') for x in txt),f'[{W}] 쪼개기 첫 화면')
+    ok(any(x.startswith('😶 막힐 때') for x in txt),f'[{W}] 막힐 때 남음')
+    if W>600:
+      pg.hover('#m61 button:has-text("날짜 변경")');pg.wait_for_timeout(400)
+      fl=J(pg,"()=>[...document.querySelectorAll('#m61 .f282 button')].map(b=>b.textContent.replace(/\\s+/g,' ').trim())")
+      print(fl)
+      ok(len(fl)>=4 and fl[0].startswith('내일') and fl[1].startswith('모레'),f'[{W}] 올리면 옆에 내일·모레…',fl)
+      ok(J(pg,"()=>{const f=document.querySelector('#m61 .f282').getBoundingClientRect(),m=document.getElementById('m61').getBoundingClientRect();return f.left>=m.right-8||f.right<=m.left+8}"),f'[{W}] 옆에 뜸')
+      pg.click('#m61 .f282 button:has-text("모레")');pg.wait_for_timeout(500)
+      d=J(pg,"()=>[TASKS[window.__id].due,addDays(midKey68(),2)]");ok(d[0]==d[1],f'[{W}] 모레 누르면 날짜 바뀜',d)
+      ok(J(pg,"()=>document.getElementById('m61').hidden"),f'[{W}] 메뉴 닫힘')
+      J(pg,"()=>taskMenu61(TASKS[window.__id],120,120)");pg.wait_for_timeout(300)
+      pg.hover('#m61 button:has-text("날짜 변경")');pg.wait_for_timeout(300);pg.mouse.move(600,700);pg.wait_for_timeout(500)
+      ok(J(pg,"()=>!document.querySelector('#m61 .f282')"),f'[{W}] 벗어나면 옆 메뉴 닫힘')
+    else:
+      pg.click('#m61 button:has-text("날짜 변경")');pg.wait_for_timeout(400)
+      ok(J(pg,"()=>/내일/.test(document.getElementById('m61').textContent)"),f'[{W}] 폰: 누르면 선택 메뉴')
+      J(pg,"()=>closeMenu61();taskMenu61(TASKS[window.__id],120,120)");pg.wait_for_timeout(300)
+    J(pg,"()=>{closeMenu61();taskMenu61(TASKS[window.__id],120,120)}");pg.wait_for_timeout(300)
+    pg.click('#m61 button:has-text("쪼개기")');pg.wait_for_timeout(500)
+    ok(J(pg,"()=>!!document.getElementById('s199')"),f'[{W}] 쪼개기 누르면 입력 화면')
+    pg.fill('#s199','자료 모으기 (10분)\n장면 목록 (15분)');pg.click('[data-av199="mk"]');pg.wait_for_timeout(600)
+    ok(J(pg,"()=>Object.values(TASKS).filter(k=>k.parent===window.__id).length")==2,f'[{W}] 조각 2개 만들어짐')
+    J(pg,"()=>{const t=addTaskFrom({title:'안 할 일'});t.due=dateKey();saveTask(t);window.__x=t.id;taskMenu61(TASKS[t.id],120,120)}");pg.wait_for_timeout(300)
+    pg.click('#m61 button:has-text("안 하기")');pg.wait_for_timeout(400)
+    ok(J(pg,"()=>TASKS[window.__x].status")!=0,f'[{W}] 안 하기 동작')
+    pg.screenshot(path=f'/tmp/t376-{W}.png')
+    b.close()
+bad=[e for e in errs if 'PAGEERR' in e or 'w282' in e]
+ok(not bad,'페이지 오류 없음',bad[:3])
+print('FAILS',len(F),F)

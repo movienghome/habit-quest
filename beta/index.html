@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.250</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.251</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-25-v13250a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-26-v13251a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -4649,6 +4649,13 @@ body.cal62 #calPane .calbar2 .deck127b{min-height:0;height:30px;align-self:cente
 .ic281pk>summary::-webkit-details-marker{display:none}
 .ic281pk[open]>.g281{margin:8px 0}
 .cur281{display:inline-flex}
+
+/* v13.251 (w282): 우클릭 메뉴 날짜 변경 옆 작은 메뉴 */
+#m61 .f282{position:fixed;z-index:9110;min-width:170px;display:flex;flex-direction:column;gap:1px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:6px}
+#m61 .f282>button{text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;cursor:pointer}
+#m61 .f282>button:hover:not(:disabled){background:var(--panel2)}
+#m61 .f282>button:disabled{opacity:.4;cursor:default}
+#m61 .f282>.more282{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:3px}
 </style>
 
 <header class="hud" id="hud">
@@ -31360,6 +31367,65 @@ function setIc(v){const id=(typeof sheetCtx==='object'&&sheetCtx||{}).aedit;cons
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ic281]');if(!b)return;e.preventDefault();e.stopPropagation();setIc(b.dataset.ic281)},true);
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-ic281em]'))return;e.stopPropagation();
   const v=t.value.trim();setIc(v);if(v)document.querySelectorAll('[data-ic281]').forEach(b=>b.setAttribute('aria-pressed','false'))},true);
+})();
+
+/* v13.251 (w282): 할 일·블록 우클릭 메뉴 정리 2차(사용자 12/26) — ① `📅 날짜 변경…`에 마우스를 올리면 옆에 내일·모레·주말·다음 주·+1주 작은 메뉴가 바로 뜸(PC; 폰은 누르면 같은 선택 메뉴가 열려 그대로)
+   ② `⋯ 더 보기`를 없앰 — 안에 있던 `☑ 일퀘`·`🧽 관리`·`⏱ 루틴` 칩은 메뉴에서 뺌(상세·카드에 그대로 있음), `🚫 안 하기`만 첫 화면으로 ③ `✂ 쪼개기`를 첫 화면(복사 밑)에 — 누르면 😶 피하고 있어요의 쪼개기 입력 화면이 바로 열림.
+   표시만 바꿈 — 항목의 f는 원래 것 재사용(w130 미루기·w199 쪼개기). w198 `tidy198`·w208 `tidy208`이 그린 뒤에 손봄. */
+(function(){
+let TK282=null,CAP=null,FT=null;
+taskMenu61=(function(prev){return function(t){TK282=t;try{return prev.apply(this,arguments)}finally{TK282=null}}})(taskMenu61);
+closeMenu61=(function(prev){return function(){if(CAP)return;return prev.apply(this,arguments)}})(closeMenu61);
+const T=b=>b.textContent.replace(/\s+/g,' ').trim();
+function rmFly(){const f=document.querySelector('#m61 .f282');if(f)f.remove();clearTimeout(FT)}
+function openFly(btn,idx){
+  const m=document.getElementById('m61');if(!m||!M61||!M61.items[idx]||m.querySelector('.f282'))return;
+  const it=M61.items[idx];let got=null;
+  CAP={};try{it.f()}catch(e){console.error(e)}finally{got=CAP.items;CAP=null}
+  if(!Array.isArray(got))return;
+  const q=got.filter(z=>z&&typeof z==='object'&&!('html' in z)&&z.l);if(!q.length)return;
+  const f=document.createElement('div');f.className='f282';f.setAttribute('role','menu');
+  q.forEach(z=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.innerHTML=z.l;if(z.dis)b.disabled=true;
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();z.f()});f.appendChild(b)});
+  const more=document.createElement('button');more.type='button';more.setAttribute('role','menuitem');more.className='more282';more.textContent='📆 날짜 고르기…';
+  more.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeMenu61();try{it.f()}catch(x){console.error(x)}});f.appendChild(more);
+  f.addEventListener('pointerenter',()=>clearTimeout(FT));f.addEventListener('pointerleave',()=>{FT=setTimeout(rmFly,220)});
+  m.appendChild(f);
+  const mr=m.getBoundingClientRect(),br=btn.getBoundingClientRect(),fr=f.getBoundingClientRect();
+  let left=mr.right-4;if(left+fr.width>innerWidth-8)left=Math.max(8,mr.left-fr.width+4);
+  f.style.left=left+'px';f.style.top=Math.max(8,Math.min(br.top-6,innerHeight-fr.height-8))+'px'}
+function tidy282(m,t){
+  const sub=m.querySelector('[data-sub198="more"]');
+  const btns=()=>[...m.querySelectorAll(':scope > button[role="menuitem"]')];
+  if(sub){
+    const grp=[...m.querySelectorAll('[data-g198="more"],[data-g198="more2"]')];
+    const row=m.querySelector(':scope > .ch208');if(row)row.remove();
+    const chipRe=/^(☑ 일퀘|🧽 관리로|⏱ )/;
+    const keep=grp.filter(b=>b.tagName==='BUTTON'&&!chipRe.test(T(b)));
+    grp.filter(b=>!keep.includes(b)).forEach(b=>b.remove());
+    keep.forEach(b=>{b.hidden=false;b.classList.remove('in198');delete b.dataset.g198;sub.before(b)});
+    sub.remove()}
+  // ✂ 쪼개기 — 복사 밑(없으면 막힐 때 위)
+  if(t&&t.status===0&&typeof avoid65==='function'&&!m.querySelector('.sp282')){
+    const idx=M61.items.push({l:'✂ 쪼개기',f:()=>{avoid65(t.id);if(ui.av65){ui.av65.view='split';avRedraw65()}}})-1;
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.dataset.m61=idx;b.className='sp282';b.textContent='✂ 쪼개기';
+    const stuck=m.querySelector('[data-sub198="stuck"]'),cp=btns().find(x=>/^📄 복사/.test(T(x)));
+    if(stuck)stuck.before(b);else if(cp)cp.after(b);else{const d=m.querySelector(':scope > hr:last-of-type');if(d)d.before(b);else m.appendChild(b)}}
+  // 날짜 변경 — 마우스를 올리면 옆 메뉴
+  const dt=btns().find(b=>!b.dataset.g198&&/^📅/.test(T(b))&&/날짜 변경/.test(T(b)));
+  if(dt){const idx=+dt.dataset.m61;
+    dt.addEventListener('pointerenter',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;clearTimeout(FT);openFly(dt,idx)});
+    dt.addEventListener('pointerleave',()=>{FT=setTimeout(rmFly,220)});
+    btns().forEach(b=>{if(b!==dt)b.addEventListener('pointerenter',()=>{FT=setTimeout(rmFly,120)})})}
+  // 겹친 구분선 정리
+  let prevHr=true;[...m.querySelectorAll(':scope > *')].forEach(n=>{if(n.tagName==='HR'){if(prevHr)n.remove();else prevHr=true}else if(!n.hidden)prevHr=false});
+  const last=[...m.querySelectorAll(':scope > *')].filter(n=>!n.hidden).pop();if(last&&last.tagName==='HR')last.remove()}
+menu61=(function(prev){return function(x,y,title,items){
+  if(CAP){CAP.items=items;return}
+  const r=prev.apply(this,arguments);
+  try{const m=document.getElementById('m61');if(TK282&&m&&m.querySelector('[data-sub198]')){tidy282(m,TK282);
+    const rc=m.getBoundingClientRect();m.style.top=Math.max(8,Math.min(parseFloat(m.style.top)||rc.top,innerHeight-rc.height-8))+'px'}}catch(e){console.error(e)}
+  return r}})(menu61);
 })();
 
 route();boot();
