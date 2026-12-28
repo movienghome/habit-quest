@@ -3,6 +3,7 @@
       `habAuto`(v5n)·w244 `cand244`는 '오늘' 기록·차례가 오늘 이하일 때만 처리. 그러면 통계 달력(카드 기록 기준)엔 12/25 ✓ 인데 할 일은 옛 차례(12/22 등)에 남아 '오늘 차례'로 뜸.
       고침: 위 두 길이 못 잡은 카드 기록(지난 날·차례 전)도 같은 길(e.tid·prevDue — 기록을 지우면 되돌아감)로 '한 날'부터 다시 셈(`cardCare283`). 후보가 하나(또는 이름이 카드와 같은 하나)일 때만.
    ② 이미 어긋난 것 바로잡기(`heal283`, render 앞): 열린 관리·완료 후 N일 'n일마다' 할 일에 이 할 일의 끝낸 기록(e.tid)이 t.last보다 나중인데 차례가 그 날 + n일보다 앞이면(다른 기기가 옛 값으로 덮은 뒤 등) 차례를 한 날 + n일로. 끝낸 뒤에 사용자가 직접 날짜를 바꿨으면(`t.dset72`) 안 건드림. 한 세션에 같은 할 일 2번까지.
+   ④ 🙆 관리 ⋯ 메뉴 `아직 안 해도 됨`(`okYet283`, w130 메뉴 줄·w233 순서) — 사용자 12/28 안 A.
    ③ 묶음(머리 + 묶인 할 일 `t.parent`) 날짜를 바꾸면 묶인 할 일도 같은 일수만큼 같이 이동 — 미루기(`postpone`)·관리 '다른 날짜로'(`move130` — w130 안에서 `window.UI283` 깃발)·할 일 상세 날짜(`tsCommit`)·캘린더 끌어 놓기(`dndEnd`, 한 개 끌 때)·목록 여러 개 고르기 오늘/내일(`bulk`). 끝낸 일·루틴 단계·날짜 없는 하위는 그대로. 끝내서 다음 차례로 넘어가는 건 해당 없음(사용자가 날짜를 고른 길만). */
 (function(){
 const kids283=t=>(typeof kidsOf==='function'?kidsOf(t.id):[]).filter(k=>k&&k.status===0&&!k.rid&&!(typeof isStep62==='function'&&isStep62(k)));
@@ -56,6 +57,25 @@ function heal283(){
     HC283[t.id]=(HC283[t.id]||0)+1;t.last=D;t.due=nd;delete t.skull;saveTask(t)})}
 render=(function(prev){return function(){try{heal283()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 window.heal283=heal283;
+
+
+/* ---- 🙆 관리 '아직 안 해도 됨'(사용자 12/28, 안 A) — 이번 차례를 주기의 절반만큼 미루고 날짜를 `t.ok283`(최근 5번)에 쌓음. 최근 5번 중 3번이면 'n일마다'는 주기 늘리기를 제안(받아야만 바뀜) ---- */
+function half283(t){const r=t.rep,i=Math.max(1,+r.i||1);
+  if(r.f==='d')return Math.max(1,Math.ceil(i/2));
+  if(r.f==='w')return Math.max(1,Math.ceil(7*i/((r.wd&&r.wd.length)||1)/2));
+  if(r.f==='m')return Math.max(1,Math.ceil(30*i/((r.md&&r.md.length)||1)/2));return 1}
+window.okLabel283=t=>t&&t.rep&&t.rep.f&&t.rep.f!=='x'?`+${half283(t)}일${(t.ok283||[]).length?' · '+(t.ok283||[]).length+'번째':''}`:'';
+window.okYet283=function(t){
+  if(!t||!t.rep||!t.rep.f||t.rep.f==='x'||!t.due)return;
+  const td=midKey68(),snap=clone(t),n=half283(t),base=t.due>td?t.due:td,nd=addDays(base,n);
+  delete t.cs126;t.due=nd;delete t.skull;t.dset72=Date.now();t.ok283=[...(t.ok283||[]),td].slice(-5);
+  const back=()=>{Object.keys(t).forEach(x=>delete t[x]);Object.assign(t,clone(snap));saveTask(t);render()};
+  const offer=t.rep.f==='d'&&t.ok283.length>=3;
+  if(offer)t.ok283=[];
+  saveTask(t);render();
+  if(offer){const i=Math.max(1,+t.rep.i||1),ni=Math.ceil(i*1.5);
+    toastAct(`🙆 '${t.title}' 아직 안 해도 됨이 최근 5번 중 3번이에요 · 주기를 ${i}일 → ${ni}일로 늘릴까요?`,`${ni}일로 늘리기`,()=>{t.rep={...t.rep,i:ni};saveTask(t);render();toast(`'${t.title}' 이제 ${repLabel(t.rep)}`)},9000)}
+  else toastAct(`🙆 '${t.title}' 아직 안 해도 됨 · 다음 ${dueLabel(nd)} (${(t.ok283||[]).length}번째)`,'되돌리기',back,7000)};
 
 /* ---- 내일로 미루기 단축키(Ctrl+Shift+R·Alt+R)가 관리 창 줄 위에서도 (줄 `data-d128r`) ---- */
 document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('[data-d128r]');if(r&&!e.target.closest('[data-task],[data-ctask]'))hoverTask=r.dataset.d128r});

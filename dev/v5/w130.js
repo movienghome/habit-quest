@@ -37,6 +37,7 @@ function careMenu130(t,x,y){const on=plOn126(t),bk=sheetCtx&&sheetCtx.c76,nd=ski
     {l:'✕ 놓은 자리 빼기 <small class="muted">원래 차례로</small>',dis:!on,f:()=>{const s=snap126(t);unplace126(t);render();toastAct(`🧽 ${t.title} · 원래 차례로 돌렸어요`,'되돌리기',()=>{restore126(t,s);render()})}},
     '-',
     {l:`⏭ 이번 차례 건너뛰기 <small class="muted">${nd?'다음 '+esc(fmtD(nd)):''}</small>`,dis:!nd,f:()=>skip130(t)},
+    {l:`🙆 아직 안 해도 됨 <small class="muted">${window.okLabel283?esc(window.okLabel283(t)):''}</small>`,dis:!t.due||!t.rep||!t.rep.f||t.rep.f==='x',f:()=>window.okYet283&&window.okYet283(t)},
     {l:'📆 다른 날짜로 지정하기… <small class="muted">이 차례만</small>',keep:1,f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();dayMenu130(r.left,r.top,{title:`📆 '${esc(t.title.slice(0,16))}' 이번 차례`,base:t.due,cur:t.due,min0:1,onPick:k=>move130(t,k)})}},
     '-',
     {l:'✎ 열기 (반복·점수 고치기)',f:()=>openTaskSheet(t.id)},

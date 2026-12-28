@@ -8,14 +8,14 @@ const L=it=>it&&typeof it==='object'?String(it.l||''):'';
 function reorder233(t,items){
   items=items.slice();
   const take=re=>{const i=items.findIndex(z=>re.test(L(z)));return i<0?null:items.splice(i,1)[0]};
-  const open=take(/^✎ 열기/),place=take(/^📅 (시간표에 놓기|놓은 자리 바꾸기)/),un=take(/^✕ 놓은 자리 빼기/),rep=take(/^↻ 주기/),stat=take(/^📊 언제 했나/),skip=take(/^⏭ 이번 차례/);
+  const open=take(/^✎ 열기/),place=take(/^📅 (시간표에 놓기|놓은 자리 바꾸기)/),un=take(/^✕ 놓은 자리 빼기/),rep=take(/^↻ 주기/),stat=take(/^📊 언제 했나/),skip=take(/^⏭ 이번 차례/);const okk=take(/^🙆 아직 안 해도 됨/);
   let past=take(/지난 날 했어요/);const move=take(/^📆 (다른 날짜로 지정하기|이번 차례 날짜)/),out=take(/관리에서 빼기/);
   if(!past&&t&&t.status===0&&window.pastMenu159&&window.didDay133)past={k159:1,keep:1,l:'📅 지난 날 했어요… <small class="muted">어제·그저께·날짜</small>',
     f:()=>{const r=($('m61')||document.body).getBoundingClientRect();closeMenu61();pastMenu159(r.left,r.top,{title:`📅 '${esc(t.title.slice(0,16))}' 언제 했어요?`,onPick:k=>didDay133(t.id,k)})}};
   if(past)past=Object.assign({},past,{l:L(past).replace(/^📅/,'⏪')});     // 📅는 '시간표에 놓기'와 겹쳐서
   const mv=move&&Object.assign({},move,{l:'📆 이번 차례 날짜 변경… <small class="muted">이 차례만</small>'});   // 할 일 ⋯ 메뉴 '이번 차례 날짜 변경'과 같은 이름
   const extra=items.filter(z=>z&&z!=='-');
-  const G=[[open,place,un&&!un.dis?un:null],[rep,stat],[skip,past,mv].concat(extra),[out]].map(g=>g.filter(Boolean)).filter(g=>g.length);
+  const G=[[open,place,un&&!un.dis?un:null],[rep,stat],[skip,okk,past,mv].concat(extra),[out]].map(g=>g.filter(Boolean)).filter(g=>g.length);
   const r=[];G.forEach((g,i)=>{if(i)r.push('-');r.push(...g)});return r}
 careMenu76=(function(prev){return function(t){const old=CT;CT=(t&&t.status===0)?t:null;try{return prev.apply(this,arguments)}finally{CT=old}}})(careMenu76);
 window.careMenu76=careMenu76;
