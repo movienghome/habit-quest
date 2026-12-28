@@ -28,7 +28,7 @@ function skip130(t){if(!t||!t.rep||!t.rep.f)return;const td=td130(),s=clone(t),o
   delete t.cs126;delete t.skull;t.due=nd;saveTask(t);try{syncDailies(C);save('config')}catch(e){}render();
   toastAct(`⏭ '${t.title}' 이번 차례${old?'('+fmtD(old)+')':''} 건너뜀 · 다음 ${dueLabel(nd)}`,'되돌리기',()=>back130(t,s))}
 function move130(t,k){if(!t||!k)return;const s=clone(t),old=t.due;if(old===k){toast('같은 날이에요');return}
-  delete t.cs126;t.due=k;t.dset72=Date.now();if(t.rep&&t.rep.f==='x')t.keep105=k;saveTask(t);render();
+  delete t.cs126;t.due=k;t.dset72=Date.now();if(t.rep&&t.rep.f==='x')t.keep105=k;window.UI283=(window.UI283||0)+1;try{saveTask(t)}finally{window.UI283--}render();
   toastAct(`📆 '${t.title}' 이번 차례 → ${dueLabel(k)} (주기는 그대로)`,'되돌리기',()=>back130(t,s))}
 window.skip130=skip130;window.move130=move130;
 function careMenu130(t,x,y){const on=plOn126(t),bk=sheetCtx&&sheetCtx.c76,nd=skipNext130(t);
