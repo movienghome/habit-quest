@@ -28,6 +28,9 @@ with sync_playwright() as pw:
       a=mkA('환수시험5');id=mk(a,td,addDays(td,-3));TASKS[id].mv283=td;saveTask(TASKS[id]);
       dayOf(addDays(td,-3)).entries.unshift({id:'z'+uid(),kind:'task',type:'good',name:'환수시험5T',tid:id,xp:0,gold:0,cond:0});
       render();o.keep=[TASKS[id].due,td];
+      // ②c 카드로만 적은 기록(e.aid, tid 없음)도 바로잡음
+      a=mkA('환수시험6');id=mk(a,td,addDays(td,-3));dayOf(addDays(td,-3)).entries.unshift({id:'w'+uid(),kind:'act',type:'good',name:'환수시험6',aid:a.id,xp:0,gold:0,cond:0});
+      render();o.heal3=[TASKS[id].due,addDays(td,4)];
       // ③ 묶음
       const h=newTask({title:'묶음머리'});h.due=td;saveTask(h);
       const k1=newTask({title:'하위1'});k1.parent=h.id;k1.due=addDays(td,1);saveTask(k1);
@@ -46,6 +49,7 @@ with sync_playwright() as pw:
     ok(r['heal'][0]==r['heal'][1] and r['heal'][2],'어긋난 차례(끝낸 기록이 나중) 바로잡기',r['heal'])
     ok(r['heal2'][0]==r['heal2'][1],'last가 이미 그 날이어도·습관 표시가 있어도 차례 바로잡음',r['heal2'])
     ok(r['keep'][0]==r['keep'][1],'직접 고른 날짜(mv283)는 존중',r['keep'])
+    ok(r['heal3'][0]==r['heal3'][1],'카드로만 적은 기록(tid 없음)도 차례 바로잡음',r['heal3'])
     bd=r['bundle'];ok(bd[0]==bd[4] and bd[1]==bd[5] and bd[2] is None and bd[3]==bd[0].__class__ and True or (bd[0]==bd[4] and bd[1]==bd[5] and bd[2] is None),'묶음 미루기 → 하위도 같은 일수, 날짜 없음·끝낸 건 그대로',bd)
     ok(r['complete'][0]==r['complete'][1],'반복 머리를 끝내도 하위는 안 옮김',r['complete'])
     # UI 경로: 할 일 상세에서 날짜 바꾸기 / 캘린더 끌기는 saveTask 경로 공통 — 함수 경로로 확인

@@ -51,7 +51,8 @@ function heal283(){
   Object.values(TASKS).forEach(t=>{
     if(!t||t.status!==0||!t.rep||t.rep.f!=='d'||!(t.rep.after||t.care76)||!t.due||t.due>td||t.rid||t.cb76||(HC283[t.id]||0)>=2)return;
     if(typeof isFold132==='function'&&isFold132(t))return;
-    let D=null;for(let i=0;i<=60;i++){const k=addDays(td,-i),d=DAYS[k];if(d&&(d.entries||[]).some(e=>e&&e.tid===t.id)){D=k;break}}
+    const ac=t.aid&&(C.actions||[]).find(x=>x.id===t.aid),own=!!(ac&&cand283(ac)===t);   // 카드(기록하기)로만 적은 기록도 — 그 카드의 후보가 이 할 일 하나일 때
+    let D=null;for(let i=0;i<=60;i++){const k=addDays(td,-i),d=DAYS[k];if(d&&(d.entries||[]).some(e=>e&&(e.tid===t.id||(own&&!e.tid&&e.kind==='act'&&e.type==='good'&&e.aid===t.aid)))){D=k;break}}
     if(!D||(t.mv283&&t.mv283>=D))return;   // 끝낸 뒤 사용자가 날짜를 직접 고른 것(mv283)만 존중 — dset72는 habRoll 같은 자동 저장에도 찍혀 못 씀
     const nd=addDays(D,Math.max(1,+t.rep.i||1));if(nd<=t.due)return;
     HC283[t.id]=(HC283[t.id]||0)+1;if(!t.last||t.last<D)t.last=D;t.due=nd;delete t.skull;saveTask(t)})}
