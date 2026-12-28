@@ -21,6 +21,13 @@ with sync_playwright() as pw:
       a=mkA('환수시험3');id=mk(a,addDays(td,-6),addDays(td,-13));
       const dd=dayOf(addDays(td,-3));dd.entries=dd.entries||[];dd.entries.unshift({id:'x'+uid(),kind:'task',type:'good',name:'환수시험3T',tid:id,xp:0,gold:0,cond:0});
       TASKS[id].dset72=1;render();o.heal=[TASKS[id].due,addDays(td,4),TASKS[id].last];
+      // ②b last가 이미 그 날 + 습관 표시 + dset72 최근 → 그래도 바로잡음 / 직접 고른 날짜(mv283)는 존중
+      a=mkA('환수시험4');id=mk(a,addDays(td,0),addDays(td,-3));TASKS[id].hab=1;saveTask(TASKS[id]);
+      const d4=dayOf(addDays(td,-3));d4.entries.unshift({id:'y'+uid(),kind:'task',type:'good',name:'환수시험4T',tid:id,xp:0,gold:0,cond:0});
+      render();o.heal2=[TASKS[id].due,addDays(td,4)];
+      a=mkA('환수시험5');id=mk(a,td,addDays(td,-3));TASKS[id].mv283=td;saveTask(TASKS[id]);
+      dayOf(addDays(td,-3)).entries.unshift({id:'z'+uid(),kind:'task',type:'good',name:'환수시험5T',tid:id,xp:0,gold:0,cond:0});
+      render();o.keep=[TASKS[id].due,td];
       // ③ 묶음
       const h=newTask({title:'묶음머리'});h.due=td;saveTask(h);
       const k1=newTask({title:'하위1'});k1.parent=h.id;k1.due=addDays(td,1);saveTask(k1);
@@ -37,6 +44,8 @@ with sync_playwright() as pw:
     ok(r['undo'][0]==r['undo'][1],'그 기록을 지우면 차례 되돌아감',r['undo'])
     ok(r['earlyCard'][0]==r['earlyCard'][1],'차례 전 오늘 카드 기록 → 오늘+7일',r['earlyCard'])
     ok(r['heal'][0]==r['heal'][1] and r['heal'][2],'어긋난 차례(끝낸 기록이 나중) 바로잡기',r['heal'])
+    ok(r['heal2'][0]==r['heal2'][1],'last가 이미 그 날이어도·습관 표시가 있어도 차례 바로잡음',r['heal2'])
+    ok(r['keep'][0]==r['keep'][1],'직접 고른 날짜(mv283)는 존중',r['keep'])
     bd=r['bundle'];ok(bd[0]==bd[4] and bd[1]==bd[5] and bd[2] is None and bd[3]==bd[0].__class__ and True or (bd[0]==bd[4] and bd[1]==bd[5] and bd[2] is None),'묶음 미루기 → 하위도 같은 일수, 날짜 없음·끝낸 건 그대로',bd)
     ok(r['complete'][0]==r['complete'][1],'반복 머리를 끝내도 하위는 안 옮김',r['complete'])
     # UI 경로: 할 일 상세에서 날짜 바꾸기 / 캘린더 끌기는 saveTask 경로 공통 — 함수 경로로 확인

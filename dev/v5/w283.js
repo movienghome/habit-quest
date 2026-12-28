@@ -2,7 +2,7 @@
    ① 원인(찾은 것): 카드(기록하기)로 적은 기록이 '지난 날'이거나 '아직 차례 전'이면 같은 카드의 관리·완료 후 N일 반복 할 일의 차례(due)가 안 넘어갔음 —
       `habAuto`(v5n)·w244 `cand244`는 '오늘' 기록·차례가 오늘 이하일 때만 처리. 그러면 통계 달력(카드 기록 기준)엔 12/25 ✓ 인데 할 일은 옛 차례(12/22 등)에 남아 '오늘 차례'로 뜸.
       고침: 위 두 길이 못 잡은 카드 기록(지난 날·차례 전)도 같은 길(e.tid·prevDue — 기록을 지우면 되돌아감)로 '한 날'부터 다시 셈(`cardCare283`). 후보가 하나(또는 이름이 카드와 같은 하나)일 때만.
-   ② 이미 어긋난 것 바로잡기(`heal283`, render 앞): 열린 관리·완료 후 N일 'n일마다' 할 일에 이 할 일의 끝낸 기록(e.tid)이 t.last보다 나중인데 차례가 그 날 + n일보다 앞이면(다른 기기가 옛 값으로 덮은 뒤 등) 차례를 한 날 + n일로. 끝낸 뒤에 사용자가 직접 날짜를 바꿨으면(`t.dset72`) 안 건드림. 한 세션에 같은 할 일 2번까지.
+   ② 이미 어긋난 것 바로잡기(`heal283`, render 앞): 열린 관리·완료 후 N일 'n일마다' 할 일에 이 할 일의 끝낸 기록(e.tid)이 t.last보다 나중인데 차례가 그 날 + n일보다 앞이면(다른 기기가 옛 값으로 덮은 뒤 등) 차례를 한 날 + n일로. 끝낸 뒤에 사용자가 직접 날짜를 바꿨으면(`t.dset72`) 안 건드림. 한 세션에 같은 할 일 2번까지. (v13.253 뒤 고침: `t.last`가 이미 그 날이어도·습관 표시(habRoll이 차례를 오늘로 당김)가 있어도 바로잡음, 사용자 직접 날짜 선택은 `t.mv283` 표시로만 존중)
    ④ 🙆 관리 ⋯ 메뉴 `아직 안 해도 됨`(`okYet283`, w130 메뉴 줄·w233 순서) — 사용자 12/28 안 A.
    ③ 묶음(머리 + 묶인 할 일 `t.parent`) 날짜를 바꾸면 묶인 할 일도 같은 일수만큼 같이 이동 — 미루기(`postpone`)·관리 '다른 날짜로'(`move130` — w130 안에서 `window.UI283` 깃발)·할 일 상세 날짜(`tsCommit`)·캘린더 끌어 놓기(`dndEnd`, 한 개 끌 때)·목록 여러 개 고르기 오늘/내일(`bulk`). 끝낸 일·루틴 단계·날짜 없는 하위는 그대로. 끝내서 다음 차례로 넘어가는 건 해당 없음(사용자가 날짜를 고른 길만). */
 (function(){
@@ -10,6 +10,7 @@ const kids283=t=>(typeof kidsOf==='function'?kidsOf(t.id):[]).filter(k=>k&&k.sta
 /* ---- ③ 묶음 통째 이동 ---- */
 let BUSY283=false;window.UI283=0;
 saveTask=(function(prev){return function(t){
+  try{if(window.UI283>0&&t&&t.id&&typeof SN72!=='undefined'){const p0=SN72.get(t.id);if(p0&&t.due!==p0.due&&t.status===0)t.mv283=midKey68()}}catch(e){}
   try{if(window.UI283>0&&!BUSY283&&t&&t.id&&t.status===0&&!t.rid&&typeof SN72!=='undefined'){const p=SN72.get(t.id);
     if(p&&p.due&&t.due&&t.due!==p.due){const ks=kids283(t).filter(k=>k.due);
       if(ks.length&&!(ui&&ui.msel&&ui.msel.size>1&&[...ui.msel].some(id=>(TASKS[id]||{}).parent===t.id))){
@@ -50,11 +51,10 @@ function heal283(){
   Object.values(TASKS).forEach(t=>{
     if(!t||t.status!==0||!t.rep||t.rep.f!=='d'||!(t.rep.after||t.care76)||!t.due||t.due>td||t.rid||t.cb76||(HC283[t.id]||0)>=2)return;
     if(typeof isFold132==='function'&&isFold132(t))return;
-    let D=null;for(let i=0;i<=60;i++){const k=addDays(td,-i),d=DAYS[k];if(d&&(d.entries||[]).some(e=>e&&e.tid===t.id&&e.kind==='task')){D=k;break}}
-    if(!D||(t.last&&t.last>=D))return;
-    if(+t.dset72>new Date(D+'T23:59:59').getTime())return;
+    let D=null;for(let i=0;i<=60;i++){const k=addDays(td,-i),d=DAYS[k];if(d&&(d.entries||[]).some(e=>e&&e.tid===t.id)){D=k;break}}
+    if(!D||(t.mv283&&t.mv283>=D))return;   // 끝낸 뒤 사용자가 날짜를 직접 고른 것(mv283)만 존중 — dset72는 habRoll 같은 자동 저장에도 찍혀 못 씀
     const nd=addDays(D,Math.max(1,+t.rep.i||1));if(nd<=t.due)return;
-    HC283[t.id]=(HC283[t.id]||0)+1;t.last=D;t.due=nd;delete t.skull;saveTask(t)})}
+    HC283[t.id]=(HC283[t.id]||0)+1;if(!t.last||t.last<D)t.last=D;t.due=nd;delete t.skull;saveTask(t)})}
 render=(function(prev){return function(){try{heal283()}catch(e){console.error(e)}return prev.apply(this,arguments)}})(render);
 window.heal283=heal283;
 
@@ -68,7 +68,7 @@ window.okLabel283=t=>t&&t.rep&&t.rep.f&&t.rep.f!=='x'?`+${half283(t)}일${(t.ok2
 window.okYet283=function(t){
   if(!t||!t.rep||!t.rep.f||t.rep.f==='x'||!t.due)return;
   const td=midKey68(),snap=clone(t),n=half283(t),base=t.due>td?t.due:td,nd=addDays(base,n);
-  delete t.cs126;t.due=nd;delete t.skull;t.dset72=Date.now();t.ok283=[...(t.ok283||[]),td].slice(-5);
+  delete t.cs126;t.due=nd;delete t.skull;t.dset72=Date.now();t.mv283=td;t.ok283=[...(t.ok283||[]),td].slice(-5);
   const back=()=>{Object.keys(t).forEach(x=>delete t[x]);Object.assign(t,clone(snap));saveTask(t);render()};
   const offer=t.rep.f==='d'&&t.ok283.length>=3;
   if(offer)t.ok283=[];
