@@ -212,7 +212,9 @@ function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.ite
   if(!C.ms190||typeof C.ms190!=='object')C.ms190={};if(Object.keys(mp).length)C.ms190[key]=mp;else delete C.ms190[key];
   const ks=Object.keys(C.ms190);if(ks.length>240)ks.sort().slice(0,ks.length-200).forEach(k=>delete C.ms190[k]);
   return [...new Set(secs.flatMap(s=>s.items))].join(' / ')}
-function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0;PK.qe=null;PK.tg=null}
+function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0;PK.qe=null;PK.tg=null;
+    /* v13.256: 간식(_s) 칸은 아직 메뉴가 없으면 식전 메뉴가 기본으로 펼쳐짐(사용자 12/29 '간식은 보통 식전 메뉴를 먹음'). ✓로 닫으면 그 끼니 동안은 접힌 채 */
+    if(/_s$/.test(key)&&!parts(val).length&&mc().some(c=>c.id==='pre'))PK.cat='pre'}
   const secs=secsOf(key,val),C0=mc(),open=PK.cat,q=PK.q.trim().toLowerCase(),esb=s=>esc(s);
   /* v13.120: 메인만 보이고 식전·사이드·식후(메뉴 안 적은 구역)는 한 줄 `＋ 식전 ＋ 사이드 ＋ 식후` 칩으로 접음 — 누르면 그 구역만 펼쳐 바로 입력(`data-pkc`), 적은 구역은 늘 펼침 */
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];

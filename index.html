@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.255</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.256</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-28-v13255a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2026-12-29-v13256a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -25023,7 +25023,9 @@ function mpCommit190(id,secs){const key=mkey(id),mp={};secs.forEach(s=>{if(s.ite
   if(!C.ms190||typeof C.ms190!=='object')C.ms190={};if(Object.keys(mp).length)C.ms190[key]=mp;else delete C.ms190[key];
   const ks=Object.keys(C.ms190);if(ks.length>240)ks.sort().slice(0,ks.length-200).forEach(k=>delete C.ms190[k]);
   return [...new Set(secs.flatMap(s=>s.items))].join(' / ')}
-function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0;PK.qe=null;PK.tg=null}
+function picker190(id,val){const key=mkey(id);if(PK.key!==key){PK.key=key;PK.cat=null;PK.q='';PK.ed=0;PK.qe=null;PK.tg=null;
+    /* v13.256: 간식(_s) 칸은 아직 메뉴가 없으면 식전 메뉴가 기본으로 펼쳐짐(사용자 12/29 '간식은 보통 식전 메뉴를 먹음'). ✓로 닫으면 그 끼니 동안은 접힌 채 */
+    if(/_s$/.test(key)&&!parts(val).length&&mc().some(c=>c.id==='pre'))PK.cat='pre'}
   const secs=secsOf(key,val),C0=mc(),open=PK.cat,q=PK.q.trim().toLowerCase(),esb=s=>esc(s);
   /* v13.120: 메인만 보이고 식전·사이드·식후(메뉴 안 적은 구역)는 한 줄 `＋ 식전 ＋ 사이드 ＋ 식후` 칩으로 접음 — 누르면 그 구역만 펼쳐 바로 입력(`data-pkc`), 적은 구역은 늘 펼침 */
   const fold=secs.some(z=>z.id==='main')?secs.filter(z=>z.id!=='main'&&z.id!=='etc'&&!z.items.length&&open!==z.id):[];
