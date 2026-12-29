@@ -20,7 +20,7 @@ render=(function(prev){return function(){const r=prev.apply(this,arguments);if(!
 window.undoMig255=function(){const bk=C.mig255bk||[];let n=0;bk.forEach(o=>{const day=DAYS[o.d];if(!day)return;const e=JSON.parse(JSON.stringify(o.e));e.id=e.id+'_r';commit(()=>applyEntry(day,e),[o.d]);n++});C.mig255bk=[];save('config');return n};
 /* ③ 작업일지: 25분 안 채워도 1타임 */
 pStop88=(function(prev){return function(rec){
-  try{if(rec&&PM88&&PM88.phase==='work'&&!PM88.hold&&/작업일지/.test(PM88.kind||'')){const el=pEl88();
+  try{if(rec&&PM88&&PM88.phase==='work'&&!PM88.hold&&/작업일지|일기/.test(PM88.kind||'')){const el=pEl88();
     if(el>=60000){const mins=Math.max(1,Math.round(el/60000));let m=0;
       try{if(PM88.jar&&(C.jars||[]).find(j=>j.id===PM88.jar)){addMarble66(PM88.jar,PM88.mt,'🍅 '+PM88.kind+' '+mins+'분');m=1}}catch(e){console.error(e)}
       pLog88({id:pCid213(),k:PM88.kind,s:Math.round(el/1000),f:1,m});
