@@ -17,7 +17,7 @@ function repTail(t){const r=t.rep;
   if(r.f==='d'&&r.after)return `끝낸 뒤 <button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">${+r.i||1}일</button> 지나면 다시`;
   return `<button type="button" class="p221" data-c221="rep" aria-expanded="${O221.p==='rep'}">🔁 ${esc(repLabel(r))}</button> 반복`}
 var M221=null;
-function cal221(t){const td=dateKey(),sel=t.due||'',mk=M221||(sel||td).slice(0,7),ws=weekStart(mk+'-01'),nm=mAdd221(mk,1)+'-01';let cells='';
+function cal221(t){const td=dateKey(),sel=t.due||'',mk=M221||(sel||td).slice(0,7),ws=weekStartD(mk+'-01'),nm=mAdd221(mk,1)+'-01';let cells='';
   for(let i=0;i<42;i++){const k=addDays(ws,i);if(i>=35&&k>=nm)break;const inm=k.slice(0,7)===mk,on=k===sel;
     cells+=`<button type="button" class="rc132d c221d${inm?'':' o'}${on?' on221':''}${k===td?' td':''}" data-c221="due:${k}" aria-pressed="${on}" aria-label="${esc(k)}">${+k.slice(8)}</button>`}
   const [yy,mm]=mk.split('-');
