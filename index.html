@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.264</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.265</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2027-01-02-v13264a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2027-01-02-v13265a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -31580,29 +31580,31 @@ addEventListener('keydown',e=>{const n=e.target;if(!n||!n.closest||e.key!=='Tab'
 const A=()=>C.actions||[];
 const byId=id=>A().find(x=>x&&x.id===id)||null;
 const nm=s=>String(s||'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\s+/g,'').toLowerCase();
-const live=a=>a&&!a.mg&&!a.doneAt&&!a.dopaOnly&&!(typeof why151==='function'&&why151(a));
+const live=a=>a&&!a.mg&&!a.doneAt&&(!!a.dopaOnly||!(typeof why151==='function'&&why151(a)));   // v13.264: 도파민 전용 카드도 같은 이름이면 묶음에 넣음
 const tp=a=>a.type==='bad'?'bad':'good';
 const cntOf=a=>{let n=0;const S=typeof mgIds151==='function'?mgIds151(a):new Set([a.id]);Object.keys(DAYS||{}).forEach(k=>((DAYS[k]||{}).entries||[]).forEach(e=>{if(e&&e.aid&&S.has(e.aid))n++}));return n};
-const groups=window.dupGroups287=()=>{const g={};A().forEach(a=>{if(a&&a.name&&live(a)){const k=nm(a.name)+'|'+tp(a);if(nm(a.name))(g[k]=g[k]||[]).push(a)}});return Object.values(g).filter(x=>x.length>1)};
+const groups=window.dupGroups287=()=>{const g={};A().forEach(a=>{if(a&&a.name&&live(a)){const k=nm(a.name)+'|'+tp(a);if(nm(a.name))(g[k]=g[k]||[]).push(a)}});return Object.values(g).filter(x=>x.length>1&&x.some(a=>!a.dopaOnly))};
 const sc=a=>`${a.cond||0}·${a.gold||0}·${a.xp||0}`;
 window.absorb287=function(keepId,ids,quiet){const K=byId(keepId);if(!K)return 0;const td=gk76();let n=0;
   (ids||[]).forEach(id=>{const s=byId(id);if(!s||s.id===K.id||s.mg||s.doneAt||s.mg151)return;
-    const mv=[];if(typeof mvLinks151==='function')mvLinks151(s,K,undefined,mv);
-    s.mg=K.id;s.mgo={};s.ab287=1;s.doneAt=td;(K.ab287l=K.ab287l||[]).push({s:s.id,mv});n++});
+    const mv=[],dp={};if(typeof mvLinks151==='function')mvLinks151(s,K,undefined,mv);
+    if(s.dopa&&!K.dopa){dp.k=K.dopa===undefined?1:0;K.dopa=s.dopa;dp.ch=1;['dur','effort'].forEach(f=>{if(s[f]!=null&&K[f]==null){K[f]=s[f];(dp.f=dp.f||[]).push(f)}})}   // 도파민 메뉴에서 안 사라지게 코스·시간을 남길 카드로
+    s.mg=K.id;s.mgo={};s.ab287=1;s.doneAt=td;(K.ab287l=K.ab287l||[]).push({s:s.id,mv,dp});n++});
   if(n){save('config');try{syncDailies(C)}catch(e){}render();
     if(!quiet)toastAct(`🔁 '${K.name}'에 같은 이름 카드 ${n}장을 합쳤어요 — 기록·통계는 한 카드로 모여요`,'되돌리기',()=>{window.unabsorb287(K.id)},9000)}
   return n};
 window.unabsorb287=function(keepId){const K=byId(keepId);if(!K||!(K.ab287l||[]).length)return 0;let n=0;
-  K.ab287l.slice().reverse().forEach(r=>{const s=byId(r.s);if(typeof undoLinks151==='function')undoLinks151(K,r.mv);if(s&&s.ab287){delete s.mg;delete s.mgo;delete s.ab287;delete s.doneAt;n++}});
+  K.ab287l.slice().reverse().forEach(r=>{const s=byId(r.s);if(typeof undoLinks151==='function')undoLinks151(K,r.mv);if(r.dp&&r.dp.ch){delete K.dopa;(r.dp.f||[]).forEach(f=>delete K[f])}if(s&&s.ab287){delete s.mg;delete s.mgo;delete s.ab287;delete s.doneAt;n++}});
   delete K.ab287l;save('config');try{syncDailies(C)}catch(e){}render();toast(`↩ 합치기를 풀었어요 · 카드 ${n}장 되살림`);return n};
-const H=G=>`<details class="dg287" open><summary>🔁 같은 이름 카드 <b class="num">${G.length}</b>묶음</summary><div class="dg287b">${G.slice(0,8).map(g=>{const best=g.slice().sort((a,b)=>((b.cond||0)+(b.gold||0)+(b.xp||0))-((a.cond||0)+(a.gold||0)+(a.xp||0)))[0];
-  return `<div class="dg287g"><b>${esc(g[0].name)}</b> <span class="tiny muted">— 남길 카드를 눌러요</span><div class="dg287r">${g.map(a=>`<button type="button" class="chipbtn" data-dg287="${esc(a.id)}|${esc(g.filter(x=>x!==a).map(x=>x.id).join(','))}">${a===best?'⭐ ':''}${tp(a)==='bad'?'▼':'▲'} ${esc(a.name)} · 점수 ${sc(a)} · 기록 ${cntOf(a)}개${(a.opts||[]).filter(Boolean).length?` · 옵션 ${(a.opts||[]).filter(Boolean).length}`:''}</button>`).join('')}</div></div>`}).join('')}
+const H=G=>`<details class="dg287" open><summary>🔁 같은 이름 카드 <b class="num">${G.length}</b>묶음</summary><div class="dg287b">${G.slice(0,8).map(g=>{const best=g.filter(a=>!a.dopaOnly).sort((a,b)=>((b.cond||0)+(b.gold||0)+(b.xp||0))-((a.cond||0)+(a.gold||0)+(a.xp||0)))[0];
+  return `<div class="dg287g"><b>${esc(g[0].name)}</b> <span class="tiny muted">— 남길 카드를 눌러요</span><div class="dg287r">${g.map(a=>a.dopaOnly?`<span class="chipbtn" style="opacity:.8">🍬 ${esc(a.name)} · 점수 ${sc(a)} · 기록 ${cntOf(a)}개 · 도파민 메뉴 전용 → 합치면 남길 카드가 도파민 메뉴에 들어가요</span>`:`<button type="button" class="chipbtn" data-dg287="${esc(a.id)}|${esc(g.filter(x=>x!==a).map(x=>x.id).join(','))}">${a===best?'⭐ ':''}${tp(a)==='bad'?'▼':'▲'} ${esc(a.name)} · 점수 ${sc(a)} · 기록 ${cntOf(a)}개${(a.opts||[]).filter(Boolean).length?` · 옵션 ${(a.opts||[]).filter(Boolean).length}`:''}</button>`).join('')}</div></div>`}).join('')}
   <p class="tiny muted" style="margin:4px 0 0">점수는 영역·골드·XP 순. 고른 카드에 다른 카드의 기록·통계·연결이 모이고 나머지는 숨겨져요(↩ 되돌리기 가능).</p></div></details>`;
 const UH=K=>`<p class="tiny dg287u">🔁 '${esc(K.name)}'에 카드 ${(K.ab287l||[]).length}장 합침 <button type="button" class="chipbtn" data-dgu287="${esc(K.id)}">↩ 풀기</button></p>`;
 /* v13.264: 안 묶인 같은 이름 카드(종류 다름·도파민 전용·숨김)와 '없음' 상태를 보여 줌 — 칸이 안 보이면 없는 건지 모르겠다는 사용자 1/2 지적 */
 const why=a=>a.mg?'이미 합침':a.doneAt?'숨김':a.dopaOnly?'도파민 메뉴 전용':(typeof why151==='function'&&why151(a))||'';
-window.nearDups287=()=>{const g={};A().forEach(a=>{if(a&&a.name&&nm(a.name))(g[nm(a.name)]=g[nm(a.name)]||[]).push(a)});
-  return Object.values(g).filter(x=>x.length>1&&x.filter(a=>!why(a)&&tp(a)===tp(x[0])).length<2&&!(x.every(a=>!why(a))&&x.every(a=>tp(a)===tp(x[0]))))};
+window.nearDups287=()=>{const g={};A().forEach(a=>{if(a&&a.name&&nm(a.name)&&!a.mg&&!a.doneAt)(g[nm(a.name)]=g[nm(a.name)]||[]).push(a)});
+  const gi=new Set(groups().map(x=>nm(x[0].name)+'|'+tp(x[0])));
+  return Object.values(g).filter(x=>x.length>1).filter(x=>!(x.every(a=>tp(a)===tp(x[0]))&&gi.has(nm(x[0].name)+'|'+tp(x[0]))))};
 const areaNm=a=>{try{return ((C.areas||[]).find(z=>z.id===a.area)||{}).name||a.area||'?'}catch(e){return '?'}};
 const NH=N=>N.length?`<p class="tiny muted" style="margin:4px 0 0">⚠ 이름은 같은데 안 묶은 카드: ${N.slice(0,6).map(g=>'<b>'+esc(g[0].name)+'</b> → '+g.map(a=>`${tp(a)==='bad'?'▼ 나쁜':'▲ 좋은'}·${esc(areaNm(a))}${why(a)?' ('+why(a)+')':''}`).join(' / ')).join(' · ')}</p>`:'';
 function deco(){if(typeof ui==='undefined'||ui.edit!=='actions')return;const eb=$('editBody');if(!eb)return;

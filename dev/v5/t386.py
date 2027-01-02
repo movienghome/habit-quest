@@ -18,6 +18,10 @@ with sync_playwright() as pw:
     ok(r['n']==2 and r['mg']=='mvB' and r['done'] and r['task']=='mvB' and r['ids']==['mvA','mvB','mvC'] and r['left']==0,tag+' 흡수: 연결 이동·통계 모임·묶음 사라짐',r)
     r=pg.evaluate("""()=>{const x=unabsorb287('mvB');const a=C.actions.find(x=>x.id==='mvA');return {x,mg:a.mg,done:!!a.doneAt,task:TASKS.tmv.aid,left:dupGroups287().length}}""")
     ok(r['x']==2 and not r['mg'] and not r['done'] and r['task']=='mvA' and r['left']==1,tag+' ↩ 풀기: 원래대로',r)
+    r=pg.evaluate("""()=>{C.actions.push({id:'mvP',name:'영화 보기',type:'good',area:'mind',cond:1,gold:0,xp:2,marble:'',dur:20,dopa:'rest',dopaOnly:1,effort:'quick'});
+      const g=dupGroups287().filter(x=>x.some(a=>a.id==='mvP')).length;const n=absorb287('mvB',['mvP'],true);const K=C.actions.find(x=>x.id==='mvB');const P=C.actions.find(x=>x.id==='mvP');
+      const o={g,n,dopa:K.dopa,dur:K.dur,hid:!!P.doneAt};const u=unabsorb287('mvB');return Object.assign(o,{dopa2:K.dopa||null,dur2:K.dur||null,back:!P.doneAt})}""")
+    ok(r['g']==1 and r['n']==1 and r['dopa']=='rest' and r['dur']==20 and r['hid'] and r['dopa2'] is None and r['back'],tag+' 도파민 전용 카드 흡수: 남길 카드가 도파민 코스로·풀면 원래대로',r)
     pg.evaluate("()=>{C.actions.forEach(a=>{if(a.mg){delete a.mg;delete a.doneAt}});ui.edit='actions';renderEdit()}");pg.wait_for_timeout(300);pg.locator('#editBody .dg287').first.screenshot(path='/tmp/dg-%s.png'%tag)
     r=pg.evaluate("""()=>{C.actions.forEach(a=>{if(a.id&&a.id.startsWith('mv'))a.doneAt=dateKey()});C.actions.push({id:'mvD',name:'영화 보기',type:'bad',area:'make',cond:1,gold:0,xp:0,marble:''},{id:'mvE',name:'영화보기',type:'good',area:'make',cond:1,gold:0,xp:1,marble:''});ui.edit='actions';renderEdit();return 1}""");pg.wait_for_timeout(400);r=pg.evaluate("()=>[...document.querySelectorAll('#editBody .dg287')].map(x=>x.textContent).join('|')")
     ok(r and '없음' in r and '안 묶은' in r and '영화' in r,tag+' 묶음이 없으면 없음 표시+이름 같은데 종류 다른 카드 알림',r)
