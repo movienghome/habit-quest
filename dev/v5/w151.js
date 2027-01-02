@@ -83,7 +83,8 @@ function moveLinks(s,T,optId,mv){
   (C.watches||[]).slice().forEach(w=>{if(w.action!==s.id)return;
     if(C.watches.some(x=>x!==w&&x.action===T.id)){mv.push({k:'wd',w:clone(w)});C.watches=C.watches.filter(x=>x!==w)}
     else{mv.push({k:'w',a:s.id});w.action=T.id}})}
-window.mvLinks151=(s,T,optId,mv)=>moveLinks(s,T,optId,mv);   // v13.32 F5-④ 수면 카드 합치기가 씀
+window.mvLinks151=(s,T,optId,mv)=>moveLinks(s,T,optId,mv);window.undoLinks151=(T,mv)=>undoLinks(T,mv);   // v13.263 w287 중복 카드 흡수가 씀
+   // v13.32 F5-④ 수면 카드 합치기가 씀
 function undoLinks(T,mv){
   (mv||[]).slice().reverse().forEach(m=>{try{
     if(m.k==='t'){const t=TASKS[m.id];if(t&&t.aid===T.id){t.aid=m.a;if(m.av)t.av151=m.av;else delete t.av151;saveTask(t)}}
