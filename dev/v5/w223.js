@@ -2,7 +2,7 @@
 (function(){
 const sel=()=>{const d=ui.hDay223;return d&&d>dateKey()?d:null};
 window.HDAY223=sel;
-const dayTasks=d=>openTasks().filter(t=>t.due===d||(typeof span71==='function'&&span71(t)&&t.due<=d&&d<=t.end71)).sort(htCmp(dateKey()));
+const dayTasks=d=>openTasks().filter(t=>!(typeof wx91==='function'&&wx91(t)&&(t.skip61||[]).includes(d))).filter(t=>t.due===d||(typeof span71==='function'&&span71(t)&&t.due<=d&&d<=t.end71)).sort(htCmp(dateKey()));
 function bar223(){const q=$('hQuest');if(!q)return;let el=$('hDay223');
   if(!el){el=document.createElement('div');el.id='hDay223';el.className='hd223';q.before(el)}
   const td=dateKey(),d=sel(),t1=addDays(td,1),t2=addDays(td,2),n=k=>{const c=dayTasks(k).length;return c?` <b>${c}</b>`:''};
