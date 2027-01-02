@@ -3,10 +3,10 @@
 <script>
 (()=>{let res;const ready=new Promise(r=>res=r);window.__hqResolve=res;window.HQ_READY=ready;
   window.claude={use:async n=>{const api=await ready;return api&&api[n]||null}};
-  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.260</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
+  if(location.pathname.includes('/beta/')){document.title='씩씩 β';addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='betabar';b.innerHTML='<span><b>β 베타 v13.261</b> · 시험용 복사본이에요. 여기서 바꾼 기록은 실제 게임에 안 들어가요.</span><button type="button">실제 기록 다시 복사</button>';document.body.prepend(b);const btn=b.querySelector('button');let armed=false;btn.onclick=async()=>{if(!armed){armed=true;btn.textContent='한 번 더 누르면 덮어써요';setTimeout(()=>{armed=false;btn.textContent='실제 기록 다시 복사'},4000);return}btn.disabled=true;btn.textContent='복사하는 중…';try{await (await ready).copyFromLive();location.reload()}catch(e){btn.textContent='복사하지 못했어요'}}})}
   if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||rl)return;rl=true;if(window.__swNew69)window.__swNew69();else if(document.hidden)location.reload()});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}})();
 </script>
-<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2027-01-02-v13260a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
+<style>html:not(.ok156) body>*{visibility:hidden}html:not(.ok156) body::before{content:"불러오는 중…";position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);color:#888;font-size:14px}</style><script>window.__ver156='2027-01-02-v13261a';setTimeout(function(){document.documentElement.classList.add("ok156")},6000)</script></head><body>
 <title>씩씩</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen&display=swap">
 <style>
@@ -31555,6 +31555,20 @@ addEventListener('pointerdown',e=>{try{const d=window.HDAY223&&window.HDAY223();
   const t=TASKS[r.dataset.task];if(t&&wx91(t))DK270={id:t.id,k:d}}catch(x){}},true);
 addEventListener('contextmenu',e=>{try{const d=window.HDAY223&&window.HDAY223();if(!d)return;const r=e.target.closest&&e.target.closest('#htList .trow[data-task]');if(!r)return;
   const t=TASKS[r.dataset.task];if(t&&wx91(t))DK270={id:t.id,k:d}}catch(x){}},true);
+
+/* ================= v13.261 (w286): 할 일 상세 키보드 이동 (사용자 1/2 "쉬프트 엔터로 할일 상세 들어왔으면 자연스레 메모로, 그다음 tab 누르면 체크리스트 입력으로") ===============
+   · 추가 칸에서 제목을 치고 Shift+Enter(또는 ⋯ 자세히)로 상세가 열리면 커서가 메모 칸(라이브 `#lv168`, 원문 모드면 `#tsNote`)에 놓임. 제목 없이 '새 할 일'로 열 땐 그대로 제목 선택.
+   · 메모 칸에서 Tab(Shift·Ctrl 없이) = 체크리스트 입력칸(`tsSubNew`)으로. 체크리스트가 `＋ 체크리스트` 칩 뒤에 접혀 있으면 펼치면서(w78 `data-a78="ck"`). 한글 조합 중엔 안 건드림.
+   · 추가 칸은 열기 전에 비워지므로(w71) '제목을 친 채 연 것'은 방금 만든 할 일(`sheetNew71`)·제목이 '새 할 일'이 아님·메모 비어 있음으로 알아봄. */
+const memo285=()=>{const v=document.getElementById('lv168'),n=document.getElementById('tsNote');return v&&v.getClientRects().length?v:(n&&n.getClientRects().length?n:null)};
+{const _ot=openTaskSheet;openTaskSheet=function(...a){const t=TASKS[a[0]],fl=!!(t&&typeof sheetNew71!=='undefined'&&sheetNew71===a[0]&&t.title!=='새 할 일'&&!t.note);const r=_ot.apply(this,a);
+  if(fl){[80,250].forEach(ms=>setTimeout(()=>{try{const m=memo285(),ac=document.activeElement;if(!m||ac===m||(ac&&ac.id==='tsSubNew'))return;m.focus({preventScroll:true});
+    if(m.isContentEditable){const g=getSelection(),rg=document.createRange();rg.selectNodeContents(m);rg.collapse(false);g.removeAllRanges();g.addRange(rg)}else{const L=m.value.length;m.setSelectionRange(L,L)}}catch(x){console.error(x)}},ms))}
+  return r}}
+addEventListener('keydown',e=>{const n=e.target;if(!n||!n.closest||e.key!=='Tab'||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.keyCode===229)return;
+  if(n.id!=='tsNote'&&!n.closest('#lv168'))return;
+  let s=$('tsSubNew');if(!s||!s.getClientRects().length){const c=document.querySelector('#sheetC [data-a78="ck"]');if(!c)return;e.preventDefault();e.stopPropagation();c.click();return}
+  e.preventDefault();e.stopPropagation();s.focus()},true);
 
 route();boot();
 </script>
