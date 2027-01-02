@@ -26,9 +26,18 @@ const H=G=>`<details class="dg287" open><summary>🔁 같은 이름 카드 <b cl
   return `<div class="dg287g"><b>${esc(g[0].name)}</b> <span class="tiny muted">— 남길 카드를 눌러요</span><div class="dg287r">${g.map(a=>`<button type="button" class="chipbtn" data-dg287="${esc(a.id)}|${esc(g.filter(x=>x!==a).map(x=>x.id).join(','))}">${a===best?'⭐ ':''}${tp(a)==='bad'?'▼':'▲'} ${esc(a.name)} · 점수 ${sc(a)} · 기록 ${cntOf(a)}개${(a.opts||[]).filter(Boolean).length?` · 옵션 ${(a.opts||[]).filter(Boolean).length}`:''}</button>`).join('')}</div></div>`}).join('')}
   <p class="tiny muted" style="margin:4px 0 0">점수는 영역·골드·XP 순. 고른 카드에 다른 카드의 기록·통계·연결이 모이고 나머지는 숨겨져요(↩ 되돌리기 가능).</p></div></details>`;
 const UH=K=>`<p class="tiny dg287u">🔁 '${esc(K.name)}'에 카드 ${(K.ab287l||[]).length}장 합침 <button type="button" class="chipbtn" data-dgu287="${esc(K.id)}">↩ 풀기</button></p>`;
+/* v13.264: 안 묶인 같은 이름 카드(종류 다름·도파민 전용·숨김)와 '없음' 상태를 보여 줌 — 칸이 안 보이면 없는 건지 모르겠다는 사용자 1/2 지적 */
+const why=a=>a.mg?'이미 합침':a.doneAt?'숨김':a.dopaOnly?'도파민 메뉴 전용':(typeof why151==='function'&&why151(a))||'';
+window.nearDups287=()=>{const g={};A().forEach(a=>{if(a&&a.name&&nm(a.name))(g[nm(a.name)]=g[nm(a.name)]||[]).push(a)});
+  return Object.values(g).filter(x=>x.length>1&&x.filter(a=>!why(a)&&tp(a)===tp(x[0])).length<2&&!(x.every(a=>!why(a))&&x.every(a=>tp(a)===tp(x[0]))))};
+const areaNm=a=>{try{return ((C.areas||[]).find(z=>z.id===a.area)||{}).name||a.area||'?'}catch(e){return '?'}};
+const NH=N=>N.length?`<p class="tiny muted" style="margin:4px 0 0">⚠ 이름은 같은데 안 묶은 카드: ${N.slice(0,6).map(g=>'<b>'+esc(g[0].name)+'</b> → '+g.map(a=>`${tp(a)==='bad'?'▼ 나쁜':'▲ 좋은'}·${esc(areaNm(a))}${why(a)?' ('+why(a)+')':''}`).join(' / ')).join(' · ')}</p>`:'';
 function deco(){if(typeof ui==='undefined'||ui.edit!=='actions')return;const eb=$('editBody');if(!eb)return;
   eb.querySelectorAll(':scope > .dg287,:scope > .dg287u').forEach(x=>x.remove());
-  const G=groups(),U=A().filter(a=>a&&(a.ab287l||[]).length);let h=U.map(UH).join('');if(G.length)h+=H(G);if(h)eb.insertAdjacentHTML('afterbegin',h)}
+  const G=groups(),U=A().filter(a=>a&&(a.ab287l||[]).length);let h=U.map(UH).join('');if(G.length)h+=H(G);const N=nearDups287();
+  if(!G.length)h+=`<div class="tiny muted dg287" style="margin:0 0 6px">🔁 같은 이름 카드 <b>없음</b> ✓ (이름·종류가 같은 카드가 둘 이상이면 이 자리에 떠요)${NH(N)}</div>`;
+  else if(N.length)h=h.replace('</details>',NH(N)+'</details>');
+  eb.insertAdjacentHTML('afterbegin',h)}
 renderEdit=(function(prev){return function(){const r=prev.apply(this,arguments);try{deco()}catch(e){console.error(e)}return r}})(renderEdit);
 addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;let b;
   if((b=T.closest('[data-dg287]'))){e.preventDefault();e.stopPropagation();const [k,ids]=b.dataset.dg287.split('|');window.absorb287(k,ids.split(',').filter(Boolean));return}
