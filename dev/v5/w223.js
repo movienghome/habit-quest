@@ -18,7 +18,7 @@ function body223(){const d=sel(),q=$('hQuest'),inp=$('htAdd');
   if(!d)return;
   const list=dayTasks(d);
   $('htCount').textContent=list.length?list.length+'개':'';
-  $('htList').innerHTML=(list.map(t=>taskRow(t,{compact:true})).join('')||`<div class="empty">${esc(dueLabel(d))}에는 아직 할 일이 없어요.</div>`)
+  $('htList').innerHTML=(nestRows(list,{compact:true})||`<div class="empty">${esc(dueLabel(d))}에는 아직 할 일이 없어요.</div>`)
     +`<div class="tiny muted" style="margin-top:6px">📅 ${esc(dueLabel(d))} 할 일 · 오늘로 돌아가려면 위 <b>오늘</b> 칩</div>`}
 renderHomeV5=(function(prev){return function(){const r=prev.apply(this,arguments);try{bar223();body223()}catch(e){console.error(e)}return r}})(renderHomeV5);
 function go(d){ui.hDay223=d&&d>dateKey()?d:null;if(ui.msel)ui.msel.clear();ui.mselLast=null;renderHomeV5();try{drawMsel()}catch(e){}}
